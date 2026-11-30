@@ -5,6 +5,7 @@ import { Button } from "../button";
 import { ChevronRight } from "../icons";
 import {
   collapsibleContentStyles,
+  collapsibleIconStartStyles,
   collapsibleIconStyles,
   collapsibleToggleStyles,
   collapsibleTriggerStyles,
@@ -44,6 +45,7 @@ const Collapsible = function Collapsible({
   className,
   trigger,
   triggerIcon,
+  triggerIconPosition = "end",
   triggerClassName,
   contentClassName,
   children,
@@ -78,10 +80,20 @@ const Collapsible = function Collapsible({
       >
         <RadixCollapsible.Trigger
           data-slot="collapsible-trigger"
+          data-icon-position={triggerIcon != null ? triggerIconPosition : undefined}
           className={cn(collapsibleTriggerStyles, triggerClassName)}
         >
+          {triggerIcon != null && triggerIconPosition === "start" ? (
+            <span
+              data-slot="collapsible-icon"
+              aria-hidden="true"
+              className={collapsibleIconStartStyles}
+            >
+              {triggerIcon}
+            </span>
+          ) : null}
           {typeof trigger === "function" ? trigger(open) : trigger}
-          {triggerIcon != null ? (
+          {triggerIcon != null && triggerIconPosition === "end" ? (
             <span data-slot="collapsible-icon" aria-hidden="true" className={collapsibleIconStyles}>
               {triggerIcon}
             </span>
@@ -155,6 +167,10 @@ CollapsibleContent.displayName = RadixCollapsible.Content.displayName ?? "Collap
  * Gatilho só com ícone, para a composição: o Button ghost icon-sm do Prizm com ChevronRight, que gira
  * 90° com o painel aberto (vira ChevronDown). Use num cabeçalho com outras ações ao lado; só ele abre
  * e fecha. Os estados (hover, foco, pressed, disabled) são os do Button.
+ *
+ * @deprecated Desde 30/11/2026 (GIES-2084): use o gatilho com texto, `CollapsibleTrigger` com o
+ * chevron no início (`data-icon-position="start"` e `collapsibleIconStartStyles`), ou
+ * `triggerIconPosition="start"` na API por props. Sai numa próxima versão.
  *
  * @example
  * <Collapsible>

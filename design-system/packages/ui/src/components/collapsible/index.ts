@@ -6,6 +6,7 @@ export {
 } from "./collapsible";
 export {
   collapsibleContentStyles,
+  collapsibleIconStartStyles,
   collapsibleIconStyles,
   collapsibleToggleStyles,
   collapsibleTriggerStyles,

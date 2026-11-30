@@ -29,6 +29,10 @@
       "color": "color/muted-foreground",
       "size": "width/4",
       "openRotation": 180,
+      "position": {
+        "end": "padrão: depois do texto, gira 180° (ml-auto)",
+        "start": "triggerIconPosition=\"start\": antes do texto, gira 90°; no Figma, Collapsible / Trigger › Icon Position=Start (ChevronRight, aberto ChevronDown)"
+      },
       "note": "No Figma, a ligação de tamanho fica em width/4 (Open=No) ou height/4 (Open=Yes): o ícone tem proporção travada e aceita uma só."
     },
     "toggle": {
@@ -37,16 +41,17 @@
       "icon": "ChevronRight",
       "openIcon": "ChevronDown",
       "openRotation": 90,
+      "deprecated": "30/11/2026 (GIES-2084): saiu do Figma; no código fica obsoleto, substituído pelo gatilho com texto e Icon Position=Start.",
       "note": "CollapsibleToggle no código e Collapsible / Toggle no Figma (Open No e Yes × Default, Hover, Focus, Pressed e Disabled), com os estados do Button. No código, o ChevronRight gira 90° com o painel aberto; no Figma, o Open=Yes troca o ícone pelo ChevronDown."
     },
     "content": {
       "note": "Sem estilo próprio: só overflow-hidden e a animação de altura. O espaço e o texto são de quem usa; no Figma, a variante API=Props mostra o exemplo da story Basic."
     },
     "composition": {
-      "toggle": "Collapsible / Toggle fixo no cabeçalho, com o Open do Collapsible",
-      "header": "slot Header (nome, badge e ações), depois do toggle",
+      "trigger": "_Collapsible / Trigger exposto (peça interna), Icon Position End (padrão) ou Start, ocupa o espaço que sobra",
+      "header": "slot Header, com Show Header (ligado por padrão): badge e ações à direita do gatilho, fora dele",
       "content": "slot Content (CollapsibleContent), oculto com Open=No",
-      "note": "No set Collapsible, API=Composition. O conteúdo padrão (Order #4189, Shipping address) é exemplo, não estilo do componente. Borda, raio e espaço do cartão são de quem usa. Sem slot Leading (GIES-2084): o cabeçalho com alça, badge e ações é a composição Item + Collapsible, em Composições."
+      "note": "No set Collapsible (Open × Show Header, sem a variante API desde 30/11). Os slots Header e Content vêm com o componente Slot (Utility Components) como exemplo, não estilo do componente. Borda, raio e espaço do cartão são de quem usa. Sem slot Leading (GIES-2084); em 30/11 o slot Header passou a receber badge e ações, fora do gatilho."
     }
   },
   "states": {

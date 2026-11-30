@@ -25,6 +25,13 @@ export interface CollapsibleProps extends Omit<
    */
   triggerIcon?: React.ReactNode;
   /**
+   * Side of the trigger icon. `"end"` (default) puts it after the text, rotating 180° when open,
+   * like the Accordion. `"start"` puts it before the text (use ChevronRight), rotating 90° when open.
+   * In Figma: Collapsible / Trigger › Icon Position.
+   * @default "end"
+   */
+  triggerIconPosition?: "start" | "end";
+  /**
    * Optional className for the trigger when using simplified API.
    */
   triggerClassName?: string;
@@ -46,6 +53,7 @@ export type CollapsibleContentProps = React.ComponentPropsWithoutRef<
  * Gatilho só com ícone, para cabeçalhos com outras ações ao lado (título, badge, botões). É o Button
  * ghost icon-sm do Prizm; variante e tamanho são fixos.
  */
+/** @deprecated Use `CollapsibleTrigger` com o chevron no início. Ver `CollapsibleToggle`. */
 export interface CollapsibleToggleProps extends Omit<ButtonProps, "variant" | "size" | "asChild"> {
   /**
    * Nome do botão. Dê o nome do que abre, ex.: "Mostrar produtos de Bebidas".
