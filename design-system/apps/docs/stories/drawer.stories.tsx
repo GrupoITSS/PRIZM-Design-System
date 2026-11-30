@@ -20,6 +20,8 @@ import {
 // Rastreabilidade: o component set no [PRIZM] Componentes e o frame de documentação.
 const FIGMA_URL = "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=244-2831";
 const FIGMA_DOC_URL = "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=28192-5562";
+const CMS_URL =
+  "https://sgq.pas.app.br/cms/prizm_design_system/articles?articleId=8fd0081b-eec1-450b-b859-812761d94be7&version=v1";
 
 const meta: Meta<typeof Drawer> = {
   title: "Primários/Drawer",
@@ -33,7 +35,7 @@ const meta: Meta<typeof Drawer> = {
           "Painel que sobe da base da tela, ou entra pelo alto ou pela lateral, com alça para arrastar. Serve para uma tarefa curta sem sair da página; no celular, é a alternativa ao Dialog. Base: [Drawer — shadcn/ui](https://ui.shadcn.com/docs/components/drawer), feito com o [vaul](https://vaul.emilkowal.ski/).\n\n" +
           "API por props: `trigger`, `title`, `description`, `body`, `footer`, `side` (bottom, top, right, left) e `showHandle`. Os subcomponentes (`DrawerContent`, `DrawerHeader`…) ficam para composição avançada.\n\n" +
           "Fecha com Esc, clique no overlay, arrastando ou pelo `DrawerClose`. Com `dismissible={false}`, fecha só pelo `DrawerClose`. Ao abrir, o foco vai para dentro do painel (`autoFocus`, padrão `true` no Prizm). Painel lateral com botão fechar, cabeçalho rico e tamanhos é o Sheet.\n\n" +
-          `**Rastreabilidade:** <a href="${FIGMA_URL}" target="_blank" rel="noopener noreferrer">Componente no Figma</a> · <a href="${FIGMA_DOC_URL}" target="_blank" rel="noopener noreferrer">Documentação no Figma</a> · <a href="https://ui.shadcn.com/docs/components/drawer" target="_blank" rel="noopener noreferrer">Drawer — shadcn/ui</a>`,
+          `**Rastreabilidade:** <a href="${FIGMA_URL}" target="_blank" rel="noopener noreferrer">Componente no Figma</a> · <a href="${FIGMA_DOC_URL}" target="_blank" rel="noopener noreferrer">Documentação no Figma</a> · <a href="${CMS_URL}" target="_blank" rel="noopener noreferrer">Artigo no CMS</a> · <a href="https://ui.shadcn.com/docs/components/drawer" target="_blank" rel="noopener noreferrer">Drawer — shadcn/ui</a>`,
       },
     },
   },
