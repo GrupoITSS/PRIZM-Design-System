@@ -24,28 +24,21 @@ describe("Pagination × mapa de tokens (pagination.tokens.json)", () => {
   });
 
   it("lista: espaço entre os itens", () => {
-    expect(classes(paginationListVariants())).toContain(
-      `gap-${step(map.parts.list.gap)}`,
-    );
+    expect(classes(paginationListVariants())).toContain(`gap-${step(map.parts.list.gap)}`);
   });
 
   it("página e página atual: Button ghost e outline, com a largura mínima do mapa", () => {
     render(<Pagination page={2} totalPages={5} />);
     const atual = screen.getByRole("button", { name: "2" });
     const outra = screen.getByRole("button", { name: "3" });
-    expect(
-      has(
-        atual,
-        buttonVariants({ variant: map.parts.currentPage.button as "outline" }),
-      ),
-    ).toBe(true);
-    expect(
-      has(outra, buttonVariants({ variant: map.parts.page.button as "ghost" })),
-    ).toBe(true);
+    expect(has(atual, buttonVariants({ variant: map.parts.currentPage.button as "outline" }))).toBe(
+      true,
+    );
+    expect(has(outra, buttonVariants({ variant: map.parts.page.button as "ghost" }))).toBe(true);
     for (const [size, token] of Object.entries(map.parts.page.minWidth)) {
-      expect(
-        classes(paginationPageVariants({ size: size as "default" })),
-      ).toContain(`min-w-${ch(token)}`);
+      expect(classes(paginationPageVariants({ size: size as "default" }))).toContain(
+        `min-w-${ch(token)}`,
+      );
     }
   });
 
@@ -54,9 +47,7 @@ describe("Pagination × mapa de tokens (pagination.tokens.json)", () => {
       ["icon", "icon"],
       ["icon-sm", "icon-sm"],
     ] as const) {
-      const { unmount } = render(
-        <Pagination page={2} totalPages={5} size={size} />,
-      );
+      const { unmount } = render(<Pagination page={2} totalPages={5} size={size} />);
       expect(
         has(
           screen.getByRole("button", { name: "3" }),
@@ -75,13 +66,9 @@ describe("Pagination × mapa de tokens (pagination.tokens.json)", () => {
 
   it("reticências: cor e tamanho do mapa em cada size", () => {
     for (const [size, token] of Object.entries(map.parts.ellipsis.size)) {
-      const c = classes(
-        paginationEllipsisVariants({ size: size as "default" }),
-      );
+      const c = classes(paginationEllipsisVariants({ size: size as "default" }));
       expect(c).toContain(`size-${ch(token)}`);
-      expect(c).toContain(
-        `text-${map.parts.ellipsis.text.replace("color/", "")}`,
-      );
+      expect(c).toContain(`text-${map.parts.ellipsis.text.replace("color/", "")}`);
     }
     expect(classes(paginationEllipsisVariants({ size: "default" }))).toContain(
       `[&_svg]:size-${step(map.parts.ellipsis.iconSize.default)}`,
@@ -93,8 +80,9 @@ describe("Pagination × mapa de tokens (pagination.tokens.json)", () => {
 
   it("estados: indisponível com aria-disabled", () => {
     render(<Pagination page={1} totalPages={5} />);
-    expect(
-      screen.getByRole("button", { name: "Ir para a página anterior" }),
-    ).toHaveAttribute(map.states.unavailable.attribute, "true");
+    expect(screen.getByRole("button", { name: "Ir para a página anterior" })).toHaveAttribute(
+      map.states.unavailable.attribute,
+      "true",
+    );
   });
 });

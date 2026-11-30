@@ -2,9 +2,7 @@ import type * as React from "react";
 import type { PaginationVariantProps } from "./pagination.styles";
 
 export interface PaginationProps
-  extends
-    Omit<React.ComponentProps<"nav">, "children">,
-    PaginationVariantProps {
+  extends Omit<React.ComponentProps<"nav">, "children">, PaginationVariantProps {
   /**
    * Current page (1-based).
    */
@@ -99,9 +97,5 @@ export interface PaginationProps
    * Texto do total.
    * @default ({ start, end, total }) => `Mostrando ${start}–${end} de ${total}`
    */
-  formatTotal?: (range: {
-    start: number;
-    end: number;
-    total: number;
-  }) => React.ReactNode;
+  formatTotal?: (range: { start: number; end: number; total: number }) => React.ReactNode;
 }

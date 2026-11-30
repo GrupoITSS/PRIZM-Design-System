@@ -9,7 +9,4 @@ export {
   paginationSizes,
 } from "./pagination.styles";
 export type { PaginationProps } from "./pagination.types";
-export type {
-  PaginationSize,
-  PaginationVariantProps,
-} from "./pagination.styles";
+export type { PaginationSize, PaginationVariantProps } from "./pagination.styles";

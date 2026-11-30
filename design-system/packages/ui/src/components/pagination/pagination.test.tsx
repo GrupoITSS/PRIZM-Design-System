@@ -9,9 +9,7 @@ const classesOf = (el: HTMLElement) => el.className.split(/\s+/);
 describe("Pagination (PRIZM / shadcn)", () => {
   it("renderiza a navegação com nome em pt-BR, a página atual e o total", () => {
     render(<Pagination page={1} totalPages={5} />);
-    expect(
-      screen.getByRole("navigation", { name: "Paginação" }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole("navigation", { name: "Paginação" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "1" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "5" })).toBeInTheDocument();
   });
@@ -32,13 +30,9 @@ describe("Pagination (PRIZM / shadcn)", () => {
   it("chama onPageChange ao clicar em Anterior e em Próxima", () => {
     const onPageChange = vi.fn();
     render(<Pagination page={2} totalPages={5} onPageChange={onPageChange} />);
-    fireEvent.click(
-      screen.getByRole("button", { name: "Ir para a página anterior" }),
-    );
+    fireEvent.click(screen.getByRole("button", { name: "Ir para a página anterior" }));
     expect(onPageChange).toHaveBeenLastCalledWith(1);
-    fireEvent.click(
-      screen.getByRole("button", { name: "Ir para a próxima página" }),
-    );
+    fireEvent.click(screen.getByRole("button", { name: "Ir para a próxima página" }));
     expect(onPageChange).toHaveBeenLastCalledWith(3);
   });
 
@@ -50,22 +44,15 @@ describe("Pagination (PRIZM / shadcn)", () => {
   });
 
   it("com getHref renderiza links", () => {
-    render(
-      <Pagination page={2} totalPages={5} getHref={(p) => `#page-${p}`} />,
-    );
-    expect(screen.getByRole("link", { name: "3" })).toHaveAttribute(
-      "href",
-      "#page-3",
-    );
+    render(<Pagination page={2} totalPages={5} getHref={(p) => `#page-${p}`} />);
+    expect(screen.getByRole("link", { name: "3" })).toHaveAttribute("href", "#page-3");
   });
 
   it("aplica className ao nav", () => {
     const { container } = render(
       <Pagination page={1} totalPages={3} className="custom-pagination" />,
     );
-    expect(
-      container.querySelector("nav.custom-pagination"),
-    ).toBeInTheDocument();
+    expect(container.querySelector("nav.custom-pagination")).toBeInTheDocument();
   });
 });
 
@@ -74,15 +61,10 @@ describe("Pagination: decisões de 03/11/2026", () => {
     render(<Pagination page={2} totalPages={5} />);
     const atual = screen.getByRole("button", { name: "2" });
     const outra = screen.getByRole("button", { name: "3" });
-    for (const c of buttonVariants({
-      variant: "outline",
-      size: "default",
-    }).split(" ")) {
+    for (const c of buttonVariants({ variant: "outline", size: "default" }).split(" ")) {
       expect(classesOf(atual)).toContain(c);
     }
-    for (const c of buttonVariants({ variant: "ghost", size: "default" }).split(
-      " ",
-    )) {
+    for (const c of buttonVariants({ variant: "ghost", size: "default" }).split(" ")) {
       expect(classesOf(outra)).toContain(c);
     }
     expect(classesOf(outra)).toContain("min-w-control-height-md");
@@ -101,9 +83,7 @@ describe("Pagination: decisões de 03/11/2026", () => {
   });
 
   it("4: icon e icon-sm deixam os números quadrados; icon-sm não cai no tamanho md", () => {
-    const { rerender } = render(
-      <Pagination page={2} totalPages={5} size="icon" />,
-    );
+    const { rerender } = render(<Pagination page={2} totalPages={5} size="icon" />);
     expect(classesOf(screen.getByRole("button", { name: "3" }))).toContain(
       "size-control-height-md",
     );
@@ -116,29 +96,18 @@ describe("Pagination: decisões de 03/11/2026", () => {
   it("5: First e Last opcionais, com ícone e aria-label", () => {
     const onPageChange = vi.fn();
     const { container } = render(
-      <Pagination
-        page={3}
-        totalPages={10}
-        showFirstLast
-        onPageChange={onPageChange}
-      />,
+      <Pagination page={3} totalPages={10} showFirstLast onPageChange={onPageChange} />,
     );
-    fireEvent.click(
-      screen.getByRole("button", { name: "Ir para a primeira página" }),
-    );
+    fireEvent.click(screen.getByRole("button", { name: "Ir para a primeira página" }));
     expect(onPageChange).toHaveBeenLastCalledWith(1);
-    fireEvent.click(
-      screen.getByRole("button", { name: "Ir para a última página" }),
-    );
+    fireEvent.click(screen.getByRole("button", { name: "Ir para a última página" }));
     expect(onPageChange).toHaveBeenLastCalledWith(10);
     expect(container.querySelectorAll("button svg")).toHaveLength(4);
   });
 
   it("P1: em size icon, as setas ficam só com o ícone", () => {
     render(<Pagination page={2} totalPages={5} size="icon" showFirstLast />);
-    const prev = screen.getByRole("button", {
-      name: "Ir para a página anterior",
-    });
+    const prev = screen.getByRole("button", { name: "Ir para a página anterior" });
     expect(prev).not.toHaveTextContent("Anterior");
     expect(prev.querySelector("svg")).toBeInTheDocument();
     expect(classesOf(prev)).toContain("size-control-height-md");
@@ -154,9 +123,7 @@ describe("Pagination: decisões de 03/11/2026", () => {
 
   it("iconsOnly: só as setas, com ícone, sem números", () => {
     render(<Pagination page={2} totalPages={10} iconsOnly />);
-    const next = screen.getByRole("button", {
-      name: "Ir para a próxima página",
-    });
+    const next = screen.getByRole("button", { name: "Ir para a próxima página" });
     expect(next).not.toHaveTextContent("Próxima");
     expect(screen.queryByRole("button", { name: "2" })).not.toBeInTheDocument();
   });
@@ -175,19 +142,11 @@ describe("Pagination: acessibilidade (pendências de 03/11/2026)", () => {
 
   it("pendência 3: nas pontas, as setas ficam aria-disabled e o foco não se perde", () => {
     const onPageChange = vi.fn();
-    const { rerender } = render(
-      <Pagination page={4} totalPages={5} onPageChange={onPageChange} />,
-    );
-    const next = screen.getByRole("button", {
-      name: "Ir para a próxima página",
-    });
+    const { rerender } = render(<Pagination page={4} totalPages={5} onPageChange={onPageChange} />);
+    const next = screen.getByRole("button", { name: "Ir para a próxima página" });
     next.focus();
-    rerender(
-      <Pagination page={5} totalPages={5} onPageChange={onPageChange} />,
-    );
-    const nextNaPonta = screen.getByRole("button", {
-      name: "Ir para a próxima página",
-    });
+    rerender(<Pagination page={5} totalPages={5} onPageChange={onPageChange} />);
+    const nextNaPonta = screen.getByRole("button", { name: "Ir para a próxima página" });
     expect(nextNaPonta).toHaveAttribute("aria-disabled", "true");
     expect(nextNaPonta).not.toBeDisabled();
     expect(nextNaPonta).toHaveFocus();
@@ -197,12 +156,14 @@ describe("Pagination: acessibilidade (pendências de 03/11/2026)", () => {
 
   it("Anterior e Primeira indisponíveis na primeira página", () => {
     render(<Pagination page={1} totalPages={5} showFirstLast />);
-    expect(
-      screen.getByRole("button", { name: "Ir para a página anterior" }),
-    ).toHaveAttribute("aria-disabled", "true");
-    expect(
-      screen.getByRole("button", { name: "Ir para a primeira página" }),
-    ).toHaveAttribute("aria-disabled", "true");
+    expect(screen.getByRole("button", { name: "Ir para a página anterior" })).toHaveAttribute(
+      "aria-disabled",
+      "true",
+    );
+    expect(screen.getByRole("button", { name: "Ir para a primeira página" })).toHaveAttribute(
+      "aria-disabled",
+      "true",
+    );
   });
 });
 
@@ -210,107 +171,58 @@ describe("Pagination: combinações inválidas (decisão de 03/11/2026)", () => 
   it("avisa no console com iconsOnly e showPrevNext={false}", () => {
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
     render(
-      <Pagination
-        page={1}
-        totalPages={5}
-        iconsOnly
-        showPrevNext={false}
-        onPageChange={() => {}}
-      />,
+      <Pagination page={1} totalPages={5} iconsOnly showPrevNext={false} onPageChange={() => {}} />,
     );
-    expect(warn).toHaveBeenCalledWith(
-      expect.stringContaining("não mostra nada"),
-    );
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining("não mostra nada"));
     warn.mockRestore();
   });
 
   it("avisa no console sem onPageChange e sem getHref", () => {
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
     render(<Pagination page={1} totalPages={5} />);
-    expect(warn).toHaveBeenCalledWith(
-      expect.stringContaining("não fazem nada"),
-    );
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining("não fazem nada"));
     warn.mockRestore();
   });
 
   it("não avisa no uso normal", () => {
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
     render(<Pagination page={1} totalPages={5} onPageChange={() => {}} />);
-    render(
-      <Pagination page={1} totalPages={5} getHref={(p) => `?page=${p}`} />,
-    );
+    render(<Pagination page={1} totalPages={5} getHref={(p) => `?page=${p}`} />);
     expect(warn).not.toHaveBeenCalled();
     warn.mockRestore();
   });
 
   describe("GIES-2088: janela de páginas e linhas por página", () => {
-    const itens = () => screen.getByRole("list").querySelectorAll("li").length;
+    const itens = () =>
+      screen
+        .getByRole("list")
+        .querySelectorAll("li")
+        .length;
     const numeros = () =>
       Array.from(screen.getByRole("list").querySelectorAll("li"))
-        .map((li) =>
-          li.textContent?.includes("Mais páginas")
-            ? "…"
-            : li.textContent?.trim(),
-        )
+        .map((li) => (li.textContent?.includes("Mais páginas") ? "…" : li.textContent?.trim()))
         .filter((t) => t && /^(\d+|…)$/.test(t));
 
     it("a janela tem sempre 7 itens (siblingCount=1): começo, meio e fim", () => {
-      const { rerender } = render(
-        <Pagination
-          page={1}
-          totalPages={20}
-          onPageChange={() => {}}
-          showPrevNext={false}
-        />,
-      );
+      const { rerender } = render(<Pagination page={1} totalPages={20} onPageChange={() => {}} showPrevNext={false} />);
       expect(numeros()).toEqual(["1", "2", "3", "4", "5", "…", "20"]);
-      rerender(
-        <Pagination
-          page={10}
-          totalPages={20}
-          onPageChange={() => {}}
-          showPrevNext={false}
-        />,
-      );
+      rerender(<Pagination page={10} totalPages={20} onPageChange={() => {}} showPrevNext={false} />);
       expect(numeros()).toEqual(["1", "…", "9", "10", "11", "…", "20"]);
-      rerender(
-        <Pagination
-          page={20}
-          totalPages={20}
-          onPageChange={() => {}}
-          showPrevNext={false}
-        />,
-      );
+      rerender(<Pagination page={20} totalPages={20} onPageChange={() => {}} showPrevNext={false} />);
       expect(numeros()).toEqual(["1", "…", "16", "17", "18", "19", "20"]);
       for (const p of [1, 4, 5, 10, 16, 17, 20]) {
-        rerender(
-          <Pagination
-            page={p}
-            totalPages={20}
-            onPageChange={() => {}}
-            showPrevNext={false}
-          />,
-        );
+        rerender(<Pagination page={p} totalPages={20} onPageChange={() => {}} showPrevNext={false} />);
         expect(itens()).toBe(7);
       }
     });
 
     it("reticências não escondem uma página só", () => {
-      render(
-        <Pagination
-          page={4}
-          totalPages={20}
-          onPageChange={() => {}}
-          showPrevNext={false}
-        />,
-      );
+      render(<Pagination page={4} totalPages={20} onPageChange={() => {}} showPrevNext={false} />);
       expect(numeros()).toEqual(["1", "2", "3", "4", "5", "…", "20"]);
     });
 
     it("sem pageSize nem totalItems, só a navegação (sem barra)", () => {
-      const { container } = render(
-        <Pagination page={1} totalPages={5} onPageChange={() => {}} />,
-      );
+      const { container } = render(<Pagination page={1} totalPages={5} onPageChange={() => {}} />);
       expect(container.querySelector("[data-slot=pagination-bar]")).toBeNull();
     });
 
@@ -325,70 +237,33 @@ describe("Pagination: combinações inválidas (decisão de 03/11/2026)", () => 
           totalItems={23}
         />,
       );
-      const bar = container.querySelector(
-        "[data-slot=pagination-bar]",
-      ) as HTMLElement;
+      const bar = container.querySelector("[data-slot=pagination-bar]") as HTMLElement;
       expect(bar).not.toBeNull();
-      const resumo = bar.querySelector(
-        "[data-slot=pagination-summary]",
-      ) as HTMLElement;
+      const resumo = bar.querySelector("[data-slot=pagination-summary]") as HTMLElement;
       expect(resumo.nextElementSibling?.tagName).toBe("NAV");
-      expect(
-        screen.getByRole("combobox", { name: "Linhas por página" }),
-      ).toHaveTextContent("10");
-      expect(screen.getByRole("status")).toHaveTextContent(
-        "Mostrando 11–20 de 23",
-      );
-      expect(
-        resumo.querySelector("[data-orientation=vertical]"),
-      ).not.toBeNull();
+      expect(screen.getByRole("combobox", { name: "Linhas por página" })).toHaveTextContent("10");
+      expect(screen.getByRole("status")).toHaveTextContent("Mostrando 11–20 de 23");
+      expect(resumo.querySelector("[data-orientation=vertical]")).not.toBeNull();
     });
 
     it("total na última página e com zero itens", () => {
       const { rerender } = render(
-        <Pagination
-          page={3}
-          totalPages={3}
-          onPageChange={() => {}}
-          pageSize={10}
-          totalItems={23}
-        />,
+        <Pagination page={3} totalPages={3} onPageChange={() => {}} pageSize={10} totalItems={23} />,
       );
-      expect(screen.getByRole("status")).toHaveTextContent(
-        "Mostrando 21–23 de 23",
-      );
-      rerender(
-        <Pagination
-          page={1}
-          totalPages={1}
-          onPageChange={() => {}}
-          pageSize={10}
-          totalItems={0}
-        />,
-      );
+      expect(screen.getByRole("status")).toHaveTextContent("Mostrando 21–23 de 23");
+      rerender(<Pagination page={1} totalPages={1} onPageChange={() => {}} pageSize={10} totalItems={0} />);
       expect(screen.getByRole("status")).toHaveTextContent("Mostrando 0 de 0");
     });
 
     it("em contêiner estreito, Anterior e Próxima ficam só com o ícone e mantêm o nome", () => {
       const { container } = render(
-        <Pagination
-          page={2}
-          totalPages={20}
-          onPageChange={() => {}}
-          pageSize={10}
-          totalItems={200}
-        />,
+        <Pagination page={2} totalPages={20} onPageChange={() => {}} pageSize={10} totalItems={200} />,
       );
-      expect(
-        container.querySelector('[data-slot="pagination-bar"]'),
-      ).toHaveClass("@container/pagination");
-      const prev = screen.getByRole("button", {
-        name: "Ir para a página anterior",
-      });
-      expect(prev.querySelector("span")).toHaveClass(
-        "hidden",
-        "@lg/pagination:inline",
+      expect(container.querySelector('[data-slot="pagination-bar"]')).toHaveClass(
+        "@container/pagination",
       );
+      const prev = screen.getByRole("button", { name: "Ir para a página anterior" });
+      expect(prev.querySelector("span")).toHaveClass("hidden", "@lg/pagination:inline");
       expect(prev).toHaveClass("@max-lg/pagination:aspect-square");
     });
   });

@@ -1,12 +1,6 @@
 import { cn } from "../../lib/cn";
 import { buttonVariants } from "../button";
-import {
-  ChevronLeft,
-  ChevronRight,
-  ChevronsLeft,
-  ChevronsRight,
-  Ellipsis,
-} from "../icons";
+import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, Ellipsis } from "../icons";
 import * as React from "react";
 import { Select } from "../select";
 import { Separator } from "../separator";
@@ -71,15 +65,7 @@ type Nav = "first" | "previous" | "next" | "last";
 /** Opções do seletor de linhas por página (decisão de 30/11/2026, GIES-2088). */
 export const DEFAULT_PAGE_SIZE_OPTIONS = [10, 25, 50, 100];
 
-const defaultFormatTotal = ({
-  start,
-  end,
-  total,
-}: {
-  start: number;
-  end: number;
-  total: number;
-}) =>
+const defaultFormatTotal = ({ start, end, total }: { start: number; end: number; total: number }) =>
   total === 0 ? "Mostrando 0 de 0" : `Mostrando ${start}–${end} de ${total}`;
 
 const NAV_ARIA: Record<Nav, string> = {
@@ -126,9 +112,7 @@ function Pagination({
   ...navProps
 }: PaginationProps) {
   const size: PaginationSize = sizeProp ?? "default";
-  const pageItems = iconsOnly
-    ? []
-    : getPageItems(totalPages, page, siblingCount);
+  const pageItems = iconsOnly ? [] : getPageItems(totalPages, page, siblingCount);
   const isFirst = page <= 1;
   const isLast = page >= totalPages;
   // Arrows are icon only in iconsOnly and in the icon sizes (Figma: Size = icon · icon-sm).
@@ -153,9 +137,7 @@ function Pagination({
       );
     }
     if (inerte) {
-      console.warn(
-        "Pagination: sem onPageChange e sem getHref, os botões não fazem nada.",
-      );
+      console.warn("Pagination: sem onPageChange e sem getHref, os botões não fazem nada.");
     }
   }, [vazio, inerte]);
 
@@ -172,10 +154,7 @@ function Pagination({
   const renderPage = (p: number) => {
     const isActive = p === page;
     const className = cn(
-      buttonVariants({
-        variant: isActive ? "outline" : "ghost",
-        size: pageSize,
-      }),
+      buttonVariants({ variant: isActive ? "outline" : "ghost", size: pageSize }),
       paginationPageVariants({ size: pageSize }),
       !arrowsIconOnly && paginationNarrowItemStyles,
     );
@@ -213,31 +192,22 @@ function Pagination({
           : kind === "next"
             ? page + 1
             : totalPages;
-    const unavailable =
-      kind === "first" || kind === "previous" ? isFirst : isLast;
+    const unavailable = kind === "first" || kind === "previous" ? isFirst : isLast;
     const Icon = {
       first: ChevronsLeft,
       previous: ChevronLeft,
       next: ChevronRight,
       last: ChevronsRight,
     }[kind];
-    const label = {
-      first: firstLabel,
-      previous: prevLabel,
-      next: nextLabel,
-      last: lastLabel,
-    }[kind];
+    const label = { first: firstLabel, previous: prevLabel, next: nextLabel, last: lastLabel }[
+      kind
+    ];
     const iconAtStart = kind === "first" || kind === "previous";
-    const icon =
-      arrowsIconOnly || showIcons ? <Icon aria-hidden="true" /> : null;
+    const icon = arrowsIconOnly || showIcons ? <Icon aria-hidden="true" /> : null;
     // Sem espaço (contêiner estreito), o texto some e a seta fica só com o ícone, quadrada.
     // O nome continua no aria-label. Com Primeira e Última, o limite é maior.
     const text = arrowsIconOnly ? null : (
-      <span
-        className={
-          showFirstLast ? paginationNavTextWideStyles : paginationNavTextStyles
-        }
-      >
+      <span className={showFirstLast ? paginationNavTextWideStyles : paginationNavTextStyles}>
         {label}
       </span>
     );
@@ -255,19 +225,12 @@ function Pagination({
     const className = cn(
       buttonVariants({ variant: "ghost", size: arrowSize }),
       !arrowsIconOnly &&
-        (showFirstLast
-          ? paginationNavCompactWideStyles
-          : paginationNavCompactStyles),
+        (showFirstLast ? paginationNavCompactWideStyles : paginationNavCompactStyles),
     );
     const href = !unavailable ? getHref?.(target) : undefined;
     if (href != null) {
       return (
-        <a
-          href={href}
-          aria-label={NAV_ARIA[kind]}
-          className={className}
-          onClick={go(target)}
-        >
+        <a href={href} aria-label={NAV_ARIA[kind]} className={className} onClick={go(target)}>
           {content}
         </a>
       );
@@ -291,14 +254,9 @@ function Pagination({
   const showTotal = totalItems != null && rowsPerPage != null;
   const options = pageSizeOptions.includes(rowsPerPage ?? -1)
     ? pageSizeOptions
-    : [...pageSizeOptions, rowsPerPage ?? 0]
-        .filter(Boolean)
-        .sort((a, b) => a - b);
-  const start =
-    showTotal && totalItems > 0 ? (page - 1) * (rowsPerPage ?? 0) + 1 : 0;
-  const end = showTotal
-    ? Math.min(page * (rowsPerPage ?? 0), totalItems ?? 0)
-    : 0;
+    : [...pageSizeOptions, rowsPerPage ?? 0].filter(Boolean).sort((a, b) => a - b);
+  const start = showTotal && totalItems > 0 ? (page - 1) * (rowsPerPage ?? 0) + 1 : 0;
+  const end = showTotal ? Math.min(page * (rowsPerPage ?? 0), totalItems ?? 0) : 0;
 
   const nav = (
     <nav
@@ -311,16 +269,9 @@ function Pagination({
       )}
       {...navProps}
     >
-      <ul
-        className={cn(
-          paginationListVariants(),
-          !arrowsIconOnly && "@max-sm/pagination:gap-0",
-        )}
-      >
+      <ul className={cn(paginationListVariants(), !arrowsIconOnly && "@max-sm/pagination:gap-0")}>
         {showFirstLast && totalPages > 1 && (
-          <li
-            className={arrowsIconOnly ? undefined : paginationFirstLastStyles}
-          >
+          <li className={arrowsIconOnly ? undefined : paginationFirstLastStyles}>
             {renderNav("first")}
           </li>
         )}
@@ -347,9 +298,7 @@ function Pagination({
 
         {showPrevNext && <li>{renderNav("next")}</li>}
         {showFirstLast && totalPages > 1 && (
-          <li
-            className={arrowsIconOnly ? undefined : paginationFirstLastStyles}
-          >
+          <li className={arrowsIconOnly ? undefined : paginationFirstLastStyles}>
             {renderNav("last")}
           </li>
         )}
@@ -389,17 +338,10 @@ function Pagination({
           </div>
         ) : null}
         {showPageSize && showTotal ? (
-          <Separator
-            orientation="vertical"
-            className="h-4 @max-sm/pagination:hidden"
-          />
+          <Separator orientation="vertical" className="h-4 @max-sm/pagination:hidden" />
         ) : null}
         {showTotal ? (
-          <span
-            role="status"
-            data-slot="pagination-total"
-            className="whitespace-nowrap"
-          >
+          <span role="status" data-slot="pagination-total" className="whitespace-nowrap">
             {formatTotal({ start, end, total: totalItems ?? 0 })}
           </span>
         ) : null}

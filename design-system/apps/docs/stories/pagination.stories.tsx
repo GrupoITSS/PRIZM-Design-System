@@ -24,10 +24,8 @@ const minimalTableData: MockPayment[] = [
 // Traceability: the component set in [PRIZM] Componentes, the documentation frame and the
 // CMS article. The token map lives next to the component (pagination.tokens.json) and is
 // checked against the classes in a test.
-const FIGMA_URL =
-  "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=208-1651";
-const FIGMA_DOC_URL =
-  "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=25825-2133";
+const FIGMA_URL = "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=208-1651";
+const FIGMA_DOC_URL = "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=25825-2133";
 const CMS_URL =
   "https://sgq.pas.app.br/cms/prizm_design_system/articles?articleId=b5975f0a-93e8-4199-bc3c-722c27d5e187&version=v1";
 
@@ -78,8 +76,7 @@ const meta: Meta<typeof Pagination> = {
     },
     showFirstLast: {
       control: "boolean",
-      description:
-        "Mostra Primeira e Última (com ChevronsLeft e ChevronsRight)",
+      description: "Mostra Primeira e Última (com ChevronsLeft e ChevronsRight)",
     },
     iconsOnly: {
       control: "boolean",
@@ -87,8 +84,7 @@ const meta: Meta<typeof Pagination> = {
     },
     showIcons: {
       control: "boolean",
-      description:
-        "Ícones nas setas e em Primeira/Última; false deixa só o texto",
+      description: "Ícones nas setas e em Primeira/Última; false deixa só o texto",
     },
     siblingCount: {
       control: { type: "number", min: 0 },
@@ -201,9 +197,7 @@ export const TelaEstreita: Story = {
 export const Simple: Story = {
   render: function Render(args) {
     const [page, setPage] = useState(args.page ?? 2);
-    return (
-      <Pagination {...args} page={page} totalPages={5} onPageChange={setPage} />
-    );
+    return <Pagination {...args} page={page} totalPages={5} onPageChange={setPage} />;
   },
   args: {
     page: 2,
@@ -270,13 +264,7 @@ export const WithFirstLast: Story = {
   render: function Render(args) {
     const [page, setPage] = useState(args.page ?? 3);
     return (
-      <Pagination
-        {...args}
-        page={page}
-        totalPages={10}
-        onPageChange={setPage}
-        showFirstLast
-      />
+      <Pagination {...args} page={page} totalPages={10} onPageChange={setPage} showFirstLast />
     );
   },
   args: {
@@ -288,14 +276,7 @@ export const WithFirstLast: Story = {
 
 /** Navegação por links (SSR): usa `getHref` para gerar URLs. */
 export const WithHref: Story = {
-  render: (args) => (
-    <Pagination
-      {...args}
-      page={2}
-      totalPages={10}
-      getHref={(p) => `#page-${p}`}
-    />
-  ),
+  render: (args) => <Pagination {...args} page={2} totalPages={10} getHref={(p) => `#page-${p}`} />,
   args: {
     getHref: (p: number) => `#page-${p}`,
   },
@@ -313,15 +294,7 @@ export const WithHref: Story = {
 export const SizeSm: Story = {
   render: function Render(args) {
     const [page, setPage] = useState(2);
-    return (
-      <Pagination
-        {...args}
-        page={page}
-        totalPages={10}
-        onPageChange={setPage}
-        size="sm"
-      />
-    );
+    return <Pagination {...args} page={page} totalPages={10} onPageChange={setPage} size="sm" />;
   },
   args: {
     size: "sm",
@@ -340,11 +313,7 @@ export const InDataTable: Story = {
     ];
     return (
       <div className="container mx-auto max-w-2xl py-6">
-        <DataTable
-          columns={columns}
-          data={minimalTableData}
-          pagination={{ perPage: 10 }}
-        />
+        <DataTable columns={columns} data={minimalTableData} pagination={{ perPage: 10 }} />
       </div>
     );
   },

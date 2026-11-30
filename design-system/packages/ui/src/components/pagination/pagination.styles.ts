@@ -53,13 +53,10 @@ export const paginationEllipsisVariants = cva(
 );
 
 /** Public API: only size is exposed. */
-export type PaginationVariantProps = {
-  size?: VariantProps<typeof paginationPageVariants>["size"];
-};
+export type PaginationVariantProps = { size?: VariantProps<typeof paginationPageVariants>["size"] };
 
 /** Barra com o seletor de linhas por página e o total (GIES-2088). */
-export const paginationBarStyles =
-  "flex w-full flex-wrap items-center justify-between gap-x-4 gap-y-2";
+export const paginationBarStyles = "flex w-full flex-wrap items-center justify-between gap-x-4 gap-y-2";
 
 /** Grupo da esquerda: "Linhas por página", o seletor, o separador e o total. */
 export const paginationSummaryStyles =
@@ -91,5 +88,4 @@ export const paginationNavCompactWideStyles =
 export const paginationFirstLastStyles = "hidden @md/pagination:block";
 export const paginationNarrowItemStyles =
   "@max-sm/pagination:h-control-height-sm @max-sm/pagination:min-w-control-height-sm @max-sm/pagination:px-0";
-export const paginationNarrowEllipsisStyles =
-  "@max-sm/pagination:size-control-height-sm";
+export const paginationNarrowEllipsisStyles = "@max-sm/pagination:size-control-height-sm";
