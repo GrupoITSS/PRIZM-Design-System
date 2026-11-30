@@ -24,8 +24,10 @@ const minimalTableData: MockPayment[] = [
 // Traceability: the component set in [PRIZM] Componentes, the documentation frame and the
 // CMS article. The token map lives next to the component (pagination.tokens.json) and is
 // checked against the classes in a test.
-const FIGMA_URL = "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=208-1651";
-const FIGMA_DOC_URL = "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=25825-2133";
+const FIGMA_URL =
+  "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=208-1651";
+const FIGMA_DOC_URL =
+  "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=25825-2133";
 const CMS_URL =
   "https://sgq.pas.app.br/cms/prizm_design_system/articles?articleId=b5975f0a-93e8-4199-bc3c-722c27d5e187&version=v1";
 
@@ -76,7 +78,8 @@ const meta: Meta<typeof Pagination> = {
     },
     showFirstLast: {
       control: "boolean",
-      description: "Mostra Primeira e Última (com ChevronsLeft e ChevronsRight)",
+      description:
+        "Mostra Primeira e Última (com ChevronsLeft e ChevronsRight)",
     },
     iconsOnly: {
       control: "boolean",
@@ -84,7 +87,8 @@ const meta: Meta<typeof Pagination> = {
     },
     showIcons: {
       control: "boolean",
-      description: "Ícones nas setas e em Primeira/Última; false deixa só o texto",
+      description:
+        "Ícones nas setas e em Primeira/Última; false deixa só o texto",
     },
     siblingCount: {
       control: { type: "number", min: 0 },
@@ -148,11 +152,58 @@ export const WithPageSize: Story = {
   },
 };
 
+/**
+ * **Tela estreita** — A barra quebra em duas linhas e, sem espaço, Anterior e Próxima ficam só com o
+ * ícone. Decide pela largura do contêiner, não da janela (GIES-2088).
+ */
+export const TelaEstreita: Story = {
+  name: "Tela estreita",
+  render: function TelaEstreitaStory() {
+    const total = 230;
+    const [page, setPage] = useState(10);
+    const [pageSize, setPageSize] = useState(10);
+    return (
+      <div className="flex flex-col gap-8">
+        {[448, 328, 288].map((width) => (
+          <div
+            key={width}
+            style={{ width }}
+            className="box-content rounded-md border border-dashed p-2"
+          >
+            <Pagination
+              aria-label={`Paginação em ${width}px`}
+              page={page}
+              totalPages={Math.ceil(total / pageSize)}
+              onPageChange={setPage}
+              pageSize={pageSize}
+              onPageSizeChange={(n) => {
+                setPageSize(n);
+                setPage(1);
+              }}
+              totalItems={total}
+            />
+          </div>
+        ))}
+      </div>
+    );
+  },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "Contêiner de 448, 328 e 288px (telas de 360 e 320px com margem de 16px). Abaixo de 32rem (40rem com Primeira e Última), as setas ficam só com o ícone; abaixo de 28rem, Primeira e Última saem; abaixo de 24rem, os itens descem para `control-height-sm`, sem espaço entre eles, e o separador sai. A janela de 7 itens não muda, e os nomes das setas continuam para o leitor de tela.",
+      },
+    },
+  },
+};
+
 /** Apenas números de página, sem ellipsis (poucas páginas). Equivalente ao "Example Simple" do shadcn. */
 export const Simple: Story = {
   render: function Render(args) {
     const [page, setPage] = useState(args.page ?? 2);
-    return <Pagination {...args} page={page} totalPages={5} onPageChange={setPage} />;
+    return (
+      <Pagination {...args} page={page} totalPages={5} onPageChange={setPage} />
+    );
   },
   args: {
     page: 2,
@@ -219,7 +270,13 @@ export const WithFirstLast: Story = {
   render: function Render(args) {
     const [page, setPage] = useState(args.page ?? 3);
     return (
-      <Pagination {...args} page={page} totalPages={10} onPageChange={setPage} showFirstLast />
+      <Pagination
+        {...args}
+        page={page}
+        totalPages={10}
+        onPageChange={setPage}
+        showFirstLast
+      />
     );
   },
   args: {
@@ -231,7 +288,14 @@ export const WithFirstLast: Story = {
 
 /** Navegação por links (SSR): usa `getHref` para gerar URLs. */
 export const WithHref: Story = {
-  render: (args) => <Pagination {...args} page={2} totalPages={10} getHref={(p) => `#page-${p}`} />,
+  render: (args) => (
+    <Pagination
+      {...args}
+      page={2}
+      totalPages={10}
+      getHref={(p) => `#page-${p}`}
+    />
+  ),
   args: {
     getHref: (p: number) => `#page-${p}`,
   },
@@ -249,7 +313,15 @@ export const WithHref: Story = {
 export const SizeSm: Story = {
   render: function Render(args) {
     const [page, setPage] = useState(2);
-    return <Pagination {...args} page={page} totalPages={10} onPageChange={setPage} size="sm" />;
+    return (
+      <Pagination
+        {...args}
+        page={page}
+        totalPages={10}
+        onPageChange={setPage}
+        size="sm"
+      />
+    );
   },
   args: {
     size: "sm",
@@ -268,7 +340,11 @@ export const InDataTable: Story = {
     ];
     return (
       <div className="container mx-auto max-w-2xl py-6">
-        <DataTable columns={columns} data={minimalTableData} pagination={{ perPage: 10 }} />
+        <DataTable
+          columns={columns}
+          data={minimalTableData}
+          pagination={{ perPage: 10 }}
+        />
       </div>
     );
   },

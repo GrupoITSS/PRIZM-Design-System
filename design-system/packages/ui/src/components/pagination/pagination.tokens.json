@@ -12,9 +12,7 @@
       "https://github.com/GrupoITSS/PRIZM-Design-System/pull/159",
       "https://github.com/GrupoITSS/PRIZM-Design-System/pull/160"
     ],
-    "jira": [
-      "GIES-1725"
-    ]
+    "jira": ["GIES-1725"]
   },
   "parts": {
     "list": {
@@ -64,12 +62,7 @@
       "fontSize": "text/sm",
       "gap": "spacing/3",
       "pageSizeSelect": "Select size sm",
-      "pageSizeOptions": [
-        10,
-        25,
-        50,
-        100
-      ],
+      "pageSizeOptions": [10, 25, 50, 100],
       "separator": "Separator vertical, height/4",
       "total": "role=status, 'Mostrando 1–10 de 23'"
     },
@@ -77,6 +70,13 @@
       "siblingCount": 1,
       "items": "2 × siblingCount + 5 (7 com siblingCount=1), fixo",
       "note": "Perto das pontas a janela cresce sem reticências; reticências nunca escondem uma página só."
+    },
+    "narrow": {
+      "container": "@container/pagination (a barra; sem a barra, o nav)",
+      "below32rem": "Anterior e Próxima só com o ícone, quadradas (40rem com Primeira e Última); nome no aria-label",
+      "below28rem": "Primeira e Última saem",
+      "below24rem": "itens em control-height/sm, sem espaço entre eles; o separador sai; o total desce",
+      "note": "Decide pela largura do contêiner, não da janela. A janela de páginas não muda (GIES-2088, 30/11/2026)."
     }
   },
   "sizes": {
@@ -123,13 +123,19 @@
     {
       "where": "DataTable",
       "figma": "—",
-      "code": "o rodapé da tabela tem paginação própria",
-      "status": "aberta (trocar na documentação da tabela)"
+      "code": "o rodapé da tabela usa o Pagination (PR #243)",
+      "status": "resolvida (30/11)"
     },
     {
       "where": "texto de exemplo",
       "figma": "inglês, como no kit (Previous, Next)",
       "code": "padrões em pt-BR (Anterior, Próxima)",
+      "status": "representação"
+    },
+    {
+      "where": "tela estreita",
+      "figma": "exemplo Mobile na documentação (duas linhas, setas só com ícone)",
+      "code": "automático, por @container",
       "status": "representação"
     }
   ]
