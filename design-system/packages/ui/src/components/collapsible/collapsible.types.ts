@@ -25,6 +25,13 @@ export interface CollapsibleProps extends Omit<
    */
   triggerIcon?: React.ReactNode;
   /**
+   * Side of the trigger icon. `"end"` (default) puts it after the text, rotating 180° when open,
+   * like the Accordion. `"start"` puts it before the text (use ChevronRight), rotating 90° when open.
+   * In Figma: Collapsible / Trigger › Icon Position.
+   * @default "end"
+   */
+  triggerIconPosition?: "start" | "end";
+  /**
    * Optional className for the trigger when using simplified API.
    */
   triggerClassName?: string;

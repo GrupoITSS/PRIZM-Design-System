@@ -93,6 +93,33 @@ describe("Collapsible (PRIZM / shadcn)", () => {
     expect(icon).toHaveClass("group-data-[state=open]/collapsible:rotate-180");
   });
 
+  it("triggerIconPosition=start: ícone antes do texto, gira 90° e alinha à esquerda", () => {
+    render(
+      <Collapsible trigger="Details" triggerIcon={<svg data-testid="icon" />} triggerIconPosition="start">
+        Content
+      </Collapsible>,
+    );
+    const trigger = screen.getByRole("button", { name: "Details" });
+    const icon = screen.getByTestId("icon").parentElement as HTMLElement;
+    expect(trigger.firstElementChild).toBe(icon);
+    expect(trigger).toHaveAttribute("data-icon-position", "start");
+    expect(trigger).toHaveClass("data-[icon-position=start]:justify-start");
+    expect(icon).toHaveAttribute("aria-hidden", "true");
+    expect(icon).toHaveClass("group-data-[state=open]/collapsible:rotate-90");
+    expect(icon).not.toHaveClass("ml-auto");
+  });
+
+  it("triggerIconPosition padrão é end: ícone depois do texto", () => {
+    render(
+      <Collapsible trigger="Details" triggerIcon={<svg data-testid="icon" />}>
+        Content
+      </Collapsible>,
+    );
+    const trigger = screen.getByRole("button", { name: "Details" });
+    expect(trigger).toHaveAttribute("data-icon-position", "end");
+    expect(trigger.lastElementChild).toBe(screen.getByTestId("icon").parentElement);
+  });
+
   it("composição com asChild: o estilo é o do filho (Button)", () => {
     render(
       <Collapsible>

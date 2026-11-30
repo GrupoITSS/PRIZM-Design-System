@@ -14,10 +14,11 @@ import {
   CollapsibleContent,
   CollapsibleToggle,
   CollapsibleTrigger,
+  collapsibleIconStartStyles,
 } from "@grupoitss/prizm-ui/collapsible";
 import { Field, FieldGroup, FieldLabel } from "@grupoitss/prizm-ui/field";
 import { Input } from "@grupoitss/prizm-ui/input";
-import { ChevronDown } from "@grupoitss/prizm-ui/icons";
+import { ChevronDown, ChevronRight } from "@grupoitss/prizm-ui/icons";
 import { GripVertical, Maximize2, Minimize2, Plus } from "@grupoitss/prizm-ui/icons";
 
 // Traceability: the Collapsible / Trigger component set in [PRIZM] Componentes, the documentation
@@ -161,6 +162,23 @@ export const OrderDetails: Story = {
 };
 
 /** API por props: aberto por padrão. */
+/**
+ * **Icon start** — `triggerIconPosition="start"`: o chevron antes do texto, girando 90° aberto.
+ * No Figma, Collapsible / Trigger › Icon Position=Start.
+ */
+export const IconStart: Story = {
+  args: {
+    trigger: "Product details",
+    triggerIcon: <ChevronRight />,
+    triggerIconPosition: "start",
+  },
+  render: (args) => (
+    <Collapsible {...args} className="w-full max-w-md">
+      <p className="px-2 pb-4 text-sm">The chevron sits before the text and turns 90° when open.</p>
+    </Collapsible>
+  ),
+};
+
 export const OpenByDefault: Story = {
   args: {
     defaultOpen: true,
@@ -200,7 +218,7 @@ export const CategoryHeader: Story = {
     docs: {
       description: {
         story:
-          "Composição com `CollapsibleToggle`: o Button ghost icon-sm com ChevronRight, que gira 90° aberto. As outras ações do cabeçalho continuam clicáveis sem abrir o painel. Dê ao toggle o nome do que abre.",
+          "Cabeçalho com badge e ações: o gatilho é o `CollapsibleTrigger` com o texto e o chevron no início (Icon Position=Start no Figma), do tamanho do texto. Badge e ações ficam ao lado, fora do gatilho (slot Header no Figma): só o gatilho abre e fecha.",
       },
     },
   },
@@ -212,10 +230,14 @@ export const CategoryHeader: Story = {
         onOpenChange={setIsOpen}
         className="w-full max-w-2xl rounded-lg border border-border"
       >
-        <div className="flex items-center gap-2 px-2 py-2">
+        <div className="flex items-center gap-2 px-2 py-1">
           <GripVertical aria-hidden="true" className="size-4 cursor-grab text-muted-foreground" />
-          <CollapsibleToggle aria-label="Show Beverages products" />
-          <span className="text-sm font-medium">Beverages</span>
+          <CollapsibleTrigger data-icon-position="start" className="w-auto py-2">
+            <span data-slot="collapsible-icon" aria-hidden="true" className={collapsibleIconStartStyles}>
+              <ChevronRight />
+            </span>
+            Beverages
+          </CollapsibleTrigger>
           <Badge variant="secondary">Monthly</Badge>
           <div className="ml-auto flex items-center gap-1">
             <Button variant="ghost" size="sm">

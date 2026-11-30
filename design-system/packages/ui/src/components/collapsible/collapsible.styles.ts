@@ -19,6 +19,7 @@ export const collapsibleTriggerStyles = [
   "[&_[data-slot=collapsible-icon]]:text-muted-foreground hover:[&_[data-slot=collapsible-icon]]:text-accent-foreground active:[&_[data-slot=collapsible-icon]]:text-accent-foreground",
   "focus-visible:bg-ring-offset focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-ring-offset",
   "disabled:pointer-events-none disabled:opacity-50",
+  "data-[icon-position=start]:justify-start",
 ].join(" ");
 
 /**
@@ -26,6 +27,10 @@ export const collapsibleTriggerStyles = [
  */
 export const collapsibleIconStyles =
   "ml-auto inline-flex shrink-0 transition-transform duration-200 [&_svg]:size-4 group-data-[state=open]/collapsible:rotate-180";
+
+/** Ícone antes do texto (`triggerIconPosition="start"`): gira 90° com o painel aberto, como o toggle. */
+export const collapsibleIconStartStyles =
+  "inline-flex shrink-0 transition-transform duration-200 [&_svg]:size-4 group-data-[state=open]/collapsible:rotate-90";
 
 /**
  * Gatilho só com ícone (`CollapsibleToggle`): o Button ghost icon-sm do Prizm com ChevronRight, que

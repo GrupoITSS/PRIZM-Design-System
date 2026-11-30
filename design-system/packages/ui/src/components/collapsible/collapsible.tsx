@@ -5,6 +5,7 @@ import { Button } from "../button";
 import { ChevronRight } from "../icons";
 import {
   collapsibleContentStyles,
+  collapsibleIconStartStyles,
   collapsibleIconStyles,
   collapsibleToggleStyles,
   collapsibleTriggerStyles,
@@ -44,6 +45,7 @@ const Collapsible = function Collapsible({
   className,
   trigger,
   triggerIcon,
+  triggerIconPosition = "end",
   triggerClassName,
   contentClassName,
   children,
@@ -78,10 +80,20 @@ const Collapsible = function Collapsible({
       >
         <RadixCollapsible.Trigger
           data-slot="collapsible-trigger"
+          data-icon-position={triggerIcon != null ? triggerIconPosition : undefined}
           className={cn(collapsibleTriggerStyles, triggerClassName)}
         >
+          {triggerIcon != null && triggerIconPosition === "start" ? (
+            <span
+              data-slot="collapsible-icon"
+              aria-hidden="true"
+              className={collapsibleIconStartStyles}
+            >
+              {triggerIcon}
+            </span>
+          ) : null}
           {typeof trigger === "function" ? trigger(open) : trigger}
-          {triggerIcon != null ? (
+          {triggerIcon != null && triggerIconPosition === "end" ? (
             <span data-slot="collapsible-icon" aria-hidden="true" className={collapsibleIconStyles}>
               {triggerIcon}
             </span>
