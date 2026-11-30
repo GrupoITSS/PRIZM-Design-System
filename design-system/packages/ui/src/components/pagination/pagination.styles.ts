@@ -54,3 +54,15 @@ export const paginationEllipsisVariants = cva(
 
 /** Public API: only size is exposed. */
 export type PaginationVariantProps = { size?: VariantProps<typeof paginationPageVariants>["size"] };
+
+/** Barra com o seletor de linhas por página e o total (GIES-2088). */
+export const paginationBarStyles = "flex w-full flex-wrap items-center justify-between gap-x-4 gap-y-2";
+
+/** Grupo da esquerda: "Linhas por página", o seletor, o separador e o total. */
+export const paginationSummaryStyles = "flex items-center gap-3 text-sm text-muted-foreground";
+
+/** O seletor fica do tamanho do número. */
+export const paginationPageSizeStyles = "w-auto min-w-16";
+
+/** Na barra, a navegação vai para a direita. */
+export const paginationBarNavStyles = "mx-0 w-auto justify-end";

@@ -2,8 +2,14 @@ import { cn } from "../../lib/cn";
 import { buttonVariants } from "../button";
 import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, Ellipsis } from "../icons";
 import * as React from "react";
+import { Select } from "../select";
+import { Separator } from "../separator";
 import {
+  paginationBarNavStyles,
+  paginationBarStyles,
   paginationEllipsisVariants,
+  paginationPageSizeStyles,
+  paginationSummaryStyles,
   paginationListVariants,
   paginationNavVariants,
   paginationPageVariants,
@@ -18,25 +24,41 @@ function getPageItems(
   siblingCount: number,
 ): (number | "ellipsis")[] {
   if (totalPages <= 0) return [];
-  const needEllipsis = totalPages > 2 * siblingCount + 3 + 2;
-  if (!needEllipsis) {
+  // Janela de tamanho fixo (GIES-2088): primeira, última, a atual com as vizinhas e duas
+  // reticências somam 2 * siblingCount + 5 itens. Perto das pontas, a janela cresce para o lado
+  // sem reticências, e a barra não muda de largura ao navegar.
+  const slots = 2 * siblingCount + 5;
+  if (totalPages <= slots) {
     return Array.from({ length: totalPages }, (_, i) => i + 1);
   }
-  const left = Math.max(2, page - siblingCount);
-  const right = Math.min(totalPages - 1, page + siblingCount);
-  const showLeftEllipsis = left > 2;
-  const showRightEllipsis = right < totalPages - 1;
-  const out: (number | "ellipsis")[] = [1];
-  if (showLeftEllipsis) out.push("ellipsis");
-  for (let i = left; i <= right; i++) out.push(i);
-  if (showRightEllipsis) out.push("ellipsis");
-  if (totalPages > 1) out.push(totalPages);
-  return out;
+  const current = Math.min(Math.max(page, 1), totalPages);
+  const edge = slots - 2; // números seguidos quando só há uma reticência
+  const range = (from: number, to: number) =>
+    Array.from({ length: to - from + 1 }, (_, i) => from + i);
+  if (current <= edge - siblingCount) {
+    return [...range(1, edge), "ellipsis", totalPages];
+  }
+  if (current >= totalPages - edge + siblingCount + 1) {
+    return [1, "ellipsis", ...range(totalPages - edge + 1, totalPages)];
+  }
+  return [
+    1,
+    "ellipsis",
+    ...range(current - siblingCount, current + siblingCount),
+    "ellipsis",
+    totalPages,
+  ];
 }
 
 const isSmall = (size: PaginationSize) => size === "sm" || size === "icon-sm";
 
 type Nav = "first" | "previous" | "next" | "last";
+
+/** Opções do seletor de linhas por página (decisão de 30/11/2026, GIES-2088). */
+export const DEFAULT_PAGE_SIZE_OPTIONS = [10, 25, 50, 100];
+
+const defaultFormatTotal = ({ start, end, total }: { start: number; end: number; total: number }) =>
+  total === 0 ? "Mostrando 0 de 0" : `Mostrando ${start}–${end} de ${total}`;
 
 const NAV_ARIA: Record<Nav, string> = {
   first: "Ir para a primeira página",
@@ -73,6 +95,12 @@ function Pagination({
   size: sizeProp,
   className,
   "aria-label": ariaLabel = "Paginação",
+  pageSize: rowsPerPage,
+  pageSizeOptions = DEFAULT_PAGE_SIZE_OPTIONS,
+  onPageSizeChange,
+  totalItems,
+  pageSizeLabel = "Linhas por página",
+  formatTotal = defaultFormatTotal,
   ...navProps
 }: PaginationProps) {
   const size: PaginationSize = sizeProp ?? "default";
@@ -203,8 +231,23 @@ function Pagination({
     );
   };
 
-  return (
-    <nav aria-label={ariaLabel} className={cn(paginationNavVariants(), className)} {...navProps}>
+  const showPageSize = onPageSizeChange != null && rowsPerPage != null;
+  const showTotal = totalItems != null && rowsPerPage != null;
+  const options = pageSizeOptions.includes(rowsPerPage ?? -1)
+    ? pageSizeOptions
+    : [...pageSizeOptions, rowsPerPage ?? 0].filter(Boolean).sort((a, b) => a - b);
+  const start = showTotal && totalItems > 0 ? (page - 1) * (rowsPerPage ?? 0) + 1 : 0;
+  const end = showTotal ? Math.min(page * (rowsPerPage ?? 0), totalItems ?? 0) : 0;
+
+  const nav = (
+    <nav
+      aria-label={ariaLabel}
+      className={cn(
+        paginationNavVariants(),
+        showPageSize || showTotal ? paginationBarNavStyles : className,
+      )}
+      {...navProps}
+    >
       <ul className={paginationListVariants()}>
         {showFirstLast && totalPages > 1 && <li>{renderNav("first")}</li>}
         {showPrevNext && <li>{renderNav("previous")}</li>}
@@ -227,6 +270,42 @@ function Pagination({
         {showFirstLast && totalPages > 1 && <li>{renderNav("last")}</li>}
       </ul>
     </nav>
+  );
+
+  if (!showPageSize && !showTotal) return nav;
+
+  // Barra (GIES-2088): à esquerda, "Linhas por página" e o total num grupo, com um separador entre
+  // os dois; à direita, a navegação. Na mesma linha; em tela estreita, quebra.
+  return (
+    <div data-slot="pagination-bar" className={cn(paginationBarStyles, className)}>
+      <div data-slot="pagination-summary" className={paginationSummaryStyles}>
+        {showPageSize ? (
+          <div className="flex items-center gap-2">
+            <span aria-hidden="true">{pageSizeLabel}</span>
+            <Select
+              size="sm"
+              aria-label={pageSizeLabel}
+              className={paginationPageSizeStyles}
+              value={String(rowsPerPage)}
+              onChange={(v) => {
+                const next = Number(v);
+                if (v != null && next !== rowsPerPage) onPageSizeChange?.(next);
+              }}
+              options={options.map((o) => ({ value: String(o), label: String(o) }))}
+            />
+          </div>
+        ) : null}
+        {showPageSize && showTotal ? (
+          <Separator orientation="vertical" className="h-4" />
+        ) : null}
+        {showTotal ? (
+          <span role="status" data-slot="pagination-total">
+            {formatTotal({ start, end, total: totalItems ?? 0 })}
+          </span>
+        ) : null}
+      </div>
+      {nav}
+    </div>
   );
 }
 

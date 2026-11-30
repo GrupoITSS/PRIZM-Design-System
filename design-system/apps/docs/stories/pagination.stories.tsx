@@ -114,6 +114,40 @@ export const Default: Story = {
   },
 };
 
+/**
+ * **Linhas por página e total** — Barra completa (GIES-2088): à esquerda, "Linhas por página" e o total
+ * num grupo, com um separador; à direita, a navegação. A janela de páginas tem tamanho fixo.
+ */
+export const WithPageSize: Story = {
+  render: function WithPageSizeStory() {
+    const total = 230;
+    const [page, setPage] = useState(1);
+    const [pageSize, setPageSize] = useState(10);
+    const totalPages = Math.ceil(total / pageSize);
+    return (
+      <Pagination
+        page={page}
+        totalPages={totalPages}
+        onPageChange={setPage}
+        pageSize={pageSize}
+        onPageSizeChange={(n) => {
+          setPageSize(n);
+          setPage(1);
+        }}
+        totalItems={total}
+      />
+    );
+  },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "Com `pageSize`, `onPageSizeChange` e `totalItems`. Opções padrão: 10, 25, 50 e 100 (`pageSizeOptions`). Ao trocar as linhas por página, volte para a página 1. A janela de páginas tem sempre 7 itens com `siblingCount=1`: `1 2 3 4 5 … 23`, `1 … 9 10 11 … 23`.",
+      },
+    },
+  },
+};
+
 /** Apenas números de página, sem ellipsis (poucas páginas). Equivalente ao "Example Simple" do shadcn. */
 export const Simple: Story = {
   render: function Render(args) {
@@ -242,7 +276,7 @@ export const InDataTable: Story = {
     docs: {
       description: {
         story:
-          'O **DataTable** pagina no rodapé com `pagination`: a contagem, "Página X de Y" e os botões anterior e próxima. Ver [DataTable · Paginação](?path=/story/primários-datatable--with-pagination).',
+          'O **DataTable** pagina no rodapé com `pagination`, usando este Pagination: "Linhas por página", o total e a navegação (GIES-2088). Ver [DataTable · Paginação](?path=/story/primários-datatable--with-pagination).',
       },
     },
   },

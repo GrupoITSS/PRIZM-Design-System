@@ -131,7 +131,7 @@
       "pages": "spacing/3 entre os botões e a página",
       "page": "color/foreground, text/sm",
       "buttons": "Button outline icon (control-height/md), quadrado como no Figma (decisão de 17/11/2026; antes, redondo)",
-      "footer": "contagem (role=status), footer livre e paginação na mesma faixa (decisão de 18/11/2026)",
+      "footer": "footer livre e o Pagination do Prizm (Linhas por página, total com role=status e navegação) na mesma faixa (18/11/2026; Pagination desde 30/11/2026, GIES-2088)",
       "figma": "Pagination: Count, Pages (Previous, Page, Next)"
     },
     "sticky": {

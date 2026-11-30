@@ -141,7 +141,8 @@ describe("DataTable × mapa de tokens (data-table.tokens.json)", () => {
       ]),
     );
     const count = footer.querySelector('[role="status"]') as HTMLElement;
-    expect(cls(count.className)).toContain("text-muted-foreground");
+    const resumo = count.closest('[data-slot="pagination-summary"]') as HTMLElement;
+    expect(cls(resumo.className)).toContain("text-muted-foreground");
     expect(footer.querySelector(".gap-3")).not.toBeNull();
 
     rerender(<DataTable columns={columns} data={[]} />);
