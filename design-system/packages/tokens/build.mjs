@@ -252,6 +252,10 @@ function resolveTailwindEntry(token) {
   if (top === 'control-height') {
     return { themeKey: 'spacing', tokenKey: token.path.join('-') };
   }
+  // Composition density per brand (DS-86): p-page-padding, gap-section-gap…
+  if (top === 'page-padding' || top === 'section-gap') {
+    return { themeKey: 'spacing', tokenKey: top };
+  }
   const themeKey = CATEGORY_TO_THEME_KEY[top] ?? toCamelCase(top);
   const tokenKey = rest.join('-') || top;
   return { themeKey, tokenKey };
