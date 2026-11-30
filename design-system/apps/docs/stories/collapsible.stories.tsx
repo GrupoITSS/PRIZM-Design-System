@@ -12,7 +12,6 @@ import { Badge } from "@grupoitss/prizm-ui/badge";
 import {
   Collapsible,
   CollapsibleContent,
-  CollapsibleToggle,
   CollapsibleTrigger,
   collapsibleIconStartStyles,
 } from "@grupoitss/prizm-ui/collapsible";
@@ -130,18 +129,20 @@ export const SettingsPanel: Story = {
 };
 
 /**
- * **Order details** — `CollapsibleToggle` e título na mesma linha; conteúdo expansível. No Figma, é a
- * variante API=Composition do set Collapsible: o toggle fixo antes do slot Header, e o slot Content.
+ * **Order details** — Gatilho com o título e o chevron no início (Icon Position=Start no Figma), do
+ * tamanho do texto; conteúdo expansível no slot Content.
  */
 export const OrderDetails: Story = {
   render: function OrderDetailsStory() {
     const [isOpen, setIsOpen] = React.useState(false);
     return (
       <Collapsible open={isOpen} onOpenChange={setIsOpen} className="flex w-[350px] flex-col gap-2">
-        <div className="flex items-center gap-2 px-4">
-          <CollapsibleToggle aria-label="Toggle order details" />
-          <h4 className="text-sm font-semibold">Order #4189</h4>
-        </div>
+        <CollapsibleTrigger data-icon-position="start" className="w-auto py-2">
+          <span data-slot="collapsible-icon" aria-hidden="true" className={collapsibleIconStartStyles}>
+            <ChevronRight />
+          </span>
+          Order #4189
+        </CollapsibleTrigger>
         <div className="flex items-center justify-between rounded-md border px-4 py-2 text-sm">
           <span className="text-muted-foreground">Status</span>
           <span className="font-medium">Shipped</span>
@@ -210,8 +211,8 @@ export const Disabled: Story = {
 
 /**
  * **Category header** — Cabeçalho com outras ações ao lado (alça, nome, badge, Editar, Inativar,
- * Excluir) e só o `CollapsibleToggle` abre e fecha. Caso do Catálogo do Pricing. É uma composição
- * (Item + Collapsible, em Composições no CMS), não parte do Collapsible (GIES-2084).
+ * Excluir): o gatilho com texto e o chevron no início, e o resto fora dele (Show Header no Figma).
+ * Só o gatilho abre e fecha. Caso do Catálogo do Pricing (GIES-2084).
  */
 export const CategoryHeader: Story = {
   parameters: {

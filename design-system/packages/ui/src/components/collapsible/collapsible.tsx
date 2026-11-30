@@ -168,6 +168,10 @@ CollapsibleContent.displayName = RadixCollapsible.Content.displayName ?? "Collap
  * 90° com o painel aberto (vira ChevronDown). Use num cabeçalho com outras ações ao lado; só ele abre
  * e fecha. Os estados (hover, foco, pressed, disabled) são os do Button.
  *
+ * @deprecated Desde 30/11/2026 (GIES-2084): use o gatilho com texto, `CollapsibleTrigger` com o
+ * chevron no início (`data-icon-position="start"` e `collapsibleIconStartStyles`), ou
+ * `triggerIconPosition="start"` na API por props. Sai numa próxima versão.
+ *
  * @example
  * <Collapsible>
  *   <div className="flex items-center gap-2">

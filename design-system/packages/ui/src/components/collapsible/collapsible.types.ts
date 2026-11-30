@@ -53,6 +53,7 @@ export type CollapsibleContentProps = React.ComponentPropsWithoutRef<
  * Gatilho só com ícone, para cabeçalhos com outras ações ao lado (título, badge, botões). É o Button
  * ghost icon-sm do Prizm; variante e tamanho são fixos.
  */
+/** @deprecated Use `CollapsibleTrigger` com o chevron no início. Ver `CollapsibleToggle`. */
 export interface CollapsibleToggleProps extends Omit<ButtonProps, "variant" | "size" | "asChild"> {
   /**
    * Nome do botão. Dê o nome do que abre, ex.: "Mostrar produtos de Bebidas".
