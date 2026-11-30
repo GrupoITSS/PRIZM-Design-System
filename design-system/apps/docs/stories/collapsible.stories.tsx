@@ -17,6 +17,7 @@ import {
 } from "@grupoitss/prizm-ui/collapsible";
 import { Field, FieldGroup, FieldLabel } from "@grupoitss/prizm-ui/field";
 import { Input } from "@grupoitss/prizm-ui/input";
+import { Item } from "@grupoitss/prizm-ui/item";
 import { ChevronDown } from "@grupoitss/prizm-ui/icons";
 import { GripVertical, Maximize2, Minimize2, Plus } from "@grupoitss/prizm-ui/icons";
 
@@ -200,7 +201,7 @@ export const CategoryHeader: Story = {
     docs: {
       description: {
         story:
-          "Composição com `CollapsibleToggle`: o Button ghost icon-sm com ChevronRight, que gira 90° aberto. As outras ações do cabeçalho continuam clicáveis sem abrir o painel. Dê ao toggle o nome do que abre.",
+          "Composição Item + Collapsible (GIES-2084): o cabeçalho é o `Item` (alça e `CollapsibleToggle` em `media`, nome e badge em `title`, botões em `actions`) e só o toggle abre e fecha. O `CollapsibleToggle` é o Button ghost icon-sm com ChevronRight, que gira 90° aberto. As outras ações continuam clicáveis sem abrir o painel. Dê ao toggle o nome do que abre. Não use `interactive` nem `href` no Item: seriam controles dentro de outro.",
       },
     },
   },
@@ -212,23 +213,35 @@ export const CategoryHeader: Story = {
         onOpenChange={setIsOpen}
         className="w-full max-w-2xl rounded-lg border border-border"
       >
-        <div className="flex items-center gap-2 px-2 py-2">
-          <GripVertical aria-hidden="true" className="size-4 cursor-grab text-muted-foreground" />
-          <CollapsibleToggle aria-label="Show Beverages products" />
-          <span className="text-sm font-medium">Beverages</span>
-          <Badge variant="secondary">Monthly</Badge>
-          <div className="ml-auto flex items-center gap-1">
-            <Button variant="ghost" size="sm">
-              Edit
-            </Button>
-            <Button variant="ghost" size="sm">
-              Deactivate
-            </Button>
-            <Button variant="ghost" size="sm">
-              Delete
-            </Button>
-          </div>
-        </div>
+        <Item
+          size="sm"
+          className="px-2"
+          media={
+            <>
+              <GripVertical aria-hidden="true" className="size-4 cursor-grab text-muted-foreground" />
+              <CollapsibleToggle aria-label="Show Beverages products" />
+            </>
+          }
+          title={
+            <>
+              Beverages
+              <Badge variant="secondary">Monthly</Badge>
+            </>
+          }
+          actions={
+            <>
+              <Button variant="ghost" size="sm">
+                Edit
+              </Button>
+              <Button variant="ghost" size="sm">
+                Deactivate
+              </Button>
+              <Button variant="ghost" size="sm">
+                Delete
+              </Button>
+            </>
+          }
+        />
         <CollapsibleContent className="flex flex-col gap-2 border-t border-border px-4 py-3 text-sm">
           <div className="rounded-md border border-border px-4 py-2">Sparkling water</div>
           <div className="rounded-md border border-border px-4 py-2">Orange juice</div>
