@@ -71,4 +71,31 @@ export interface PaginationProps
    * @default "Paginação"
    */
   "aria-label"?: string;
+  /**
+   * Linhas por página. Com `onPageSizeChange`, aparece o seletor "Linhas por página".
+   */
+  pageSize?: number;
+  /**
+   * Opções do seletor de linhas por página.
+   * @default [10, 25, 50, 100]
+   */
+  pageSizeOptions?: number[];
+  /**
+   * Chamado ao trocar as linhas por página. Volte para a página 1 ao receber.
+   */
+  onPageSizeChange?: (pageSize: number) => void;
+  /**
+   * Total de itens. Com `pageSize`, mostra "Mostrando 1–10 de 23" no grupo da esquerda.
+   */
+  totalItems?: number;
+  /**
+   * Rótulo do seletor.
+   * @default "Linhas por página"
+   */
+  pageSizeLabel?: string;
+  /**
+   * Texto do total.
+   * @default ({ start, end, total }) => `Mostrando ${start}–${end} de ${total}`
+   */
+  formatTotal?: (range: { start: number; end: number; total: number }) => React.ReactNode;
 }

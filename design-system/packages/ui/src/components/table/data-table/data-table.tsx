@@ -9,12 +9,12 @@ import {
   DropdownMenuLabel,
   DropdownMenuTrigger,
 } from "../../dropdown-menu";
+import { Pagination } from "../../pagination";
 import { Select } from "../../select";
 import { Skeleton } from "../../skeleton";
 import { Empty } from "../../empty";
 import {
   ChevronDown,
-  ChevronLeft,
   ChevronRight,
   CircleAlert,
   Columns3,
@@ -279,8 +279,12 @@ export type DataTableEntityName = { one: string; other: string };
 
 /** Paginação na tela: a tabela pagina `data`. */
 export type DataTableClientPagination = {
-  /** Linhas por página. @default 10 */
+  /** Linhas por página no início. @default 10 */
   perPage?: number;
+  /** Opções do seletor "Linhas por página". @default [10, 25, 50, 100] */
+  perPageOptions?: number[];
+  /** Avisa quando a pessoa troca as linhas por página (a tabela já repagina sozinha). */
+  onPerPageChange?: (perPage: number) => void;
   onPageChange?: undefined;
 };
 
@@ -291,6 +295,10 @@ export type DataTableServerPagination = {
   totalRows: number;
   perPage: number;
   onPageChange: (page: number) => void;
+  /** Opções do seletor "Linhas por página". @default [10, 25, 50, 100] */
+  perPageOptions?: number[];
+  /** Com ele, aparece o seletor; o produto busca de novo e volta para a página 1. */
+  onPerPageChange?: (perPage: number) => void;
 };
 
 export type DataTableSelectionToolbarContext<TData> = {
@@ -1366,70 +1374,54 @@ export function DataTable<TData, TValue>({
           {(() => {
             const paged = serverPagination != null || clientPagination;
             if (!paged && footer == null) return null;
-            let countText: string | null = null;
             let page = 1;
             let totalPages = 1;
+            let totalItems = 0;
+            let rowsPerPage = 10;
             let goTo: ((page: number) => void) | null = null;
+            let changePerPage: ((n: number) => void) | undefined;
             let blocked = false;
             if (serverPagination) {
-              const { currentPage, perPage: per, totalRows } = serverPagination;
-              countText =
-                totalRows === 0
-                  ? "Mostrando 0 itens"
-                  : `Mostrando ${(currentPage - 1) * per + 1}-${Math.min(currentPage * per, totalRows)} de ${totalRows} itens`;
-              page = currentPage;
+              page = serverPagination.currentPage;
               totalPages = serverPagination.totalPages || 1;
+              totalItems = serverPagination.totalRows;
+              rowsPerPage = serverPagination.perPage;
               goTo = serverPagination.onPageChange;
-              blocked = isLoading || totalRows === 0;
+              changePerPage = serverPagination.onPerPageChange;
+              blocked = isLoading || serverPagination.totalRows === 0;
             } else if (clientPagination) {
-              const total = table.getFilteredRowModel().rows.length;
               const { pageIndex, pageSize } = table.getState().pagination;
-              const start = total === 0 ? 0 : pageIndex * pageSize + 1;
-              const end = Math.min((pageIndex + 1) * pageSize, total);
-              countText = `Mostrando ${start}-${end} de ${total} itens`;
-              page = table.getState().pagination.pageIndex + 1;
+              totalItems = table.getFilteredRowModel().rows.length;
+              rowsPerPage = pageSize;
+              page = pageIndex + 1;
               totalPages = Math.max(1, table.getPageCount());
               goTo = (p) => table.setPageIndex(p - 1);
+              changePerPage = (n) => {
+                table.setPagination({ pageIndex: 0, pageSize: n });
+                (pagination as DataTableClientPagination).onPerPageChange?.(n);
+              };
             }
+            const perPageOptions = pagination?.perPageOptions;
             return (
               <div
                 data-slot="data-table-footer"
-                className="flex shrink-0 items-center justify-between gap-3 border-t border-border bg-background px-4 py-3"
+                className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-t border-border bg-background px-4 py-3"
               >
-                {countText != null ? (
-                  <div role="status" className="text-sm text-muted-foreground">
-                    {countText}
-                  </div>
-                ) : null}
                 {footer != null ? <div className="min-w-0 flex-1">{footer}</div> : null}
                 {paged && goTo ? (
-                  <div className="flex items-center gap-3">
-                    <Button
-                      type="button"
-                      variant="outline"
-                      size="icon"
-                      className="shrink-0"
-                      disabled={blocked || page <= 1}
-                      aria-label="Página anterior"
-                      onClick={() => goTo(page - 1)}
-                    >
-                      <ChevronLeft className="size-4" />
-                    </Button>
-                    <span className="text-sm text-foreground">
-                      Página {page} de {totalPages}
-                    </span>
-                    <Button
-                      type="button"
-                      variant="outline"
-                      size="icon"
-                      className="shrink-0"
-                      disabled={blocked || page >= totalPages}
-                      aria-label="Próxima página"
-                      onClick={() => goTo(page + 1)}
-                    >
-                      <ChevronRight className="size-4" />
-                    </Button>
-                  </div>
+                  <Pagination
+                    size="sm"
+                    className={footer != null ? "basis-full" : undefined}
+                    page={page}
+                    totalPages={totalPages}
+                    onPageChange={(p) => {
+                      if (!blocked) goTo?.(p);
+                    }}
+                    pageSize={rowsPerPage}
+                    pageSizeOptions={perPageOptions}
+                    onPageSizeChange={changePerPage}
+                    totalItems={totalItems}
+                  />
                 ) : null}
               </div>
             );

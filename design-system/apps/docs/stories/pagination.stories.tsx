@@ -114,6 +114,85 @@ export const Default: Story = {
   },
 };
 
+/**
+ * **Linhas por página e total** — Barra completa (GIES-2088): à esquerda, "Linhas por página" e o total
+ * num grupo, com um separador; à direita, a navegação. A janela de páginas tem tamanho fixo.
+ */
+export const WithPageSize: Story = {
+  render: function WithPageSizeStory() {
+    const total = 230;
+    const [page, setPage] = useState(1);
+    const [pageSize, setPageSize] = useState(10);
+    const totalPages = Math.ceil(total / pageSize);
+    return (
+      <Pagination
+        page={page}
+        totalPages={totalPages}
+        onPageChange={setPage}
+        pageSize={pageSize}
+        onPageSizeChange={(n) => {
+          setPageSize(n);
+          setPage(1);
+        }}
+        totalItems={total}
+      />
+    );
+  },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "Com `pageSize`, `onPageSizeChange` e `totalItems`. Opções padrão: 10, 25, 50 e 100 (`pageSizeOptions`). Ao trocar as linhas por página, volte para a página 1. A janela de páginas tem sempre 7 itens com `siblingCount=1`: `1 2 3 4 5 … 23`, `1 … 9 10 11 … 23`.",
+      },
+    },
+  },
+};
+
+/**
+ * **Tela estreita** — A barra quebra em duas linhas e, sem espaço, Anterior e Próxima ficam só com o
+ * ícone. Decide pela largura do contêiner, não da janela (GIES-2088).
+ */
+export const TelaEstreita: Story = {
+  name: "Tela estreita",
+  render: function TelaEstreitaStory() {
+    const total = 230;
+    const [page, setPage] = useState(10);
+    const [pageSize, setPageSize] = useState(10);
+    return (
+      <div className="flex flex-col gap-8">
+        {[448, 328, 288].map((width) => (
+          <div
+            key={width}
+            style={{ width }}
+            className="box-content rounded-md border border-dashed p-2"
+          >
+            <Pagination
+              aria-label={`Paginação em ${width}px`}
+              page={page}
+              totalPages={Math.ceil(total / pageSize)}
+              onPageChange={setPage}
+              pageSize={pageSize}
+              onPageSizeChange={(n) => {
+                setPageSize(n);
+                setPage(1);
+              }}
+              totalItems={total}
+            />
+          </div>
+        ))}
+      </div>
+    );
+  },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "Contêiner de 448, 328 e 288px (telas de 360 e 320px com margem de 16px). Abaixo de 32rem (40rem com Primeira e Última), as setas ficam só com o ícone; abaixo de 28rem, Primeira e Última saem; abaixo de 24rem, os itens descem para `control-height-sm`, sem espaço entre eles, e o separador sai. A janela de 7 itens não muda, e os nomes das setas continuam para o leitor de tela.",
+      },
+    },
+  },
+};
+
 /** Apenas números de página, sem ellipsis (poucas páginas). Equivalente ao "Example Simple" do shadcn. */
 export const Simple: Story = {
   render: function Render(args) {
@@ -242,7 +321,7 @@ export const InDataTable: Story = {
     docs: {
       description: {
         story:
-          'O **DataTable** pagina no rodapé com `pagination`: a contagem, "Página X de Y" e os botões anterior e próxima. Ver [DataTable · Paginação](?path=/story/primários-datatable--with-pagination).',
+          'O **DataTable** pagina no rodapé com `pagination`, usando este Pagination: "Linhas por página", o total e a navegação (GIES-2088). Ver [DataTable · Paginação](?path=/story/primários-datatable--with-pagination).',
       },
     },
   },

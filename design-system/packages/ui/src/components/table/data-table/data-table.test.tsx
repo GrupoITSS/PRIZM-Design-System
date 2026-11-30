@@ -932,11 +932,11 @@ describe("DataTable (PRIZM / TanStack Table)", () => {
       expect(screen.getAllByRole("rowgroup")[0]).toHaveClass("sticky", "top-0");
     });
 
-    it("paginação com o Button outline icon, quadrado como no Figma", () => {
+    it("paginação com o Pagination do Prizm: Anterior indisponível na primeira página (GIES-2088)", () => {
       render(<DataTable columns={basicColumns} data={mockData} pagination={{ perPage: 10 }} />);
-      const prev = screen.getByRole("button", { name: "Página anterior" });
+      const prev = screen.getByRole("button", { name: "Ir para a página anterior" });
       expect(prev).not.toHaveClass("rounded-full");
-      expect(prev).toBeDisabled();
+      expect(prev).toHaveAttribute("aria-disabled", "true");
     });
 
     it("nome da tabela por aria-label", () => {
@@ -1045,11 +1045,12 @@ describe("DataTable (PRIZM / TanStack Table)", () => {
         email: `u${i}@x.com`,
       }));
       render(<DataTable columns={basicColumns} data={muitos} pagination={{ perPage: 2 }} />);
-      expect(screen.getByRole("status")).toHaveTextContent("Mostrando 1-2 de 5 itens");
-      expect(screen.getByText("Página 1 de 3")).toBeInTheDocument();
-      fireEvent.click(screen.getByRole("button", { name: "Próxima página" }));
+      expect(screen.getByRole("status")).toHaveTextContent("Mostrando 1–2 de 5");
+      expect(screen.getByRole("combobox", { name: "Linhas por página" })).toHaveTextContent("2");
+      fireEvent.click(screen.getByRole("button", { name: "Ir para a próxima página" }));
       expect(screen.getByText("u2@x.com")).toBeInTheDocument();
-      expect(screen.getByText("Página 2 de 3")).toBeInTheDocument();
+      expect(screen.getByRole("status")).toHaveTextContent("Mostrando 3–4 de 5");
+      expect(screen.getByRole("button", { name: "2" })).toHaveAttribute("aria-current", "page");
     });
 
     it("pagination com onPageChange: o produto pagina; footer no mesmo rodapé", () => {
@@ -1065,9 +1066,11 @@ describe("DataTable (PRIZM / TanStack Table)", () => {
       const footer = container.querySelector("[data-slot=data-table-footer]")!;
       expect(within(footer as HTMLElement).getByText("Total R$ 600")).toBeInTheDocument();
       expect(within(footer as HTMLElement).getByRole("status")).toHaveTextContent(
-        "Mostrando 1-10 de 40 itens",
+        "Mostrando 1–10 de 40",
       );
-      fireEvent.click(screen.getByRole("button", { name: "Próxima página" }));
+      // Sem onPerPageChange, o produto não troca as linhas por página: sem seletor.
+      expect(screen.queryByRole("combobox", { name: "Linhas por página" })).toBeNull();
+      fireEvent.click(screen.getByRole("button", { name: "Ir para a próxima página" }));
       expect(onPageChange).toHaveBeenCalledWith(2);
     });
 

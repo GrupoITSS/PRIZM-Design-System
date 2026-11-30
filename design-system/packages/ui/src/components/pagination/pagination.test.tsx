@@ -191,4 +191,80 @@ describe("Pagination: combinações inválidas (decisão de 03/11/2026)", () => 
     expect(warn).not.toHaveBeenCalled();
     warn.mockRestore();
   });
+
+  describe("GIES-2088: janela de páginas e linhas por página", () => {
+    const itens = () =>
+      screen
+        .getByRole("list")
+        .querySelectorAll("li")
+        .length;
+    const numeros = () =>
+      Array.from(screen.getByRole("list").querySelectorAll("li"))
+        .map((li) => (li.textContent?.includes("Mais páginas") ? "…" : li.textContent?.trim()))
+        .filter((t) => t && /^(\d+|…)$/.test(t));
+
+    it("a janela tem sempre 7 itens (siblingCount=1): começo, meio e fim", () => {
+      const { rerender } = render(<Pagination page={1} totalPages={20} onPageChange={() => {}} showPrevNext={false} />);
+      expect(numeros()).toEqual(["1", "2", "3", "4", "5", "…", "20"]);
+      rerender(<Pagination page={10} totalPages={20} onPageChange={() => {}} showPrevNext={false} />);
+      expect(numeros()).toEqual(["1", "…", "9", "10", "11", "…", "20"]);
+      rerender(<Pagination page={20} totalPages={20} onPageChange={() => {}} showPrevNext={false} />);
+      expect(numeros()).toEqual(["1", "…", "16", "17", "18", "19", "20"]);
+      for (const p of [1, 4, 5, 10, 16, 17, 20]) {
+        rerender(<Pagination page={p} totalPages={20} onPageChange={() => {}} showPrevNext={false} />);
+        expect(itens()).toBe(7);
+      }
+    });
+
+    it("reticências não escondem uma página só", () => {
+      render(<Pagination page={4} totalPages={20} onPageChange={() => {}} showPrevNext={false} />);
+      expect(numeros()).toEqual(["1", "2", "3", "4", "5", "…", "20"]);
+    });
+
+    it("sem pageSize nem totalItems, só a navegação (sem barra)", () => {
+      const { container } = render(<Pagination page={1} totalPages={5} onPageChange={() => {}} />);
+      expect(container.querySelector("[data-slot=pagination-bar]")).toBeNull();
+    });
+
+    it("com pageSize, onPageSizeChange e totalItems: seletor e total à esquerda, navegação à direita", () => {
+      const { container } = render(
+        <Pagination
+          page={2}
+          totalPages={3}
+          onPageChange={() => {}}
+          pageSize={10}
+          onPageSizeChange={() => {}}
+          totalItems={23}
+        />,
+      );
+      const bar = container.querySelector("[data-slot=pagination-bar]") as HTMLElement;
+      expect(bar).not.toBeNull();
+      const resumo = bar.querySelector("[data-slot=pagination-summary]") as HTMLElement;
+      expect(resumo.nextElementSibling?.tagName).toBe("NAV");
+      expect(screen.getByRole("combobox", { name: "Linhas por página" })).toHaveTextContent("10");
+      expect(screen.getByRole("status")).toHaveTextContent("Mostrando 11–20 de 23");
+      expect(resumo.querySelector("[data-orientation=vertical]")).not.toBeNull();
+    });
+
+    it("total na última página e com zero itens", () => {
+      const { rerender } = render(
+        <Pagination page={3} totalPages={3} onPageChange={() => {}} pageSize={10} totalItems={23} />,
+      );
+      expect(screen.getByRole("status")).toHaveTextContent("Mostrando 21–23 de 23");
+      rerender(<Pagination page={1} totalPages={1} onPageChange={() => {}} pageSize={10} totalItems={0} />);
+      expect(screen.getByRole("status")).toHaveTextContent("Mostrando 0 de 0");
+    });
+
+    it("em contêiner estreito, Anterior e Próxima ficam só com o ícone e mantêm o nome", () => {
+      const { container } = render(
+        <Pagination page={2} totalPages={20} onPageChange={() => {}} pageSize={10} totalItems={200} />,
+      );
+      expect(container.querySelector('[data-slot="pagination-bar"]')).toHaveClass(
+        "@container/pagination",
+      );
+      const prev = screen.getByRole("button", { name: "Ir para a página anterior" });
+      expect(prev.querySelector("span")).toHaveClass("hidden", "@lg/pagination:inline");
+      expect(prev).toHaveClass("@max-lg/pagination:aspect-square");
+    });
+  });
 });
