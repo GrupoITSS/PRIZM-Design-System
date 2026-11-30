@@ -32,8 +32,23 @@ describe("Field × mapa de tokens (field.tokens.json)", () => {
     expect(cls(label)).toContain(`font-${suffix(map.parts.label.fontWeight)}`);
     expect(cls(screen.getByText("Ajuda"))).toContain(`text-${color(map.parts.description.text)}`);
     expect(cls(screen.getByRole("alert"))).toContain(`text-${color(map.parts.error.text)}`);
-    // No erro, o rótulo continua em foreground (D2).
+    // No erro, o rótulo continua em foreground (D2, DS-90).
     expect(map.states.invalid.label).toBe("color/foreground");
+  });
+
+  it("DS-90: com data-invalid, o Field não pinta o texto de vermelho; só o FieldError", () => {
+    const { container } = render(
+      <Field data-invalid="true">
+        <FieldLabel htmlFor="d">Rótulo</FieldLabel>
+        <input id="d" aria-invalid="true" />
+        <FieldDescription>Ajuda</FieldDescription>
+        <FieldError>Erro</FieldError>
+      </Field>,
+    );
+    expect(cls(container.firstElementChild!).some((c) => c.includes("text-destructive"))).toBe(false);
+    expect(cls(screen.getByText("Rótulo")).some((c) => c.includes("destructive"))).toBe(false);
+    expect(screen.getByText("Ajuda")).toBeVisible();
+    expect(cls(screen.getByRole("alert"))).toContain("text-destructive");
   });
 
   it("legenda: tamanho e espaço até o grupo", () => {

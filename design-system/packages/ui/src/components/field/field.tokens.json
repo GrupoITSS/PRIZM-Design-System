@@ -30,6 +30,7 @@
       "label": "color/foreground",
       "error": "color/destructive",
       "attribute": "data-invalid no Field, aria-invalid no controle",
+      "decision": "DS-90 (30/11/2026): o erro é a borda color/destructive do controle e a mensagem (FieldError) embaixo da descrição, que continua visível. O rótulo não muda de cor.",
       "exception": "color/destructive no texto do erro: 4,22:1 no Docnix escuro e 4,43:1 no Digitrol claro. Exceção do time em 04/11, como o asterisco."
     },
     "disabled": {

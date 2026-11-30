@@ -5,7 +5,7 @@ import { cva, type VariantProps } from "class-variance-authority";
  * Responsável apenas pela orientação/layout do wrapper `Field`.
  */
 export const fieldVariants = cva(
-  "group/field data-[invalid=true]:text-destructive flex w-full gap-3",
+  "group/field flex w-full gap-3",
   {
     variants: {
       orientation: {
