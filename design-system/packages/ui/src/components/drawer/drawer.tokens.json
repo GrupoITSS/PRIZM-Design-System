@@ -1,0 +1,65 @@
+{
+  "component": "Drawer",
+  "description": "Mapa de tokens do Drawer: o que cada parte e cada lado usam do [PRIZM] Design Tokens_Core. Extraído das ligações do component set Drawer no Figma em 30/11/2026 (5 variantes: Direction bottom, top, right e left; Breakpoint md e sm só em bottom; todas no Core) e conferido contra drawer.styles.ts pelo teste drawer.tokens.test.ts. Nomes no formato do Figma (color/card).",
+  "sources": {
+    "figmaComponent": "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=244-2831",
+    "figmaDocumentation": "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=28192-5562",
+    "code": "design-system/packages/ui/src/components/drawer/drawer.tsx",
+    "story": "design-system/apps/docs/stories/drawer.stories.tsx",
+    "article": "https://sgq.pas.app.br/cms/prizm_design_system/articles?articleId=8fd0081b-eec1-450b-b859-812761d94be7&version=v1",
+    "pullRequests": ["https://github.com/GrupoITSS/PRIZM-Design-System/pull/239"]
+  },
+  "parts": {
+    "overlay": { "background": "color/overlay", "blur": null },
+    "content": { "background": "color/card", "text": "color/card-foreground", "border": "color/border", "borderWidth": "border-width/1", "radius": "radius/lg" },
+    "handle": { "background": "color/muted", "thickness": "height/2", "length": "100px", "radius": "radius/full", "offset": "spacing/4" },
+    "header": { "padding": "spacing/4", "gap": "spacing/1-5" },
+    "title": { "text": "color/card-foreground", "fontSize": "text/lg", "fontWeight": "font-weight/semibold" },
+    "description": { "text": "color/muted-foreground", "fontSize": "text/sm" },
+    "body": { "padding": "spacing/4", "gap": "spacing/3" },
+    "footer": { "padding": "spacing/4", "gap": "spacing/2" }
+  },
+  "sides": {
+    "bottom": { "edge": "bottom", "innerBorder": "top", "innerRadius": ["top-left", "top-right"], "gap": "spacing/24", "handle": "em cima, horizontal" },
+    "top": { "edge": "top", "innerBorder": "bottom", "innerRadius": ["bottom-left", "bottom-right"], "gap": "spacing/24", "handle": "embaixo, horizontal" },
+    "right": { "edge": "right", "innerBorder": "left", "innerRadius": ["top-left", "bottom-left"], "width": "max-width/sm", "handle": "à esquerda, vertical" },
+    "left": { "edge": "left", "innerBorder": "right", "innerRadius": ["top-right", "bottom-right"], "width": "max-width/sm", "handle": "à direita, vertical" }
+  },
+  "states": {
+    "hover": null,
+    "focus": null,
+    "note": "O Drawer abre e fecha; hover, foco e disabled são dos botões do rodapé e do gatilho (Button)."
+  },
+  "divergences": [
+    {
+      "item": "Breakpoint",
+      "figma": "Variante md e sm, só em bottom",
+      "code": "Sem prop: o cabeçalho centraliza no celular e alinha à esquerda a partir de 640px",
+      "kind": "representação"
+    },
+    {
+      "item": "Largura do conteúdo no md",
+      "figma": "Cabeçalho, corpo e rodapé em max-width/sm, centralizados",
+      "code": "A largura máxima fica com quem monta o conteúdo (mx-auto max-w-sm)",
+      "kind": "representação"
+    },
+    {
+      "item": "Padding do corpo",
+      "figma": "Slot Body com spacing/4",
+      "code": "body sem padding próprio; o conteúdo traz o seu (px-4)",
+      "kind": "representação"
+    },
+    {
+      "item": "Comprimento da alça",
+      "figma": "100px sem token",
+      "code": "w-[100px] (h-[100px] nas laterais)",
+      "kind": "sem token no Core"
+    },
+    {
+      "item": "dismissible, modal, handleOnly, autoFocus",
+      "figma": "Não existem",
+      "code": "Props de comportamento",
+      "kind": "só no código"
+    }
+  ]
+}
