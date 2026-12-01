@@ -626,6 +626,16 @@
         "types": "./dist/tooltip.d.cts",
         "default": "./dist/tooltip.cjs"
       }
+    },
+    "./tree": {
+      "import": {
+        "types": "./dist/tree.d.mts",
+        "default": "./dist/tree.mjs"
+      },
+      "require": {
+        "types": "./dist/tree.d.cts",
+        "default": "./dist/tree.cjs"
+      }
     }
   },
   "publishConfig": {

@@ -1,0 +1,42 @@
+/**
+ * PRIZM Tree — árvore de pastas e itens no padrão tree do WAI-ARIA.
+ *
+ * Decisões de 01/12/2026 (DS-96): componente próprio, fora da Sidebar (D2); linha de 32px em
+ * todos os níveis (D5); hover e escolhido em `accent`, o escolhido com peso medium (D6); dentro
+ * da Sidebar, as cores `sidebar-*`. Foco do Prizm (anel `ring` com offset `ring-offset`, como o
+ * Button), com a linha em foco acima das outras para o anel não ficar coberto (acessibilidade,
+ * decisão 2). Ações visíveis em hover, foco e no escolhido (T2).
+ *
+ * @see https://www.w3.org/WAI/ARIA/apg/patterns/treeview/
+ */
+export const treeStyles = "flex flex-col gap-1 text-sm";
+
+/** O `li` com `role="treeitem"` recebe o foco; o anel fica na linha. */
+export const treeItemStyles = "group/tree-item flex flex-col gap-1 outline-none";
+
+export const treeItemRowStyles = [
+  "group/tree-row relative flex h-8 min-w-0 cursor-pointer items-center gap-2 rounded-md px-2",
+  "text-foreground in-data-[sidebar=sidebar]:text-sidebar-foreground",
+  "hover:bg-accent hover:text-accent-foreground",
+  "in-data-[sidebar=sidebar]:hover:bg-sidebar-accent in-data-[sidebar=sidebar]:hover:text-sidebar-accent-foreground",
+  "data-[selected=true]:bg-accent data-[selected=true]:font-medium data-[selected=true]:text-accent-foreground",
+  "in-data-[sidebar=sidebar]:data-[selected=true]:bg-sidebar-accent in-data-[sidebar=sidebar]:data-[selected=true]:text-sidebar-accent-foreground",
+  "[:focus-visible>&]:z-10 [:focus-visible>&]:ring-[3px] [:focus-visible>&]:ring-ring [:focus-visible>&]:ring-offset-2 [:focus-visible>&]:ring-offset-ring-offset",
+  "[&_svg]:size-4 [&_svg]:shrink-0",
+].join(" ");
+
+/** Seta da pasta: gira 90° com a pasta aberta. No item, o mesmo espaço fica vazio. */
+export const treeItemChevronStyles =
+  "inline-flex size-4 shrink-0 items-center justify-center transition-transform duration-200 data-[open=true]:rotate-90";
+
+export const treeItemLabelStyles = "min-w-0 flex-1 truncate";
+
+export const treeItemActionsStyles = [
+  "ml-auto flex shrink-0 items-center opacity-0",
+  "group-hover/tree-row:opacity-100 group-data-[selected=true]/tree-row:opacity-100 group-data-[focused=true]/tree-row:opacity-100",
+  "has-[[data-state=open]]:opacity-100",
+].join(" ");
+
+/** Subnível: recuo de 14px com a guia à esquerda, como o Figma (`Tree / Group`). */
+export const treeGroupStyles =
+  "ml-3.5 flex flex-col gap-1 border-l border-border pl-2 pt-1 in-data-[sidebar=sidebar]:border-sidebar-border";
