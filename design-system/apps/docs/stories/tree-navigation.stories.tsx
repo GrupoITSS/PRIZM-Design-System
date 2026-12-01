@@ -54,7 +54,7 @@ import * as React from "react";
 
 // Rastreabilidade: a composição no Figma, o artigo 0129 e a referência do CMS no Redesign Docnix.
 const FIGMA_REF_URL = "https://www.figma.com/design/fdV47vgUG4481ptSHnGT6n?node-id=1165-27680";
-const FIGMA_URL = "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=28345-2324";
+const FIGMA_URL = "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=28426-6023";
 const CMS_URL =
   "https://sgq.pas.app.br/cms/prizm_design_system/articles?articleId=d77d4c60-f35d-49db-9bba-f31b143598d8&version=v1";
 const TREE_CMS_URL =
