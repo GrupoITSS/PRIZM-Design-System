@@ -1,0 +1,115 @@
+{
+  "component": "Tree",
+  "description": "Mapa de tokens do Tree: o que a linha (Tree / Item) e o subnível (Tree / Group) usam do [PRIZM] Design Tokens_Core em cada estado. Extraído das ligações dos sets Tree / Item (15 variantes: Type Folder e Item × State Default, Hover, Focus, Selected e Editing × Open) e Tree / Group no Figma em 01/12/2026, todas no Core, e conferido contra tree.styles.ts pelo teste tree.tokens.test.ts. Nomes no formato do Figma (color/accent, spacing/2); no código viram classes Tailwind (bg-accent, px-2).",
+  "sources": {
+    "figmaComponent": "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=28411-3646",
+    "figmaGroup": "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=28411-3647",
+    "figmaDocumentation": "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=28414-4917",
+    "code": "design-system/packages/ui/src/components/tree/tree.tsx",
+    "story": "design-system/apps/docs/stories/tree.stories.tsx",
+    "article": "https://sgq.pas.app.br/cms/prizm_design_system/articles?articleId=815a339b-2860-48ef-9bb3-9a430d63b21c&version=v1",
+    "pullRequests": ["https://github.com/GrupoITSS/PRIZM-Design-System/pull/246"],
+    "jira": ["GIES-2149"]
+  },
+  "parts": {
+    "row": {
+      "height": "height/8",
+      "paddingX": "spacing/2",
+      "gap": "spacing/2",
+      "radius": "radius/md",
+      "fontSize": "text/sm",
+      "fontFamily": "font/sans",
+      "icon": "16px (size-4, sem token)"
+    },
+    "group": {
+      "indent": "14px (ml-3.5, sem token: o Core não tem spacing/3.5)",
+      "paddingLeft": "spacing/2",
+      "paddingTop": "spacing/1",
+      "gap": "spacing/1",
+      "border": "color/border",
+      "borderWidth": "border-width/1"
+    },
+    "tree": {
+      "gap": "spacing/1"
+    }
+  },
+  "states": {
+    "default": {
+      "background": null,
+      "text": "color/foreground",
+      "icon": "color/foreground",
+      "fontWeight": "font-weight/normal"
+    },
+    "hover": {
+      "background": "color/accent",
+      "text": "color/accent-foreground",
+      "icon": "color/accent-foreground",
+      "fontWeight": "font-weight/normal",
+      "rule": "Sem fundo → fundo color/accent (regra de hover de 20/10)"
+    },
+    "focus": {
+      "background": "branco a 0,01% (só no Figma, para o anel aparecer)",
+      "text": "color/foreground",
+      "ring": "color/ring",
+      "ringWidth": "3",
+      "ringOffset": "color/ring-offset",
+      "ringOffsetWidth": "2",
+      "zIndex": "10"
+    },
+    "selected": {
+      "background": "color/accent",
+      "text": "color/accent-foreground",
+      "icon": "color/accent-foreground",
+      "fontWeight": "font-weight/medium"
+    },
+    "editing": {
+      "field": "Input sm (control-height/sm, color/input-background)"
+    }
+  },
+  "sidebar": {
+    "text": "color/sidebar-foreground",
+    "hoverBackground": "color/sidebar-accent",
+    "hoverText": "color/sidebar-accent-foreground",
+    "selectedBackground": "color/sidebar-accent",
+    "selectedText": "color/sidebar-accent-foreground",
+    "border": "color/sidebar-border"
+  },
+  "divergences": [
+    {
+      "where": "Recuo do subnível",
+      "figma": "paddingLeft 14px fixo no Tree / Group",
+      "code": "ml-3.5 (14px)",
+      "status": "aberta: o Core não tem spacing/3.5"
+    },
+    {
+      "where": "Campo da linha em edição",
+      "figma": "Input sm em control-height/sm (32px), igual à linha",
+      "code": "Input sm com h-7 (28px), para caber na linha de 32px",
+      "status": "aberta"
+    },
+    {
+      "where": "Fill do foco",
+      "figma": "branco a 0,01%, sem variável (o anel por sombra só aparece com fill)",
+      "code": "sem fundo; o anel é ring",
+      "status": "aberta: exceção do Figma, como no Button"
+    },
+    {
+      "where": "Botões das ações",
+      "figma": "Button icon-xs com control-height/xs de outra biblioteca",
+      "code": "Button size icon-xs",
+      "status": "aberta: pendência do Button"
+    },
+    {
+      "where": "Show Actions",
+      "figma": "booleana: diz se a árvore tem ações; a visibilidade vem do estado",
+      "code": "ter ou não a prop actions",
+      "status": "aberta"
+    },
+    {
+      "where": "Cores dentro da Sidebar",
+      "figma": "sem variante de contexto (T1); quem usa aplica o modo de cores da Sidebar",
+      "code": "in-data-[sidebar=sidebar]: troca para sidebar-*",
+      "status": "decidida em 01/12 (T1)"
+    }
+  ]
+}

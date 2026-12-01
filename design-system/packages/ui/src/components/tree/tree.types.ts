@@ -1,0 +1,58 @@
+import type * as React from "react";
+import type { ButtonProps } from "../button";
+
+export interface TreeProps extends Omit<React.HTMLAttributes<HTMLUListElement>, "onSelect"> {
+  /** Nome da árvore para leitor de tela (ex.: "Pastas e artigos"). Use este ou `aria-labelledby`. */
+  "aria-label"?: string;
+  /** Id do item escolhido (controlado). */
+  selected?: string | null;
+  /** Id do item escolhido na primeira renderização (não controlado). */
+  defaultSelected?: string | null;
+  /** Chamado com o id quando a pessoa escolhe um item (clique, Enter ou Espaço). */
+  onSelect?: (id: string) => void;
+  /** Ids das pastas abertas (controlado). */
+  expanded?: string[];
+  /** Ids das pastas abertas na primeira renderização (não controlado). */
+  defaultExpanded?: string[];
+  /** Chamado com a lista nova de pastas abertas. */
+  onExpandedChange?: (expanded: string[]) => void;
+}
+
+export interface TreeItemProps
+  extends Omit<React.LiHTMLAttributes<HTMLLIElement>, "onSelect" | "children"> {
+  /** Id único na árvore. É o valor de `selected`, `expanded` e `onSelect`. */
+  id: string;
+  /** Nome do item. Também é usado na busca pela primeira letra. */
+  label: string;
+  /**
+   * Ícone antes do nome. Padrão: `Folder`/`FolderOpen` na pasta e `FileText` no item.
+   * Decorativo: fica com `aria-hidden`.
+   */
+  icon?: React.ReactNode;
+  /** Selo no fim da linha (ex.: `<Badge size="sm">Rascunho</Badge>`). */
+  badge?: React.ReactNode;
+  /**
+   * Ações da linha, com `TreeItemAction`. Aparecem em hover, foco e no item escolhido.
+   * Ficam fora do Tab (padrão tree); Shift+F10 abre a ação marcada com `menu`.
+   */
+  actions?: React.ReactNode;
+  /** Filhos (outros `TreeItem`). Com filhos, o item é uma pasta que abre e fecha. */
+  children?: React.ReactNode;
+  /** Força o item a se comportar como pasta, mesmo sem filhos (ex.: pasta vazia). */
+  folder?: boolean;
+  /** Linha nova em edição: mostra o campo do nome no lugar do rótulo. Enter salva, Esc cancela. */
+  editing?: boolean;
+  /** Chamado com o nome digitado quando a pessoa aperta Enter na linha em edição. */
+  onRename?: (name: string) => void;
+  /** Chamado quando a pessoa aperta Esc ou sai da linha em edição sem salvar. */
+  onCancelEdit?: () => void;
+  /** Placeholder do campo de nome. Padrão: "Sem título". */
+  editPlaceholder?: string;
+}
+
+export interface TreeItemActionProps extends Omit<ButtonProps, "variant" | "size"> {
+  /** Nome do botão (ex.: "Mais opções de Contratos"). Obrigatório: o botão só tem ícone. */
+  "aria-label": string;
+  /** Marca o botão que abre o menu da linha ("⋮"). Shift+F10 e a tecla de menu acionam este. */
+  menu?: boolean;
+}
