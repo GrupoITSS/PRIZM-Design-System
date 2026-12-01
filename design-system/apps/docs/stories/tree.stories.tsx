@@ -14,11 +14,13 @@ import { Tree, TreeItem, TreeItemAction } from "@grupoitss/prizm-ui/tree";
 // Rastreabilidade: o set Tree / Item no [PRIZM] Componentes e o frame de documentação (DS-96).
 const FIGMA_URL = "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=28411-3646";
 const FIGMA_DOC_URL = "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=28414-4917";
+const CMS_URL =
+  "https://sgq.pas.app.br/cms/prizm_design_system/articles?articleId=815a339b-2860-48ef-9bb3-9a430d63b21c&version=v1";
 
 const meta: Meta<typeof Tree> = {
   title: "Primários/Tree",
   component: Tree,
-  tags: ["autodocs"],
+  tags: ["autodocs", "documentado"],
   parameters: {
     docs: {
       description: {
@@ -26,7 +28,7 @@ const meta: Meta<typeof Tree> = {
           "Árvore de pastas e itens no padrão tree do WAI-ARIA (DS-96). Uma parada de Tab; setas andam entre as linhas, direita abre a pasta, esquerda fecha ou volta ao pai, Home e End, primeira letra, Enter ou Espaço escolhem.\n\n" +
           "As ações (`TreeItemAction`) ficam fora do Tab e aparecem em hover, foco e no item escolhido; Shift+F10 abre a ação marcada com `menu`. " +
           "Busca e \"adicionar\" não são do Tree: são da composição **TreeNavigation** (artigo 0129).\n\n" +
-          `**Rastreabilidade:** <a href="${FIGMA_URL}" target="_blank" rel="noopener noreferrer">Componente no Figma</a> · <a href="${FIGMA_DOC_URL}" target="_blank" rel="noopener noreferrer">Documentação no Figma</a> · <a href="https://www.w3.org/WAI/ARIA/apg/patterns/treeview/" target="_blank" rel="noopener noreferrer">Padrão tree do APG</a>`,
+          `**Rastreabilidade:** <a href="${FIGMA_URL}" target="_blank" rel="noopener noreferrer">Componente no Figma</a> · <a href="${FIGMA_DOC_URL}" target="_blank" rel="noopener noreferrer">Documentação no Figma</a> · <a href="${CMS_URL}" target="_blank" rel="noopener noreferrer">Artigo no CMS</a> · <a href="https://www.w3.org/WAI/ARIA/apg/patterns/treeview/" target="_blank" rel="noopener noreferrer">Padrão tree do APG</a>`,
       },
     },
   },
