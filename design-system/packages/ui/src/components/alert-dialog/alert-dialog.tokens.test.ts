@@ -4,6 +4,7 @@ import {
   alertDialogDescriptionStyles,
   alertDialogFooterStyles,
   alertDialogHeaderStyles,
+  alertDialogMediaDestructiveStyles,
   alertDialogMediaStyles,
   alertDialogOverlayStyles,
   alertDialogTitleStyles,
@@ -51,6 +52,12 @@ describe("AlertDialog × mapa de tokens (alert-dialog.tokens.json)", () => {
     expect(step(p.media.width)).toBe(step(p.media.height));
     expect(c).toContain(`rounded-${step(p.media.radius)}`);
     expect(c).toContain("*:[svg:not([class*='size-'])]:size-8");
+  });
+
+  it("mídia destrutiva: fundo -weak e ícone no tom", () => {
+    const c = classes(alertDialogMediaDestructiveStyles);
+    expect(c).toContain(`bg-${color(p.media.destructive.background)}`);
+    expect(c).toContain(`text-${color(p.media.destructive.icon)}`);
   });
 
   it("título e descrição: cor, tamanho e peso", () => {

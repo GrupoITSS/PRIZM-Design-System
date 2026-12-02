@@ -42,3 +42,10 @@ export const alertDialogDescriptionStyles = "text-sm text-muted-foreground";
  */
 export const alertDialogMediaStyles =
   "inline-flex size-16 items-center justify-center rounded-md bg-muted text-foreground sm:row-span-2 *:[svg:not([class*='size-'])]:size-8";
+
+/**
+ * Mídia destrutiva (actionVariant="destructive", decisão de 02/12/2026): fundo
+ * color/destructive-weak e ícone em color/destructive, no padrão de tom do Alert.
+ * Ícone × fundo: 3,44:1 no pior caso (docnix escuro), acima de 3:1 em todas as marcas.
+ */
+export const alertDialogMediaDestructiveStyles = "bg-destructive-weak text-destructive";

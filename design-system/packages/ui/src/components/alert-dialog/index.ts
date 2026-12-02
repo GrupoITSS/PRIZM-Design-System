@@ -15,6 +15,7 @@ export {
 export { alertDialogContentStyles } from "./alert-dialog.styles";
 export type {
   AlertDialogActionProps,
+  AlertDialogActionVariant,
   AlertDialogCancelProps,
   AlertDialogContentProps,
   AlertDialogDescriptionProps,

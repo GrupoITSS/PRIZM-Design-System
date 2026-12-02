@@ -42,7 +42,12 @@
       "width": "width/16",
       "height": "height/16",
       "radius": "radius/md",
-      "iconSize": "32px"
+      "iconSize": "32px",
+      "destructive": {
+        "background": "color/destructive-weak",
+        "icon": "color/destructive",
+        "note": "Com actionVariant=\"destructive\" (02/12/2026, pedido do time do CMS). Ícone × fundo: 3,44:1 no pior caso (docnix escuro)."
+      }
     },
     "title": {
       "text": "color/foreground",
@@ -59,7 +64,7 @@
     "footer": {
       "gap": "spacing/2",
       "cancel": "Button outline",
-      "action": "Button default"
+      "action": "Button default; Button destructive com actionVariant=\"destructive\""
     }
   },
   "breakpoints": {
@@ -77,7 +82,7 @@
   "states": {
     "hover": null,
     "focus": "nos botões (Button)",
-    "loading": "Button loading na ação, com open controlado",
+    "loading": "Button loading na ação quando onAction devolve uma Promise (actionLoadingText opcional); Cancelar fica disabled e o Esc não fecha até a Promise terminar",
     "note": "A caixa não é interativa. Abre e fecha com fade e zoom (95% → 100%) em 200ms."
   },
   "divergences": [
