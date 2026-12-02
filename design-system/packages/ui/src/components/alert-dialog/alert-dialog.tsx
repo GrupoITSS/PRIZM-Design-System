@@ -6,6 +6,7 @@ import {
   alertDialogDescriptionStyles,
   alertDialogFooterStyles,
   alertDialogHeaderStyles,
+  alertDialogMediaDestructiveStyles,
   alertDialogMediaStyles,
   alertDialogOverlayStyles,
   alertDialogTitleStyles,
@@ -27,13 +28,27 @@ import { Button } from "../button";
 /**
  * AlertDialog (root). Modal for confirmations and important actions.
  *
- * **Simplified API:** Pass `trigger`, `title`, `description`, `icon`, `cancelText`, `actionText`, `onAction` as props.
- * For an action that takes time, use the composition API with `<Button loading>` inside
- * `AlertDialogAction` and a controlled `open`, so the dialog only closes when the action ends.
+ * **Simplified API:** Pass `trigger`, `title`, `description`, `icon`, `cancelText`, `actionText`,
+ * `actionVariant`, `onAction` as props.
+ * - `onAction` returning a Promise: the action shows `loading` (and `actionLoadingText`), Cancel
+ *   and Esc are blocked, and the dialog closes only when the Promise resolves. On rejection it
+ *   stays open. Works with controlled (`open` + `onOpenChange`) and uncontrolled (`defaultOpen`).
+ * - `actionVariant="destructive"`: destructive action Button and media in the destructive tone.
+ *   Focus on open stays on Cancel (Radix), so Enter never confirms a destructive action by accident.
+ * - Width is fixed at max-width/lg (512px). For long explanations or content, use Dialog with `size`.
+ *
  * **Composition API:** Pass AlertDialogTrigger, AlertDialogContent, etc. as children for advanced use.
  *
  * @see [Alert Dialog — shadcn/ui (Radix)](https://ui.shadcn.com/docs/components/radix/alert-dialog)
  */
+function isPromiseLike(value: unknown): value is PromiseLike<unknown> {
+  return (
+    typeof value === "object" &&
+    value !== null &&
+    typeof (value as PromiseLike<unknown>).then === "function"
+  );
+}
+
 function AlertDialogRoot({
   trigger,
   title,
@@ -41,14 +56,38 @@ function AlertDialogRoot({
   icon,
   cancelText = "Cancelar",
   actionText = "Continuar",
+  actionLoadingText,
+  actionVariant = "default",
   onAction,
   onCancel,
   children,
+  open: openProp,
+  defaultOpen,
+  onOpenChange,
   ...props
 }: AlertDialogProps) {
   // Se trigger ou title são passados, usar API simplificada
   const useSimplifiedAPI = trigger !== undefined || title !== undefined;
   const hasChildren = children != null && children !== false;
+
+  // Aberto controlado (open + onOpenChange) ou não controlado (defaultOpen). O estado interno
+  // existe para a API por props fechar o modal sozinha quando a ação assíncrona termina.
+  const isControlled = openProp !== undefined;
+  const [uncontrolledOpen, setUncontrolledOpen] = React.useState(defaultOpen ?? false);
+  const open = isControlled ? openProp : uncontrolledOpen;
+  const [pending, setPending] = React.useState(false);
+  const mountedRef = React.useRef(true);
+  React.useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+    };
+  }, []);
+
+  const setOpen = (next: boolean) => {
+    if (!isControlled) setUncontrolledOpen(next);
+    onOpenChange?.(next);
+  };
 
   // Na API por props, children não é desenhado (combinação inválida, decisão de 31/10).
   React.useEffect(() => {
@@ -60,21 +99,64 @@ function AlertDialogRoot({
   }, [useSimplifiedAPI, hasChildren]);
 
   if (useSimplifiedAPI) {
+    const handleOpenChange = (next: boolean) => {
+      // Enquanto a ação roda, nada fecha o modal (Cancelar e Esc ficam bloqueados).
+      if (pending && !next) return;
+      setOpen(next);
+    };
+
+    const handleAction = (event: React.MouseEvent<HTMLButtonElement>) => {
+      const result = onAction?.();
+      if (!isPromiseLike(result)) return; // síncrona: o Radix fecha o modal
+      event.preventDefault();
+      setPending(true);
+      result.then(
+        () => {
+          if (!mountedRef.current) return;
+          setPending(false);
+          setOpen(false);
+        },
+        () => {
+          // Rejeitou: o modal fica aberto para tentar de novo. O erro é tratado em onAction.
+          if (mountedRef.current) setPending(false);
+        },
+      );
+    };
+
+    const destructive = actionVariant === "destructive";
+
     return (
-      <RadixAlertDialog.Root {...props}>
+      <RadixAlertDialog.Root {...props} open={open} onOpenChange={handleOpenChange}>
         {Boolean(trigger) && <AlertDialogTrigger asChild>{trigger}</AlertDialogTrigger>}
-        <AlertDialogContent onEscapeKeyDown={() => onCancel?.()}>
+        <AlertDialogContent
+          aria-busy={pending || undefined}
+          onEscapeKeyDown={(event) => {
+            if (pending) {
+              event.preventDefault();
+              return;
+            }
+            onCancel?.();
+          }}
+        >
           <AlertDialogHeader>
-            {Boolean(icon) && <AlertDialogMedia>{icon}</AlertDialogMedia>}
+            {Boolean(icon) && (
+              <AlertDialogMedia variant={destructive ? "destructive" : "default"}>
+                {icon}
+              </AlertDialogMedia>
+            )}
             {Boolean(title) && <AlertDialogTitle>{title}</AlertDialogTitle>}
             {Boolean(description) && <AlertDialogDescription>{description}</AlertDialogDescription>}
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel asChild onClick={onCancel}>
-              <Button variant="outline">{cancelText}</Button>
+              <Button variant="outline" disabled={pending}>
+                {cancelText}
+              </Button>
             </AlertDialogCancel>
-            <AlertDialogAction asChild onClick={onAction}>
-              <Button>{actionText}</Button>
+            <AlertDialogAction asChild onClick={handleAction}>
+              <Button variant={destructive ? "destructive" : "default"} loading={pending}>
+                {pending && actionLoadingText ? actionLoadingText : actionText}
+              </Button>
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -82,7 +164,16 @@ function AlertDialogRoot({
     );
   }
 
-  return <RadixAlertDialog.Root {...props}>{children}</RadixAlertDialog.Root>;
+  return (
+    <RadixAlertDialog.Root
+      {...props}
+      open={openProp}
+      defaultOpen={defaultOpen}
+      onOpenChange={onOpenChange}
+    >
+      {children}
+    </RadixAlertDialog.Root>
+  );
 }
 AlertDialogRoot.displayName = "AlertDialog";
 
@@ -166,12 +257,18 @@ AlertDialogFooter.displayName = "AlertDialogFooter";
 /**
  * Decorative media (an icon) shown above the title on mobile and to its left from 640px.
  * `aria-hidden` by default: the title already names the dialog.
+ * `variant="destructive"`: color/destructive-weak background and icon in color/destructive.
  */
-const AlertDialogMedia = ({ className, ...props }: AlertDialogMediaProps) => (
+const AlertDialogMedia = ({ className, variant = "default", ...props }: AlertDialogMediaProps) => (
   <div
     aria-hidden="true"
     data-slot="alert-dialog-media"
-    className={cn(alertDialogMediaStyles, className)}
+    data-variant={variant}
+    className={cn(
+      alertDialogMediaStyles,
+      variant === "destructive" && alertDialogMediaDestructiveStyles,
+      className,
+    )}
     {...props}
   />
 );

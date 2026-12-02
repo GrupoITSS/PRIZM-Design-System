@@ -1,6 +1,8 @@
 import type * as React from "react";
 import type { AlertDialog as RadixAlertDialog } from "radix-ui";
 
+export type AlertDialogActionVariant = "default" | "destructive";
+
 interface AlertDialogBaseProps extends React.ComponentPropsWithoutRef<
   typeof RadixAlertDialog.Root
 > {
@@ -27,10 +29,25 @@ interface AlertDialogBaseProps extends React.ComponentPropsWithoutRef<
    */
   actionText?: string;
   /**
-   * Callback when action button is clicked. Optional.
-   * Dialog will close automatically after execution.
+   * Action button text while `onAction` is running (returned Promise pending).
+   * Without it, `actionText` stays.
+   * @example "Excluindo…"
    */
-  onAction?: () => void;
+  actionLoadingText?: string;
+  /**
+   * Action button variant. `destructive` also paints the media (icon) in the destructive tone.
+   * Focus on open stays on Cancel in both variants.
+   * @default "default"
+   */
+  actionVariant?: AlertDialogActionVariant;
+  /**
+   * Callback when the action button is clicked. Optional.
+   * - Returns nothing: the dialog closes right away.
+   * - Returns a Promise: the action shows `loading` (and `actionLoadingText`), Cancel and Esc
+   *   are blocked, and the dialog closes only when it resolves. If it rejects, the dialog
+   *   stays open so the user can try again; handle the error (e.g. a toast) inside `onAction`.
+   */
+  onAction?: () => void | Promise<unknown>;
   /**
    * Callback when the dialog is cancelled: Cancel button or Escape. Optional.
    * Dialog will close automatically after execution.
@@ -78,7 +95,13 @@ export type AlertDialogHeaderProps = React.HTMLAttributes<HTMLDivElement>;
 
 export type AlertDialogFooterProps = React.HTMLAttributes<HTMLDivElement>;
 
-export type AlertDialogMediaProps = React.HTMLAttributes<HTMLDivElement>;
+export interface AlertDialogMediaProps extends React.HTMLAttributes<HTMLDivElement> {
+  /**
+   * Tone of the media. `destructive`: color/destructive-weak background, icon in color/destructive.
+   * @default "default"
+   */
+  variant?: AlertDialogActionVariant;
+}
 
 export type AlertDialogTitleProps = React.ComponentPropsWithoutRef<typeof RadixAlertDialog.Title>;
 
