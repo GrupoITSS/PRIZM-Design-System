@@ -3,6 +3,8 @@ import {
   resizableGroupClasses,
   resizableHandleClasses,
 } from "./resizable.styles";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import map from "./resizable.tokens.json";
 
 // Figma token name → Tailwind class suffix: "color/border" → "border".
@@ -36,6 +38,19 @@ describe("Resizable × mapa de tokens (resizable.tokens.json)", () => {
     expect(handle).toContain(`focus-visible:ring-${color(s.ring)}`);
     expect(handle).toContain(`focus-visible:ring-${s.ringWidth}`);
     expect(handle).toContain(`focus-visible:ring-offset-${s.ringOffsetWidth}`);
+  });
+
+  it("grip: o raio do mapa está no código", () => {
+    const source = readFileSync(
+      join(process.cwd(), "src/components/resizable/resizable.tsx"),
+      "utf8",
+    );
+    const radius = map.states.default.grip.radius.replace("radius/", "");
+    expect(source).toContain(`rounded-${radius} border bg-border`);
+  });
+
+  it("o grupo não tem fundo, borda nem raio", () => {
+    expect(group.some((c) => /^(bg|border|rounded)/.test(c))).toBe(false);
   });
 
   it("divergências abertas têm onde, figma, code e status", () => {

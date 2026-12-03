@@ -35,7 +35,8 @@
         "background": "color/border",
         "border": "color/border",
         "icon": "color/foreground",
-        "iconSize": "width/2-5"
+        "iconSize": "width/2-5",
+        "radius": "radius/xs"
       }
     },
     "focus": {
@@ -46,28 +47,19 @@
   },
   "divergences": [
     {
-      "where": "grip · raio",
-      "figma": "radius/xs",
-      "code": "rounded-sm (radius/sm)",
-      "status": "aberta"
-    },
-    {
-      "where": "contêiner · fundo, borda e raio",
-      "figma": "color/background, color/border e radius/lg no grupo",
-      "code": "o grupo só tem flex e tamanho: sem fundo, borda nem raio",
-      "status": "aberta"
-    },
-    {
       "where": "estado disabled da alça",
       "figma": "o set não tem",
-      "code": "disabled na ResizableHandle",
-      "status": "só no código"
+      "code": "disabled na ResizableHandle (vem da biblioteca)",
+      "status": "só no código, por decisão (03/12/2026): sem estado no Figma"
     },
     {
       "where": "ResizablePanel, panels, children, autoSaveId, storage, defaultLayout, onLayoutChanged, collapsible",
       "figma": "o painel é um frame, sem propriedade",
       "code": "ResizablePanel e as props do grupo",
-      "status": "só no código"
+      "status": "só no código, por decisão (03/12/2026): limites de arraste só existem com o componente rodando"
     }
-  ]
+  ],
+  "container": {
+    "note": "O grupo não tem fundo, borda nem raio, no Figma e no código (decisão de 03/12/2026): só a linha da alça aparece entre os painéis. A moldura, se houver, é do contêiner da tela."
+  }
 }
