@@ -1,6 +1,6 @@
 {
   "component": "Select",
-  "description": "Mapa de tokens do Select: o que cada estado do trigger, a lista e o item usam do [PRIZM] Design Tokens_Core. Extraído das ligações dos component sets no Figma em 26/10/2026 (Select, Select / Menu e Select Menu / Item) e conferido contra select.styles.ts pelo teste select.tokens.test.ts. Nomes no formato do Figma (color/input); no código viram classes Tailwind (border-input). O Select não tem variantes de cor.",
+  "description": "Mapa de tokens do Select: o que cada estado do trigger, a lista e o item usam do [PRIZM] Design Tokens_Core. Extraído das ligações dos component sets no Figma em 26/10/2026 (Select, Select / Menu e Select Menu / Item) e conferido contra select.styles.ts pelo teste select.tokens.test.ts. Nomes no formato do Figma (color/input); no código viram classes Tailwind (border-input). O Select não tem variantes de cor; a variante ghost (03/12/2026) é só do código.",
   "sources": {
     "figmaComponent": "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=345-11530",
     "figmaItem": "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=118-1541",
@@ -15,9 +15,7 @@
       "https://github.com/GrupoITSS/PRIZM-Design-System/pull/124",
       "https://github.com/GrupoITSS/PRIZM-Design-System/pull/125"
     ],
-    "jira": [
-      "GIES-1725"
-    ]
+    "jira": ["GIES-1725", "GIES-1723"]
   },
   "states": {
     "default": {
@@ -123,6 +121,24 @@
       "figma": "text/sm",
       "code": "text-base md:text-sm (16px abaixo do breakpoint md), como no Input",
       "status": "aberta"
+    },
+    {
+      "where": "variant ghost, showIcon, renderValue, header, endContent e side",
+      "figma": "o set não tem",
+      "code": "variant ghost, showIcon, renderValue, header, endContent, side",
+      "status": "só no código"
     }
-  ]
+  ],
+  "variants": {
+    "default": "borda color/input e fundo color/input-background",
+    "ghost": {
+      "background": "color/transparent",
+      "border": "color/transparent",
+      "shadow": "nenhuma",
+      "hover": "color/accent",
+      "open": "color/accent",
+      "width": "fit-content",
+      "note": "Só no código (03/12/2026, pedido do CMS); o set no Figma não tem a variante."
+    }
+  }
 }

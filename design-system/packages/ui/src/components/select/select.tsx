@@ -8,6 +8,8 @@ import { Skeleton } from "../skeleton";
 import {
   selectContentStyles,
   selectFooterSeparatorStyles,
+  selectHeaderSeparatorStyles,
+  selectHeaderStyles,
   selectFooterStyles,
   selectItemStyles,
   selectLabelStyles,
@@ -19,7 +21,10 @@ import {
 } from "./select.styles";
 import type { SelectProps } from "./select.types";
 
-const SELECT_SKELETON_HEIGHT: Record<NonNullable<SelectTriggerVariantProps["size"]>, string> = {
+const SELECT_SKELETON_HEIGHT: Record<
+  NonNullable<SelectTriggerVariantProps["size"]>,
+  string
+> = {
   sm: "h-control-height-sm",
   md: "h-control-height-md",
   lg: "h-control-height-lg",
@@ -93,6 +98,11 @@ function SelectImpl({
   name,
   required,
   align = "start",
+  side = "bottom",
+  variant = "default",
+  showIcon = true,
+  renderValue,
+  header,
   hideCheckIcon,
   portalProps,
   footer,
@@ -107,13 +117,19 @@ function SelectImpl({
   ...rootProps
 }: SelectProps & { ref?: React.Ref<HTMLButtonElement> }) {
   const resolvedLabel = label ?? fieldLabel;
-  const selectLabel = resolvedLabel ? undefined : (ariaLabel ?? placeholder)?.trim() || undefined;
-  const triggerAriaLabel = ariaLabel ?? (!resolvedLabel ? placeholder : undefined);
+  const selectLabel = resolvedLabel
+    ? undefined
+    : (ariaLabel ?? placeholder)?.trim() || undefined;
+  const triggerAriaLabel =
+    ariaLabel ?? (!resolvedLabel ? placeholder : undefined);
   const generatedId = React.useId();
   const fieldControlProps = useFieldControlProps();
   const triggerId = id ?? (resolvedLabel ? generatedId : undefined);
+  // Valor do modo não controlado: o gatilho precisa da opção selecionada para `renderValue`.
+  const [internalValue, setInternalValue] = React.useState(defaultValue);
   const handleChange = React.useCallback(
     (newValue: string) => {
+      setInternalValue(newValue);
       if (onChange) {
         onChange(newValue ?? undefined);
       }
@@ -127,11 +143,15 @@ function SelectImpl({
   const resolvedValue = (value ?? "").trim();
   const matchedOption = options.find(
     (option) =>
-      option.value === resolvedValue || option.value.toLowerCase() === resolvedValue.toLowerCase(),
+      option.value === resolvedValue ||
+      option.value.toLowerCase() === resolvedValue.toLowerCase(),
   );
   // Keep unmatched API values visible instead of an empty trigger.
   const selectedOption =
-    matchedOption ?? (resolvedValue ? { value: resolvedValue, label: resolvedValue } : undefined);
+    matchedOption ??
+    (resolvedValue
+      ? { value: resolvedValue, label: resolvedValue }
+      : undefined);
   const effectiveOptions = React.useMemo(() => {
     if (
       resolvedValue &&
@@ -145,18 +165,32 @@ function SelectImpl({
     }
     return options;
   }, [options, resolvedValue]);
+  // Opção mostrada no gatilho: do `value` (controlado) ou do estado interno (não controlado).
+  const displayValue = (value ?? internalValue ?? "").trim();
+  const displayOption =
+    options.find(
+      (option) =>
+        option.value === displayValue ||
+        option.value.toLowerCase() === displayValue.toLowerCase(),
+    ) ??
+    (displayValue ? { value: displayValue, label: displayValue } : undefined);
   // Radix treats "" as an invalid controlled value; prefer undefined.
   const radixValue = selectedOption?.value || undefined;
   const triggerClassName = cn(
-    selectTriggerVariants({ size }),
+    selectTriggerVariants({ size, variant }),
     resolvedLabel ? undefined : className,
   );
 
   const withFieldLabel = (control: React.ReactNode) => {
     if (!resolvedLabel) return control;
     return (
-      <Field className={cn("w-auto min-w-0 gap-1.5", className)} required={required}>
-        <FieldLabel htmlFor={loading ? undefined : triggerId}>{resolvedLabel}</FieldLabel>
+      <Field
+        className={cn("w-auto min-w-0 gap-1.5", className)}
+        required={required}
+      >
+        <FieldLabel htmlFor={loading ? undefined : triggerId}>
+          {resolvedLabel}
+        </FieldLabel>
         {control}
       </Field>
     );
@@ -194,22 +228,26 @@ function SelectImpl({
         className={triggerClassName}
       >
         <RadixSelect.Value placeholder={placeholder}>
-          {selectedOption ? (
-            selectedOption.startContent ? (
+          {displayOption ? (
+            renderValue ? (
+              renderValue(displayOption)
+            ) : displayOption.startContent ? (
               <span className="flex items-center gap-2">
                 <span className="flex items-center justify-center">
-                  {selectedOption.startContent}
+                  {displayOption.startContent}
                 </span>
-                <span>{selectedOption.label}</span>
+                <span>{displayOption.label}</span>
               </span>
             ) : (
-              selectedOption.label
+              displayOption.label
             )
           ) : null}
         </RadixSelect.Value>
-        <RadixSelect.Icon asChild>
-          <ChevronDown className={selectTriggerIconStyles} aria-hidden />
-        </RadixSelect.Icon>
+        {showIcon ? (
+          <RadixSelect.Icon asChild>
+            <ChevronDown className={selectTriggerIconStyles} aria-hidden />
+          </RadixSelect.Icon>
+        ) : null}
       </RadixSelect.Trigger>
 
       <RadixSelect.Portal {...portalProps}>
@@ -218,7 +256,18 @@ function SelectImpl({
           className={selectContentStyles}
           position="popper"
           align={align}
+          side={side}
         >
+          {header ? (
+            <div className={selectHeaderStyles}>
+              {header}
+              <div
+                className={selectHeaderSeparatorStyles}
+                role="separator"
+                aria-orientation="horizontal"
+              />
+            </div>
+          ) : null}
           <RadixSelect.ScrollUpButton className={selectScrollButtonStyles}>
             <ChevronUp className="size-4" aria-hidden />
           </RadixSelect.ScrollUpButton>
@@ -227,7 +276,9 @@ function SelectImpl({
             {effectiveOptions.length > 0 ? (
               <RadixSelect.Group>
                 {selectLabel ? (
-                  <RadixSelect.Label className={selectLabelStyles}>{selectLabel}</RadixSelect.Label>
+                  <RadixSelect.Label className={selectLabelStyles}>
+                    {selectLabel}
+                  </RadixSelect.Label>
                 ) : null}
                 {effectiveOptions.map((option) => (
                   <RadixSelect.Item
@@ -255,6 +306,11 @@ function SelectImpl({
                         option.label
                       )}
                     </RadixSelect.ItemText>
+                    {option.endContent ? (
+                      <span className="ml-2 flex shrink-0 items-center">
+                        {option.endContent}
+                      </span>
+                    ) : null}
                   </RadixSelect.Item>
                 ))}
               </RadixSelect.Group>

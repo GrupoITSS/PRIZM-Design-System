@@ -20,20 +20,32 @@ export const selectTriggerVariants = cva(selectTriggerBase, {
       md: "h-control-height-md text-sm",
       lg: "h-control-height-lg text-base md:text-sm",
     },
+    /**
+     * `default` tem borda e fundo de campo. `ghost` não tem borda nem fundo, usa a largura do
+     * conteúdo e destaca só no hover e com a lista aberta (seletor de versão, barra de ferramentas).
+     */
+    variant: {
+      default: "",
+      ghost:
+        "w-fit border-transparent bg-transparent shadow-none hover:bg-accent hover:text-accent-foreground data-[state=open]:bg-accent",
+    },
   },
   defaultVariants: {
     size: "md",
+    variant: "default",
   },
 });
 
-export type SelectTriggerVariantProps = VariantProps<typeof selectTriggerVariants>;
+export type SelectTriggerVariantProps = VariantProps<
+  typeof selectTriggerVariants
+>;
 
 /** Estilos do chevron do trigger: cor fixa, com ou sem valor (como o Figma, 26/10/2026). */
 export const selectTriggerIconStyles = "size-4 text-muted-foreground";
 
 /** Estilos do conteúdo do dropdown do Select (portal). */
 export const selectContentStyles =
-  "mt-2 relative z-50 max-h-[min(24rem,var(--radix-select-content-available-height))] min-w-[8rem] overflow-hidden rounded-md border border-border bg-popover text-popover-foreground shadow-md data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 origin-[--radix-select-content-transform-origin]";
+  "mt-2 data-[side=top]:mt-0 data-[side=top]:mb-2 relative z-50 max-h-[min(24rem,var(--radix-select-content-available-height))] min-w-[8rem] overflow-hidden rounded-md border border-border bg-popover text-popover-foreground shadow-md data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 origin-[--radix-select-content-transform-origin]";
 
 /** Estilos do viewport interno do Select (lista de opções). */
 export const selectViewportStyles =
@@ -44,7 +56,8 @@ export const selectItemStyles =
   "relative flex w-full cursor-default select-none items-center rounded-sm py-1.5 pl-2 pr-8 text-sm outline-none data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50";
 
 /** Estilos do label de grupo no dropdown (`Select.Label`). */
-export const selectLabelStyles = "px-2 py-1.5 text-xs font-medium text-muted-foreground";
+export const selectLabelStyles =
+  "px-2 py-1.5 text-xs font-medium text-muted-foreground";
 
 /** Estilos do separador de opções. */
 export const selectSeparatorStyles = "-mx-1 my-1 h-px bg-border";
@@ -62,3 +75,9 @@ export const selectFooterSeparatorStyles = "mx-1 mb-1 h-px shrink-0 bg-border";
 /** Estilos do item de ação no footer do Select. */
 export const selectFooterItemStyles =
   "relative flex w-full cursor-pointer select-none items-center gap-2 rounded-sm px-2 py-1.5 text-sm text-foreground outline-none transition-colors hover:bg-accent hover:text-accent-foreground";
+
+/** Cabeçalho fixo da lista (título de seção), acima das opções. Par do footer. */
+export const selectHeaderStyles = "p-1 pb-0";
+
+/** Separador entre o cabeçalho e a lista de opções. */
+export const selectHeaderSeparatorStyles = "mx-1 mt-1 h-px shrink-0 bg-border";
