@@ -1,0 +1,73 @@
+{
+  "component": "Resizable",
+  "description": "Mapa de tokens do Resizable: o que o grupo, a alça e o grip usam do [PRIZM] Design Tokens_Core. Extraído das ligações dos component sets no Figma em 03/12/2026 (Resizable e Resizable / Handle) e conferido contra resizable.styles.ts pelo teste resizable.tokens.test.ts. Nomes no formato do Figma (color/border); no código viram classes Tailwind (bg-border). O Resizable não tem variantes de cor nem tamanhos.",
+  "sources": {
+    "figmaComponent": "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=28524-2395",
+    "figmaHandle": "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=18449-210",
+    "figmaDocumentation": "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=28525-2948",
+    "code": "design-system/packages/ui/src/components/resizable/resizable.tsx",
+    "story": "design-system/apps/docs/stories/resizable.stories.tsx",
+    "article": "https://sgq.pas.app.br/cms/prizm_design_system/articles?articleId=ed6865a5-fa46-4188-bf55-1fa072262218&version=v1",
+    "pullRequests": [
+      "https://github.com/GrupoITSS/PRIZM-Design-System/pull/254"
+    ],
+    "jira": ["GIES-1723"]
+  },
+  "orientations": {
+    "horizontal": {
+      "figma": "Orientation = Horizontal",
+      "code": "direction=\"horizontal\"",
+      "handleLine": "w-px",
+      "gripSize": ["width/3", "height/4"]
+    },
+    "vertical": {
+      "figma": "Orientation = Vertical",
+      "code": "direction=\"vertical\"",
+      "handleLine": "h-px",
+      "gripSize": ["width/4", "height/3"]
+    }
+  },
+  "states": {
+    "default": {
+      "handle": "color/border",
+      "handleWidth": "border-width/1",
+      "grip": {
+        "background": "color/border",
+        "border": "color/border",
+        "icon": "color/foreground",
+        "iconSize": "width/2-5"
+      }
+    },
+    "focus": {
+      "ring": "color/ring",
+      "ringWidth": 1,
+      "ringOffsetWidth": 1
+    }
+  },
+  "divergences": [
+    {
+      "where": "grip · raio",
+      "figma": "radius/xs",
+      "code": "rounded-sm (radius/sm)",
+      "status": "aberta"
+    },
+    {
+      "where": "contêiner · fundo, borda e raio",
+      "figma": "color/background, color/border e radius/lg no grupo",
+      "code": "o grupo só tem flex e tamanho: sem fundo, borda nem raio",
+      "status": "aberta"
+    },
+    {
+      "where": "estado disabled da alça",
+      "figma": "o set não tem",
+      "code": "disabled na ResizableHandle",
+      "status": "só no código"
+    },
+    {
+      "where": "ResizablePanel, panels, children, autoSaveId, storage, defaultLayout, onLayoutChanged, collapsible",
+      "figma": "o painel é um frame, sem propriedade",
+      "code": "ResizablePanel e as props do grupo",
+      "status": "só no código"
+    }
+  ]
+}

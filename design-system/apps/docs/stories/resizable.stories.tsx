@@ -6,10 +6,22 @@ import {
   ResizablePanels,
 } from "@grupoitss/prizm-ui/resizable";
 
+// Traceability: component sets in [PRIZM] Componentes, documentation frame and
+// CMS article. The token map lives next to the component (resizable.tokens.json)
+// and is checked against the classes in a test.
+const FIGMA_URL =
+  "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=28524-2395";
+const FIGMA_HANDLE_URL =
+  "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=18449-210";
+const FIGMA_DOC_URL =
+  "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=28525-2948";
+const CMS_URL =
+  "https://sgq.pas.app.br/cms/prizm_design_system/articles?articleId=ed6865a5-fa46-4188-bf55-1fa072262218&version=v1";
+
 const meta: Meta<typeof ResizablePanels> = {
   title: "Primários/ResizablePanels",
   component: ResizablePanels,
-  tags: ["autodocs"],
+  tags: ["autodocs", "documentado"],
   parameters: {
     docs: {
       description: {
@@ -20,6 +32,7 @@ const meta: Meta<typeof ResizablePanels> = {
           '**Tamanhos:** número é porcentagem (`defaultSize={25}` é 25%). String com unidade passa direto (`minSize="240px"`). Na `react-resizable-panels` 4, número solto seria pixel; o Prizm converte.\n\n' +
           "**Tamanho salvo:** `autoSaveId` salva o tamanho (por padrão em `localStorage`, ou no `storage` que você passar) e o restaura na próxima visita. Os painéis precisam de `id` fixo.\n\n" +
           "**Teclado:** a alça é focável. Setas redimensionam, Home e End levam o painel ao mínimo e ao máximo, e Enter colapsa um painel colapsável.\n\n" +
+          `[Componente no Figma](${FIGMA_URL}) · [Alça no Figma](${FIGMA_HANDLE_URL}) · [Documentação no Figma](${FIGMA_DOC_URL}) · [Artigo no CMS](${CMS_URL}).\n\n` +
           '**Documentação:** <a href="https://ui.shadcn.com/docs/components/resizable" target="_blank" rel="noopener noreferrer">Resizable — shadcn/ui</a>',
       },
     },
