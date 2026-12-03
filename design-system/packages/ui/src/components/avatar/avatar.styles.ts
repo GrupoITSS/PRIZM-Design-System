@@ -42,9 +42,9 @@ export type AvatarShape = NonNullable<AvatarVariantProps["shape"]>;
 export const avatarImageStyles =
   "aspect-square size-full rounded-full object-cover group-data-[shape=square]/avatar:rounded-md";
 
-/** AvatarFallback: iniciais em text-xs (xs, sm) e text-sm (md, lg, xl), muted nos dois modos. */
+/** AvatarFallback: iniciais em text-sm (md, lg, xl), 10px no sm e 8px no xs (text-xs estourava o círculo de 20px), muted nos dois modos. */
 export const avatarFallbackStyles =
-  "flex size-full items-center justify-center rounded-full bg-muted text-sm text-muted-foreground group-data-[shape=square]/avatar:rounded-md group-data-[size=sm]/avatar:text-xs group-data-[size=xs]/avatar:text-xs";
+  "flex size-full items-center justify-center rounded-full bg-muted text-sm text-muted-foreground group-data-[shape=square]/avatar:rounded-md group-data-[size=sm]/avatar:text-[10px] group-data-[size=xs]/avatar:text-[8px]";
 
 /** AvatarBadge: indicador de status no canto inferior direito, no tamanho do avatar (6 a 14 px). */
 export const avatarBadgeVariants = cva(

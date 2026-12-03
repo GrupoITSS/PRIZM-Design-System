@@ -237,12 +237,12 @@ describe("Avatar: decisões de 04/11/2026", () => {
     expect(container.querySelector("[data-slot='avatar-badge']")).toBeInTheDocument();
   });
 
-  it("4: iniciais em text-xs (xs, sm) e text-sm (md+)", () => {
+  it("4: iniciais em 8px (xs), 10px (sm) e text-sm (md+)", () => {
     render(<Avatar fallback="TX" />);
     const fb = screen.getByText("TX").closest("[data-slot='avatar-fallback']");
     expect(fb).toHaveClass("text-sm");
-    expect(fb?.className).toContain("group-data-[size=xs]/avatar:text-xs");
-    expect(fb?.className).toContain("group-data-[size=sm]/avatar:text-xs");
+    expect(fb?.className).toContain("group-data-[size=xs]/avatar:text-[8px]");
+    expect(fb?.className).toContain("group-data-[size=sm]/avatar:text-[10px]");
   });
 
   it("P3: sem status, sem badge; com status, badge com a cor e o texto oculto em pt-BR", () => {

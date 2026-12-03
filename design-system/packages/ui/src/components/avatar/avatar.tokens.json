@@ -74,13 +74,13 @@
   "sizes": {
     "xs": {
       "size": "width/5",
-      "fallbackText": "text/xs",
+      "fallbackText": "text/[8px]",
       "badge": "width/1-5",
       "countText": "text/xs"
     },
     "sm": {
       "size": "width/6",
-      "fallbackText": "text/xs",
+      "fallbackText": "text/[10px]",
       "badge": "width/2",
       "countText": "text/xs"
     },
@@ -121,6 +121,12 @@
     "note": "O Avatar não é interativo: sem hover, foco nem disabled."
   },
   "divergences": [
+    {
+      "where": "texto das iniciais no xs e no sm",
+      "figma": "8px (xs) e 10px (sm)",
+      "code": "text-[8px] e text-[10px]",
+      "status": "valores sem token de tipografia (menor é text/xs, 12px, que estourava o círculo de 20px). Decisão de 03/12/2026; vale propor um token se mais componentes precisarem"
+    },
     {
       "where": "badge Away",
       "figma": "color/warning",
