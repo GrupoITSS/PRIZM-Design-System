@@ -27,13 +27,30 @@ export const popoverContentVariants = cva(popoverContentBase, {
      */
     size: {
       /** Menus de ação (⋮) — padding interno nos itens do consumer. */
-      sm: "w-56 p-1",
-      md: "w-72 p-4",
-      lg: "w-96 p-4",
+      sm: "w-56",
+      md: "w-72",
+      lg: "w-96",
+      /** Largura do conteúdo, limitada ao espaço disponível na tela. */
+      auto: "w-auto max-w-[min(24rem,var(--radix-popover-content-available-width))]",
+    },
+    /**
+     * Padding interno do painel. `default` segue o size: `p-1` no `sm` (menus), `p-4` nos demais.
+     * Use `none` para listas e menus que cuidam do próprio espaçamento (Command, Item).
+     * @default "default"
+     */
+    padding: {
+      default: "",
+      none: "p-0",
+      sm: "p-1",
     },
   },
+  compoundVariants: [
+    { size: "sm", padding: "default", class: "p-1" },
+    { size: ["md", "lg", "auto"], padding: "default", class: "p-4" },
+  ],
   defaultVariants: {
     size: "md",
+    padding: "default",
   },
 });
 

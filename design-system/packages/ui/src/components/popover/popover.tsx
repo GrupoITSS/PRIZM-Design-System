@@ -1,6 +1,7 @@
 import { cn } from "../../lib/cn";
 import { Popover as RadixPopover } from "radix-ui";
 import * as React from "react";
+import { Tooltip } from "../tooltip/tooltip";
 import { popoverContentVariants } from "./popover.styles";
 import type { PopoverProps } from "./popover.types";
 
@@ -22,24 +23,32 @@ import type { PopoverProps } from "./popover.types";
  */
 const Popover = ({
   trigger,
+  anchor,
+  triggerTooltip,
   content,
   className,
   size = "md",
+  padding = "default",
   align = "center",
   side = "bottom",
   sideOffset = 4,
   collisionPadding = 8,
   portalContainer,
   onEscapeKeyDown,
+  onInteractOutside,
   contentProps,
   ref,
   ...rootProps
-}: PopoverProps & { ref?: React.Ref<React.ComponentRef<typeof RadixPopover.Content>> }) => {
+}: PopoverProps & {
+  ref?: React.Ref<React.ComponentRef<typeof RadixPopover.Content>>;
+}) => {
   // O conteúdo é role="dialog": sem nome, o leitor de tela anuncia só "diálogo" (WCAG 4.1.2).
-  const named = Boolean(contentProps?.["aria-label"] ?? contentProps?.["aria-labelledby"]);
-  const onOpenAutoFocus: React.ComponentProps<typeof RadixPopover.Content>["onOpenAutoFocus"] = (
-    event,
-  ) => {
+  const named = Boolean(
+    contentProps?.["aria-label"] ?? contentProps?.["aria-labelledby"],
+  );
+  const onOpenAutoFocus: React.ComponentProps<
+    typeof RadixPopover.Content
+  >["onOpenAutoFocus"] = (event) => {
     if (process.env.NODE_ENV !== "production" && !named) {
       console.warn(
         "Popover: painel sem nome acessível. Passe aria-label ou aria-labelledby em contentProps.",
@@ -50,7 +59,17 @@ const Popover = ({
 
   return (
     <RadixPopover.Root {...rootProps}>
-      <RadixPopover.Trigger asChild>{trigger}</RadixPopover.Trigger>
+      {anchor != null && (
+        <RadixPopover.Anchor asChild>{anchor}</RadixPopover.Anchor>
+      )}
+      {trigger != null &&
+        (triggerTooltip != null ? (
+          <Tooltip content={triggerTooltip}>
+            <RadixPopover.Trigger asChild>{trigger}</RadixPopover.Trigger>
+          </Tooltip>
+        ) : (
+          <RadixPopover.Trigger asChild>{trigger}</RadixPopover.Trigger>
+        ))}
       <RadixPopover.Portal container={portalContainer ?? undefined}>
         <RadixPopover.Content
           ref={ref}
@@ -60,10 +79,11 @@ const Popover = ({
           sideOffset={sideOffset}
           collisionPadding={collisionPadding}
           onEscapeKeyDown={onEscapeKeyDown}
+          onInteractOutside={onInteractOutside}
           {...contentProps}
           onOpenAutoFocus={onOpenAutoFocus}
           className={cn(
-            popoverContentVariants({ size }),
+            popoverContentVariants({ size, padding }),
             "max-h-[var(--radix-popover-content-available-height)] overflow-y-auto",
             className,
           )}
@@ -76,6 +96,8 @@ const Popover = ({
 };
 
 Popover.displayName =
-  RadixPopover.Root.displayName ?? RadixPopover.Content.displayName ?? "Popover";
+  RadixPopover.Root.displayName ??
+  RadixPopover.Content.displayName ??
+  "Popover";
 
 export { Popover };

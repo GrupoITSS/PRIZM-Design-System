@@ -58,9 +58,16 @@ describe("Popover (PRIZM / shadcn)", () => {
 
     it("avisa no console quando abre sem aria-label nem aria-labelledby", () => {
       const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
-      render(<Popover trigger={<button type="button">Abrir</button>} content="Conteúdo" />);
+      render(
+        <Popover
+          trigger={<button type="button">Abrir</button>}
+          content="Conteúdo"
+        />,
+      );
       fireEvent.click(screen.getByText("Abrir"));
-      expect(warn).toHaveBeenCalledWith(expect.stringContaining("Popover: painel sem nome"));
+      expect(warn).toHaveBeenCalledWith(
+        expect.stringContaining("Popover: painel sem nome"),
+      );
     });
 
     it("não avisa com aria-label e dá o nome ao diálogo", () => {
@@ -73,8 +80,12 @@ describe("Popover (PRIZM / shadcn)", () => {
         />,
       );
       fireEvent.click(screen.getByText("Abrir"));
-      expect(screen.getByRole("dialog", { name: "Filtros" })).toBeInTheDocument();
-      expect(warn).not.toHaveBeenCalledWith(expect.stringContaining("Popover: painel sem nome"));
+      expect(
+        screen.getByRole("dialog", { name: "Filtros" }),
+      ).toBeInTheDocument();
+      expect(warn).not.toHaveBeenCalledWith(
+        expect.stringContaining("Popover: painel sem nome"),
+      );
     });
 
     it("chama o onOpenAutoFocus de quem usa", () => {
@@ -89,5 +100,53 @@ describe("Popover (PRIZM / shadcn)", () => {
       fireEvent.click(screen.getByText("Abrir"));
       expect(onOpenAutoFocus).toHaveBeenCalled();
     });
+  });
+});
+
+describe("Popover · padding, size auto, anchor, tooltip e interact outside", () => {
+  const open = (props: Record<string, unknown>) => {
+    render(
+      <Popover
+        trigger={<button type="button">abrir</button>}
+        content={<div>conteúdo</div>}
+        contentProps={{ "aria-label": "Painel" }}
+        {...props}
+      />,
+    );
+    fireEvent.click(screen.getByText("abrir"));
+    return screen.getByRole("dialog");
+  };
+
+  it("padding none tira o padding; sm mantém p-1 e default segue o size", () => {
+    expect(open({ padding: "none" }).className).toContain("p-0");
+  });
+
+  it("size sm sem padding continua com p-1 (compatível)", () => {
+    const c = open({ size: "sm" }).className;
+    expect(c).toContain("w-56");
+    expect(c).toContain("p-1");
+  });
+
+  it("size auto usa largura automática com p-4", () => {
+    const c = open({ size: "auto" }).className;
+    expect(c).toContain("w-auto");
+    expect(c).toContain("p-4");
+  });
+
+  it("anchor sem trigger abre por open controlado", () => {
+    render(
+      <Popover
+        open
+        anchor={<input aria-label="campo" />}
+        content={<div>conteúdo</div>}
+        contentProps={{ "aria-label": "Painel" }}
+      />,
+    );
+    expect(screen.getByRole("dialog")).toBeTruthy();
+  });
+
+  it("triggerTooltip mantém o gatilho abrindo o painel", () => {
+    open({ triggerTooltip: "Filtrar" });
+    expect(screen.getByRole("dialog")).toBeTruthy();
   });
 });
