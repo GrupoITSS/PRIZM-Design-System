@@ -31,7 +31,7 @@ const meta: Meta<typeof ResizablePanels> = {
           "**Por children:** para conteúdo grande e com estado, componha com `ResizablePanel` e `ResizableHandle` (story *Barra lateral e conteúdo*).\n\n" +
           '**Tamanhos:** número é porcentagem (`defaultSize={25}` é 25%). String com unidade passa direto (`minSize="240px"`). Na `react-resizable-panels` 4, número solto seria pixel; o Prizm converte.\n\n' +
           "**Tamanho salvo:** `autoSaveId` salva o tamanho (por padrão em `localStorage`, ou no `storage` que você passar) e o restaura na próxima visita. Os painéis precisam de `id` fixo.\n\n" +
-          "**Área de arraste:** a linha da alça tem 1px, mas a biblioteca amplia a área que aceita o arraste: 10px para mouse e 20px para toque, centrada na linha. `resizeTargetMinimumSize={{ fine, coarse }}` ajusta os dois valores.\n\n" +
+          "**Área de arraste:** a linha da alça tem 1px, mas a biblioteca amplia a área que aceita o arraste: 10px para mouse e 24px para toque (a biblioteca usa 20; o Prizm sobe para cumprir a WCAG 2.5.8), centrada na linha. `resizeTargetMinimumSize={{ fine, coarse }}` ajusta os dois valores.\n\n" +
           "**Teclado:** a alça é focável. Setas redimensionam, Home e End levam o painel ao mínimo e ao máximo, e Enter colapsa um painel colapsável.\n\n" +
           `[Componente no Figma](${FIGMA_URL}) · [Alça no Figma](${FIGMA_HANDLE_URL}) · [Documentação no Figma](${FIGMA_DOC_URL}) · [Artigo no CMS](${CMS_URL}).\n\n` +
           '**Documentação:** <a href="https://ui.shadcn.com/docs/components/resizable" target="_blank" rel="noopener noreferrer">Resizable — shadcn/ui</a>',

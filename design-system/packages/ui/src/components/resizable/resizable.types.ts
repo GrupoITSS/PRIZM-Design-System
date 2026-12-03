@@ -105,7 +105,9 @@ export interface ResizablePanelsProps extends React.HTMLAttributes<HTMLDivElemen
   /**
    * Tamanho mínimo da área que aceita o arraste da alça, em px, centrada na linha.
    * A linha tem 1px; a biblioteca amplia a área até esse mínimo: `fine` para mouse e
-   * `coarse` para toque. Padrão da biblioteca: `{ fine: 10, coarse: 20 }`.
+   * `coarse` para toque.
+   *
+   * @default { fine: 10, coarse: 24 } (a biblioteca usa 20 no toque; o Prizm sobe para 24, WCAG 2.5.8)
    *
    * Equivale ao `hitAreaMargins` da `react-resizable-panels` 2.x, com outra medida: lá é a
    * margem de cada lado (5px e 15px); aqui é o tamanho total da área.

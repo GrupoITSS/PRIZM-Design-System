@@ -20,6 +20,12 @@ import type {
 } from "./resizable.types";
 import { getLocalStorage, noopStorage, toSize } from "./resizable.utils";
 
+/**
+ * Área mínima de arraste da alça, em px. Mouse: o padrão da biblioteca (10). Toque: 24, para
+ * cumprir o alvo mínimo da WCAG 2.5.8 (a biblioteca usa 20).
+ */
+const DEFAULT_RESIZE_TARGET_MINIMUM_SIZE = { coarse: 24, fine: 10 };
+
 const ResizableContext = React.createContext<{
   direction: ResizableDirection;
   withHandle: boolean;
@@ -140,7 +146,7 @@ function ResizablePanels({
   storage,
   defaultLayout,
   onLayoutChanged,
-  resizeTargetMinimumSize,
+  resizeTargetMinimumSize = DEFAULT_RESIZE_TARGET_MINIMUM_SIZE,
   className,
   ref,
   ...groupProps

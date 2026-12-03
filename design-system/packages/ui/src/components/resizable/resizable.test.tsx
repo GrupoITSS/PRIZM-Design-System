@@ -400,9 +400,12 @@ describe("Resizable: área de arraste da alça (resizeTargetMinimumSize)", () =>
     });
   });
 
-  it("sem a prop, deixa o padrão da biblioteca", () => {
+  it("sem a prop, usa o padrão do Prizm: 10px no mouse e 24px no toque", () => {
     render(<ResizablePanels panels={dois} />);
 
-    expect(groupProps.at(-1)?.resizeTargetMinimumSize).toBeUndefined();
+    expect(groupProps.at(-1)?.resizeTargetMinimumSize).toEqual({
+      coarse: 24,
+      fine: 10,
+    });
   });
 });
