@@ -147,7 +147,7 @@ const DatePicker = ({
       size="sm"
       align={popoverProps?.align ?? "start"}
       side={popoverProps?.side ?? "bottom"}
-      className={cn("z-[200] w-auto min-w-[18rem] p-0", popoverProps?.className)}
+      className={cn("z-50 w-auto min-w-[18rem] p-0", popoverProps?.className)}
       trigger={
         <Button
           ref={ref}

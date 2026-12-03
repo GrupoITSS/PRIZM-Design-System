@@ -30,6 +30,7 @@ const meta: Meta<typeof Popover> = {
           "Popover do design system PRIZM: painel flutuante preso a um gatilho, para conteúdo curto e interativo. Uso: `<Popover trigger={...} content={...} />`.\n\n" +
           "- **Tamanhos:** `size` `sm` (224px, menus de ação), `md` (288px, padrão) e `lg` (384px).\n" +
           '- **Nome:** o conteúdo é `role="dialog"`. Passe `aria-label` ou `aria-labelledby` em `contentProps`; sem nome, o Popover avisa no console em desenvolvimento.\n\n' +
+          "- **Camadas:** Popover, DatePicker e Select ficam em `z-50`, a mesma camada do Dialog, do DropdownMenu e do Tooltip. Na mesma camada, o que abre depois fica por cima (ordem no DOM), então um menu ou diálogo aberto de dentro de um popover aparece acima dele. O Sonner (`z-[9999]`) fica sempre por cima. Em Shadow DOM ou embed, use `portalContainer` para o painel herdar tema e camada da overlay.\n\n" +
           "**Documentação base:** " +
           '<a href="https://ui.shadcn.com/docs/components/radix/popover" target="_blank" rel="noopener noreferrer">' +
           "Popover — shadcn/ui (Radix)" +
