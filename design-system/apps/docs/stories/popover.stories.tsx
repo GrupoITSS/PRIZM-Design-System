@@ -4,10 +4,16 @@ import { Input } from "@grupoitss/prizm-ui/input";
 import { Label } from "@grupoitss/prizm-ui/label";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
-import { Popover } from "@grupoitss/prizm-ui/popover";
+import {
+  Popover,
+  PopoverAnchor,
+  PopoverContent,
+} from "@grupoitss/prizm-ui/popover";
 
-const FIGMA_COMPONENT = "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=26059-2317";
-const FIGMA_DOC = "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=26060-3477";
+const FIGMA_COMPONENT =
+  "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=26059-2317";
+const FIGMA_DOC =
+  "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=26060-3477";
 const CMS_ARTICLE =
   "https://sgq.pas.app.br/cms/prizm_design_system/articles?articleId=93ab4612-89fa-4801-b852-d7a190c6cc81&version=v1";
 
@@ -23,7 +29,7 @@ const meta: Meta<typeof Popover> = {
           "API preferencial **por props** (sem subcomponentes). Base: [shadcn/ui](https://ui.shadcn.com) + Radix, com tokens PRIZM.\n\n" +
           "Popover do design system PRIZM: painel flutuante preso a um gatilho, para conteúdo curto e interativo. Uso: `<Popover trigger={...} content={...} />`.\n\n" +
           "- **Tamanhos:** `size` `sm` (224px, menus de ação), `md` (288px, padrão) e `lg` (384px).\n" +
-          "- **Nome:** o conteúdo é `role=\"dialog\"`. Passe `aria-label` ou `aria-labelledby` em `contentProps`; sem nome, o Popover avisa no console em desenvolvimento.\n\n" +
+          '- **Nome:** o conteúdo é `role="dialog"`. Passe `aria-label` ou `aria-labelledby` em `contentProps`; sem nome, o Popover avisa no console em desenvolvimento.\n\n' +
           "**Documentação base:** " +
           '<a href="https://ui.shadcn.com/docs/components/radix/popover" target="_blank" rel="noopener noreferrer">' +
           "Popover — shadcn/ui (Radix)" +
@@ -48,8 +54,29 @@ const meta: Meta<typeof Popover> = {
     },
     size: {
       control: "select",
-      options: ["sm", "md", "lg"],
-      description: "Largura base do conteúdo do popover.",
+      options: ["sm", "md", "lg", "auto"],
+      description:
+        "Largura do conteúdo: sm 224px, md 288px, lg 384px ou auto (a do conteúdo).",
+    },
+    padding: {
+      control: "select",
+      options: ["default", "none", "sm"],
+      description:
+        "Padding interno. `default` segue o size; `none` serve a listas e menus.",
+    },
+    anchor: {
+      control: false,
+      description: "Elemento em que o painel se ancora quando não é o gatilho.",
+    },
+    triggerTooltip: {
+      control: false,
+      description:
+        "Dica (Tooltip do Prizm) ao passar o mouse ou focar o gatilho.",
+    },
+    onInteractOutside: {
+      control: false,
+      description:
+        "Ao interagir fora do painel. `preventDefault()` mantém aberto.",
     },
     align: {
       control: "select",
@@ -93,7 +120,9 @@ export const Playground: Story = {
         content={
           <div className="grid gap-2">
             <p className="font-medium leading-none">Dimensões</p>
-            <p className="text-sm text-muted-foreground">Defina as dimensões da camada.</p>
+            <p className="text-sm text-muted-foreground">
+              Defina as dimensões da camada.
+            </p>
           </div>
         }
       />
@@ -117,24 +146,42 @@ export const PopoverDemo: Story = {
           <div className="grid gap-4">
             <div className="space-y-2">
               <h4 className="font-medium leading-none">Dimensões</h4>
-              <p className="text-sm text-muted-foreground">Defina as dimensões da camada.</p>
+              <p className="text-sm text-muted-foreground">
+                Defina as dimensões da camada.
+              </p>
             </div>
             <div className="grid gap-2">
               <div className="grid grid-cols-3 items-center gap-4">
                 <Label htmlFor="width">Largura</Label>
-                <Input id="width" defaultValue="100%" className="col-span-2 h-8" />
+                <Input
+                  id="width"
+                  defaultValue="100%"
+                  className="col-span-2 h-8"
+                />
               </div>
               <div className="grid grid-cols-3 items-center gap-4">
                 <Label htmlFor="maxWidth">Largura máx.</Label>
-                <Input id="maxWidth" defaultValue="300px" className="col-span-2 h-8" />
+                <Input
+                  id="maxWidth"
+                  defaultValue="300px"
+                  className="col-span-2 h-8"
+                />
               </div>
               <div className="grid grid-cols-3 items-center gap-4">
                 <Label htmlFor="height">Altura</Label>
-                <Input id="height" defaultValue="25px" className="col-span-2 h-8" />
+                <Input
+                  id="height"
+                  defaultValue="25px"
+                  className="col-span-2 h-8"
+                />
               </div>
               <div className="grid grid-cols-3 items-center gap-4">
                 <Label htmlFor="maxHeight">Altura máx.</Label>
-                <Input id="maxHeight" defaultValue="none" className="col-span-2 h-8" />
+                <Input
+                  id="maxHeight"
+                  defaultValue="none"
+                  className="col-span-2 h-8"
+                />
               </div>
             </div>
           </div>
@@ -159,7 +206,9 @@ export const Basic: Story = {
         <div className="space-y-2">
           <div className="space-y-1">
             <h4 className="font-medium leading-none">Dimensões</h4>
-            <p className="text-sm text-muted-foreground">Defina as dimensões da camada.</p>
+            <p className="text-sm text-muted-foreground">
+              Defina as dimensões da camada.
+            </p>
           </div>
         </div>
       }
@@ -227,7 +276,9 @@ export const WithForm: Story = {
         <div className="w-64 space-y-4">
           <div className="space-y-1">
             <h4 className="font-medium leading-none">Dimensões</h4>
-            <p className="text-sm text-muted-foreground">Defina as dimensões da camada.</p>
+            <p className="text-sm text-muted-foreground">
+              Defina as dimensões da camada.
+            </p>
           </div>
           <FieldGroup className="gap-4">
             <Field orientation="horizontal">
@@ -368,6 +419,106 @@ export const Controlled: Story = {
           }
         />
       </div>
+    );
+  },
+};
+
+/** Lista sem padding (`padding="none"`) e largura automática, com dica no gatilho. */
+export const ListaSemPadding: Story = {
+  render: () => (
+    <Popover
+      size="auto"
+      padding="none"
+      triggerTooltip="Filtrar por status"
+      contentProps={{ "aria-label": "Filtrar por status" }}
+      trigger={<Button variant="outline">Status</Button>}
+      content={
+        <ul className="py-1 text-sm">
+          {["Ativo", "Inativo", "Pendente"].map((s) => (
+            <li key={s} className="px-3 py-2 hover:bg-accent">
+              {s}
+            </li>
+          ))}
+        </ul>
+      }
+    />
+  ),
+};
+
+/** Painel ancorado num campo (`anchor`), aberto por estado controlado. */
+export const ComAncora: Story = {
+  render: function Render() {
+    const [open, setOpen] = useState(false);
+    return (
+      <Popover
+        open={open}
+        onOpenChange={setOpen}
+        anchor={
+          <input
+            aria-label="Buscar"
+            className="h-10 w-64 rounded-md border px-3 text-sm"
+            onFocus={() => setOpen(true)}
+          />
+        }
+        onInteractOutside={(e) => {
+          if ((e.target as HTMLElement).tagName === "INPUT") e.preventDefault();
+        }}
+        contentProps={{
+          "aria-label": "Sugestões",
+          onOpenAutoFocus: (e) => e.preventDefault(),
+        }}
+        content={<div className="text-sm">Sugestões de busca</div>}
+      />
+    );
+  },
+};
+
+/**
+ * Editor de links do CMS (DS-98): o painel abre num trecho de texto, sem botão. Composição com
+ * `PopoverAnchor` e `PopoverContent`; o foco volta ao texto ao fechar.
+ */
+export const EditorDeLinks: Story = {
+  render: function Render() {
+    const [open, setOpen] = useState(false);
+    const [url, setUrl] = useState("https://");
+    return (
+      <p className="max-w-md text-sm">
+        Leia a{" "}
+        <Popover open={open} onOpenChange={setOpen}>
+          <PopoverAnchor asChild>
+            <button
+              type="button"
+              className="underline underline-offset-2"
+              onClick={() => setOpen(true)}
+            >
+              política de privacidade
+            </button>
+          </PopoverAnchor>
+          <PopoverContent aria-label="Editar link" size="lg">
+            <Field>
+              <FieldLabel htmlFor="url-link">Endereço do link</FieldLabel>
+              <Input
+                id="url-link"
+                value={url}
+                onChange={(e) => setUrl(e.target.value)}
+              />
+            </Field>
+            <div className="mt-3 flex justify-end gap-2">
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => setOpen(false)}
+              >
+                Cancelar
+              </Button>
+              <Button size="sm" onClick={() => setOpen(false)}>
+                Aplicar
+              </Button>
+            </div>
+          </PopoverContent>
+        </Popover>{" "}
+        antes de continuar.
+      </p>
     );
   },
 };

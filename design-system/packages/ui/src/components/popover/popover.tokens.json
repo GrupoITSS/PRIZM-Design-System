@@ -7,7 +7,9 @@
     "code": "design-system/packages/ui/src/components/popover/popover.tsx",
     "story": "design-system/apps/docs/stories/popover.stories.tsx",
     "article": "https://sgq.pas.app.br/cms/prizm_design_system/articles?articleId=93ab4612-89fa-4801-b852-d7a190c6cc81&version=v1",
-    "pullRequests": ["https://github.com/GrupoITSS/PRIZM-Design-System/pull/173"],
+    "pullRequests": [
+      "https://github.com/GrupoITSS/PRIZM-Design-System/pull/173"
+    ],
     "jira": ["GIES-1728", "GIES-1725"]
   },
   "parts": {
@@ -20,9 +22,18 @@
     }
   },
   "sizes": {
-    "sm": { "width": "w-56", "padding": "spacing/1" },
-    "md": { "width": "w-72", "padding": "spacing/4" },
-    "lg": { "width": "w-96", "padding": "spacing/4" }
+    "sm": {
+      "width": "w-56",
+      "padding": "spacing/1"
+    },
+    "md": {
+      "width": "w-72",
+      "padding": "spacing/4"
+    },
+    "lg": {
+      "width": "w-96",
+      "padding": "spacing/4"
+    }
   },
   "states": {
     "open": "data-state=open",
@@ -34,6 +45,17 @@
       "figma": "não se aplica",
       "code": "side, align, sideOffset, collisionPadding, trigger, contentProps",
       "status": "só no código"
+    },
+    {
+      "where": "padding, size auto, anchor, triggerTooltip e onInteractOutside",
+      "figma": "o set não tem",
+      "code": "padding none/sm, size auto, anchor, triggerTooltip, onInteractOutside",
+      "status": "só no código"
     }
-  ]
+  ],
+  "paddings": {
+    "default": "segue o size",
+    "none": "p-0",
+    "sm": "spacing/1"
+  }
 }

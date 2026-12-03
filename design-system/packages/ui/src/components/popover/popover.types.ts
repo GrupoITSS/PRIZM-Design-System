@@ -2,9 +2,13 @@ import type * as React from "react";
 import type { Popover as RadixPopover } from "radix-ui";
 import type { PopoverVariantProps } from "./popover.styles";
 
-type RadixPopoverRootProps = React.ComponentPropsWithoutRef<typeof RadixPopover.Root>;
+type RadixPopoverRootProps = React.ComponentPropsWithoutRef<
+  typeof RadixPopover.Root
+>;
 
-type RadixPopoverContentProps = React.ComponentPropsWithoutRef<typeof RadixPopover.Content>;
+type RadixPopoverContentProps = React.ComponentPropsWithoutRef<
+  typeof RadixPopover.Content
+>;
 
 /**
  * Props para o componente `Popover` do PRIZM.
@@ -25,17 +29,36 @@ type RadixPopoverContentProps = React.ComponentPropsWithoutRef<typeof RadixPopov
  * />
  * ```
  */
-export interface PopoverProps extends Omit<RadixPopoverRootProps, "children">, PopoverVariantProps {
+export interface PopoverProps
+  extends Omit<RadixPopoverRootProps, "children">, PopoverVariantProps {
   /**
    * Elemento que dispara a abertura/fechamento do popover.
    * Renderizado via `asChild` em `RadixPopover.Trigger`.
    */
-  trigger: React.ReactNode;
+  trigger?: React.ReactNode;
+
+  /**
+   * Elemento em que o painel se ancora, quando não é o gatilho (por exemplo, um campo que abre o
+   * painel pelo foco, com `open` controlado). Renderizado via `asChild` em `RadixPopover.Anchor`.
+   */
+  anchor?: React.ReactNode;
+
+  /**
+   * Dica que aparece ao passar o mouse ou focar o gatilho (Tooltip do Prizm em volta do gatilho).
+   * O Tooltip fecha ao clicar no gatilho.
+   */
+  triggerTooltip?: React.ReactNode;
 
   /**
    * Conteúdo exibido dentro do popover.
    */
-  content: React.ReactNode;
+  content?: React.ReactNode;
+
+  /**
+   * Composição (escape hatch): sem `content`, passe `PopoverTrigger`, `PopoverAnchor` e
+   * `PopoverContent` como filhos. A API por props continua sendo a padrão.
+   */
+  children?: React.ReactNode;
 
   /**
    * Classe adicional aplicada ao conteúdo do popover.
@@ -78,6 +101,12 @@ export interface PopoverProps extends Omit<RadixPopoverRootProps, "children">, P
   onEscapeKeyDown?: RadixPopoverContentProps["onEscapeKeyDown"];
 
   /**
+   * Chamado ao interagir fora do painel (clique, toque ou foco). `event.preventDefault()` mantém
+   * o painel aberto, útil quando há um menu ou diálogo aberto de dentro dele.
+   */
+  onInteractOutside?: RadixPopoverContentProps["onInteractOutside"];
+
+  /**
    * Atributos repassados ao conteúdo do popover: nome acessível (o conteúdo tem `role="dialog"`)
    * e controle do foco ao abrir e ao fechar.
    */
@@ -86,3 +115,19 @@ export interface PopoverProps extends Omit<RadixPopoverRootProps, "children">, P
     "aria-label" | "aria-labelledby" | "onOpenAutoFocus" | "onCloseAutoFocus"
   >;
 }
+
+/** Props do `PopoverContent` da composição: as do conteúdo do Radix, mais `size` e `padding`. */
+export interface PopoverContentProps
+  extends
+    React.ComponentPropsWithoutRef<typeof RadixPopover.Content>,
+    PopoverVariantProps {
+  /** Elemento onde o conteúdo é renderizado (portal). */
+  portalContainer?: HTMLElement | null;
+}
+
+export type PopoverTriggerProps = React.ComponentPropsWithoutRef<
+  typeof RadixPopover.Trigger
+>;
+export type PopoverAnchorProps = React.ComponentPropsWithoutRef<
+  typeof RadixPopover.Anchor
+>;

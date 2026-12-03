@@ -27,3 +27,15 @@ describe("Popover × mapa de tokens (popover.tokens.json)", () => {
     }
   });
 });
+
+describe("Popover × padding e size auto", () => {
+  it("padding none zera e sm usa spacing/1", () => {
+    expect(cls(popoverContentVariants({ padding: "none" }))).toContain("p-0");
+    expect(cls(popoverContentVariants({ padding: "sm" }))).toContain(
+      `p-${suffix(map.paddings.sm)}`,
+    );
+  });
+  it("size auto tem largura automática", () => {
+    expect(cls(popoverContentVariants({ size: "auto" }))).toContain("w-auto");
+  });
+});
