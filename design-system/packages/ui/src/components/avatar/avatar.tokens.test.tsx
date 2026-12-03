@@ -10,6 +10,7 @@ import {
   avatarImageStyles,
   avatarStatusLabels,
   avatarVariants,
+  type AvatarShape,
   type AvatarSize,
   type AvatarStatus,
 } from "./avatar.styles";
@@ -59,6 +60,31 @@ describe("Avatar × mapa de tokens (avatar.tokens.json)", () => {
       "data-size",
       map.defaultSize,
     );
+  });
+
+  it("formato: circle é o padrão (radius/full) e square usa radius/md na raiz, na imagem e nas iniciais", () => {
+    const shapes = map.shapes as Record<AvatarShape, { radius: string }>;
+    expect(Object.keys(map.shapes)).toEqual(["circle", "square"]);
+    expect(map.defaultShape).toBe("circle");
+    expect(classes(avatarVariants({ shape: "circle" }))).toContain(
+      `rounded-${step(shapes.circle.radius)}`,
+    );
+    const square = classes(avatarVariants({ shape: "square" }));
+    expect(square).toContain(`rounded-${step(shapes.square.radius)}`);
+    expect(square).not.toContain("rounded-full");
+    // O tamanho não muda com o formato (um raio para todos os tamanhos).
+    for (const size of SIZES) {
+      expect(classes(avatarVariants({ size, shape: "square" }))).toContain(
+        `size-${step(sizes[size].size)}`,
+      );
+    }
+    const squareClass = `group-data-[shape=square]/avatar:rounded-${step(map.parts.image.squareRadius)}`;
+    expect(map.parts.image.squareRadius).toBe(shapes.square.radius);
+    expect(map.parts.root.squareRadius).toBe(shapes.square.radius);
+    expect(classes(avatarImageStyles)).toContain(squareClass);
+    expect(classes(avatarFallbackStyles)).toContain(squareClass);
+    // O badge de status não muda de formato.
+    expect(classes(avatarBadgeVariants())).toContain(`rounded-${step(map.parts.badge.radius)}`);
   });
 
   it("iniciais: fundo, texto e tamanho do texto por tamanho", () => {

@@ -9,12 +9,17 @@ import { cva, type VariantProps } from "class-variance-authority";
  *
  * @see [Avatar — shadcn/ui (Radix)](https://ui.shadcn.com/docs/components/radix/avatar)
  */
-// Sem overflow-hidden na raiz: o badge fica no canto sem ser cortado. A imagem e as iniciais
-// já são rounded-full (decisão P1 de 04/11/2026, conferida no render do Storybook).
-const avatarBase = "group/avatar relative flex shrink-0 rounded-full";
+// Sem overflow-hidden na raiz: o badge fica no canto sem ser cortado. O raio da imagem e das
+// iniciais é o do formato (decisão P1 de 04/11/2026, conferida no render do Storybook).
+const avatarBase = "group/avatar relative flex shrink-0";
 
 export const avatarVariants = cva(avatarBase, {
   variants: {
+    // Formato (decisão de 03/12/2026): circle (radius/full) ou square (radius/md, o raio de controle).
+    shape: {
+      circle: "rounded-full",
+      square: "rounded-md",
+    },
     size: {
       xs: "size-5",
       sm: "size-6",
@@ -24,19 +29,22 @@ export const avatarVariants = cva(avatarBase, {
     },
   },
   defaultVariants: {
+    shape: "circle",
     size: "md",
   },
 });
 
 export type AvatarVariantProps = VariantProps<typeof avatarVariants>;
 export type AvatarSize = NonNullable<AvatarVariantProps["size"]>;
+export type AvatarShape = NonNullable<AvatarVariantProps["shape"]>;
 
 /** AvatarImage: fill container, cover, square aspect (shadcn) */
-export const avatarImageStyles = "aspect-square size-full rounded-full object-cover";
+export const avatarImageStyles =
+  "aspect-square size-full rounded-full object-cover group-data-[shape=square]/avatar:rounded-md";
 
-/** AvatarFallback: iniciais em text-xs (xs, sm) e text-sm (md, lg, xl), muted nos dois modos. */
+/** AvatarFallback: iniciais em text-sm (md, lg, xl), 10px no sm e 8px no xs (text-xs estourava o círculo de 20px), muted nos dois modos. */
 export const avatarFallbackStyles =
-  "flex size-full items-center justify-center rounded-full bg-muted text-sm text-muted-foreground group-data-[size=sm]/avatar:text-xs group-data-[size=xs]/avatar:text-xs";
+  "flex size-full items-center justify-center rounded-full bg-muted text-sm text-muted-foreground group-data-[shape=square]/avatar:rounded-md group-data-[size=sm]/avatar:text-[10px] group-data-[size=xs]/avatar:text-[8px]";
 
 /** AvatarBadge: indicador de status no canto inferior direito, no tamanho do avatar (6 a 14 px). */
 export const avatarBadgeVariants = cva(
