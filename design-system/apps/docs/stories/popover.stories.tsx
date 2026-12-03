@@ -4,7 +4,11 @@ import { Input } from "@grupoitss/prizm-ui/input";
 import { Label } from "@grupoitss/prizm-ui/label";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
-import { Popover } from "@grupoitss/prizm-ui/popover";
+import {
+  Popover,
+  PopoverAnchor,
+  PopoverContent,
+} from "@grupoitss/prizm-ui/popover";
 
 const FIGMA_COMPONENT =
   "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=26059-2317";
@@ -465,6 +469,56 @@ export const ComAncora: Story = {
         }}
         content={<div className="text-sm">Sugestões de busca</div>}
       />
+    );
+  },
+};
+
+/**
+ * Editor de links do CMS (DS-98): o painel abre num trecho de texto, sem botão. Composição com
+ * `PopoverAnchor` e `PopoverContent`; o foco volta ao texto ao fechar.
+ */
+export const EditorDeLinks: Story = {
+  render: function Render() {
+    const [open, setOpen] = useState(false);
+    const [url, setUrl] = useState("https://");
+    return (
+      <p className="max-w-md text-sm">
+        Leia a{" "}
+        <Popover open={open} onOpenChange={setOpen}>
+          <PopoverAnchor asChild>
+            <button
+              type="button"
+              className="underline underline-offset-2"
+              onClick={() => setOpen(true)}
+            >
+              política de privacidade
+            </button>
+          </PopoverAnchor>
+          <PopoverContent aria-label="Editar link" size="lg">
+            <Field>
+              <FieldLabel htmlFor="url-link">Endereço do link</FieldLabel>
+              <Input
+                id="url-link"
+                value={url}
+                onChange={(e) => setUrl(e.target.value)}
+              />
+            </Field>
+            <div className="mt-3 flex justify-end gap-2">
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => setOpen(false)}
+              >
+                Cancelar
+              </Button>
+              <Button size="sm" onClick={() => setOpen(false)}>
+                Aplicar
+              </Button>
+            </div>
+          </PopoverContent>
+        </Popover>{" "}
+        antes de continuar.
+      </p>
     );
   },
 };

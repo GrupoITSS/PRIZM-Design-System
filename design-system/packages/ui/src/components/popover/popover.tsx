@@ -3,7 +3,12 @@ import { Popover as RadixPopover } from "radix-ui";
 import * as React from "react";
 import { Tooltip } from "../tooltip/tooltip";
 import { popoverContentVariants } from "./popover.styles";
-import type { PopoverProps } from "./popover.types";
+import type {
+  PopoverAnchorProps,
+  PopoverContentProps,
+  PopoverProps,
+  PopoverTriggerProps,
+} from "./popover.types";
 
 /**
  * Floating panel anchored to a trigger element.
@@ -26,6 +31,7 @@ const Popover = ({
   anchor,
   triggerTooltip,
   content,
+  children,
   className,
   size = "md",
   padding = "default",
@@ -56,6 +62,11 @@ const Popover = ({
     }
     contentProps?.onOpenAutoFocus?.(event);
   };
+
+  // Composição: sem `content`, os filhos montam o Popover (PopoverTrigger, PopoverAnchor, PopoverContent).
+  if (content === undefined && trigger === undefined && anchor === undefined) {
+    return <RadixPopover.Root {...rootProps}>{children}</RadixPopover.Root>;
+  }
 
   return (
     <RadixPopover.Root {...rootProps}>
@@ -95,9 +106,53 @@ const Popover = ({
   );
 };
 
+/** Composição: o gatilho (use `asChild` para o seu botão). */
+const PopoverTrigger = (props: PopoverTriggerProps) => (
+  <RadixPopover.Trigger data-slot="popover-trigger" {...props} />
+);
+PopoverTrigger.displayName = "PopoverTrigger";
+
+/** Composição: o elemento em que o painel se ancora (um trecho de texto, um campo). Use `asChild`. */
+const PopoverAnchor = (props: PopoverAnchorProps) => (
+  <RadixPopover.Anchor data-slot="popover-anchor" {...props} />
+);
+PopoverAnchor.displayName = "PopoverAnchor";
+
+/** Composição: o painel, com o mesmo visual e as mesmas props `size` e `padding` da API por props. */
+const PopoverContent = ({
+  className,
+  size = "md",
+  padding = "default",
+  align = "center",
+  sideOffset = 4,
+  collisionPadding = 8,
+  portalContainer,
+  ref,
+  ...props
+}: PopoverContentProps & {
+  ref?: React.Ref<React.ComponentRef<typeof RadixPopover.Content>>;
+}) => (
+  <RadixPopover.Portal container={portalContainer ?? undefined}>
+    <RadixPopover.Content
+      ref={ref}
+      data-slot="popover-content"
+      align={align}
+      sideOffset={sideOffset}
+      collisionPadding={collisionPadding}
+      className={cn(
+        popoverContentVariants({ size, padding }),
+        "max-h-[var(--radix-popover-content-available-height)] overflow-y-auto",
+        className,
+      )}
+      {...props}
+    />
+  </RadixPopover.Portal>
+);
+PopoverContent.displayName = "PopoverContent";
+
 Popover.displayName =
   RadixPopover.Root.displayName ??
   RadixPopover.Content.displayName ??
   "Popover";
 
-export { Popover };
+export { Popover, PopoverAnchor, PopoverContent, PopoverTrigger };

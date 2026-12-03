@@ -52,7 +52,13 @@ export interface PopoverProps
   /**
    * Conteúdo exibido dentro do popover.
    */
-  content: React.ReactNode;
+  content?: React.ReactNode;
+
+  /**
+   * Composição (escape hatch): sem `content`, passe `PopoverTrigger`, `PopoverAnchor` e
+   * `PopoverContent` como filhos. A API por props continua sendo a padrão.
+   */
+  children?: React.ReactNode;
 
   /**
    * Classe adicional aplicada ao conteúdo do popover.
@@ -109,3 +115,19 @@ export interface PopoverProps
     "aria-label" | "aria-labelledby" | "onOpenAutoFocus" | "onCloseAutoFocus"
   >;
 }
+
+/** Props do `PopoverContent` da composição: as do conteúdo do Radix, mais `size` e `padding`. */
+export interface PopoverContentProps
+  extends
+    React.ComponentPropsWithoutRef<typeof RadixPopover.Content>,
+    PopoverVariantProps {
+  /** Elemento onde o conteúdo é renderizado (portal). */
+  portalContainer?: HTMLElement | null;
+}
+
+export type PopoverTriggerProps = React.ComponentPropsWithoutRef<
+  typeof RadixPopover.Trigger
+>;
+export type PopoverAnchorProps = React.ComponentPropsWithoutRef<
+  typeof RadixPopover.Anchor
+>;

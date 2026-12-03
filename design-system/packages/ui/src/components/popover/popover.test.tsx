@@ -1,7 +1,12 @@
 import "@testing-library/jest-dom/vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { Popover } from "./popover";
+import {
+  Popover,
+  PopoverAnchor,
+  PopoverContent,
+  PopoverTrigger,
+} from "./popover";
 
 describe("Popover (PRIZM / shadcn)", () => {
   it("abre o conteúdo ao clicar no trigger (API props-based)", () => {
@@ -148,5 +153,37 @@ describe("Popover · padding, size auto, anchor, tooltip e interact outside", ()
   it("triggerTooltip mantém o gatilho abrindo o painel", () => {
     open({ triggerTooltip: "Filtrar" });
     expect(screen.getByRole("dialog")).toBeTruthy();
+  });
+});
+
+describe("Popover · composição", () => {
+  it("ancora num trecho de texto (editor de links) e abre por estado", () => {
+    render(
+      <Popover open>
+        <PopoverAnchor asChild>
+          <span data-testid="trecho">link aqui</span>
+        </PopoverAnchor>
+        <PopoverContent aria-label="Editar link" size="auto" padding="none">
+          <input aria-label="URL" />
+        </PopoverContent>
+      </Popover>,
+    );
+    const painel = screen.getByRole("dialog", { name: "Editar link" });
+    expect(painel.className).toContain("w-auto");
+    expect(painel.className).toContain("p-0");
+    expect(screen.getByLabelText("URL")).toBeTruthy();
+  });
+
+  it("PopoverTrigger abre o PopoverContent", () => {
+    render(
+      <Popover>
+        <PopoverTrigger asChild>
+          <button type="button">abrir</button>
+        </PopoverTrigger>
+        <PopoverContent aria-label="Painel">conteúdo</PopoverContent>
+      </Popover>,
+    );
+    fireEvent.click(screen.getByText("abrir"));
+    expect(screen.getByRole("dialog", { name: "Painel" })).toBeTruthy();
   });
 });
