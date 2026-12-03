@@ -779,7 +779,7 @@ export const CenarioSelecionado: Story = {
   render: function Render() {
     const [selecionada, setSelecionada] = useState<string | null>("c3");
     const [aberta, setAberta] = useState(false);
-    const origemRef = useRef<HTMLButtonElement | null>(null);
+    const origemRef = useRef<HTMLElement | null>(null);
     const atual = conversas.find((c) => c.id === selecionada);
     return (
       <>
