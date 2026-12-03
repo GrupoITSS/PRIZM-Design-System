@@ -140,6 +140,7 @@ function ResizablePanels({
   storage,
   defaultLayout,
   onLayoutChanged,
+  resizeTargetMinimumSize,
   className,
   ref,
   ...groupProps
@@ -196,6 +197,7 @@ function ResizablePanels({
           (autoSaveId ? saved.defaultLayout : undefined) ?? defaultLayout
         }
         onLayoutChanged={handleLayoutChanged}
+        resizeTargetMinimumSize={resizeTargetMinimumSize}
         {...groupProps}
       >
         {content}

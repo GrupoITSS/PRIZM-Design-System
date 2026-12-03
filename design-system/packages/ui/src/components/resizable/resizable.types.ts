@@ -103,6 +103,15 @@ export interface ResizablePanelsProps extends React.HTMLAttributes<HTMLDivElemen
    */
   defaultLayout?: Layout;
   /**
+   * Tamanho mínimo da área que aceita o arraste da alça, em px, centrada na linha.
+   * A linha tem 1px; a biblioteca amplia a área até esse mínimo: `fine` para mouse e
+   * `coarse` para toque. Padrão da biblioteca: `{ fine: 10, coarse: 20 }`.
+   *
+   * Equivale ao `hitAreaMargins` da `react-resizable-panels` 2.x, com outra medida: lá é a
+   * margem de cada lado (5px e 15px); aqui é o tamanho total da área.
+   */
+  resizeTargetMinimumSize?: { coarse: number; fine: number };
+  /**
    * Chamado quando o redimensionamento termina (soltar o mouse, tecla, duplo clique).
    */
   onLayoutChanged?: (layout: Layout, meta: LayoutChangedMeta) => void;

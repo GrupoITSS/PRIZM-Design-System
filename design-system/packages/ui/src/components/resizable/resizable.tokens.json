@@ -61,5 +61,15 @@
   ],
   "container": {
     "note": "O grupo não tem fundo, borda nem raio, no Figma e no código (decisão de 03/12/2026): só a linha da alça aparece entre os painéis. A moldura, se houver, é do contêiner da tela."
+  },
+  "handle": {
+    "line": "border-width/1",
+    "hitArea": {
+      "prop": "resizeTargetMinimumSize",
+      "library": "react-resizable-panels 4",
+      "fine": 10,
+      "coarse": 20,
+      "note": "Tamanho total da área de arraste, centrada na linha (mouse e toque). Não vem de token. O after:w-1 do código (4px) não define a área de arraste. No 2.x, hitAreaMargins eram margens por lado (5px e 15px)."
+    }
   }
 }

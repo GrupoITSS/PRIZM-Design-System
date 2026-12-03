@@ -13,14 +13,20 @@ vi.mock("react-resizable-panels", () => {
     elementRef,
     defaultLayout,
     onLayoutChanged,
+    resizeTargetMinimumSize,
     ...props
   }: React.HTMLAttributes<HTMLDivElement> & {
+    resizeTargetMinimumSize?: { coarse: number; fine: number };
     orientation?: "horizontal" | "vertical";
     elementRef?: React.Ref<HTMLDivElement>;
     defaultLayout?: Record<string, number>;
     onLayoutChanged?: (layout: Record<string, number>, meta: unknown) => void;
   }) => {
-    groupProps.push({ defaultLayout, onLayoutChanged });
+    groupProps.push({
+      defaultLayout,
+      onLayoutChanged,
+      resizeTargetMinimumSize,
+    });
     return (
       <div
         ref={elementRef}
@@ -372,5 +378,31 @@ describe("Resizable: tamanho salvo com autoSaveId (pedido 8 do CMS, requisito pr
     );
     expect(saved).not.toHaveBeenCalled();
     expect(hookCalls.at(-1)?.storage).not.toBe(window.localStorage);
+  });
+});
+
+describe("Resizable: área de arraste da alça (resizeTargetMinimumSize)", () => {
+  beforeEach(() => {
+    groupProps.length = 0;
+  });
+
+  it("repassa o tamanho mínimo da área de arraste ao grupo", () => {
+    render(
+      <ResizablePanels
+        resizeTargetMinimumSize={{ coarse: 24, fine: 12 }}
+        panels={dois}
+      />,
+    );
+
+    expect(groupProps.at(-1)?.resizeTargetMinimumSize).toEqual({
+      coarse: 24,
+      fine: 12,
+    });
+  });
+
+  it("sem a prop, deixa o padrão da biblioteca", () => {
+    render(<ResizablePanels panels={dois} />);
+
+    expect(groupProps.at(-1)?.resizeTargetMinimumSize).toBeUndefined();
   });
 });
