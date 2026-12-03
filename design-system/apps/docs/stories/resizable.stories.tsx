@@ -1,6 +1,10 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { ResizablePanels } from "@grupoitss/prizm-ui/resizable";
+import {
+  ResizableHandle,
+  ResizablePanel,
+  ResizablePanels,
+} from "@grupoitss/prizm-ui/resizable";
 
 const meta: Meta<typeof ResizablePanels> = {
   title: "Primários/ResizablePanels",
@@ -10,10 +14,12 @@ const meta: Meta<typeof ResizablePanels> = {
     docs: {
       description: {
         component:
-          "API preferencial **por props** (sem subcomponentes). Base: [shadcn/ui](https://ui.shadcn.com) + Radix, com tokens PRIZM.\n\n" +
-          "Grupo de painéis redimensionáveis do design system PRIZM, baseado em `react-resizable-panels`.\n\n" +
-          "**API principal por props (recomendada):** use a prop `panels` para descrever os painéis, sem necessidade de subcomponentes (`Panel`, `PanelGroup`, `PanelResizeHandle`).\n\n" +
-          'Exemplo: `<ResizablePanels direction="horizontal" panels={[{ content: <Sidebar /> }, { content: <Main /> }]} />`\n\n' +
+          "Grupo de painéis redimensionáveis, baseado em `react-resizable-panels` 4. Base: [shadcn/ui](https://ui.shadcn.com) + Radix, com tokens PRIZM.\n\n" +
+          "**Por props:** `panels` descreve os painéis (`id`, `content`, `defaultSize`, `minSize`, `maxSize`, `className`); as alças entram sozinhas entre eles.\n\n" +
+          "**Por children:** para conteúdo grande e com estado, componha com `ResizablePanel` e `ResizableHandle` (story *Barra lateral e conteúdo*).\n\n" +
+          '**Tamanhos:** número é porcentagem (`defaultSize={25}` é 25%). String com unidade passa direto (`minSize="240px"`). Na `react-resizable-panels` 4, número solto seria pixel; o Prizm converte.\n\n' +
+          "**Tamanho salvo:** `autoSaveId` salva o tamanho (por padrão em `localStorage`, ou no `storage` que você passar) e o restaura na próxima visita. Os painéis precisam de `id` fixo.\n\n" +
+          "**Teclado:** a alça é focável. Setas redimensionam, Home e End levam o painel ao mínimo e ao máximo, e Enter colapsa um painel colapsável.\n\n" +
           '**Documentação:** <a href="https://ui.shadcn.com/docs/components/resizable" target="_blank" rel="noopener noreferrer">Resizable — shadcn/ui</a>',
       },
     },
@@ -30,6 +36,27 @@ const meta: Meta<typeof ResizablePanels> = {
     withHandle: {
       control: "boolean",
     },
+    autoSaveId: {
+      control: "text",
+      description:
+        "Salva o tamanho dos painéis sob esta chave e o restaura na próxima visita. Os painéis precisam de `id` fixo.",
+    },
+    storage: {
+      control: false,
+      description:
+        "Onde `autoSaveId` salva. Padrão: `localStorage`. Aceita `sessionStorage` ou qualquer objeto com `getItem` e `setItem`.",
+    },
+    defaultLayout: {
+      control: false,
+      description:
+        "Tamanhos iniciais por id de painel, em porcentagem. Com `autoSaveId`, o valor salvo tem prioridade.",
+    },
+    onLayoutChanged: {
+      control: false,
+      description: "Chamado quando o redimensionamento termina.",
+    },
+    panels: { control: false },
+    children: { control: false },
   },
 };
 
@@ -146,6 +173,106 @@ export const ThreePanels: Story = {
           },
         ]}
       />
+    </div>
+  ),
+};
+
+// 4. Barra lateral e conteúdo — o caso do CMS: composição por children, tamanhos por painel e tamanho salvo
+export const BarraLateralEConteudo: Story = {
+  name: "Barra lateral e conteúdo",
+  render: (args) => (
+    <div className="h-64 w-full border bg-muted/40">
+      <ResizablePanels
+        {...args}
+        direction="horizontal"
+        autoSaveId="story-barra-lateral"
+      >
+        <ResizablePanel
+          id="sidebar"
+          defaultSize={25}
+          minSize={15}
+          maxSize={50}
+          className="flex flex-col"
+        >
+          <div className="flex h-full items-center justify-center bg-muted text-xs text-muted-foreground">
+            Pastas (25%, de 15% a 50%)
+          </div>
+        </ResizablePanel>
+        <ResizableHandle aria-label="Redimensionar a barra lateral" />
+        <ResizablePanel id="content" defaultSize={75} minSize={30}>
+          <div className="flex h-full items-center justify-center text-xs text-muted-foreground">
+            Conteúdo (75%, mínimo 30%)
+          </div>
+        </ResizablePanel>
+      </ResizablePanels>
+    </div>
+  ),
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "Composição por `children`, com `autoSaveId`: arraste a alça, recarregue a página e o tamanho volta. O tamanho fica em `localStorage` na chave `react-resizable-panels:story-barra-lateral`. Use uma chave por contexto, como `kb-resizable-<workspace>`.",
+      },
+    },
+  },
+};
+
+// 5. Sem grip — só a linha
+export const SemGrip: Story = {
+  name: "Sem grip",
+  args: { withHandle: false },
+  render: (args) => (
+    <div className="h-64 w-full border bg-muted/40">
+      <ResizablePanels
+        {...args}
+        panels={[
+          {
+            id: "a",
+            defaultSize: 50,
+            content: (
+              <div className="flex h-full items-center justify-center bg-muted text-xs text-muted-foreground">
+                A
+              </div>
+            ),
+          },
+          {
+            id: "b",
+            defaultSize: 50,
+            content: (
+              <div className="flex h-full items-center justify-center text-xs text-muted-foreground">
+                B
+              </div>
+            ),
+          },
+        ]}
+      />
+    </div>
+  ),
+};
+
+// 6. Tamanhos em pixel — string com unidade
+export const TamanhosEmPixel: Story = {
+  name: "Tamanhos em pixel",
+  render: (args) => (
+    <div className="h-64 w-full border bg-muted/40">
+      <ResizablePanels {...args} direction="horizontal">
+        <ResizablePanel
+          id="menu"
+          defaultSize="240px"
+          minSize="160px"
+          maxSize="360px"
+        >
+          <div className="flex h-full items-center justify-center bg-muted text-xs text-muted-foreground">
+            240px (de 160px a 360px)
+          </div>
+        </ResizablePanel>
+        <ResizableHandle />
+        <ResizablePanel id="resto" minSize={30}>
+          <div className="flex h-full items-center justify-center text-xs text-muted-foreground">
+            O resto
+          </div>
+        </ResizablePanel>
+      </ResizablePanels>
     </div>
   ),
 };
