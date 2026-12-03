@@ -12,7 +12,10 @@ import {
   itemMediaVariants,
   itemMetaStyles,
   itemButtonStyles,
+  itemSeparateRootStyles,
+  itemTargetStyles,
   itemTitleStyles,
+  itemTitleTextStyles,
   itemVariants,
 } from "./item.styles";
 import type { ItemProps } from "./item.types";
@@ -32,6 +35,8 @@ const Item = ({
   variant = "default",
   size = "default",
   interactive = false,
+  separateActions = false,
+  wrap = false,
   asChild = false,
   title,
   description,
@@ -48,35 +53,88 @@ const Item = ({
   href,
   target,
   rel,
+  onClick,
+  "aria-current": ariaCurrent,
+  "aria-label": ariaLabel,
+  "aria-labelledby": ariaLabelledby,
+  "aria-describedby": ariaDescribedby,
   ref,
   ...props
 }: ItemProps & { ref?: React.Ref<HTMLElement> }) => {
   // Interactive without href is a real <button> (06/11/2026): before it was a div the keyboard
   // never reached (WCAG 2.1.1, 4.1.2). Inside a button only phrasing content is valid, so the
   // inner parts become spans.
-  const asButton = interactive && !href && !asChild;
-  const Comp = asChild ? Slot.Root : href ? "a" : asButton ? "button" : "div";
-  const Part = asButton ? "span" : "div";
-  const Desc = asButton ? "span" : "p";
+  const clickable = interactive || href != null;
+  // Corpo clicável com actions fora (03/12/2026): a raiz é um div e o corpo é o botão ou link.
+  const separate = separateActions && clickable && actionsProp != null && !asChild;
+  const asButton = interactive && !href && !asChild && !separate;
+  const Comp = asChild ? Slot.Root : separate ? "div" : href ? "a" : asButton ? "button" : "div";
+  const inBody = asButton || separate;
+  const Part = inBody ? "span" : "div";
+  const Desc = inBody ? "span" : "p";
   const computedRel = mergeRelForBlankTarget(target, rel);
   const hasDescription = description != null;
   const actions = actionsProp;
-  const clickable = interactive || href != null;
   // A decorative icon (e.g. a chevron) in actions is fine; a control is not.
   const actionsRef = React.useRef<HTMLElement>(null);
 
   React.useEffect(() => {
-    if (process.env.NODE_ENV === "production" || !clickable) return;
+    if (process.env.NODE_ENV === "production" || !clickable || separate) return;
     const control = actionsRef.current?.querySelector(
       "button, a[href], input, select, textarea, [tabindex]",
     );
     if (control) {
       console.warn(
-        "Item: controle em actions dentro de um Item clicável (href ou interactive) é um controle dentro de outro. Tire o botão ou o clique do Item.",
+        "Item: controle em actions dentro de um Item clicável (href ou interactive) é um controle dentro de outro. Tire o botão ou o clique do Item, ou use separateActions.",
       );
     }
   });
   const { hasBadges, handleRemoveBadge } = useItemBadges(badges, onBadgesChange, onBadgeRemove);
+
+  // Fora do corpo (header, actions, footer) as partes são div, mesmo no modo separado.
+  const Outer = asButton ? "span" : "div";
+
+  const mediaNode = media != null && (
+    <Part
+      data-slot="item-media"
+      data-variant={mediaVariant}
+      className={cn(
+        itemMediaVariants({ variant: mediaVariant }),
+        hasDescription ? "self-start translate-y-0.5" : undefined,
+        classes?.media,
+      )}
+    >
+      {media}
+    </Part>
+  );
+
+  const contentNode = (
+    <Part data-slot="item-content" className={cn(itemContentStyles, classes?.content)}>
+      <Part data-slot="item-title" className={cn(itemTitleStyles, classes?.title)}>
+        {typeof title === "string" || typeof title === "number" ? (
+          <span className={itemTitleTextStyles}>{title}</span>
+        ) : (
+          title
+        )}
+      </Part>
+      {hasDescription && (
+        <Desc
+          data-slot="item-description"
+          className={cn(itemDescriptionStyles, classes?.description)}
+        >
+          {description}
+        </Desc>
+      )}
+    </Part>
+  );
+
+  const metaNode = meta != null && (
+    <Part data-slot="item-meta" className={cn(itemMetaStyles, classes?.meta)}>
+      {meta}
+    </Part>
+  );
+
+  const Target = href ? "a" : "button";
 
   return (
     <Comp
@@ -86,15 +144,20 @@ const Item = ({
       data-variant={variant}
       data-size={size}
       data-interactive={interactive ? "" : undefined}
+      data-wrap={wrap ? "" : undefined}
       data-has-description={hasDescription ? "" : undefined}
       className={cn(
         itemVariants({ variant, size }),
-        interactive ? "hover:bg-accent/80 cursor-pointer" : undefined,
+        separate
+          ? itemSeparateRootStyles
+          : interactive
+            ? "hover:bg-accent/80 cursor-pointer"
+            : undefined,
         asButton ? itemButtonStyles : undefined,
         classes?.root,
         className,
       )}
-      {...(href
+      {...(href && !separate
         ? {
             href,
             target,
@@ -102,54 +165,54 @@ const Item = ({
           }
         : null)}
       {...(asButton ? { type: "button" as const } : null)}
+      {...(separate
+        ? null
+        : {
+            onClick,
+            "aria-current": ariaCurrent,
+            "aria-label": ariaLabel,
+            "aria-labelledby": ariaLabelledby,
+            "aria-describedby": ariaDescribedby,
+          })}
       {...props}
     >
       {header != null && (
-        <Part data-slot="item-header" className={cn(itemHeaderStyles, classes?.header)}>
+        <Outer data-slot="item-header" className={cn(itemHeaderStyles, classes?.header)}>
           {header}
-        </Part>
+        </Outer>
       )}
 
-      {media != null && (
-        <Part
-          data-slot="item-media"
-          data-variant={mediaVariant}
-          className={cn(
-            itemMediaVariants({ variant: mediaVariant }),
-            hasDescription ? "self-start translate-y-0.5" : undefined,
-            classes?.media,
-          )}
+      {separate ? (
+        <Target
+          data-slot="item-target"
+          className={itemTargetStyles}
+          {...(href ? { href, target, rel: computedRel } : { type: "button" as const })}
+          onClick={onClick}
+          aria-current={ariaCurrent}
+          aria-label={ariaLabel}
+          aria-labelledby={ariaLabelledby}
+          aria-describedby={ariaDescribedby}
         >
-          {media}
-        </Part>
-      )}
-
-      <Part data-slot="item-content" className={cn(itemContentStyles, classes?.content)}>
-        <Part data-slot="item-title" className={cn(itemTitleStyles, classes?.title)}>
-          {title}
-        </Part>
-        {hasDescription && (
-          <Desc
-            data-slot="item-description"
-            className={cn(itemDescriptionStyles, classes?.description)}
-          >
-            {description}
-          </Desc>
-        )}
-      </Part>
-
-      {meta != null && (
-        <Part data-slot="item-meta" className={cn(itemMetaStyles, classes?.meta)}>
-          {meta}
-        </Part>
+          {mediaNode}
+          {contentNode}
+          {metaNode}
+        </Target>
+      ) : (
+        <>
+          {mediaNode}
+          {contentNode}
+          {metaNode}
+        </>
       )}
 
       {actions != null && (
-        <Part
+        <Outer
           ref={actionsRef as React.Ref<HTMLDivElement & HTMLSpanElement>}
-          data-slot="item-actions" className={cn(itemActionsStyles, classes?.actions)}>
+          data-slot="item-actions"
+          className={cn(itemActionsStyles, classes?.actions)}
+        >
           {actions}
-        </Part>
+        </Outer>
       )}
 
       {hasBadges && (
@@ -163,9 +226,9 @@ const Item = ({
       )}
 
       {footer != null && (
-        <Part data-slot="item-footer" className={cn(itemFooterStyles, classes?.footer)}>
+        <Outer data-slot="item-footer" className={cn(itemFooterStyles, classes?.footer)}>
           {footer}
-        </Part>
+        </Outer>
       )}
     </Comp>
   );
