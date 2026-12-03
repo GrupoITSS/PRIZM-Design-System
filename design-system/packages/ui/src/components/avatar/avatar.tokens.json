@@ -1,6 +1,6 @@
 {
   "component": "Avatar",
-  "description": "Mapa de tokens do Avatar: o que cada parte usa do [PRIZM] Design Tokens_Core. Extraído das ligações dos component sets Avatar, Avatar / Badge, Avatar / Group Count e Avatar Group no Figma em 04/11/2026 (10 + 20 + 5 + 5 variantes, todas no Core) e conferido contra avatar.styles.ts pelo teste avatar.tokens.test.tsx. Nomes no formato do Figma (width/8, color/muted); no código viram classes Tailwind (size-8, bg-muted).",
+  "description": "Mapa de tokens do Avatar: o que cada parte usa do [PRIZM] Design Tokens_Core. Extraído das ligações dos component sets Avatar, Avatar / Badge, Avatar / Group Count e Avatar Group no Figma em 04/11/2026 (10 + 20 + 5 + 5 variantes, todas no Core; Shape Circle · Square em 03/12/2026, 20 variantes do Avatar) e conferido contra avatar.styles.ts pelo teste avatar.tokens.test.tsx. Nomes no formato do Figma (width/8, color/muted); no código viram classes Tailwind (size-8, bg-muted).",
   "sources": {
     "figmaComponent": "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=17100-29935",
     "figmaBadge": "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=25968-2008",
@@ -19,6 +19,7 @@
   "parts": {
     "root": {
       "radius": "radius/full",
+      "squareRadius": "radius/md",
       "border": null,
       "clip": null
     },
@@ -48,7 +49,8 @@
       "shape": "Pílula (DS-73, 16/11/2026): altura e largura mínima iguais ao tamanho do avatar (sizes.*.size), e a largura cresce com o número. Acima de 99, mostra 99+ (prop count)."
     },
     "image": {
-      "radius": "radius/full"
+      "radius": "radius/full",
+      "squareRadius": "radius/md"
     }
   },
   "status": {
@@ -102,6 +104,17 @@
     }
   },
   "defaultSize": "md",
+  "shapes": {
+    "circle": {
+      "radius": "radius/full",
+      "note": "Padrão."
+    },
+    "square": {
+      "radius": "radius/md",
+      "note": "Decisão de 03/12/2026: radius/md em todos os tamanhos (8px; 4px no Docnix). Imagem, iniciais e anel do grupo seguem o raio. O badge de status continua redondo (radius/full) e o +N do grupo não muda."
+    }
+  },
+  "defaultShape": "circle",
   "states": {
     "loading": "iniciais até o onload da imagem",
     "error": "iniciais",

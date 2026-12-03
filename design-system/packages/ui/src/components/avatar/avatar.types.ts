@@ -1,12 +1,18 @@
 import type * as React from "react";
 import type { Avatar as RadixAvatar } from "radix-ui";
-import type { AvatarStatus, AvatarVariantProps } from "./avatar.styles";
+import type { AvatarShape, AvatarStatus, AvatarVariantProps } from "./avatar.styles";
 
 export interface AvatarProps
   extends
     Omit<React.ComponentPropsWithoutRef<typeof RadixAvatar.Root>, "className">,
     AvatarVariantProps {
   className?: string;
+  /**
+   * Formato do avatar. `square` usa `radius/md` (o raio de controle) na imagem e nas iniciais; o
+   * badge de status continua redondo, no canto. O +N do AvatarGroupCount não muda.
+   * @default "circle"
+   */
+  shape?: AvatarShape;
   /**
    * Image URL to display. The component preloads the URL and only renders the
    * image after a successful load; until then (or on failure) `fallback` is shown.
@@ -65,4 +71,4 @@ export interface AvatarGroupCountProps extends React.HTMLAttributes<HTMLSpanElem
   max?: number;
 }
 
-export type { AvatarStatus };
+export type { AvatarShape, AvatarStatus };

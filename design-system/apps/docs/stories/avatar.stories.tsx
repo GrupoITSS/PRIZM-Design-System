@@ -25,7 +25,7 @@ const meta: Meta<typeof Avatar> = {
       description: {
         component:
           "API preferencial **por props** (sem subcomponentes). Base: [shadcn/ui](https://ui.shadcn.com) + Radix, com tokens PRIZM.\n\n" +
-          'Avatar do design system PRIZM. Uso recomendado: `<Avatar src={} alt={} fallback={} />`. Passe as iniciais em `fallback` e o nome em `alt` (`alt=""` quando o nome está escrito ao lado). `status` mostra o badge. Padrão `md`.\n\n' +
+          'Avatar do design system PRIZM. Uso recomendado: `<Avatar src={} alt={} fallback={} />`. Passe as iniciais em `fallback` e o nome em `alt` (`alt=""` quando o nome está escrito ao lado). `status` mostra o badge. `shape` troca o formato (`circle` ou `square`). Padrão `md`.\n\n' +
           `**Rastreabilidade:** <a href="${FIGMA_URL}" target="_blank" rel="noopener noreferrer">Componente no Figma</a> · <a href="${FIGMA_DOC_URL}" target="_blank" rel="noopener noreferrer">Documentação no Figma</a> · <a href="${CMS_URL}" target="_blank" rel="noopener noreferrer">Artigo no CMS</a> · <a href="https://ui.shadcn.com/docs/components/radix/avatar" target="_blank" rel="noopener noreferrer">Avatar — shadcn/ui (Radix)</a>`,
       },
     },
@@ -38,6 +38,12 @@ const meta: Meta<typeof Avatar> = {
       control: "select",
       options: ["xs", "sm", "md", "lg", "xl"],
       table: { defaultValue: { summary: "md" } },
+    },
+    shape: {
+      control: "inline-radio",
+      options: ["circle", "square"],
+      description: "Formato. `square` usa `radius/md` em todos os tamanhos.",
+      table: { defaultValue: { summary: "circle" } },
     },
     status: {
       control: "select",
@@ -124,6 +130,51 @@ export const Sizes: Story = {
       <Avatar {...args} src={defaultImage} alt="LG" fallback="LG" size="lg" />
       <Avatar {...args} src={defaultImage} alt="XL" fallback="XL" size="xl" />
     </div>
+  ),
+};
+
+/**
+ * Shape = Square no Figma. `shape="square"` usa `radius/md` (o raio de controle) em todos os
+ * tamanhos, na imagem e nas iniciais: 8px nas marcas padrão e 4px no Docnix. O badge de status
+ * continua redondo, no canto.
+ */
+export const Square: Story = {
+  name: "Quadrado",
+  render: () => (
+    <div className="flex flex-col gap-4">
+      {(["circle", "square"] as const).map((shape) => (
+        <div key={shape} className="flex flex-wrap items-center gap-4">
+          {(["xs", "sm", "md", "lg", "xl"] as const).map((size) => (
+            <Avatar
+              key={size}
+              shape={shape}
+              size={size}
+              src={defaultImage}
+              alt="shadcn"
+              fallback="CN"
+              status={shape === "square" ? "online" : undefined}
+            />
+          ))}
+          {(["xs", "sm", "md", "lg", "xl"] as const).map((size) => (
+            <Avatar key={`f-${size}`} shape={shape} size={size} alt="Ana Silva" fallback="AS" />
+          ))}
+          <span className="text-xs text-muted-foreground">{shape}</span>
+        </div>
+      ))}
+    </div>
+  ),
+};
+
+/** Grupo com Avatar quadrado: o anel na cor do fundo acompanha o raio. O contador +N não muda. */
+export const GrupoQuadrado: Story = {
+  name: "Grupo com avatar quadrado",
+  render: () => (
+    <AvatarGroup>
+      <Avatar shape="square" src={defaultImage} alt="User 1" fallback="U1" size="lg" />
+      <Avatar shape="square" src={altImage} alt="User 2" fallback="U2" size="lg" />
+      <Avatar shape="square" alt="User 3" fallback="U3" size="lg" />
+      <AvatarGroupCount aria-label="Mais 3 pessoas" count={3} />
+    </AvatarGroup>
   ),
 };
 

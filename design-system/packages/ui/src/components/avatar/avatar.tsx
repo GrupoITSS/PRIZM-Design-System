@@ -78,7 +78,7 @@ function useResolvedAvatarSrc(src?: string) {
 
 /**
  * Avatar (root). Image element with fallback for representing the user.
- * Uses Radix Avatar primitive; supports size variants (xs, sm, md, lg, xl).
+ * Uses Radix Avatar primitive; supports size variants (xs, sm, md, lg, xl) and `shape` (circle, square).
  *
  * **Simplified API:** Pass `src`, `alt`, `fallback` as props (e.g. `<Avatar src="..." fallback="CN" />`).
  * Na 1ª carga mostra a letra até o preload; URLs já carregadas reaparecem sem piscada.
@@ -90,6 +90,7 @@ function useResolvedAvatarSrc(src?: string) {
 const Avatar = ({
   className,
   size = "md",
+  shape = "circle",
   src,
   alt,
   fallback,
@@ -118,7 +119,8 @@ const Avatar = ({
       ref={ref}
       data-slot="avatar"
       data-size={size}
-      className={cn(avatarVariants({ size }), className)}
+      data-shape={shape}
+      className={cn(avatarVariants({ size, shape }), className)}
       {...props}
     >
       {useSimplifiedAPI ? (
@@ -192,7 +194,13 @@ function AvatarGroup({ className, ...props }: AvatarGroupProps) {
 }
 AvatarGroup.displayName = "AvatarGroup";
 
-function AvatarGroupCount({ className, count, max = 99, children, ...props }: AvatarGroupCountProps) {
+function AvatarGroupCount({
+  className,
+  count,
+  max = 99,
+  children,
+  ...props
+}: AvatarGroupCountProps) {
   const texto = count == null ? children : count > max ? `${max}+` : `+${count}`;
   return (
     <span

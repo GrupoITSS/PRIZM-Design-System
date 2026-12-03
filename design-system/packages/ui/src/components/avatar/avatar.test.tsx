@@ -18,6 +18,28 @@ describe("Avatar (PRIZM / shadcn)", () => {
     vi.restoreAllMocks();
   });
 
+  it("shape: circle é o padrão e square troca o raio da raiz, da imagem e das iniciais", () => {
+    const { rerender } = render(<Avatar fallback="AB" />);
+    const root = () => screen.getByText("AB").closest("[data-slot='avatar']") as HTMLElement;
+    expect(root()).toHaveAttribute("data-shape", "circle");
+    expect(root()).toHaveClass("rounded-full");
+    rerender(<Avatar fallback="AB" shape="square" />);
+    expect(root()).toHaveAttribute("data-shape", "square");
+    expect(root()).toHaveClass("rounded-md");
+    expect(root()).not.toHaveClass("rounded-full");
+    // O raio das iniciais acompanha o formato pelo group-data da raiz.
+    expect(screen.getByText("AB")).toHaveClass("group-data-[shape=square]/avatar:rounded-md");
+  });
+
+  it("shape square mantém o tamanho e o badge de status redondo", () => {
+    render(<Avatar fallback="AB" shape="square" size="xl" status="busy" />);
+    const root = screen.getByText("AB").closest("[data-slot='avatar']") as HTMLElement;
+    expect(root).toHaveClass("size-12", "rounded-md");
+    const badge = document.querySelector("[data-slot='avatar-badge']") as HTMLElement;
+    expect(badge).toHaveClass("rounded-full");
+    expect(badge).toHaveTextContent("Ocupado");
+  });
+
   it("renderiza Avatar com fallback quando não há imagem", () => {
     render(
       <Avatar>
@@ -272,7 +294,16 @@ describe("Avatar: decisões de 04/11/2026", () => {
     // Pílula (DS-73): altura e largura mínima do avatar; cresce com o número.
     expect(c).toHaveClass("h-8", "min-w-8", "px-0.5", "text-sm", "font-medium");
     expect(c).not.toHaveClass("size-8");
-    for (const s of ["xs:h-5", "xs:min-w-5", "sm:h-6", "sm:min-w-6", "lg:h-10", "lg:min-w-10", "xl:h-12", "xl:min-w-12"]) {
+    for (const s of [
+      "xs:h-5",
+      "xs:min-w-5",
+      "sm:h-6",
+      "sm:min-w-6",
+      "lg:h-10",
+      "lg:min-w-10",
+      "xl:h-12",
+      "xl:min-w-12",
+    ]) {
       const [tam, cls] = s.split(":");
       expect(c.className).toContain(`group-has-data-[size=${tam}]/avatar-group:${cls}`);
     }

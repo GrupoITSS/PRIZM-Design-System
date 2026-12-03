@@ -14,5 +14,6 @@ export type {
   AvatarGroupProps,
   AvatarImageProps,
   AvatarProps,
+  AvatarShape,
   AvatarStatus,
 } from "./avatar.types";
