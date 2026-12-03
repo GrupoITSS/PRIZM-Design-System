@@ -16,13 +16,22 @@ export interface SelectOption {
    */
   startContent?: React.ReactNode;
   /**
+   * Conteúdo opcional exibido depois do label, na lista (ex.: selo "Rascunho").
+   * No gatilho aparece só se você o incluir em `renderValue`.
+   */
+  endContent?: React.ReactNode;
+  /**
    * Se true, desabilita a opção.
    */
   disabled?: boolean;
 }
 
-type RadixSelectRootProps = React.ComponentPropsWithoutRef<typeof RadixSelect.Root>;
-type RadixSelectPortalProps = React.ComponentPropsWithoutRef<typeof RadixSelect.Portal>;
+type RadixSelectRootProps = React.ComponentPropsWithoutRef<
+  typeof RadixSelect.Root
+>;
+type RadixSelectPortalProps = React.ComponentPropsWithoutRef<
+  typeof RadixSelect.Portal
+>;
 
 /**
  * Props do componente Select do design system PRIZM.
@@ -37,7 +46,10 @@ type RadixSelectPortalProps = React.ComponentPropsWithoutRef<typeof RadixSelect.
  */
 export interface SelectProps
   extends
-    Omit<RadixSelectRootProps, "children" | "value" | "defaultValue" | "onValueChange" | "label">,
+    Omit<
+      RadixSelectRootProps,
+      "children" | "value" | "defaultValue" | "onValueChange" | "label"
+    >,
     SelectTriggerVariantProps {
   /**
    * Alinhamento horizontal do dropdown em relação ao trigger.
@@ -46,6 +58,11 @@ export interface SelectProps
    * - `end`: alinha pela direita (similar ao DropdownMenu.align="end").
    */
   align?: "start" | "center" | "end";
+  /**
+   * Lado em que a lista abre em relação ao gatilho. O Radix troca de lado se faltar espaço.
+   * @default "bottom"
+   */
+  side?: "top" | "right" | "bottom" | "left";
   /**
    * Lista de opções do Select.
    */
@@ -116,6 +133,29 @@ export interface SelectProps
    * id da mensagem de ajuda ou de erro (ex.: `FieldError`), ligada ao trigger.
    */
   "aria-describedby"?: string;
+  /**
+   * Conteúdo do gatilho para a opção selecionada. Substitui o padrão (`startContent` + label).
+   * Só é chamado quando há uma opção selecionada; sem seleção, aparece o `placeholder`.
+   *
+   * @example renderValue={(o) => <><VersionIcon /><Badge>{o.label}</Badge></>}
+   */
+  renderValue?: (option: SelectOption) => React.ReactNode;
+  /**
+   * Aparência do gatilho: `default` (borda e fundo de campo) ou `ghost` (sem borda e sem fundo,
+   * com a largura do conteúdo).
+   * @default "default"
+   */
+  variant?: "default" | "ghost";
+  /**
+   * Mostra a seta do gatilho. Com `false`, a seta some e o gatilho fica só com o conteúdo.
+   * @default true
+   */
+  showIcon?: boolean;
+  /**
+   * Conteúdo fixo exibido no topo da lista, antes das opções, com um separador (título de seção).
+   * Par do `footer`.
+   */
+  header?: React.ReactNode;
   /**
    * Conteúdo fixo exibido no rodapé do dropdown, após o separador.
    * Útil para ações como "Criar assistente" que devem permanecer visíveis

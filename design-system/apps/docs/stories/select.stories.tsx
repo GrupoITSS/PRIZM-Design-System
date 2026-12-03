@@ -6,8 +6,10 @@ import { EstadosGrade } from "./_estados";
 // Traceability: the component set in [PRIZM] Componentes, its documentation
 // frame and the CMS article. The token map lives next to the component
 // (select.tokens.json) and is checked against the classes in a test.
-const FIGMA_URL = "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=345-11530";
-const FIGMA_DOC_URL = "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=25389-2241";
+const FIGMA_URL =
+  "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=345-11530";
+const FIGMA_DOC_URL =
+  "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=25389-2241";
 const CMS_URL =
   "https://sgq.pas.app.br/cms/prizm_design_system/articles?articleId=0f1ab357-c2a5-4bc4-b568-67b715331ac8&version=v1";
 
@@ -65,6 +67,27 @@ const meta: Meta<typeof Select> = {
       control: "select",
       options: ["start", "center", "end"],
     },
+    side: {
+      control: "select",
+      options: ["top", "right", "bottom", "left"],
+    },
+    variant: {
+      control: "select",
+      options: ["default", "ghost"],
+    },
+    showIcon: {
+      control: "boolean",
+    },
+    renderValue: {
+      control: false,
+      description:
+        "Conteúdo do gatilho para a opção selecionada (substitui o padrão).",
+    },
+    header: {
+      control: false,
+      description:
+        "Conteúdo fixo no topo da lista, com separador. Par do `footer`.",
+    },
   },
 };
 
@@ -107,7 +130,8 @@ export const WithAvatarOptions: Story = {
   parameters: {
     docs: {
       description: {
-        story: "Exemplo de uso do `Select` com avatars nas opções, usando a prop `startContent`.",
+        story:
+          "Exemplo de uso do `Select` com avatars nas opções, usando a prop `startContent`.",
       },
     },
   },
@@ -120,7 +144,12 @@ export const WithAvatarOptions: Story = {
           value: "manu",
           label: "Manu",
           startContent: (
-            <Avatar size="sm" src="https://github.com/shadcn.png" alt="Manu" fallback="M" />
+            <Avatar
+              size="sm"
+              src="https://github.com/shadcn.png"
+              alt="Manu"
+              fallback="M"
+            />
           ),
         },
         {
@@ -174,20 +203,137 @@ const opcoesEstados = [
 export const Estados: Story = {
   parameters: {
     pseudo: {
-      focusVisible: ["#select-estado-focus", "#select-estado-filled-focus", "#select-estado-erro-focus"],
+      focusVisible: [
+        "#select-estado-focus",
+        "#select-estado-filled-focus",
+        "#select-estado-erro-focus",
+      ],
     },
     controls: { disable: true },
   },
   render: () => (
     <EstadosGrade
       estados={[
-        { nome: "Default", gatilho: "sem valor, fechado", campo: <Select aria-label="Default" placeholder="Placeholder" options={opcoesEstados} /> },
-        { nome: "Focus", gatilho: ":focus-visible ou lista aberta", campo: <Select id="select-estado-focus" aria-label="Focus" placeholder="Placeholder" options={opcoesEstados} /> },
-        { nome: "Filled", gatilho: "com value", campo: <Select aria-label="Filled" value="pas" options={opcoesEstados} /> },
-        { nome: "Filled (Focus)", gatilho: "com value + foco", campo: <Select id="select-estado-filled-focus" aria-label="Filled (Focus)" value="pas" options={opcoesEstados} /> },
-        { nome: "Disabled", gatilho: "disabled", campo: <Select aria-label="Disabled" disabled value="pas" options={opcoesEstados} /> },
-        { nome: "Error", gatilho: "aria-invalid", campo: <Select aria-label="Error" aria-invalid placeholder="Placeholder" options={opcoesEstados} /> },
-        { nome: "Error (Focus)", gatilho: "aria-invalid + foco", campo: <Select id="select-estado-erro-focus" aria-label="Error (Focus)" aria-invalid placeholder="Placeholder" options={opcoesEstados} /> },
+        {
+          nome: "Default",
+          gatilho: "sem valor, fechado",
+          campo: (
+            <Select
+              aria-label="Default"
+              placeholder="Placeholder"
+              options={opcoesEstados}
+            />
+          ),
+        },
+        {
+          nome: "Focus",
+          gatilho: ":focus-visible ou lista aberta",
+          campo: (
+            <Select
+              id="select-estado-focus"
+              aria-label="Focus"
+              placeholder="Placeholder"
+              options={opcoesEstados}
+            />
+          ),
+        },
+        {
+          nome: "Filled",
+          gatilho: "com value",
+          campo: (
+            <Select aria-label="Filled" value="pas" options={opcoesEstados} />
+          ),
+        },
+        {
+          nome: "Filled (Focus)",
+          gatilho: "com value + foco",
+          campo: (
+            <Select
+              id="select-estado-filled-focus"
+              aria-label="Filled (Focus)"
+              value="pas"
+              options={opcoesEstados}
+            />
+          ),
+        },
+        {
+          nome: "Disabled",
+          gatilho: "disabled",
+          campo: (
+            <Select
+              aria-label="Disabled"
+              disabled
+              value="pas"
+              options={opcoesEstados}
+            />
+          ),
+        },
+        {
+          nome: "Error",
+          gatilho: "aria-invalid",
+          campo: (
+            <Select
+              aria-label="Error"
+              aria-invalid
+              placeholder="Placeholder"
+              options={opcoesEstados}
+            />
+          ),
+        },
+        {
+          nome: "Error (Focus)",
+          gatilho: "aria-invalid + foco",
+          campo: (
+            <Select
+              id="select-estado-erro-focus"
+              aria-label="Error (Focus)"
+              aria-invalid
+              placeholder="Placeholder"
+              options={opcoesEstados}
+            />
+          ),
+        },
+      ]}
+    />
+  ),
+};
+
+/**
+ * Seletor de versão (pedido do CMS): gatilho `ghost` sem seta e com conteúdo próprio
+ * (`renderValue`), cabeçalho na lista (`header`), selo depois do nome (`endContent`) e a lista
+ * abrindo para cima (`side="top"`).
+ */
+export const SeletorDeVersao: Story = {
+  render: () => (
+    <Select
+      variant="ghost"
+      showIcon={false}
+      side="top"
+      aria-label="Versão do artigo"
+      defaultValue="v2"
+      header={
+        <span className="px-2 py-1.5 text-xs font-medium text-muted-foreground">
+          Versões
+        </span>
+      }
+      renderValue={(o) => (
+        <span className="flex items-center gap-2">
+          <span className="rounded-full bg-muted px-2 py-0.5 text-xs">
+            {o.label}
+          </span>
+          <span aria-hidden className="size-2 rounded-full bg-primary" />
+        </span>
+      )}
+      options={[
+        {
+          value: "v3",
+          label: "Versão 3",
+          endContent: (
+            <span className="text-xs text-muted-foreground">Rascunho</span>
+          ),
+        },
+        { value: "v2", label: "Versão 2" },
+        { value: "v1", label: "Versão 1" },
       ]}
     />
   ),
