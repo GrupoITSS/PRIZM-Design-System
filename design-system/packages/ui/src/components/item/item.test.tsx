@@ -70,12 +70,12 @@ describe("Item (PRIZM / shadcn)", () => {
     expect(el?.className ?? "").toContain("hover:bg-accent/80");
   });
 
-  it("sem actions, não aparece botão nenhum (o \"Manage\" padrão saiu em 06/11)", () => {
+  it('sem actions, não aparece botão nenhum (o "Manage" padrão saiu em 06/11)', () => {
     render(<Item title="Badges Item" variant="outline" badges={[]} />);
     expect(screen.queryByRole("button")).not.toBeInTheDocument();
   });
 
-  it("interactive sem href vira <button type=\"button\">, focável pelo teclado", () => {
+  it('interactive sem href vira <button type="button">, focável pelo teclado', () => {
     const onClick = vi.fn();
     render(<Item title="Abrir" description="Detalhes" interactive onClick={onClick} />);
     const btn = screen.getByRole("button", { name: /Abrir/ });
@@ -120,6 +120,131 @@ describe("Item (PRIZM / shadcn)", () => {
     render(<Item title="Ok" href="#" actions={<svg aria-hidden="true" />} />);
     expect(warn.mock.calls.some((c) => String(c[0]).includes("controle em actions"))).toBe(false);
     warn.mockRestore();
+  });
+});
+
+// ===========================================================================
+// Corpo clicável com actions fora (03/12/2026)
+// ===========================================================================
+
+describe("Item · separateActions", () => {
+  it("o corpo é o botão, as actions ficam fora e o clique da ação não dispara o da linha", () => {
+    const onClick = vi.fn();
+    const onEditar = vi.fn();
+    render(
+      <Item
+        interactive
+        separateActions
+        title="Workspace A"
+        description="Atual"
+        onClick={onClick}
+        aria-current="true"
+        actions={
+          <button type="button" onClick={onEditar}>
+            Editar
+          </button>
+        }
+      />,
+    );
+    const root = document.querySelector("[data-slot='item']") as HTMLElement;
+    const target = document.querySelector("[data-slot='item-target']") as HTMLElement;
+    expect(root.tagName).toBe("DIV");
+    expect(target.tagName).toBe("BUTTON");
+    expect(target).toHaveAttribute("type", "button");
+    expect(target).toHaveAttribute("aria-current", "true");
+    expect(root).not.toHaveAttribute("aria-current");
+    expect(target).toContainElement(screen.getByText("Workspace A"));
+    expect(target).toContainElement(screen.getByText("Atual"));
+    const editar = screen.getByRole("button", { name: "Editar" });
+    expect(target).not.toContainElement(editar);
+    fireEvent.click(editar);
+    expect(onEditar).toHaveBeenCalledTimes(1);
+    expect(onClick).not.toHaveBeenCalled();
+    fireEvent.click(target);
+    expect(onClick).toHaveBeenCalledTimes(1);
+  });
+
+  it("com href, o corpo é um link e a raiz não é", () => {
+    render(
+      <Item
+        href="/ws/a"
+        separateActions
+        target="_blank"
+        title="A"
+        actions={<button type="button">Mais</button>}
+      />,
+    );
+    const target = document.querySelector("[data-slot='item-target']") as HTMLElement;
+    expect(target.tagName).toBe("A");
+    expect(target).toHaveAttribute("href", "/ws/a");
+    expect(target).toHaveAttribute("rel", "noopener noreferrer");
+    expect(document.querySelector("[data-slot='item']")?.tagName).toBe("DIV");
+  });
+
+  it("tem hover e o anel de foco da linha quando o corpo tem foco, sem aviso no console", () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    render(
+      <Item interactive separateActions title="A" actions={<button type="button">Mais</button>} />,
+    );
+    const root = document.querySelector("[data-slot='item']") as HTMLElement;
+    expect(root.className).toContain("hover:bg-accent/80");
+    expect(root.className).toContain("has-[[data-slot=item-target]:focus-visible]:ring-[3px]");
+    expect(warn.mock.calls.some((c) => String(c[0]).includes("controle em actions"))).toBe(false);
+    warn.mockRestore();
+  });
+
+  it("sem actions ou sem interactive/href, separateActions não muda nada", () => {
+    const { rerender } = render(<Item interactive separateActions title="A" />);
+    expect(document.querySelector("[data-slot='item']")?.tagName).toBe("BUTTON");
+    expect(document.querySelector("[data-slot='item-target']")).toBeNull();
+    rerender(<Item separateActions title="A" actions={<button type="button">x</button>} />);
+    expect(document.querySelector("[data-slot='item-target']")).toBeNull();
+  });
+
+  it("header e footer ficam fora do corpo", () => {
+    render(
+      <Item
+        interactive
+        separateActions
+        title="A"
+        header="Topo"
+        footer="Base"
+        actions={<button type="button">x</button>}
+      />,
+    );
+    const target = document.querySelector("[data-slot='item-target']") as HTMLElement;
+    expect(target).not.toContainElement(screen.getByText("Topo"));
+    expect(target).not.toContainElement(screen.getByText("Base"));
+  });
+});
+
+describe("Item · linha principal sem quebra", () => {
+  it("o conteúdo encolhe (min-w-0) e o título em texto trunca", () => {
+    render(<Item title="Um nome de workspace bem comprido" meta="Inativo" actions={<span />} />);
+    const content = document.querySelector("[data-slot='item-content']") as HTMLElement;
+    expect(content.className).toContain("min-w-0");
+    expect(content.className).toContain("flex-1");
+    const title = document.querySelector("[data-slot='item-title']") as HTMLElement;
+    expect(title.className).toContain("min-w-0");
+    const text = screen.getByText("Um nome de workspace bem comprido");
+    expect(text).toHaveClass("truncate");
+    expect(document.querySelector("[data-slot='item-meta']")?.className).toContain("flex-none");
+    expect(document.querySelector("[data-slot='item-actions']")?.className).toContain("flex-none");
+  });
+
+  it("título que não é texto não é embrulhado", () => {
+    render(<Item title={<strong data-testid="t">Nome</strong>} />);
+    expect(screen.getByTestId("t").parentElement).toHaveAttribute("data-slot", "item-title");
+  });
+
+  it("wrap marca a raiz para voltar ao comportamento antigo", () => {
+    const { rerender } = render(<Item title="A" />);
+    expect(document.querySelector("[data-slot='item']")).not.toHaveAttribute("data-wrap");
+    rerender(<Item title="A" wrap />);
+    expect(document.querySelector("[data-slot='item']")).toHaveAttribute("data-wrap");
+    expect(document.querySelector("[data-slot='item-content']")?.className).toContain(
+      "group-data-[wrap]/item:min-w-auto",
+    );
   });
 });
 
@@ -173,9 +298,10 @@ describe("Item Badges", () => {
     expect(onBadgesChange).toHaveBeenCalledWith([
       { id: "ts", label: "TypeScript", variant: "default" },
     ]);
-    expect(onBadgeRemove).toHaveBeenCalledWith({ id: "react", label: "React", variant: "verified" }, [
-      { id: "ts", label: "TypeScript", variant: "default" },
-    ]);
+    expect(onBadgeRemove).toHaveBeenCalledWith(
+      { id: "react", label: "React", variant: "verified" },
+      [{ id: "ts", label: "TypeScript", variant: "default" }],
+    );
   });
 
   it("usa variant secondary como padrão quando badge não especifica variant", () => {
@@ -265,6 +391,10 @@ describe("item.utils", () => {
 describe("Item Badges · alvo do remover (2.5.8)", () => {
   it("o botão de remover tem área de toque de 24px pelo ::after", () => {
     render(<Item title="Tags" badges={[{ id: "a", label: "A" }]} />);
-    expect(screen.getByLabelText("Remover A")).toHaveClass("relative", "after:absolute", "after:-inset-1.5");
+    expect(screen.getByLabelText("Remover A")).toHaveClass(
+      "relative",
+      "after:absolute",
+      "after:-inset-1.5",
+    );
   });
 });

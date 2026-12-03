@@ -57,7 +57,8 @@ const meta: Meta<typeof Item> = {
           "API preferencial **por props** (sem subcomponentes). Base: [shadcn/ui](https://ui.shadcn.com), com tokens PRIZM.\n\n" +
           "Linha versátil com mídia, título, descrição e ações, para listas de configurações, notificações, arquivos e membros. Variantes `default`, `outline` e `muted`; tamanhos `default`, `sm` e `xs`.\n\n" +
           "- Com `href`, o Item é um `<a>`; com `interactive` e sem `href`, um `<button>`. Os dois ganham hover e foco.\n" +
-          "- Num Item clicável, `actions` não leva botão: seria um controle dentro de outro (o Item avisa no console).\n\n" +
+          "- Num Item clicável, `actions` não leva botão: seria um controle dentro de outro (o Item avisa no console). Para uma linha clicável com ações próprias, use `separateActions`: o corpo é o alvo e as `actions` ficam fora.\n" +
+          "- A linha principal não quebra: o título em texto trunca com reticências. Com `wrap`, volta a quebrar.\n\n" +
           '**Documentação base:** <a href="https://ui.shadcn.com/docs/components/item" target="_blank" rel="noopener noreferrer">Item — shadcn/ui</a>\n\n' +
           `[Componente no Figma](${FIGMA_URL}) · [Documentação no Figma](${FIGMA_DOC_URL}) · [Artigo no CMS](${CMS_URL}).`,
       },
@@ -92,6 +93,16 @@ const meta: Meta<typeof Item> = {
     href: {
       control: "text",
       description: "Renderiza o Item como `<a>`.",
+    },
+    separateActions: {
+      control: "boolean",
+      description:
+        "Com `interactive` ou `href` e `actions`: o corpo é o botão ou link e as `actions` ficam fora dele. `onClick` e `aria-current` vão para o corpo.",
+    },
+    wrap: {
+      control: "boolean",
+      description:
+        "Deixa a linha principal quebrar. Por padrão ela não quebra e o título em texto trunca.",
     },
   },
 };
@@ -674,16 +685,12 @@ export const Interactive: Story = {
 // ---------------------------------------------------------------------------
 
 /**
- * Padrão "ação principal + ações secundárias" (decidido em 13/11, DS-79).
- * O Item não é clicável inteiro: o título é o botão ou link principal, com a área de
- * clique esticada sobre a linha (`after:absolute after:inset-0`), e os botões de
- * `actions` ficam acima dessa área (`relative z-10`). Assim não há controle dentro de
- * outro (WCAG 4.1.2), e o anel de foco do Item aparece quando a ação principal tem foco.
+ * Padrão "ação principal + ações secundárias" (DS-79, 13/11; prop `separateActions` em 03/12,
+ * pedido do CMS). O Item não é clicável inteiro: o corpo (media, título, descrição e meta) é o
+ * botão ou link principal e as `actions` ficam fora dele. Não há controle dentro de outro
+ * (WCAG 4.1.2), o anel de foco da linha aparece quando o corpo tem foco, e `onClick` e
+ * `aria-current` vão para o corpo.
  */
-const linhaComAcoes =
-  "relative hover:bg-accent/80 has-[[data-acao-principal]:focus-visible]:ring-[3px] has-[[data-acao-principal]:focus-visible]:ring-ring has-[[data-acao-principal]:focus-visible]:ring-offset-2 has-[[data-acao-principal]:focus-visible]:ring-offset-ring-offset";
-const acaoPrincipal =
-  "text-left outline-none after:absolute after:inset-0 after:rounded-md after:content-['']";
 
 export const CenarioEstatico: Story = {
   name: "Cenário · Estático",
@@ -719,7 +726,7 @@ export const CenarioClicavel: Story = {
     docs: {
       description: {
         story:
-          "O item inteiro é o alvo: `href` para navegar, `interactive` para uma ação na mesma tela. É a saída para o \"card clicável\": o Card não tem estado, o Item `outline` com `header` tem.",
+          'O item inteiro é o alvo: `href` para navegar, `interactive` para uma ação na mesma tela. É a saída para o "card clicável": o Card não tem estado, o Item `outline` com `header` tem.',
       },
     },
   },
@@ -765,14 +772,14 @@ export const CenarioSelecionado: Story = {
     docs: {
       description: {
         story:
-          "A linha abre uma Sheet e fica selecionada: fundo `color/accent` e `aria-current=\"true\"` no botão principal. As ações aparecem no hover, no foco por teclado (`focus-within`) e sempre em tela de toque. No escuro, a descrição sobre `accent` cheio fica entre 4,06 e 4,13:1: exceção do time (13/11), registrada no Critério de acessibilidade.",
+          'A linha abre uma Sheet e fica selecionada: fundo `color/accent` e `aria-current="true"` no botão principal. As ações aparecem no hover, no foco por teclado (`focus-within`) e sempre em tela de toque. No escuro, a descrição sobre `accent` cheio fica entre 4,06 e 4,13:1: exceção do time (13/11), registrada no Critério de acessibilidade.',
       },
     },
   },
   render: function Render() {
     const [selecionada, setSelecionada] = useState<string | null>("c3");
     const [aberta, setAberta] = useState(false);
-    const origemRef = useRef<HTMLButtonElement | null>(null);
+    const origemRef = useRef<HTMLElement | null>(null);
     const atual = conversas.find((c) => c.id === selecionada);
     return (
       <>
@@ -784,27 +791,21 @@ export const CenarioSelecionado: Story = {
                 key={c.id}
                 role="listitem"
                 size="sm"
-                className={`group/linha ${linhaComAcoes} ${sel ? "bg-accent hover:bg-accent" : ""}`}
+                interactive
+                separateActions
+                className={`group/linha ${sel ? "bg-accent hover:bg-accent" : ""}`}
                 mediaVariant="icon"
                 media={<MessageSquareIcon />}
-                title={
-                  <button
-                    type="button"
-                    data-acao-principal=""
-                    aria-current={sel ? "true" : undefined}
-                    className={acaoPrincipal}
-                    onClick={(e) => {
-                      origemRef.current = e.currentTarget;
-                      setSelecionada(c.id);
-                      setAberta(true);
-                    }}
-                  >
-                    {c.titulo}
-                  </button>
-                }
+                title={c.titulo}
+                aria-current={sel ? "true" : undefined}
+                onClick={(e) => {
+                  origemRef.current = e.currentTarget;
+                  setSelecionada(c.id);
+                  setAberta(true);
+                }}
                 description={c.quando}
                 actions={
-                  <div className="relative z-10 flex gap-1 opacity-0 group-hover/linha:opacity-100 group-focus-within/linha:opacity-100 [@media(hover:none)]:opacity-100">
+                  <div className="flex gap-1 opacity-0 group-hover/linha:opacity-100 group-focus-within/linha:opacity-100 [@media(hover:none)]:opacity-100">
                     <Button variant="ghost" size="icon-sm" aria-label={`Renomear ${c.titulo}`}>
                       <PencilIcon />
                     </Button>
@@ -833,6 +834,40 @@ export const CenarioSelecionado: Story = {
   },
 };
 
+/** Linha principal sem quebra (03/12/2026): o título comprido trunca e o selo e as ações mantêm o tamanho. */
+export const LinhaSemQuebra: Story = {
+  name: "Linha sem quebra · título truncado",
+  render: () => (
+    <div className="flex w-56 flex-col gap-2">
+      <Item
+        interactive
+        separateActions
+        size="sm"
+        media={<MessageSquareIcon />}
+        title="Workspace de um nome bem comprido"
+        meta={<span className="text-muted-foreground text-xs">Inativo</span>}
+        actions={
+          <Button variant="ghost" size="icon-sm" aria-label="Mais ações">
+            <PencilIcon />
+          </Button>
+        }
+      />
+      <Item
+        wrap
+        size="sm"
+        media={<MessageSquareIcon />}
+        title="Com wrap, o comportamento antigo"
+        meta={<span className="text-muted-foreground text-xs">Inativo</span>}
+        actions={
+          <Button variant="ghost" size="icon-sm" aria-label="Mais ações">
+            <PencilIcon />
+          </Button>
+        }
+      />
+    </div>
+  ),
+};
+
 const notificacoes = [
   { id: "n1", titulo: "Nova proposta para aprovar", quando: "Há 5 min", lida: false },
   { id: "n2", titulo: "Contrato Beta assinado", quando: "Há 1h", lida: false },
@@ -844,7 +879,7 @@ export const CenarioAcaoIcone: Story = {
     docs: {
       description: {
         story:
-          "Notificação ou e-mail: a linha abre o item e um botão de ícone faz uma ação rápida. Mesmo padrão do selecionado, com as ações sempre visíveis. Cada botão de ícone tem `aria-label` com o nome do item.",
+          "Notificação ou e-mail: a linha abre o item e um botão de ícone faz uma ação rápida. Mesmo padrão do selecionado (`separateActions`, agora com `href`), com as ações sempre visíveis. Cada botão de ícone tem `aria-label` com o nome do item.",
       },
     },
   },
@@ -857,22 +892,15 @@ export const CenarioAcaoIcone: Story = {
             key={n.id}
             role="listitem"
             size="sm"
-            className={linhaComAcoes}
+            href="#"
+            separateActions
+            onClick={(e) => e.preventDefault()}
             mediaVariant="icon"
             media={<BellIcon />}
-            title={
-              <a
-                href="#"
-                data-acao-principal=""
-                className={acaoPrincipal}
-                onClick={(e) => e.preventDefault()}
-              >
-                {n.titulo}
-              </a>
-            }
+            title={n.titulo}
             description={n.lida ? `${n.quando} · lida` : n.quando}
             actions={
-              <div className="relative z-10 flex gap-1">
+              <div className="flex gap-1">
                 <Button
                   variant="ghost"
                   size="icon-sm"

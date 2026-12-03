@@ -100,6 +100,20 @@ export interface ItemProps
    */
   interactive?: boolean;
   /**
+   * Linha clicável com ações próprias. Com `interactive` ou `href` e `actions`, o corpo (media,
+   * título, descrição e meta) vira o botão ou link principal, e as `actions` ficam fora dele: clicar
+   * numa ação não dispara o clique da linha. Hover e foco são os do Item interativo. `onClick` e
+   * `aria-current` vão para o corpo. Sem isso, o Item clicável inteiro é o alvo, como antes.
+   * @default false
+   */
+  separateActions?: boolean;
+  /**
+   * Deixa a linha principal quebrar quando media, conteúdo, meta e actions não cabem (comportamento
+   * anterior a 03/12/2026). Por padrão a linha não quebra e o título em texto trunca com reticências.
+   * @default false
+   */
+  wrap?: boolean;
+  /**
    * Optional per-slot className overrides.
    */
   classes?: ItemClasses;

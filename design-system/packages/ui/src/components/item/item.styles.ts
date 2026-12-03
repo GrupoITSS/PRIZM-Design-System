@@ -63,14 +63,37 @@ export type ItemMediaVariantProps = VariantProps<typeof itemMediaVariants>;
 
 export const itemHeaderStyles = "flex basis-full items-center justify-between gap-2 ";
 export const itemFooterStyles = "flex basis-full items-center justify-between gap-2";
+// min-w-0 (03/12/2026, pedido do CMS): sem ele o conteúdo nunca encolhe abaixo do texto e a linha
+// principal quebra. Com `wrap`, volta o comportamento antigo.
 export const itemContentStyles =
-  "flex flex-1 space-between flex-col gap-1 [&+[data-slot=item-meta]]:flex-none";
+  "flex min-w-0 flex-1 space-between flex-col gap-1 group-data-[wrap]/item:min-w-auto [&+[data-slot=item-meta]]:flex-none";
 // Title and description follow the Item size: text/sm, and text/xs in size xs (Figma, 06/11/2026).
 export const itemTitleStyles =
-  "flex w-full items-center gap-2 text-sm font-medium leading-snug group-data-[size=xs]/item:text-xs";
+  "flex w-full min-w-0 items-center gap-2 text-sm font-medium leading-snug group-data-[size=xs]/item:text-xs";
+/** Texto simples do título: trunca com reticências (text-overflow não vale para texto solto num flex). */
+export const itemTitleTextStyles =
+  "min-w-0 truncate group-data-[wrap]/item:overflow-visible group-data-[wrap]/item:whitespace-normal";
 export const itemDescriptionStyles = [
   "text-muted-foreground line-clamp-2 text-balance text-sm font-normal leading-normal group-data-[size=xs]/item:text-xs",
   "[&>a:hover]:text-primary [&>a]:underline [&>a]:underline-offset-4",
 ].join(" ");
 export const itemMetaStyles = "flex flex-none flex-col text-center";
-export const itemActionsStyles = "flex items-center gap-2";
+export const itemActionsStyles = "flex flex-none items-center gap-2";
+
+/**
+ * Corpo clicável com `actions` fora (03/12/2026, pedido do CMS): a linha é um div com hover; o corpo
+ * (media, conteúdo e meta) é o botão ou link principal. O anel de foco da linha aparece quando o
+ * corpo tem foco, e o corpo não tem anel próprio.
+ */
+export const itemSeparateRootStyles = [
+  "hover:bg-accent/80",
+  "has-[[data-slot=item-target]:focus-visible]:ring-[3px]",
+  "has-[[data-slot=item-target]:focus-visible]:ring-ring",
+  "has-[[data-slot=item-target]:focus-visible]:ring-offset-2",
+  "has-[[data-slot=item-target]:focus-visible]:ring-offset-ring-offset",
+].join(" ");
+export const itemTargetStyles = [
+  "flex min-w-0 flex-1 cursor-pointer items-center text-left font-[inherit] outline-none",
+  "group-data-[size=default]/item:gap-4 group-data-[size=sm]/item:gap-2.5 group-data-[size=xs]/item:gap-2",
+  "group-data-[wrap]/item:min-w-auto",
+].join(" ");
