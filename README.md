@@ -1,6 +1,6 @@
 # PRIZM Design System
 
-Design system multimarca: tokens gerados a partir do Figma, componentes React e documentação em Storybook. Cada marca e produto (PAS, PAS · CMS, Tchello, Docnix, ITSS · AFIPE, ITSS · Digitrol) tem o próprio tema, em light e dark, para desktop e mobile.
+Design system multimarca: tokens gerados a partir do Figma, componentes React e documentação em Storybook. Cada marca e produto (PAS, Tchello, Docnix, ITSS · AFIPE, ITSS · Digitrol) tem o próprio tema, em light e dark, para desktop e mobile.
 
 | | |
 |---|---|

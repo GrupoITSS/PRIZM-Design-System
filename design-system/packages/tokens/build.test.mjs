@@ -155,7 +155,7 @@ test('product sets only hold overrides (no value repeated from the base)', () =>
   assert.equal(repeated.length, 0, `Tokens repetidos da base (não são sobrescrita):\n${repeated.join('\n')}`);
 });
 
-// DS-86: densidade das composições por marca. Padrão (PAS, PAS · CMS, Tchello)
+// DS-86: densidade das composições por marca. Padrão (PAS, Tchello)
 // respira mais; compacta (Docnix, AFIPE, Digitrol) respira menos.
 test('composition density per brand (DS-86)', async () => {
   const expected = {
@@ -170,7 +170,4 @@ test('composition density per brand (DS-86)', async () => {
     assert.equal(declarations.get('prizm-page-padding'), pagePadding, `${file}: --prizm-page-padding`);
     assert.equal(declarations.get('prizm-section-gap'), sectionGap, `${file}: --prizm-section-gap`);
   }
-  // PAS · CMS herda do PAS: não repete os valores.
-  const cms = await readDeclarations(path.join('css', 'pas/cms.css'));
-  assert.equal(cms.has('prizm-page-padding'), false);
 });
