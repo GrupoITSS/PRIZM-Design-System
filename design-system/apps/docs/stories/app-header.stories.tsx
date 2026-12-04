@@ -20,6 +20,8 @@ import { InputGroup, InputGroupAddon, InputGroupInput } from "@grupoitss/prizm-u
 // Rastreabilidade: o componente AppHeader no [PRIZM] Componentes e o frame de documentação (DS-102).
 const FIGMA_URL = "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=28391-4918";
 const FIGMA_DOC_URL = "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=28605-4646";
+const CMS_URL =
+  "https://sgq.pas.app.br/cms/prizm_design_system/articles?articleId=d8dafedd-fc4f-4236-a40d-a4dbc69ea686&version=v1";
 
 /** Logo de exemplo: na aplicação, a arte da organização. */
 const Logo = () => (
@@ -72,7 +74,7 @@ function Exemplo(props: Partial<AppHeaderProps>) {
 const meta: Meta<typeof AppHeader> = {
   title: "Primários/AppHeader",
   component: AppHeader,
-  tags: ["autodocs"],
+  tags: ["autodocs", "documentado"],
   parameters: {
     layout: "fullscreen",
     docs: {
@@ -82,7 +84,7 @@ const meta: Meta<typeof AppHeader> = {
           "O seletor de solução abre o **AppLauncher**: um diálogo com busca e a grade de soluções; \"Saiba mais\" é link separado e abre em nova aba. A troca de empresa fica no menu do usuário, com busca acima de 7 empresas. " +
           "O primeiro foco é o link \"Pular para o conteúdo\". Abaixo de md, a ação de IA vira só ícone, nome e empresa saem (fica o avatar) e a busca some.\n\n" +
           "É componente, não composição: o **AppShell** junta AppHeader, Sidebar e PageContainer (artigo 0107).\n\n" +
-          `**Rastreabilidade:** <a href="${FIGMA_URL}" target="_blank" rel="noopener noreferrer">Componente no Figma</a> · <a href="${FIGMA_DOC_URL}" target="_blank" rel="noopener noreferrer">Documentação no Figma</a>`,
+          `**Rastreabilidade:** <a href="${FIGMA_URL}" target="_blank" rel="noopener noreferrer">Componente no Figma</a> · <a href="${FIGMA_DOC_URL}" target="_blank" rel="noopener noreferrer">Documentação no Figma</a> · <a href="${CMS_URL}" target="_blank" rel="noopener noreferrer">Artigo no CMS</a>`,
       },
     },
   },
