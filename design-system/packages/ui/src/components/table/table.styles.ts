@@ -24,7 +24,7 @@ export const tableFooter = "border-t border-border bg-muted/50 font-medium [&>tr
  * já usa `accent`.
  */
 export const tableRowHighlighted =
-  "data-[highlighted=true]:animate-[prizm-row-highlight_3s_ease-out] motion-reduce:data-[highlighted=true]:[animation-timing-function:steps(1,end)]";
+  "data-[highlighted=true]:animate-[prizm-row-highlight_3s_ease-out] motion-reduce:data-[highlighted=true]:[animation-timing-function:steps(1,start)]";
 export const tableRow =
   "border-b border-border transition-colors hover:bg-muted/50 data-[state=selected]:bg-accent data-[state=selected]:hover:bg-accent data-[expanded=true]:bg-accent data-[expanded=true]:hover:bg-accent " +
   tableRowHighlighted;

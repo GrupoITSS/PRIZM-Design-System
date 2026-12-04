@@ -53,7 +53,7 @@ export const dataTableDetailCell = "px-2 py-4 pl-14";
  * aberta), já que o da linha é transparente ou fica por baixo das células que rolam.
  */
 export const dataTableStickyCell =
-  "sticky z-10 bg-background [tr:hover>&]:bg-[color-mix(in_oklab,var(--prizm-color-muted)_50%,var(--prizm-color-background))] [tr[data-state=selected]>&]:bg-accent [tr[data-expanded=true]>&]:bg-accent [tr[data-highlighted=true]>&]:animate-[prizm-row-highlight_3s_ease-out] motion-reduce:[tr[data-highlighted=true]>&]:[animation-timing-function:steps(1,end)]";
+  "sticky z-10 bg-background [tr:hover>&]:bg-[color-mix(in_oklab,var(--prizm-color-muted)_50%,var(--prizm-color-background))] [tr[data-state=selected]>&]:bg-accent [tr[data-expanded=true]>&]:bg-accent [tr[data-highlighted=true]>&]:animate-[prizm-row-highlight_3s_ease-out] motion-reduce:[tr[data-highlighted=true]>&]:[animation-timing-function:steps(1,start)]";
 /** Cabeçalho da coluna fixa. */
 export const dataTableStickyHead = "sticky z-20 bg-background";
 /** Borda que separa a coluna fixa das que rolam. */
