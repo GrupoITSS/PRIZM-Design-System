@@ -429,6 +429,38 @@ export const ServerSorting: Story = {
   },
 };
 
+export const HighlightedRow: Story = {
+  name: "Linha nova destacada",
+  parameters: story(
+    '`highlightedRows` recebe os ids (`getRowId`) das linhas novas. Elas ganham o fundo `color/accent` por 2s, que some em 1s, também nas colunas fixas. A tabela anuncia a criação em um `role="status"` (`highlightedLabel` troca o texto). `onHighlightEnd` recebe o id quando a animação termina. Selecionada ou aberta, a linha mantém o `accent` próprio.',
+  ),
+  render: function LinhaNovaStory() {
+    const [dados, setDados] = React.useState<PropostaLinha[]>(propostas.slice(0, 5));
+    const [novas, setNovas] = React.useState<string[]>([]);
+    const criar = () => {
+      const id = `nova-${dados.length + 1}`;
+      setDados((atual) => [{ ...propostas[0], id, cliente: "Cliente novo" }, ...atual]);
+      setNovas([id]);
+    };
+    return (
+      <div className="flex flex-col gap-4">
+        <div>
+          <Button onClick={criar}>Criar proposta</Button>
+        </div>
+        <DataTable
+          aria-label="Propostas"
+          columns={colunasBasicas}
+          data={dados}
+          getRowId={(linha) => linha.id}
+          highlightedRows={novas}
+          highlightedLabel="Proposta criada"
+          onHighlightEnd={() => setNovas([])}
+        />
+      </div>
+    );
+  },
+};
+
 export const WithFiltering: Story = {
   name: "Busca por coluna",
   parameters: story(

@@ -1,11 +1,20 @@
 import type { ColumnDef } from "@tanstack/react-table";
 import "@testing-library/jest-dom/vitest";
-import { fireEvent } from "@testing-library/react";
+import { createEvent, fireEvent } from "@testing-library/react";
 import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import type { MockPayment } from "./data-table.mock";
 import { DataTable, DataTableColumnHeader, DataTableEditableCell } from "./index";
 import { ContentRenderType } from "../table-cell-renderers.types";
+
+// jsdom não tem AnimationEvent: o evento genérico perde `animationName`, então o definimos à mão.
+function endAnimation(el: Element, animationName: string) {
+  for (const type of ["animationend", "webkitAnimationEnd"]) {
+    const event = createEvent(type, el, { bubbles: true });
+    Object.defineProperty(event, "animationName", { value: animationName });
+    fireEvent(el, event);
+  }
+}
 
 const mockData: MockPayment[] = [
   {
@@ -1157,6 +1166,55 @@ describe("DataTable (PRIZM / TanStack Table)", () => {
         ctrlKey: false,
       });
       expect(screen.getByText("Colunas visíveis")).toBeInTheDocument();
+    });
+  });
+
+  describe("Linha destacada (DS-99)", () => {
+    it("marca a linha pelo id e anuncia em role=status", () => {
+      render(<DataTable columns={basicColumns} data={mockData} highlightedRows={["2"]} />);
+      const marked = screen.getAllByRole("row").filter((r) => r.hasAttribute("data-highlighted"));
+      expect(marked).toHaveLength(1);
+      expect(marked[0]).toHaveTextContent("user@example.com");
+      expect(screen.getByRole("status")).toHaveTextContent("Registro criado");
+    });
+
+    it("plural e rótulo próprio", () => {
+      const { rerender } = render(
+        <DataTable columns={basicColumns} data={mockData} highlightedRows={["1", "2"]} />,
+      );
+      expect(screen.getByRole("status")).toHaveTextContent("2 registros criados");
+      rerender(
+        <DataTable
+          columns={basicColumns}
+          data={mockData}
+          highlightedRows={["1"]}
+          highlightedLabel="Pagamento criado"
+        />,
+      );
+      expect(screen.getByRole("status")).toHaveTextContent("Pagamento criado");
+    });
+
+    it("sem highlightedRows não há região nem atributo", () => {
+      render(<DataTable columns={basicColumns} data={mockData} />);
+      expect(screen.queryByRole("status")).not.toBeInTheDocument();
+      expect(screen.getAllByRole("row").some((r) => r.hasAttribute("data-highlighted"))).toBe(
+        false,
+      );
+    });
+
+    it("onHighlightEnd recebe o id no fim da animação", () => {
+      const onEnd = vi.fn();
+      render(
+        <DataTable
+          columns={basicColumns}
+          data={mockData}
+          highlightedRows={["3"]}
+          onHighlightEnd={onEnd}
+        />,
+      );
+      const tr = screen.getAllByRole("row").find((r) => r.hasAttribute("data-highlighted"))!;
+      endAnimation(tr, "prizm-row-highlight");
+      expect(onEnd).toHaveBeenCalledWith("3");
     });
   });
 });

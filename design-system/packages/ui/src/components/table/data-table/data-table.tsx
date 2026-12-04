@@ -47,6 +47,8 @@ import {
 import { cn } from "../../../lib/cn";
 import * as React from "react";
 import { TableBody, TableCell, TableHead, TableHeader, TableRow } from "../table-primitives";
+import { HIGHLIGHT_ANIMATION, resolveHighlightLabel } from "../table-highlight";
+import type { TableHighlightLabel } from "../table-highlight";
 import type { PrizmCellMeta, PrizmColumnMeta } from "../table-cell-renderers.types";
 import { ContentRenderType } from "../table-cell-renderers.types";
 import { renderPrizmCell } from "../table-cell-renderers";
@@ -383,6 +385,15 @@ export interface DataTableProps<TData, TValue> {
   statusLabels?: Record<string, string>;
   /** Called when a data row is clicked, or activated with Enter or Space (the row takes focus). */
   onRowClick?: (row: TData) => void;
+  /**
+   * Ids (as `getRowId` returns) of the rows to highlight with `accent`, which fades out by itself
+   * after 3s. Pass only the new rows. Also renders a `role="status"` region announcing them.
+   */
+  highlightedRows?: string[];
+  /** Screen reader text for the highlighted rows. String, or a function of the count. @default "Registro criado" */
+  highlightedLabel?: TableHighlightLabel;
+  /** Called with the row id when its highlight animation ends. Use it to clear `highlightedRows`. */
+  onHighlightEnd?: (rowId: string) => void;
   /** Horizontal overflow of the table body. @default "auto" */
   overflowX?: "auto" | "hidden";
   /** Shows skeleton rows in place of the data. @default false */
@@ -582,6 +593,9 @@ export function DataTable<TData, TValue>({
   selectionToolbar,
   statusLabels,
   onRowClick,
+  highlightedRows,
+  highlightedLabel,
+  onHighlightEnd,
   overflowX = "auto",
   isLoading = false,
   loadingRows = 5,
@@ -949,6 +963,16 @@ export function DataTable<TData, TValue>({
         <TableRow
           id={row.depth > 0 ? `${detailBaseId}-${row.id}` : trId}
           data-state={row.getIsSelected() ? "selected" : undefined}
+          highlighted={highlightedRows?.includes(row.id)}
+          onAnimationEnd={
+            onHighlightEnd
+              ? (event) => {
+                  if (event.target !== event.currentTarget) return;
+                  if (event.animationName !== HIGHLIGHT_ANIMATION) return;
+                  onHighlightEnd(row.id);
+                }
+              : undefined
+          }
           data-depth={getSubRows ? row.depth : undefined}
           data-expanded={
             hasSubRows ? (expandedRows.includes(row.id) ? "true" : "false") : undefined
@@ -1151,6 +1175,12 @@ export function DataTable<TData, TValue>({
       {enableRowSelection ? (
         <div role="status" className="sr-only">
           {selectedCount > 0 ? selectionLabel(selectedCount, selectionBar?.entityName) : ""}
+        </div>
+      ) : null}
+
+      {highlightedRows !== undefined ? (
+        <div role="status" data-slot="data-table-highlight-status" className="sr-only">
+          {resolveHighlightLabel(highlightedLabel, highlightedRows.length)}
         </div>
       ) : null}
 

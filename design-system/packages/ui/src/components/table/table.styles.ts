@@ -17,9 +17,17 @@ export const tableFooter = "border-t border-border bg-muted/50 font-medium [&>tr
  * Linha. Hover em `muted` a 50%. Linha selecionada (checkbox, DataTable) e linha pai aberta (com as
  * sub-linhas à mostra) em `accent`, também no hover (decisão de 18/11/2026). No Figma, Table / Cell
  * State=Selected.
+ *
+ * Linha destacada (DS-99, `data-highlighted`): `accent` por 2s e some em 1s, uma vez, com a
+ * animação `prizm-row-highlight` (styles.css). Com prefers-reduced-motion, fica os mesmos 2s e some
+ * sem transição. O destaque pode ser tirado a qualquer hora; o estado de selecionada e de aberta
+ * já usa `accent`.
  */
+export const tableRowHighlighted =
+  "data-[highlighted=true]:animate-[prizm-row-highlight_3s_ease-out] motion-reduce:data-[highlighted=true]:[animation-timing-function:steps(1,end)]";
 export const tableRow =
-  "border-b border-border transition-colors hover:bg-muted/50 data-[state=selected]:bg-accent data-[state=selected]:hover:bg-accent data-[expanded=true]:bg-accent data-[expanded=true]:hover:bg-accent";
+  "border-b border-border transition-colors hover:bg-muted/50 data-[state=selected]:bg-accent data-[state=selected]:hover:bg-accent data-[expanded=true]:bg-accent data-[expanded=true]:hover:bg-accent " +
+  tableRowHighlighted;
 export const tableHead =
   "h-10 px-2 text-left align-middle font-medium whitespace-nowrap text-foreground [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px]";
 export const tableCell =

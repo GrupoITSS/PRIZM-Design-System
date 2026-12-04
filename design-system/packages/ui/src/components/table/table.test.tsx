@@ -1,5 +1,5 @@
 import "@testing-library/jest-dom/vitest";
-import { fireEvent } from "@testing-library/react";
+import { createEvent, fireEvent } from "@testing-library/react";
 import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { Table } from "./table";
@@ -13,6 +13,15 @@ import {
   TableRow,
 } from "./table-primitives";
 import { ContentRenderType } from "./table-cell-renderers.types";
+
+// jsdom não tem AnimationEvent: o evento genérico perde `animationName`, então o definimos à mão.
+function endAnimation(el: Element, animationName: string) {
+  for (const type of ["animationend", "webkitAnimationEnd"]) {
+    const event = createEvent(type, el, { bubbles: true });
+    Object.defineProperty(event, "animationName", { value: animationName });
+    fireEvent(el, event);
+  }
+}
 
 type Row = { id: string; name: string; value: number };
 
@@ -547,5 +556,92 @@ describe("Table: decisões de 17/11/2026 (teste da Proposta)", () => {
     expect(await screen.findByRole("tooltip")).toHaveTextContent("Produto A");
     expect(screen.queryAllByRole("tooltip")).toHaveLength(1);
     vi.restoreAllMocks();
+  });
+
+  describe("linha destacada (DS-99)", () => {
+    it("marca só as linhas pedidas com data-highlighted", () => {
+      render(
+        <Table<Row>
+          columns={columns}
+          rows={rows}
+          getRowKey={(r) => r.id}
+          highlightedRows={["2"]}
+        />,
+      );
+      const trs = screen
+        .getAllByRole("row")
+        .filter((r) => r.getAttribute("data-slot") === "table-row");
+      expect(trs[1]).not.toHaveAttribute("data-highlighted");
+      expect(trs[2]).toHaveAttribute("data-highlighted", "true");
+    });
+
+    it("anuncia a criação em role=status: singular, plural e rótulo próprio", () => {
+      const { rerender } = render(
+        <Table<Row>
+          columns={columns}
+          rows={rows}
+          getRowKey={(r) => r.id}
+          highlightedRows={["2"]}
+        />,
+      );
+      expect(screen.getByRole("status")).toHaveTextContent("Registro criado");
+      rerender(
+        <Table<Row>
+          columns={columns}
+          rows={rows}
+          getRowKey={(r) => r.id}
+          highlightedRows={["1", "2"]}
+        />,
+      );
+      expect(screen.getByRole("status")).toHaveTextContent("2 registros criados");
+      rerender(
+        <Table<Row>
+          columns={columns}
+          rows={rows}
+          getRowKey={(r) => r.id}
+          highlightedRows={["1"]}
+          highlightedLabel={(n) => `${n} item adicionado`}
+        />,
+      );
+      expect(screen.getByRole("status")).toHaveTextContent("1 item adicionado");
+    });
+
+    it("sem highlightedRows não há região de status", () => {
+      render(<Table<Row> columns={columns} rows={rows} />);
+      expect(screen.queryByRole("status")).not.toBeInTheDocument();
+    });
+
+    it("onHighlightEnd dispara no fim da animação da própria linha", () => {
+      const onEnd = vi.fn();
+      render(
+        <Table<Row>
+          columns={columns}
+          rows={rows}
+          getRowKey={(r) => r.id}
+          highlightedRows={["2"]}
+          onHighlightEnd={onEnd}
+        />,
+      );
+      const tr = screen
+        .getAllByRole("row")
+        .filter((r) => r.getAttribute("data-slot") === "table-row")[2];
+      endAnimation(tr, "outra");
+      expect(onEnd).not.toHaveBeenCalled();
+      endAnimation(tr, "prizm-row-highlight");
+      expect(onEnd).toHaveBeenCalledWith("2");
+    });
+
+    it("primitiva TableRow aceita highlighted", () => {
+      render(
+        <TableRoot>
+          <TableBody>
+            <TableRow highlighted>
+              <TableCell>x</TableCell>
+            </TableRow>
+          </TableBody>
+        </TableRoot>,
+      );
+      expect(screen.getByRole("row")).toHaveAttribute("data-highlighted", "true");
+    });
   });
 });

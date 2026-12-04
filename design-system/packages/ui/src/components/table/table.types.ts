@@ -7,6 +7,7 @@ import type {
   RenderPopoverConfig,
 } from "./table-cell-renderers.types";
 import type { SortType } from "./sort-icon";
+import type { TableHighlightLabel } from "./table-highlight";
 
 /** Callback de célula no formato usado pelas colunas do DataTable. */
 export type TableCellRender = (props: {
@@ -140,6 +141,19 @@ export interface TableProps<T = Record<string, unknown>> extends Omit<
   onSortChange?: (sort: TableSort | null) => void;
   /** Sorting is done outside (e.g. the server): the table does not reorder `rows`. @default false */
   manualSort?: boolean;
+  /**
+   * Rows highlighted, by `getRowKey` (DS-99): `accent` background that fades out after 3 seconds,
+   * e.g. a row just created. Pass only the new rows. Also announces the creation to screen readers
+   * (`role="status"`, see `highlightedLabel`).
+   */
+  highlightedRows?: string[];
+  /**
+   * What the screen reader announces when rows enter `highlightedRows`. A function receives the
+   * count. @default "Registro criado" / "N registros criados"
+   */
+  highlightedLabel?: TableHighlightLabel;
+  /** Called with the row key when its highlight ends, to remove it from `highlightedRows`. */
+  onHighlightEnd?: (key: string) => void;
 }
 
 /** Sorting of the Table: the column key and the direction. */
