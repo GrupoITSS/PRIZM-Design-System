@@ -67,6 +67,9 @@ export * from "./components/sonner";
 export * from "./components/spinner";
 export * from "./components/switch";
 export * from "./components/table";
+// O ícone `Table` (de "./components/icons") tem o mesmo nome do componente; na raiz vale o
+// componente. O ícone sai por @grupoitss/prizm-ui/icons.
+export { Table } from "./components/table";
 export * from "./components/search-popover";
 export * from "./components/tabs";
 export * from "./components/textarea";
