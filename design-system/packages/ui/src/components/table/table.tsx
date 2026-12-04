@@ -29,6 +29,7 @@ import {
 import type { TableColumn, TableProps, TableRowMeta, TableSort } from "./table.types";
 import { renderPrizmCell } from "./table-cell-renderers";
 import { toText } from "../../lib/to-text";
+import { HIGHLIGHT_ANIMATION, resolveHighlightLabel } from "./table-highlight";
 
 function getAlignClass(align: "left" | "right" | "center" | undefined): string {
   switch (align) {
@@ -109,6 +110,9 @@ function Table<T extends Record<string, unknown>>({
   sort: controlledSort,
   onSortChange,
   manualSort = false,
+  highlightedRows,
+  highlightedLabel,
+  onHighlightEnd,
   ref,
   ...tableProps
 }: TableProps<T> & { ref?: React.Ref<HTMLTableElement> }) {
@@ -140,6 +144,7 @@ function Table<T extends Record<string, unknown>>({
       return toText(va).localeCompare(toText(vb), "pt-BR", { numeric: true }) * factor;
     });
   }, [rows, columns, sort, manualSort]);
+  const highlighted = new Set(highlightedRows);
   const expandable = getSubRows != null;
   const [innerExpanded, setInnerExpanded] = React.useState<string[]>(() =>
     defaultExpanded === true
@@ -174,6 +179,18 @@ function Table<T extends Record<string, unknown>>({
       data-slot="table-row"
       data-depth={expandable ? meta.depth : undefined}
       data-expanded={meta.subRows ? (meta.isExpanded ? "true" : "false") : undefined}
+      data-highlighted={highlighted.has(key) ? "true" : undefined}
+      onAnimationEnd={
+        onHighlightEnd
+          ? (event) => {
+              if (
+                event.target === event.currentTarget &&
+                event.animationName === HIGHLIGHT_ANIMATION
+              )
+                onHighlightEnd(key);
+            }
+          : undefined
+      }
       className={tableRow}
     >
       {expandable && (
@@ -246,6 +263,11 @@ function Table<T extends Record<string, unknown>>({
 
   return (
     <div data-slot="table-container" className={cn(tableWrapper, className)}>
+      {highlightedRows !== undefined && (
+        <div role="status" data-slot="table-status" className="sr-only">
+          {resolveHighlightLabel(highlightedLabel, highlightedRows.length)}
+        </div>
+      )}
       <table ref={ref} data-slot="table" className={cn(tableBase, tableClassName)} {...tableProps}>
         {caption != null && (
           <caption data-slot="table-caption" className={tableCaption}>

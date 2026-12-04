@@ -53,15 +53,31 @@ const TableFooter = ({
   ...props
 }: React.HTMLAttributes<HTMLTableSectionElement> & {
   ref?: React.Ref<HTMLTableSectionElement>;
-}) => <tfoot ref={ref} data-slot="table-footer" className={cn(tableFooter, className)} {...props} />;
+}) => (
+  <tfoot ref={ref} data-slot="table-footer" className={cn(tableFooter, className)} {...props} />
+);
 TableFooter.displayName = "TableFooter";
 
 const TableRow = ({
   className,
+  highlighted,
   ref,
   ...props
-}: React.HTMLAttributes<HTMLTableRowElement> & { ref?: React.Ref<HTMLTableRowElement> }) => (
-  <tr ref={ref} data-slot="table-row" className={cn(tableRow, className)} {...props} />
+}: React.HTMLAttributes<HTMLTableRowElement> & {
+  /**
+   * Linha destacada (por exemplo, a que acabou de ser criada): fundo `accent` que some depois de
+   * 3 segundos. Pede também um aviso para o leitor de tela; `Table` e `DataTable` já fazem isso.
+   */
+  highlighted?: boolean;
+  ref?: React.Ref<HTMLTableRowElement>;
+}) => (
+  <tr
+    ref={ref}
+    data-slot="table-row"
+    data-highlighted={highlighted ? "true" : undefined}
+    className={cn(tableRow, className)}
+    {...props}
+  />
 );
 TableRow.displayName = "TableRow";
 

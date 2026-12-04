@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { tableCaption, tableFooter, tableHead, tableCell, tableRow } from "./table.styles";
+import {
+  tableRowHighlighted,
+  tableCaption,
+  tableFooter,
+  tableHead,
+  tableCell,
+  tableRow,
+} from "./table.styles";
 import map from "./table.tokens.json";
 
 // Figma token name -> Tailwind class suffix: "color/border" -> "border", "spacing/2" -> "2".
@@ -30,6 +37,17 @@ describe("Table × mapa de tokens (table.tokens.json)", () => {
     expect(c).toContain(`border-${color(map.parts.cell.border)}`);
     expect(c).toContain(`hover:bg-${color(s.hover.background)}/${String(s.hover.opacity * 100)}`);
     expect(c).toContain(`data-[state=selected]:bg-${color(s.selected.background)}`);
+  });
+
+  it("linha destacada: accent, atributo e 3s do mapa", () => {
+    const h = map.states.highlighted;
+    const c = cls(tableRowHighlighted);
+    expect(h.background).toBe("color/accent");
+    expect(h.attribute).toBe("data-highlighted=true");
+    expect(c).toContain(
+      `data-[highlighted=true]:animate-[prizm-row-highlight_${h.duration}_${h.easing}]`,
+    );
+    expect(cls(tableRow)).toEqual(expect.arrayContaining(c));
   });
 
   it("rodapé: fundo a 50% e peso medium", () => {

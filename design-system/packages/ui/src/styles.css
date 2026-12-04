@@ -22,6 +22,18 @@
   }
 }
 
+/*
+ * Linha destacada da Table e do DataTable (DS-99): `accent` até 2/3 do tempo e some no resto. Sem
+ * quadro final, a animação termina no fundo da própria linha (transparente, ou `background` na
+ * célula fixa). A duração (3s) e a curva ficam na classe da linha, em table.styles.ts.
+ */
+@keyframes prizm-row-highlight {
+  0%,
+  66% {
+    background-color: var(--prizm-color-accent);
+  }
+}
+
 /* Thin scrollbar of sheets, drawers, dialogs, menus and textarea. */
 @utility custom-scroll {
   scrollbar-width: thin;

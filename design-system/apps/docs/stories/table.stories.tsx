@@ -756,6 +756,61 @@ export const Sorting: Story = {
   ),
 };
 
+export const HighlightedRow: Story = {
+  name: "Linha nova destacada",
+  parameters: {
+    docs: {
+      description: {
+        story:
+          '`highlightedRows` recebe as chaves (`getRowKey`) das linhas novas. Elas ganham o fundo `color/accent` por 2s, que some em 1s, uma vez só. Passe só as linhas recém-criadas, não todas. A tabela anuncia a criação para o leitor de tela em um `role="status"`: `highlightedLabel` troca o texto (string ou função da quantidade). `onHighlightEnd` avisa quando a animação termina, para limpar a lista. Com movimento reduzido, o fundo fica 2s e sai sem transição. No Figma, estado Highlighted da célula.',
+      },
+    },
+  },
+  render: function HighlightedRowStory() {
+    const [rows, setRows] = useState<ProductRow[]>(productRows);
+    const [novas, setNovas] = useState<string[]>([]);
+    const criar = () => {
+      const id = `novo-${rows.length + 1}`;
+      setRows((atual) => [
+        {
+          id,
+          produto: `Produto ${atual.length + 1}`,
+          descricao: "Criado agora",
+          valor: 99.9,
+        },
+        ...atual,
+      ]);
+      setNovas([id]);
+    };
+    return (
+      <div className="flex flex-col gap-4">
+        <div>
+          <Button onClick={criar}>Criar registro</Button>
+        </div>
+        <Table<ProductRow>
+          aria-label="Produtos"
+          columns={[
+            { key: "produto", header: "Produto", width: "220px" },
+            { key: "descricao", header: "Descrição" },
+            {
+              key: "valor",
+              header: "Valor",
+              align: "right",
+              width: "140px",
+              contentFormatType: ContentFormatType.CURRENCY,
+            },
+          ]}
+          rows={rows}
+          getRowKey={(r) => r.id}
+          highlightedRows={novas}
+          highlightedLabel="Registro criado"
+          onHighlightEnd={() => setNovas([])}
+        />
+      </div>
+    );
+  },
+};
+
 /** Alinhamento da coluna: esquerda (padrão), centro e direita. */
 export const Alignment: Story = {
   name: "Alinhamento",

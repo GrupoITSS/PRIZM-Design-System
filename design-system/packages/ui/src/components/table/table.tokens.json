@@ -108,6 +108,18 @@
       "attribute": "data-expanded=true",
       "on": "linha pai (tr), só quando aberta",
       "note": "Linha com sub-linhas à mostra. Fechada, sem fundo. Decisão de 18/11/2026."
+    },
+    "highlighted": {
+      "background": "color/accent",
+      "attribute": "data-highlighted=true",
+      "on": "linha (tr)",
+      "duration": "3s",
+      "hold": "2s",
+      "fade": "1s",
+      "easing": "ease-out",
+      "reducedMotion": "Mantém o accent por 2s e remove sem transição.",
+      "announce": "role=status (sr-only), fora da tabela",
+      "note": "Linha recém-criada (DS-99). Anima uma vez e some sozinha. No Figma, estado Highlighted da célula, com o mesmo fill de Selected."
     }
   },
   "cellTypes": {

@@ -20,6 +20,7 @@ export type {
   TableRowMeta,
   TableSort,
 } from "./table.types";
+export type { TableHighlightLabel } from "./table-highlight";
 
 // PRIZM cell renderers (Grid-compatible meta API)
 export { ContentFormatType, ContentRenderType } from "./table-cell-renderers.types";
