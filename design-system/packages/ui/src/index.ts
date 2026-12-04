@@ -13,6 +13,7 @@ export * from "./components/alert";
 export * from "./components/alert-dialog";
 export * from "./components/alert-message";
 export * from "./components/aspect-ratio";
+export * from "./components/app-header";
 export * from "./components/avatar";
 export * from "./components/badge";
 export * from "./components/breadcrumb";
