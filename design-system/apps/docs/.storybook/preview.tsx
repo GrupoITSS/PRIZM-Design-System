@@ -6,7 +6,6 @@ import "./preview.css";
 // only use characters Storybook accepts in URLs (?globals=brand:itss-digitrol).
 const BRANDS = [
   { value: "pas", title: "PAS", brand: "pas" },
-  { value: "pas-cms", title: "PAS · CMS", brand: "pas", product: "cms" },
   { value: "tchello", title: "Tchello", brand: "tchello" },
   { value: "docnix", title: "Docnix", brand: "docnix" },
   { value: "itss-afipe", title: "ITSS · AFIPE", brand: "itss", product: "afipe" },

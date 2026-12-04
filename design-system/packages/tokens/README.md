@@ -40,12 +40,12 @@ e instale com `npm install @grupoitss/prizm-tokens` (com a variável `GITHUB_TOK
 
 Marcas e produtos hoje:
 
-- `pas/base` + `pas/cms` (o CMS altera só cores);
+- `pas/base` (o CMS usa o mesmo tema do PAS desde 04/12/2026, quando o `pas/cms` foi extinto);
 - `itss/base` + `itss/afipe` + `itss/digitrol` (a base tem o que é comum aos dois; cada produto, o que difere);
 - `docnix/base` (os produtos não sobrescrevem nada, então não têm set);
 - `tchello/base` herda o `pas/base` até ter dados próprios (o tema Tchello habilita `pas/base` e `tchello/base`).
 
-Os temas do Tokens Studio (`$themes`) combinam três grupos: **Theme** (PAS, PAS · CMS, Tchello, Docnix, ITSS · AFIPE, ITSS · Digitrol), **Mode** (Light, Dark) e **Platform** (Desktop, Mobile). Até 07/10 os grupos se chamavam Marca · Produto e Plataforma; o build aceitou os dois nomes até 14/10 e agora só lê os nomes em inglês. O build lê marcas, produtos, modos e plataformas dos nomes dos sets e dos temas, sem nada fixo no código.
+Os temas do Tokens Studio (`$themes`) combinam três grupos: **Theme** (PAS, Tchello, Docnix, ITSS · AFIPE, ITSS · Digitrol), **Mode** (Light, Dark) e **Platform** (Desktop, Mobile). Até 07/10 os grupos se chamavam Marca · Produto e Plataforma; o build aceitou os dois nomes até 14/10 e agora só lê os nomes em inglês. O build lê marcas, produtos, modos e plataformas dos nomes dos sets e dos temas, sem nada fixo no código.
 
 Sombras e tipografias compostas (que o Figma não exporta como variáveis) são tokens do Tokens Studio, junto dos seus átomos: `style.shadow.*` nos sets de marca e `style.heading.*` nos de plataforma.
 
@@ -98,11 +98,11 @@ O nome no Figma não muda (`color/primary` → `--prizm-color-primary`, `prizm_c
 ### TypeScript (`ts/`)
 
 - `vars.js` — cada token como referência à variável CSS (`colorPrimary = 'var(--prizm-color-primary)'`). É o que usar em estilos inline e CSS-in-JS, porque continua seguindo o tema ativo.
-- `<tema>/index.js` — valores resolvidos de um tema de marca (`pas`, `pas-cms`, `tchello`, `docnix`, `itss-afipe`, `itss-digitrol`), separados em camadas: `light` e `dark` (tudo o que o tema mostra naquele modo) e `desktop` e `mobile` (só os tokens de plataforma). Útil onde CSS não chega (canvas, gráficos, e-mail).
+- `<tema>/index.js` — valores resolvidos de um tema de marca (`pas`, `tchello`, `docnix`, `itss-afipe`, `itss-digitrol`), separados em camadas: `light` e `dark` (tudo o que o tema mostra naquele modo) e `desktop` e `mobile` (só os tokens de plataforma). Útil onde CSS não chega (canvas, gráficos, e-mail).
 
 ```ts
 import { colorPrimary } from '@grupoitss/prizm-tokens/ts/vars';
-import { light, desktop } from '@grupoitss/prizm-tokens/ts/pas-cms';
+import { light, desktop } from '@grupoitss/prizm-tokens/ts/pas';
 
 const theme = { ...light, ...desktop };
 ```
@@ -125,8 +125,8 @@ Baixe o `prizm-tokens-ios-<versão>.zip` do release e adicione os arquivos da pa
 
 ```swift
 Text("Olá")
-    .foregroundStyle(colorScheme == .dark ? PrizmPasCmsDark.colorPrimary : PrizmPasCmsLight.colorPrimary)
-    .padding(PrizmPasCmsMobile.containerPaddingX)
+    .foregroundStyle(colorScheme == .dark ? PrizmPasDark.colorPrimary : PrizmPasLight.colorPrimary)
+    .padding(PrizmPasMobile.containerPaddingX)
 ```
 
 ## Uso na web

@@ -823,7 +823,7 @@ export async function build({ clean = true } = {}) {
       `${layers.map((layer) => `@import "${layer.file.replace(/^css\//, './')}";`).join('\n')}\n`,
     );
 
-    // One entry point per brand theme: `import { light, desktop } from '.../ts/pas-cms'`.
+    // One entry point per brand theme: `import { light, desktop } from '.../ts/pas'`.
     const layerSlugs = [...modes, ...platforms].map((layer) => layer.slug);
     const reExports = `${layerSlugs.map((slug) => `export * as ${toCamelCase(slug)} from './${slug}.js';`).join('\n')}\n`;
     for (const theme of products) {
