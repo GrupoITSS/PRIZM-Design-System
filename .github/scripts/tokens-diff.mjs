@@ -35,7 +35,7 @@ const CATEGORIES = ['Color', 'Typography', 'Spacing', 'Size', 'Border', 'Shadow'
 
 // Camadas da árvore de tokens (design-system/packages/tokens/arquitetura.md), pelo prefixo do set. Todo set
 // fora de global/, themes/ e platforms/ é de marca ou produto (ex.: pas/base,
-// pas/cms).
+// itss/afipe).
 const LAYERS = [
   ['global/primitives', 'Primitive'],
   ['global/foundations', 'Foundation'],

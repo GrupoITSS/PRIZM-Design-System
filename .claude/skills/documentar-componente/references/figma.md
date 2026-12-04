@@ -64,7 +64,7 @@ Crie o frame "<Componente> — Documentação Prizm" na página do componente, a
 | # | Seção | Como montar |
 | --- | --- | --- |
 | 01 | Cabeçalho | Nome, uma frase do que faz, versão, base (shadcn/ui), links Figma/código/CMS. |
-| 02 | Playground por tema | Grade 5 marcas (PAS, PAS · CMS, Docnix, ITSS · AFIPE, ITSS · Digitrol) × claro/escuro. Cada célula é um frame com **modo explícito** nas coleções Theme e Mode do Core (`setExplicitVariableModeForCollection`), fundo `color/background`. Não troque cor à mão: só o modo. Se a instância md não cabe na célula (InputOTP), use o tamanho sm e diga no subtítulo. |
+| 02 | Playground por tema | Grade 4 marcas (PAS, Docnix, ITSS · AFIPE, ITSS · Digitrol) × claro/escuro. Cada célula é um frame com **modo explícito** nas coleções Theme e Mode do Core (`setExplicitVariableModeForCollection`), fundo `color/background`. Não troque cor à mão: só o modo. Se a instância md não cabe na célula (InputOTP), use o tamanho sm e diga no subtítulo. |
 | 03 | Variantes | Uma instância de cada variante do component set, com as decisões da etapa 1, tamanho padrão, rótulo com o nome do código. Com mais de um eixo, uma grade com as combinações. |
 | 04 | Quando usar | Sempre no formato do Popover. Copie a seção do Item (`26360:3672`, ver "Quando usar" abaixo) e troque o conteúdo; não monte outro layout. |
 | 05 | API | Gerada de `componentPropertyDefinitions` do set: propriedade Figma, tipo, valores, padrão. Confira com as props do código e marque o que só existe de um lado (a tabela de paridade da etapa 1). |

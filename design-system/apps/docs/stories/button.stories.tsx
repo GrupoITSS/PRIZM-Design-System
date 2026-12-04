@@ -158,7 +158,6 @@ export const Matrix: Story = {
 
 const BRANDS = [
   { brand: "pas", title: "PAS" },
-  { brand: "pas", product: "cms", title: "PAS · CMS" },
   { brand: "tchello", title: "Tchello" },
   { brand: "docnix", title: "Docnix" },
   { brand: "itss", product: "afipe", title: "ITSS · AFIPE" },

@@ -14,7 +14,7 @@ espelhar a árvore de herança: cada camada gera só os tokens que ela define.
 6. platforms/desktop.json | mobile.json
 
 Marcas e produtos:
-- pas/base.json + pas/cms.json (o CMS altera só cores e fonte)
+- pas/base.json (o CMS usa o mesmo tema; o pas/cms.json foi extinto em 04/12/2026)
 - itss/base.json + itss/afipe.json + itss/digitrol.json (podem alterar tudo)
 - docnix/base.json (os produtos não sobrescrevem nada → sem arquivo de produto)
 - tchello/base.json herda de pas/base.json até ter dados próprios
@@ -35,7 +35,7 @@ Marcas e produtos:
   - light/dark → [data-mode="light"] / [data-mode="dark"]
   - desktop/mobile → [data-platform="desktop"] / [data-platform="mobile"]
 - Saída espelhando a árvore: dist/css/foundations.css, dist/css/pas/base.css,
-  dist/css/pas/cms.css, dist/css/themes/dark.css… e um index.css que importa
+  dist/css/themes/dark.css… e um index.css que importa
   na ordem da cadeia.
 
 ### Critério de aceite (obrigatório)
