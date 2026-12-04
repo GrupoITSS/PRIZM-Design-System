@@ -1,5 +1,89 @@
 # @grupoitss/prizm-tokens
 
+## 6.0.0
+
+### Major Changes
+
+- ddba761: **O Docnix passa à escala roxa do guia da marca, com o `#4b009d` como primário, e ao raio padrão do Prizm.**
+
+  **Escala:** `color.docnix.purple.100` a `900` são os degraus do guia (o primário `#4b009d` é o 600) e o `950` é o 1000 do guia (`#0f001f`). O 50 (`#f6f2fa`) é derivado: 5% do primário sobre branco. A escala anterior era um roxo acinzentado, derivado e não medido; a nova é bem mais saturada e mais escura.
+
+  **Tokens do `docnix/base`:**
+
+  | Token                                                                           | Claro                                                   | Escuro                 |
+  | ------------------------------------------------------------------------------- | ------------------------------------------------------- | ---------------------- |
+  | `primary` (e o `ring`, que o segue)                                             | purple 600 (era 950)                                    | purple 500 (era 600)   |
+  | `primary-weak` / `-strong`                                                      | purple 50 / 800                                         | purple 700 / 300       |
+  | `decoration-subtle` / `-soft` / `-muted`                                        | purple 100 / 200 / 300                                  | purple 700 / 600 / 500 |
+  | `decoration` / `-strong` / `-bold`                                              | purple 500 / 700 / 900                                  | purple 400 / 300 / 200 |
+  | `sidebar`                                                                       | purple 700 (era 950)                                    | purple 900 (era 950)   |
+  | `sidebar-primary` (item ativo)                                                  | purple 800 (era 700)                                    | purple 800 (era 700)   |
+  | `sidebar-border`                                                                | purple 600 (era 900)                                    | purple 800 (era 900)   |
+  | `sidebar-foreground`, `sidebar-primary-foreground`, `sidebar-accent-foreground` | purple-neutral 50 (eram `white`, `green.200` e `white`) | purple-neutral 50      |
+  | `sidebar-muted-foreground`                                                      | purple-neutral 300 (era 400)                            | purple-neutral 400     |
+  | `sidebar-ring`                                                                  | purple 400 (era o `purple.800` do Tailwind)             | purple 400             |
+
+  No escuro, os degraus de `primary-weak` e `decoration-*` descem dois passos na escala porque o 950 e o 900 do guia são quase pretos (1,02:1 e 1,06:1 contra a página) e os fundos suaves deixariam de aparecer.
+
+  **Raio:** o `docnix/base` deixa de sobrescrever o raio e passa a usar as foundations (xs 2, sm 6, md 8, lg 10, xl 14, 2xl 16, 3xl 24, 4xl 32). Antes era mais quadrado (1, 2, 4, 6, 8, 10, 14, 20). Os botões do Docnix passam de 4px para 8px, como no site e no app.
+
+  **Contraste:** texto branco sobre o primário a 11,76:1 no claro e a 7,54:1 no escuro (purple 500). O anel de foco, que segue o primário, fica a 2,63:1 contra a página escura, abaixo dos 3:1: exceção do time, decidida em 04/12/2026 (a alternativa avaliada foi o purple 400, a 4,66:1). Texto da sidebar a 13,42:1 (claro) e 17,79:1 (escuro).
+
+  **Quem é afetado:** quem usa o Docnix. Tudo o que é roxo, a sidebar e os raios mudam de aparência.
+
+- 0afe7f1: **A vertical PAS passa ao roxo da marca e o tema PAS · CMS deixa de existir** (DS-94, decisão de 19/11/2026).
+
+  **Escala nova:** `color.pas.purple.50` a `950`, do guia de marca PAS (100 a 900, com o 500 `#7835f8` como cor da marca). O 50 (`#f3ecff`) e o 950 (`#280946`) são derivados, porque o guia não os tem.
+
+  **Tokens do `pas/base` que saem do azul e vão ao roxo** (o neutro continua o `gray`):
+
+  | Token                                    | Claro                       | Escuro                      |
+  | ---------------------------------------- | --------------------------- | --------------------------- |
+  | `primary` (e o `ring`, que o segue)      | purple 500                  | purple 500                  |
+  | `primary-weak`                           | purple 50                   | purple 950                  |
+  | `primary-strong`                         | purple 800                  | purple 300                  |
+  | `decoration-subtle` / `-soft` / `-muted` | purple 100 / 200 / 300      | purple 950 / 900 / 800      |
+  | `decoration` / `-strong` / `-bold`       | purple 500 / 700 / 900      | purple 600 / 400 / 300      |
+  | `sidebar-primary`                        | purple 500 (era `gray` 900) | purple 500 (era `blue` 700) |
+  | `sidebar-primary-foreground`             | white (era `gray` 50)       | white (era `gray` 50)       |
+
+  **Contraste:** texto branco sobre o purple 500 a 5,73:1 (AA passa; AAA não). O botão contra a página fica a 5,73:1 no claro e a 3,51:1 no escuro. O anel de foco, que segue o primário, passa dos 3:1 nos dois modos.
+
+  **Quebra:** o tema `PAS · CMS` (`data-brand="pas" data-product="cms"`) e o set `pas/cms` saem. O CMS usa o tema `PAS`, já com o roxo. Somem `dist/css/pas/cms.css`, `@grupoitss/prizm-tokens/ts/pas-cms` e a pasta `ios/pas-cms` (`PrizmPasCms*`).
+
+  **Como migrar:** trocar `data-product="cms"` (e o import `ts/pas-cms`, ou `PrizmPasCms*` no iOS) pelo tema PAS. O violet 900 do CMS no claro (`#4c1d95`) vira o purple 500 (`#7835f8`), mais claro e mais vivo.
+
+- 7502977: **Tooltip pelos neutros de cada marca**, com o escuro invertido (decisão da revisão de componentes de 12/11/2026).
+
+  O `color.tooltip` e o `color.tooltip-foreground` saem da Foundations e passam a usar a escala neutra de cada marca (`palette.neutral.*`):
+
+  | Modo   | `tooltip`              | `tooltip-foreground` |
+  | ------ | ---------------------- | -------------------- |
+  | Claro  | neutral 800            | neutral 50           |
+  | Escuro | neutral 50 (invertido) | neutral 900          |
+
+  **Mudança visual:**
+  - **Claro:** a PAS e o Tchello não mudam (o neutral 800 deles é o `gray.800`). O Docnix passa ao roxo neutro (`#262338`), e a ITSS (AFIPE, Digitrol) ao cinza neutro (`#262626`).
+  - **Escuro:** o balão inverte, fundo claro com texto escuro, em todas as marcas. Antes ele ficava em `gray.800`, quase igual ao fundo (1,3:1) e idêntico ao popover.
+  - **Contraste do texto:** de 14,05:1 a 17,21:1 nas 6 combinações de tema, no claro e no escuro.
+
+  **Quem é afetado:** só quem usa direto as variáveis `--prizm-foundations-tooltip-light`, `--prizm-foundations-tooltip-dark`, `--prizm-foundations-tooltip-foreground-light` ou `--prizm-foundations-tooltip-foreground-dark`, que deixam de existir. **Não é afetado:** quem usa `--prizm-color-tooltip`, `--prizm-color-tooltip-foreground` ou as classes `bg-tooltip` e `text-tooltip-foreground` (é o caso do Tooltip do `@grupoitss/prizm-ui`).
+
+  **Como migrar:** trocar `--prizm-foundations-tooltip-*` por `--prizm-color-tooltip` ou `--prizm-color-tooltip-foreground`.
+
+### Minor Changes
+
+- 57ca433: Densidade das composições por marca (DS-86): tokens `page-padding` e `section-gap`.
+
+  - `--prizm-page-padding`: respiro da área de conteúdo (PageContainer). 32px em PAS, PAS · CMS e Tchello; 16px em Docnix, AFIPE e Digitrol.
+  - `--prizm-section-gap`: espaço entre PageHeader, PageSections e colunas. 24px em PAS, PAS · CMS e Tchello; 16px em Docnix, AFIPE e Digitrol.
+  - No Tailwind, entram na escala de espaçamento: `p-page-padding`, `gap-section-gap`.
+  - No celular (abaixo de 640px), a página usa 16px em todas as marcas: a regra fica com quem monta a tela (`p-4 sm:p-page-padding`).
+
+### Patch Changes
+
+- 7969b7e: `header-height` passa de 64px para 48px em PAS, PAS · CMS, Docnix e Tchello (`foundations.header-height` = `height.12`), como o header consolidado e a Sidebar, que já supõe 48px (`--header-height: 3rem`). AFIPE (44px) e Digitrol (56px) não mudam.
+
 ## 5.2.0
 
 ### Minor Changes
