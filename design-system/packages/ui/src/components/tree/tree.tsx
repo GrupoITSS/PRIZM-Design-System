@@ -7,6 +7,7 @@ import { Spinner } from "../spinner";
 import { Tooltip } from "../tooltip";
 import {
   treeGroupStyles,
+  treeItemActionStyles,
   treeItemActionsStyles,
   treeItemChevronStyles,
   treeItemDescriptionStyles,
@@ -407,7 +408,7 @@ function TreeItemAction({ menu, className, onFocus, ...props }: TreeItemActionPr
       tabIndex={-1}
       data-slot="tree-item-action"
       data-tree-menu={menu ? "" : undefined}
-      className={className}
+      className={cn(treeItemActionStyles, className)}
       onFocus={(e) => {
         onFocus?.(e);
         const el = e.currentTarget as HTMLElement;

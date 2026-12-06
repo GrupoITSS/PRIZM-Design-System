@@ -61,3 +61,14 @@ export const treeErrorStyles = "text-destructive-strong";
 /** Subnível: recuo de 14px com a guia à esquerda, como o Figma (`Tree / Group`). */
 export const treeGroupStyles =
   "ml-3.5 flex flex-col gap-1 border-l border-border pl-2 pt-1 in-data-[sidebar=sidebar]:border-sidebar-border";
+
+/**
+ * Botão de ação da linha (`TreeItemAction`). O hover do Button ghost é `accent`, a mesma cor da
+ * linha em hover e da escolhida: o botão sumia. Sobre a linha, o hover é o `accent` com um véu de
+ * 10% do `foreground`, como o véu do Toggle ligado (TG5), mas pelo `foreground` para aparecer
+ * também no escuro (1,34:1 contra o `accent`, e não 1,1:1 com preto). Decisão de 06/12/2026.
+ */
+export const treeItemActionStyles = [
+  "hover:bg-[color-mix(in_srgb,var(--prizm-color-accent),var(--prizm-color-foreground)_10%)] hover:text-accent-foreground",
+  "in-data-[sidebar=sidebar]:hover:bg-[color-mix(in_srgb,var(--prizm-color-sidebar-accent),var(--prizm-color-sidebar-foreground)_10%)] in-data-[sidebar=sidebar]:hover:text-sidebar-accent-foreground",
+].join(" ");
