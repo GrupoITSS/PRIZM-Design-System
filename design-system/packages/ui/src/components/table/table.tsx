@@ -24,6 +24,7 @@ import {
   tableRow,
   tableSubRowIndent,
   tableWrapper,
+  tableWrapperBordered,
   tableSortButton,
 } from "./table.styles";
 import type { TableColumn, TableProps, TableRowMeta, TableSort } from "./table.types";
@@ -99,6 +100,7 @@ function Table<T extends Record<string, unknown>>({
   emptyMessage,
   getRowKey = (_, i) => String(i),
   className,
+  bordered = false,
   tableClassName,
   getSubRows,
   defaultExpanded,
@@ -262,7 +264,11 @@ function Table<T extends Record<string, unknown>>({
   });
 
   return (
-    <div data-slot="table-container" className={cn(tableWrapper, className)}>
+    <div
+      data-slot="table-container"
+      data-bordered={bordered ? "" : undefined}
+      className={cn(tableWrapper, bordered && tableWrapperBordered, className)}
+    >
       {highlightedRows !== undefined && (
         <div role="status" data-slot="table-status" className="sr-only">
           {resolveHighlightLabel(highlightedLabel, highlightedRows.length)}

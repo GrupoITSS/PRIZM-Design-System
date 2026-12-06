@@ -10,6 +10,7 @@ import {
   tableHeader,
   tableRow,
   tableWrapper,
+  tableWrapperBordered,
 } from "./table.styles";
 
 /**
@@ -20,10 +21,19 @@ import {
 
 const TableRoot = ({
   className,
+  bordered = false,
   ref,
   ...props
-}: React.HTMLAttributes<HTMLTableElement> & { ref?: React.Ref<HTMLTableElement> }) => (
-  <div data-slot="table-container" className={tableWrapper}>
+}: React.HTMLAttributes<HTMLTableElement> & {
+  /** Moldura em volta da tabela (borda e cantos), no contêiner de rolagem. @default false */
+  bordered?: boolean;
+  ref?: React.Ref<HTMLTableElement>;
+}) => (
+  <div
+    data-slot="table-container"
+    data-bordered={bordered ? "" : undefined}
+    className={cn(tableWrapper, bordered && tableWrapperBordered)}
+  >
     <table ref={ref} data-slot="table" className={cn(tableBase, className)} {...props} />
   </div>
 );

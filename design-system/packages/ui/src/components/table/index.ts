@@ -91,4 +91,5 @@ export {
   tableHeader,
   tableRow,
   tableWrapper,
+  tableWrapperBordered,
 } from "./table.styles";
