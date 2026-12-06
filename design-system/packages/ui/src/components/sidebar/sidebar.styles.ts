@@ -69,8 +69,13 @@ export const sidebarGroupActionStyles = [
   sidebarFocusRing,
 ].join(" ");
 
+/**
+ * Ação do item ("…"). O hover é o `sidebar-accent` com véu de 10% do `sidebar-foreground`: o item
+ * em hover já fica em `sidebar-accent`, e o botão sumia nele (decisão de 06/12/2026, a mesma da
+ * Tree).
+ */
 export const sidebarMenuActionStyles = [
-  "absolute top-1.5 right-1 flex aspect-square w-5 items-center justify-center rounded-md p-0 text-sidebar-foreground transition-transform peer-hover/menu-button:text-sidebar-accent-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground [&>svg]:size-4 [&>svg]:shrink-0",
+  "absolute top-1.5 right-1 flex aspect-square w-5 items-center justify-center rounded-md p-0 text-sidebar-foreground transition-transform peer-hover/menu-button:text-sidebar-accent-foreground hover:bg-[color-mix(in_srgb,var(--prizm-color-sidebar-accent),var(--prizm-color-sidebar-foreground)_10%)] hover:text-sidebar-accent-foreground [&>svg]:size-4 [&>svg]:shrink-0",
   sidebarActionHitArea,
   "peer-data-[size=default]/menu-button:top-1.5 peer-data-[size=lg]/menu-button:top-2.5",
   "peer-data-[active=true]/menu-button:text-sidebar-primary-foreground",

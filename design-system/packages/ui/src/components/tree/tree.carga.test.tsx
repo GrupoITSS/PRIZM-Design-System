@@ -129,3 +129,23 @@ describe("Tree · criação e renomear", () => {
     expect(screen.getByRole("textbox", { name: "Nome" })).toHaveValue("Documentos");
   });
 });
+
+describe("Tree · hover da ação da linha", () => {
+  it("o botão de ação usa o accent com véu, não o accent da linha", async () => {
+    const { TreeItemAction } = await import("./tree");
+    render(
+      <Tree aria-label="Pastas">
+        <TreeItem
+          id="docs"
+          label="Documentos"
+          actions={<TreeItemAction aria-label="Mais opções">…</TreeItemAction>}
+        />
+      </Tree>,
+    );
+    const botao = screen.getByRole("button", { name: "Mais opções" });
+    expect(botao).toHaveClass(
+      "hover:bg-[color-mix(in_srgb,var(--prizm-color-accent),var(--prizm-color-foreground)_10%)]",
+    );
+    expect(botao).not.toHaveClass("hover:bg-accent");
+  });
+});
