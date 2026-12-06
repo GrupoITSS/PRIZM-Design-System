@@ -72,8 +72,14 @@ export const toastTitleClassName = "!leading-5";
 /** Descrição: `text/sm` normal. A cor é a do tom; em `default` e `loading`, `muted-foreground`. */
 export const toastDescriptionClassName = "!leading-5";
 
-/** `default` e `loading`: descrição secundária, como no Alert. */
-export const toastNeutralClassName = "[&_[data-description]]:!text-muted-foreground";
+/**
+ * `default` e `loading`: descrição secundária, como no Alert. O Sonner aplica `classNames.default`
+ * a todos os toasts, não só aos de tipo default, então o cinza vale só no toast sem `data-type` (o
+ * `toast()` simples) ou com `data-type=default`;
+ * sem isso, sucesso, erro, aviso e info saíam com a descrição cinza (pedido 17 do CMS).
+ */
+export const toastNeutralClassName =
+  "[&:is(:not([data-type]),[data-type=default])_[data-description]]:!text-muted-foreground";
 
 /**
  * Botão de ação: o Button `outline` `sm` do Prizm. O Sonner fixa altura, padding, fonte, cores,
@@ -113,7 +119,7 @@ export const toastWarningClassName = "[&_[data-icon]]:text-warning";
 
 export const toastInfoClassName = "[&_[data-icon]]:text-info";
 
-export const toastLoadingClassName = toastNeutralClassName;
+export const toastLoadingClassName = "[&_[data-description]]:!text-muted-foreground";
 
 /** Sentinel para Tailwind `@source` (ex.: assistant-embedded embed-portal.css). */
 export const toastVariantClassNamesSentinel = [

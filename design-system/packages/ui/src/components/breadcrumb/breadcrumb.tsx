@@ -149,7 +149,7 @@ const BreadcrumbLink = ({
   ref,
   ...props
 }: BreadcrumbLinkProps & { ref?: React.Ref<HTMLAnchorElement> }) => {
-  const Comp = (asChild ? Slot : "a") as React.ElementType;
+  const Comp = (asChild ? Slot.Root : "a") as React.ElementType;
 
   return (
     <Comp

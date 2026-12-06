@@ -355,3 +355,31 @@ describe("useSidebar", () => {
     expect(() => render(<SidebarTrigger />)).toThrow("useSidebar precisa estar dentro de um SidebarProvider.");
   });
 });
+
+describe("pedido 19 do CMS", () => {
+  it("o hover ou foco com a Sidebar aberta não abre o Tooltip depois, ao recolher", async () => {
+    render(<Exemplo />);
+    const item = screen.getByRole("button", { name: "Acessos" });
+    // Aberta: o Root está fechado à força, e o Radix não avisa o fecho.
+    fireEvent.focus(item);
+    fireEvent.blur(item);
+    fireEvent.click(gatilho());
+    // Recolhida, nenhum Tooltip abre sozinho.
+    await new Promise((r) => setTimeout(r, 50));
+    expect(screen.queryByRole("tooltip")).not.toBeInTheDocument();
+  });
+
+  it("rootClassName vai para o elemento de fora; className, para o contêiner", () => {
+    const { container } = render(
+      <SidebarProvider>
+        <Sidebar rootClassName="print:hidden" className="border-r-2">
+          <SidebarContent />
+        </Sidebar>
+      </SidebarProvider>,
+    );
+    const raiz = container.querySelector("[data-slot=sidebar]");
+    expect(raiz).toHaveClass("print:hidden");
+    expect(raiz).not.toHaveClass("border-r-2");
+    expect(container.querySelector("[data-slot=sidebar-container]")).toHaveClass("border-r-2");
+  });
+});

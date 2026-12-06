@@ -137,3 +137,24 @@ describe("Breadcrumb (PRIZM / shadcn)", () => {
     expect(screen.getByRole("button", { name: "Mostrar pastas" })).toBeInTheDocument();
   });
 });
+
+describe("pedido 14 do CMS", () => {
+  it("BreadcrumbLink com asChild renderiza o filho (o Link do roteador) com o estilo do link", () => {
+    render(
+      <Breadcrumb>
+        <BreadcrumbList>
+          <BreadcrumbItem>
+            <BreadcrumbLink asChild>
+              <a href="/artigos" data-testid="link-do-roteador">
+                Artigos
+              </a>
+            </BreadcrumbLink>
+          </BreadcrumbItem>
+        </BreadcrumbList>
+      </Breadcrumb>,
+    );
+    const link = screen.getByTestId("link-do-roteador");
+    expect(link).toHaveAttribute("data-slot", "breadcrumb-link");
+    expect(link).toHaveAttribute("href", "/artigos");
+  });
+});
