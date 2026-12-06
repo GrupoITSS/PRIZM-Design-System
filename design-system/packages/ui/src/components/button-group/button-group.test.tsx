@@ -197,3 +197,47 @@ describe("ButtonGroup (PRIZM / shadcn)", () => {
     });
   });
 });
+
+describe("pedido 15 do CMS: botão dentro do envoltório do Tooltip", () => {
+  it("os cantos e a borda alcançam o botão dentro do <span>", async () => {
+    const { Button } = await import("../button");
+    const { ButtonGroupSeparator } = await import("./button-group");
+    const { Tooltip } = await import("../tooltip");
+    const { container } = render(
+      <ButtonGroup aria-label="Artigo">
+        <Tooltip content="Salvar rascunho">
+          <span>
+            <Button disabled>Salvar</Button>
+          </span>
+        </Tooltip>
+        <ButtonGroupSeparator />
+        <Tooltip content="Publicar">
+          <span>
+            <Button>Publicar</Button>
+          </span>
+        </Tooltip>
+      </ButtonGroup>,
+    );
+    const grupo = container.querySelector("[data-slot=button-group]") as HTMLElement;
+    // As classes do grupo valem para o botão dentro do filho direto.
+    expect(grupo).toHaveClass(
+      "[&>*:not(:first-child)>[data-slot=button]]:rounded-l-none",
+      "[&>*:not(:last-child)>[data-slot=button]]:rounded-r-none",
+    );
+    const salvar = screen.getByRole("button", { name: "Salvar" });
+    const publicar = screen.getByRole("button", { name: "Publicar" });
+    expect(grupo.querySelectorAll(":scope > *:not(:last-child) > [data-slot=button]")).toContain(
+      salvar,
+    );
+    expect(grupo.querySelectorAll(":scope > *:not(:first-child) > [data-slot=button]")).toContain(
+      publicar,
+    );
+    // O separador lê a variante do botão de dentro do envoltório anterior.
+    const separador = container.querySelector("[data-slot=button-group-separator]") as HTMLElement;
+    expect(separador).toHaveClass("[*:has(>[data-variant=default])+&]:bg-primary-foreground/20");
+    expect(separador.previousElementSibling?.matches(":has(> [data-variant=default])")).toBe(true);
+    // Vertical, a altura é auto para o self-stretch esticar a linha (antes, h-full deixava 1px).
+    expect(separador).toHaveAttribute("data-orientation", "vertical");
+    expect(separador).toHaveClass("data-[orientation=vertical]:h-auto");
+  });
+});

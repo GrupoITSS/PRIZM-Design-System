@@ -8,6 +8,7 @@ import {
 } from "@grupoitss/prizm-ui/dropdown-menu";
 import { ChevronDown, Minus, Plus, Search, Trash2 } from "@grupoitss/prizm-ui/icons";
 import { Input } from "@grupoitss/prizm-ui/input";
+import { Tooltip } from "@grupoitss/prizm-ui/tooltip";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 // Traceability: the ButtonGroup set in [PRIZM] Componentes, the documentation frame and the article.
@@ -163,6 +164,29 @@ export const Separator: Story = {
         buttons={[{ label: "Um" }, { label: "Dois" }, { label: "Três" }]}
       />
     </div>
+  ),
+};
+
+/**
+ * Com Tooltip. O botão desativado não dispara o Tooltip, então vai dentro de um `<span>`. O grupo
+ * ajusta os cantos e a borda do botão dentro do envoltório, e o separador segue a variante dele.
+ */
+export const WithTooltip: Story = {
+  name: "Com Tooltip",
+  render: () => (
+    <ButtonGroup aria-label="Ações do artigo">
+      <Tooltip content="Nada para salvar">
+        <span tabIndex={0}>
+          <Button disabled>Salvar</Button>
+        </span>
+      </Tooltip>
+      <ButtonGroupSeparator />
+      <Tooltip content="Publicar a versão atual">
+        <span>
+          <Button>Publicar</Button>
+        </span>
+      </Tooltip>
+    </ButtonGroup>
   ),
 };
 
