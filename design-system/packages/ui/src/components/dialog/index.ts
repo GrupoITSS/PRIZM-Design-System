@@ -16,6 +16,7 @@ export {
 export {
   dialogBodyStyles,
   dialogCloseButtonStyles,
+  dialogClosePlainStyles,
   dialogCloseStyles,
   dialogConfirmLabelStyles,
   dialogConfirmSectionStyles,
@@ -26,6 +27,7 @@ export {
   dialogFooterLeadingStyles,
   dialogFooterStyles,
   dialogHeaderStyles,
+  dialogOverlayNonModalStyles,
   dialogOverlayStyles,
   dialogSizes,
   dialogTitleRowStyles,
@@ -34,7 +36,12 @@ export {
 
 export { matchesConfirmText, normalizeConfirmText } from "./dialog.utils";
 
-export type { DialogContentVariantProps, DialogSize } from "./dialog.styles";
+export type {
+  DialogContentVariantProps,
+  DialogHeight,
+  DialogSize,
+  DialogVariant,
+} from "./dialog.styles";
 
 export type {
   DialogBodyProps,

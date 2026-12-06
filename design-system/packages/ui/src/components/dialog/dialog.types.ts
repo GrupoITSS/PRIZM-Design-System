@@ -1,6 +1,6 @@
 import type * as React from "react";
 import type { Dialog as RadixDialog } from "radix-ui";
-import type { DialogSize } from "./dialog.styles";
+import type { DialogHeight, DialogSize, DialogVariant } from "./dialog.styles";
 
 /**
  * Campo de confirmação opcional exibido entre o cabeçalho e o rodapé do dialog.
@@ -121,12 +121,21 @@ export interface DialogProps extends React.ComponentPropsWithoutRef<typeof Radix
   /**
    * Largura máxima, na escala `max-width/*` do Core: `sm` 384px, `md` 448px, `lg` 512px,
    * `xl` 576px, `2xl` 672px, `3xl` 768px, `4xl` 896px, `full` sem limite. A largura é sempre a
-   * tela menos 32px; o `size` só limita.
+   * tela menos 32px; o `size` só limita. `fullscreen` cobre a tela inteira, sem folga, raio nem
+   * borda.
    *
    * @default "lg"
    * @example size="xl"
    */
   size?: DialogSize;
+
+  /**
+   * Altura do conteúdo: `auto` segue o conteúdo; `fill` ocupa a altura da tela menos 32px, e o
+   * corpo rola. Ver `DialogContentProps.height`.
+   *
+   * @default "auto"
+   */
+  height?: DialogHeight;
 
   /**
    * Classe CSS aplicada ao `DialogContent` quando usando a API simplificada.
@@ -193,6 +202,20 @@ export interface DialogContentProps extends Omit<
    * @default "lg"
    */
   size?: DialogSize;
+  /**
+   * Altura: `auto` (padrão) segue o conteúdo, o certo para formulários. `fill` ocupa a altura da
+   * tela menos 32px, e o `DialogBody` rola: para iframe, canvas ou lista que carrega.
+   *
+   * @default "auto"
+   */
+  height?: DialogHeight;
+  /**
+   * `card` (padrão) é o cartão. `plain` tira fundo, borda, padding e sombra, para o visualizador
+   * de imagem: fica o overlay e o conteúdo, com o botão fechar em fundo próprio.
+   *
+   * @default "card"
+   */
+  variant?: DialogVariant;
   /**
    * Classes adicionais no overlay (após o estilo padrão), por exemplo
    * `absolute inset-0` em diálogos ancorados a um container em vez do viewport.

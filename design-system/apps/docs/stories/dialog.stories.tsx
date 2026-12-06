@@ -6,7 +6,15 @@ import { Switch } from "@grupoitss/prizm-ui/switch";
 import { Trash2 } from "@grupoitss/prizm-ui/icons";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import * as React from "react";
-import { Dialog, dialogSizes } from "@grupoitss/prizm-ui/dialog";
+import {
+  Dialog,
+  DialogBody,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+  dialogSizes,
+} from "@grupoitss/prizm-ui/dialog";
 
 // Traceability: the Dialog component set in [PRIZM] Componentes, the documentation frame and the
 // CMS article. The token map lives next to the component (dialog.tokens.json) and is checked
@@ -78,6 +86,7 @@ const larguraPorSize = {
   "3xl": "768px",
   "4xl": "896px",
   full: "sem limite",
+  fullscreen: "a tela inteira, sem folga nem raio",
 } as const;
 
 /**
@@ -323,5 +332,80 @@ export const WithDestructiveAction: Story = {
         </>
       }
     />
+  ),
+};
+
+/**
+ * Tela cheia. `size="fullscreen"` cobre a tela inteira, sem a folga de 16px, sem raio e sem borda.
+ * Para conteúdo que ocupa a tela, como a pré-visualização de um artigo.
+ */
+export const Fullscreen: Story = {
+  name: "Tela cheia",
+  render: () => (
+    <Dialog
+      size="fullscreen"
+      trigger={<Button variant="outline">Pré-visualizar</Button>}
+      title="Pré-visualização do artigo"
+      body={<div className="h-[1200px] rounded-md bg-muted" />}
+    />
+  ),
+};
+
+/**
+ * Altura. `height="fill"` ocupa a tela menos 32px, e o `DialogBody` rola. Para iframe, canvas ou
+ * lista que carrega, sem o Dialog mudar de tamanho. O padrão, `auto`, segue o conteúdo.
+ */
+export const HeightFill: Story = {
+  name: "Altura que ocupa a tela",
+  render: () => (
+    <Dialog
+      size="4xl"
+      height="fill"
+      trigger={<Button variant="outline">Abrir documento</Button>}
+      title="Contrato.pdf"
+      body={<iframe title="Documento" className="size-full rounded-md border border-border" />}
+    />
+  ),
+};
+
+/**
+ * Visualizador de imagem. `variant="plain"` tira o cartão (fundo, borda, padding e sombra): fica o
+ * overlay e a imagem, com o botão fechar em fundo próprio. O título fica só para o leitor de tela.
+ */
+export const ImageViewer: Story = {
+  name: "Visualizador de imagem",
+  render: () => (
+    <Dialog>
+      <DialogTrigger asChild>
+        <Button variant="outline">Ampliar imagem</Button>
+      </DialogTrigger>
+      <DialogContent variant="plain" size="3xl" aria-describedby={undefined}>
+        <DialogTitle className="sr-only">Diagrama da arquitetura</DialogTitle>
+        <div className="aspect-video w-full rounded-md bg-muted" role="img" aria-label="Diagrama" />
+      </DialogContent>
+    </Dialog>
+  ),
+};
+
+/**
+ * Não modal. Com `modal={false}` (por exemplo, quando outra biblioteca abre os próprios menus no
+ * `body`), o overlay continua, mas não bloqueia os cliques da página.
+ */
+export const NonModal: Story = {
+  name: "Não modal",
+  render: () => (
+    <Dialog modal={false}>
+      <DialogTrigger asChild>
+        <Button variant="outline">Abrir editor</Button>
+      </DialogTrigger>
+      <DialogContent size="3xl" height="fill" aria-describedby={undefined}>
+        <DialogHeader>
+          <DialogTitle>Editor de desenho</DialogTitle>
+        </DialogHeader>
+        <DialogBody>
+          <div className="h-full min-h-64 rounded-md border border-border" />
+        </DialogBody>
+      </DialogContent>
+    </Dialog>
   ),
 };

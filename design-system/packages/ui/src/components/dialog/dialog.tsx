@@ -6,6 +6,8 @@ import { Dialog as RadixDialog } from "radix-ui";
 import * as React from "react";
 import {
   dialogBodyStyles,
+  dialogClosePlainStyles,
+  dialogOverlayNonModalStyles,
   dialogCloseStyles,
   dialogConfirmLabelStyles,
   dialogConfirmSectionStyles,
@@ -70,6 +72,12 @@ import { matchesConfirmText } from "./dialog.utils";
  *
  * @see https://ui.shadcn.com/docs/components/radix/dialog
  */
+/**
+ * O `modal` do Root, para o `DialogContent` saber se precisa do próprio overlay: o Radix não
+ * renderiza o `Dialog.Overlay` com `modal={false}` (pedido 13 do CMS).
+ */
+const DialogModalContext = React.createContext(true);
+
 function DialogRoot({
   trigger,
   title,
@@ -81,6 +89,7 @@ function DialogRoot({
   showCloseButton,
   closeLabel,
   size,
+  height,
   contentClassName,
   confirmInput,
   onConfirmValidityChange,
@@ -126,78 +135,83 @@ function DialogRoot({
 
   if (useSimplifiedAPI) {
     return (
-      <RadixDialog.Root {...props} open={open} onOpenChange={handleOpenChange}>
-        {Boolean(trigger) && <DialogTrigger asChild>{trigger}</DialogTrigger>}
-        <DialogContent
-          showCloseButton={showCloseButton}
-          closeLabel={closeLabel}
-          size={size}
-          className={contentClassName}
-        >
-          {Boolean(title || description || titleAdornment) && (
-            <DialogHeader>
-              {titleAdornment ? (
-                <DialogTitleRow>
-                  {Boolean(title) && <DialogTitle>{title}</DialogTitle>}
-                  <div data-slot="dialog-title-adornment" className="flex items-center gap-2">
-                    {titleAdornment}
+      <DialogModalContext value={props.modal ?? true}>
+        <RadixDialog.Root {...props} open={open} onOpenChange={handleOpenChange}>
+          {Boolean(trigger) && <DialogTrigger asChild>{trigger}</DialogTrigger>}
+          <DialogContent
+            showCloseButton={showCloseButton}
+            closeLabel={closeLabel}
+            size={size}
+            height={height}
+            className={contentClassName}
+          >
+            {Boolean(title || description || titleAdornment) && (
+              <DialogHeader>
+                {titleAdornment ? (
+                  <DialogTitleRow>
+                    {Boolean(title) && <DialogTitle>{title}</DialogTitle>}
+                    <div data-slot="dialog-title-adornment" className="flex items-center gap-2">
+                      {titleAdornment}
+                    </div>
+                  </DialogTitleRow>
+                ) : (
+                  Boolean(title) && <DialogTitle>{title}</DialogTitle>
+                )}
+                {Boolean(description) && <DialogDescription>{description}</DialogDescription>}
+              </DialogHeader>
+            )}
+            {Boolean(body || confirmInput) && (
+              <DialogBody>
+                {body}
+                {confirmInput && (
+                  <div className={dialogConfirmSectionStyles}>
+                    <p
+                      id={`${confirmInputId}-label`}
+                      className={dialogConfirmLabelStyles}
+                      onCopy={(event) => event.preventDefault()}
+                      onCut={(event) => event.preventDefault()}
+                    >
+                      {confirmInput.label}
+                    </p>
+                    <Input
+                      id={confirmInputId}
+                      value={confirmValue}
+                      onChange={(event) => setConfirmValue(event.target.value)}
+                      placeholder={confirmInput.placeholder ?? confirmInput.expectedValue}
+                      aria-labelledby={`${confirmInputId}-label`}
+                      autoComplete="off"
+                      size="sm"
+                    />
                   </div>
-                </DialogTitleRow>
-              ) : (
-                Boolean(title) && <DialogTitle>{title}</DialogTitle>
-              )}
-              {Boolean(description) && <DialogDescription>{description}</DialogDescription>}
-            </DialogHeader>
-          )}
-          {Boolean(body || confirmInput) && (
-            <DialogBody>
-              {body}
-              {confirmInput && (
-                <div className={dialogConfirmSectionStyles}>
-                  <p
-                    id={`${confirmInputId}-label`}
-                    className={dialogConfirmLabelStyles}
-                    onCopy={(event) => event.preventDefault()}
-                    onCut={(event) => event.preventDefault()}
-                  >
-                    {confirmInput.label}
-                  </p>
-                  <Input
-                    id={confirmInputId}
-                    value={confirmValue}
-                    onChange={(event) => setConfirmValue(event.target.value)}
-                    placeholder={confirmInput.placeholder ?? confirmInput.expectedValue}
-                    aria-labelledby={`${confirmInputId}-label`}
-                    autoComplete="off"
-                    size="sm"
-                  />
+                )}
+              </DialogBody>
+            )}
+            {footerLeading ? (
+              <DialogFooter>
+                <div data-slot="dialog-footer-leading" className={dialogFooterLeadingStyles}>
+                  {footerLeading}
                 </div>
-              )}
-            </DialogBody>
-          )}
-          {footerLeading ? (
-            <DialogFooter>
-              <div data-slot="dialog-footer-leading" className={dialogFooterLeadingStyles}>
-                {footerLeading}
-              </div>
-              {Boolean(footer) && (
-                <div data-slot="dialog-footer-actions" className={dialogFooterActionsStyles}>
-                  {footer}
-                </div>
-              )}
-            </DialogFooter>
-          ) : (
-            Boolean(footer) && <DialogFooter>{footer}</DialogFooter>
-          )}
-        </DialogContent>
-      </RadixDialog.Root>
+                {Boolean(footer) && (
+                  <div data-slot="dialog-footer-actions" className={dialogFooterActionsStyles}>
+                    {footer}
+                  </div>
+                )}
+              </DialogFooter>
+            ) : (
+              Boolean(footer) && <DialogFooter>{footer}</DialogFooter>
+            )}
+          </DialogContent>
+        </RadixDialog.Root>
+      </DialogModalContext>
     );
   }
 
   return (
-    <RadixDialog.Root open={open} onOpenChange={handleOpenChange} {...props}>
-      {children}
-    </RadixDialog.Root>
+    <DialogModalContext value={props.modal ?? true}>
+      <RadixDialog.Root open={open} onOpenChange={handleOpenChange} {...props}>
+        {children}
+      </RadixDialog.Root>
+    </DialogModalContext>
   );
 }
 
@@ -245,36 +259,53 @@ const DialogContent = ({
   showCloseButton = true,
   closeLabel = "Fechar",
   size = "lg",
+  height = "auto",
+  variant = "card",
   overlayClassName,
   ref,
   ...props
-}: DialogContentProps & { ref?: React.Ref<React.ComponentRef<typeof RadixDialog.Content>> }) => (
-  <DialogPortal {...portalProps}>
-    <DialogOverlay className={overlayClassName} />
-    <RadixDialog.Content
-      ref={ref}
-      data-slot="dialog-content"
-      data-size={size}
-      className={cn(dialogContentVariants({ size }), className)}
-      {...props}
-    >
-      {children}
-      {showCloseButton && (
-        <DialogClose asChild>
-          <Button
-            variant="ghost"
-            size="icon-sm"
-            aria-label={closeLabel}
-            data-slot="dialog-close-button"
-            className={dialogCloseStyles}
-          >
-            <X aria-hidden="true" />
-          </Button>
-        </DialogClose>
+}: DialogContentProps & { ref?: React.Ref<React.ComponentRef<typeof RadixDialog.Content>> }) => {
+  const modal = React.use(DialogModalContext);
+  return (
+    <DialogPortal {...portalProps}>
+      {modal ? (
+        <DialogOverlay className={overlayClassName} />
+      ) : (
+        // Fora do modo modal o Radix não renderiza o Overlay: este escurece sem bloquear a página.
+        <div
+          data-slot="dialog-overlay"
+          data-state="open"
+          aria-hidden="true"
+          className={cn(dialogOverlayStyles, dialogOverlayNonModalStyles, overlayClassName)}
+        />
       )}
-    </RadixDialog.Content>
-  </DialogPortal>
-);
+      <RadixDialog.Content
+        ref={ref}
+        data-slot="dialog-content"
+        data-size={size}
+        data-height={height}
+        data-variant={variant}
+        className={cn(dialogContentVariants({ size, height, variant }), className)}
+        {...props}
+      >
+        {children}
+        {showCloseButton && (
+          <DialogClose asChild>
+            <Button
+              variant="ghost"
+              size="icon-sm"
+              aria-label={closeLabel}
+              data-slot="dialog-close-button"
+              className={cn(dialogCloseStyles, variant === "plain" && dialogClosePlainStyles)}
+            >
+              <X aria-hidden="true" />
+            </Button>
+          </DialogClose>
+        )}
+      </RadixDialog.Content>
+    </DialogPortal>
+  );
+};
 DialogContent.displayName = RadixDialog.Content.displayName ?? "DialogContent";
 
 const DialogHeader = ({ className, ...props }: DialogHeaderProps) => (

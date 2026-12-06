@@ -108,6 +108,11 @@
       "maxWidth": null,
       "px": null,
       "note": "Sem limite: a tela menos 32px. No Figma, 343px, com o layout do celular."
+    },
+    "fullscreen": {
+      "maxWidth": null,
+      "px": null,
+      "note": "Tela cheia: sem a folga de 16px, sem raio e sem borda (pedido 13 do CMS, 06/12/2026). Só no código."
     }
   },
   "divergences": [
