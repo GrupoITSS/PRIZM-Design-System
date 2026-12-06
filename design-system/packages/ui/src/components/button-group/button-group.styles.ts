@@ -7,7 +7,7 @@ import { cva, type VariantProps } from "class-variance-authority";
  * @see https://ui.shadcn.com/docs/components/radix/button-group
  */
 const buttonGroupBase =
-  "flex w-fit items-stretch has-[>[data-slot=button-group]]:gap-2 [&>*]:focus-visible:relative [&>*]:focus-visible:z-10 [&>*>[data-slot=button]]:focus-visible:relative [&>*>[data-slot=button]]:focus-visible:z-10 [&>span:has(>[data-slot=button])]:inline-flex has-[select[aria-hidden=true]:last-child]:[&>[data-slot=select-trigger]:last-of-type]:rounded-r-md [&>[data-slot=select-trigger]:not([class*='w-'])]:w-fit [&>input]:flex-1";
+  "flex w-fit items-stretch has-[>[data-slot=button-group]]:gap-2 [&>*]:focus-visible:relative [&>*]:focus-visible:z-10 [&>*>[data-slot=button]]:focus-visible:relative [&>*>[data-slot=button]]:focus-visible:z-10 [&>span:has(>[data-slot=button])]:inline-flex [&>[data-slot=input-with-icon]]:flex-1 [&>*:has(>input:focus-visible)]:z-10 has-[select[aria-hidden=true]:last-child]:[&>[data-slot=select-trigger]:last-of-type]:rounded-r-md [&>[data-slot=select-trigger]:not([class*='w-'])]:w-fit [&>input]:flex-1";
 
 export const buttonGroupVariants = cva(buttonGroupBase, {
   variants: {
@@ -17,10 +17,13 @@ export const buttonGroupVariants = cva(buttonGroupBase, {
       horizontal: [
         "[&>*:not(:first-child)]:rounded-l-none [&>*:not(:first-child)]:border-l-0 [&>*:not(:last-child)]:rounded-r-none",
         "[&>*:not(:first-child)>[data-slot=button]]:rounded-l-none [&>*:not(:first-child)>[data-slot=button]]:border-l-0 [&>*:not(:last-child)>[data-slot=button]]:rounded-r-none",
+        // Input com ícone: o campo vem dentro de um div[data-slot=input-with-icon] (pedido 18).
+        "[&>*:not(:first-child)>input]:rounded-l-none [&>*:not(:first-child)>input]:border-l-0 [&>*:not(:last-child)>input]:rounded-r-none",
       ].join(" "),
       vertical: [
         "flex-col [&>*:not(:first-child)]:rounded-t-none [&>*:not(:first-child)]:border-t-0 [&>*:not(:last-child)]:rounded-b-none",
         "[&>*:not(:first-child)>[data-slot=button]]:rounded-t-none [&>*:not(:first-child)>[data-slot=button]]:border-t-0 [&>*:not(:last-child)>[data-slot=button]]:rounded-b-none",
+        "[&>*:not(:first-child)>input]:rounded-t-none [&>*:not(:first-child)>input]:border-t-0 [&>*:not(:last-child)>input]:rounded-b-none",
       ].join(" "),
     },
   },

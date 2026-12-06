@@ -190,6 +190,17 @@ export const WithTooltip: Story = {
   ),
 };
 
+/** Campo com ícone. O `Input` com `startIcon` entra como o campo simples: cantos, borda e largura. */
+export const WithIconInput: Story = {
+  name: "Com campo e ícone",
+  render: () => (
+    <ButtonGroup aria-label="Busca">
+      <Input aria-label="Buscar" placeholder="Buscar" startIcon={<Search />} />
+      <Button variant="outline">Avançada</Button>
+    </ButtonGroup>
+  ),
+};
+
 /** `text` mostra um rótulo no início do grupo. */
 export const WithText: Story = {
   name: "Com rótulo",
