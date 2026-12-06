@@ -3,16 +3,22 @@ import * as React from "react";
 import { Button } from "../button";
 import { ChevronRight, FileText, Folder, FolderOpen } from "../icons";
 import { Input } from "../input";
+import { Tooltip } from "../tooltip";
 import {
   treeGroupStyles,
   treeItemActionsStyles,
   treeItemChevronStyles,
+  treeItemDescriptionStyles,
+  treeItemHighlightStyles,
   treeItemLabelStyles,
   treeItemRowStyles,
+  treeItemRowWithDescriptionStyles,
   treeItemStyles,
+  treeItemTextStyles,
   treeStyles,
 } from "./tree.styles";
 import type { TreeItemActionProps, TreeItemProps, TreeProps } from "./tree.types";
+import { splitHighlight } from "./tree.utils";
 
 interface TreeContextValue {
   selected: string | null;
@@ -21,6 +27,7 @@ interface TreeContextValue {
   setExpanded: (id: string, open: boolean) => void;
   activeId: string | null;
   setActiveId: (id: string) => void;
+  highlight?: string;
 }
 
 const TreeContext = React.createContext<TreeContextValue | null>(null);
@@ -58,6 +65,8 @@ function Tree({
   expanded: expandedProp,
   defaultExpanded = [],
   onExpandedChange,
+  highlight,
+  scrollToSelected = false,
   children,
   ...props
 }: TreeProps) {
@@ -96,6 +105,16 @@ function Tree({
       setActiveId((sel ?? items[0]).dataset.id ?? null);
     }
   }, [activeId, selected, expanded]);
+
+  // Rola até o escolhido quando ele muda ou quando a pasta dele abre (pedido 9 do CMS). "nearest"
+  // só rola o necessário: se o item já aparece, nada se mexe.
+  React.useEffect(() => {
+    if (!scrollToSelected || !selected) return;
+    const row = rootRef.current?.querySelector<HTMLElement>(
+      `[data-id="${CSS.escape(selected)}"] > [data-slot="tree-item-row"]`,
+    );
+    row?.scrollIntoView?.({ block: "nearest" });
+  }, [scrollToSelected, selected, expanded]);
 
   const typeaheadRef = React.useRef({ text: "", at: 0 });
 
@@ -162,8 +181,8 @@ function Tree({
   };
 
   const ctx = React.useMemo(
-    () => ({ selected, select, isExpanded, setExpanded, activeId, setActiveId }),
-    [selected, select, isExpanded, setExpanded, activeId],
+    () => ({ selected, select, isExpanded, setExpanded, activeId, setActiveId, highlight }),
+    [selected, select, isExpanded, setExpanded, activeId, highlight],
   );
 
   React.useEffect(() => {
@@ -192,6 +211,8 @@ function Tree({
 function TreeItem({
   id,
   label,
+  description,
+  tooltip,
   icon,
   badge,
   actions,
@@ -214,6 +235,8 @@ function TreeItem({
   const [name, setName] = React.useState("");
   // O nome do treeitem vem só do rótulo, sem os filhos (senão a pasta lê a lista inteira).
   const labelId = React.useId();
+  const descriptionId = React.useId();
+  const hasDescription = description != null && !editing;
 
   const defaultIcon = isFolder ? open ? <FolderOpen /> : <Folder /> : <FileText />;
 
@@ -222,6 +245,78 @@ function TreeItem({
     if (isFolder) tree.setExpanded(id, !open);
     tree.select(id);
   };
+
+  const row = (
+    <div
+      data-slot="tree-item-row"
+      data-selected={isSelected}
+      data-focused={focused}
+      className={cn(treeItemRowStyles, hasDescription && treeItemRowWithDescriptionStyles)}
+      onClick={editing ? undefined : onRowClick}
+    >
+      <span aria-hidden="true" data-open={open} className={treeItemChevronStyles}>
+        {isFolder ? <ChevronRight /> : null}
+      </span>
+      <span aria-hidden="true" className="inline-flex">
+        {icon ?? defaultIcon}
+      </span>
+      {editing ? (
+        <Input
+          size="sm"
+          autoFocus
+          aria-label="Nome"
+          placeholder={editPlaceholder}
+          value={name}
+          className="h-7 flex-1"
+          onChange={(e) => setName(e.target.value)}
+          onClick={(e) => e.stopPropagation()}
+          onKeyDown={(e) => {
+            e.stopPropagation();
+            if (e.key === "Enter" && name.trim()) onRename?.(name.trim());
+            if (e.key === "Escape") onCancelEdit?.();
+          }}
+          onBlur={() => (name.trim() ? onRename?.(name.trim()) : onCancelEdit?.())}
+        />
+      ) : (
+        <span className={treeItemTextStyles}>
+          <span id={labelId} data-slot="tree-item-label" className={treeItemLabelStyles}>
+            {tree.highlight
+              ? splitHighlight(label, tree.highlight).map((part, i) =>
+                  part.match ? (
+                    // eslint-disable-next-line @eslint-react/no-array-index-key -- trechos posicionais do rótulo
+                    <mark key={i} data-slot="tree-item-highlight" className={treeItemHighlightStyles}>
+                      {part.text}
+                    </mark>
+                  ) : (
+                    // eslint-disable-next-line @eslint-react/no-array-index-key -- trechos posicionais do rótulo
+                    <React.Fragment key={i}>{part.text}</React.Fragment>
+                  ),
+                )
+              : label}
+          </span>
+          {hasDescription ? (
+            <span
+              id={descriptionId}
+              data-slot="tree-item-description"
+              className={treeItemDescriptionStyles}
+            >
+              {description}
+            </span>
+          ) : null}
+        </span>
+      )}
+      {badge && !editing ? <span className="inline-flex shrink-0">{badge}</span> : null}
+      {actions && !editing ? (
+        <span
+          data-slot="tree-item-actions"
+          className={treeItemActionsStyles}
+          onClick={(e) => e.stopPropagation()}
+        >
+          {actions}
+        </span>
+      ) : null}
+    </div>
+  );
 
   return (
     <li
@@ -234,6 +329,7 @@ function TreeItem({
       aria-expanded={isFolder ? open : undefined}
       aria-label={editing ? editPlaceholder : undefined}
       aria-labelledby={editing ? undefined : labelId}
+      aria-describedby={hasDescription ? descriptionId : undefined}
       tabIndex={tree.activeId === id ? 0 : -1}
       className={cn(treeItemStyles, className)}
       onFocus={(e) => {
@@ -247,52 +343,7 @@ function TreeItem({
       }}
       {...props}
     >
-      <div
-        data-slot="tree-item-row"
-        data-selected={isSelected}
-        data-focused={focused}
-        className={treeItemRowStyles}
-        onClick={editing ? undefined : onRowClick}
-      >
-        <span aria-hidden="true" data-open={open} className={treeItemChevronStyles}>
-          {isFolder ? <ChevronRight /> : null}
-        </span>
-        <span aria-hidden="true" className="inline-flex">
-          {icon ?? defaultIcon}
-        </span>
-        {editing ? (
-          <Input
-            size="sm"
-            autoFocus
-            aria-label="Nome"
-            placeholder={editPlaceholder}
-            value={name}
-            className="h-7 flex-1"
-            onChange={(e) => setName(e.target.value)}
-            onClick={(e) => e.stopPropagation()}
-            onKeyDown={(e) => {
-              e.stopPropagation();
-              if (e.key === "Enter" && name.trim()) onRename?.(name.trim());
-              if (e.key === "Escape") onCancelEdit?.();
-            }}
-            onBlur={() => (name.trim() ? onRename?.(name.trim()) : onCancelEdit?.())}
-          />
-        ) : (
-          <span id={labelId} data-slot="tree-item-label" className={treeItemLabelStyles}>
-            {label}
-          </span>
-        )}
-        {badge && !editing ? <span className="inline-flex shrink-0">{badge}</span> : null}
-        {actions && !editing ? (
-          <span
-            data-slot="tree-item-actions"
-            className={treeItemActionsStyles}
-            onClick={(e) => e.stopPropagation()}
-          >
-            {actions}
-          </span>
-        ) : null}
-      </div>
+      {tooltip != null && !editing ? <Tooltip content={tooltip}>{row}</Tooltip> : row}
       {open && hasChildren ? (
         <LevelContext value={level + 1}>
           <ul role="group" data-slot="tree-group" className={treeGroupStyles}>
