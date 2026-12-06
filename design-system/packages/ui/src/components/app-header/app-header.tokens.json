@@ -1,0 +1,97 @@
+{
+  "component": "AppHeader",
+  "description": "Mapa de tokens do AppHeader: o que o contêiner, as zonas, o seletor de solução e o usuário usam do [PRIZM] Design Tokens_Core. Extraído das ligações do componente AppHeader (28391:4918) e do set Usuario (28368:9823) no Figma em 04/12/2026, todas no Core, e conferido contra app-header.styles.ts pelo teste app-header.tokens.test.ts. Nomes no formato do Figma (color/background, spacing/2); no código viram classes Tailwind (bg-background, pl-2). Logo, ícones de produto e da IA são arte de marca (exceção L1) e não entram no mapa.",
+  "sources": {
+    "figmaComponent": "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=28391-4918",
+    "figmaDocumentation": "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=28605-4646",
+    "figmaAppLauncher": "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=28368-9994",
+    "code": "design-system/packages/ui/src/components/app-header/app-header.tsx",
+    "story": "design-system/apps/docs/stories/app-header.stories.tsx",
+    "article": "https://sgq.pas.app.br/cms/prizm_design_system/articles?articleId=d8dafedd-fc4f-4236-a40d-a4dbc69ea686&version=v1",
+    "pullRequests": ["https://github.com/GrupoITSS/PRIZM-Design-System/pull/263"],
+    "jira": ["GIES-2183"]
+  },
+  "parts": {
+    "container": {
+      "height": "header-height",
+      "background": "color/background",
+      "border": "color/border",
+      "borderWidth": "border-width/1",
+      "paddingLeft": "spacing/2",
+      "paddingRight": "spacing/4",
+      "gap": "spacing/4",
+      "text": "color/foreground"
+    },
+    "anchor": {
+      "gap": "spacing/4"
+    },
+    "account": {
+      "gap": "spacing/4"
+    },
+    "solutionTrigger": {
+      "height": "control-height/sm",
+      "background": "color/input-background",
+      "border": "color/input",
+      "shadow": "shadow/xs",
+      "radius": "radius/md",
+      "paddingX": "spacing/3",
+      "fontSize": "text/xs",
+      "chevron": "color/muted-foreground"
+    },
+    "user": {
+      "fontSize": "text/xs",
+      "name": "color/foreground",
+      "company": "color/foreground",
+      "companyWeight": "font-weight/medium",
+      "chevron": "color/muted-foreground",
+      "avatar": "Avatar md (32px)"
+    },
+    "aiAction": "Button outline sm",
+    "help": "Button ghost icon-sm",
+    "actions": "Button ghost icon-sm (encaixe)"
+  },
+  "states": {
+    "focus": {
+      "ring": "color/ring",
+      "ringWidth": 3,
+      "ringOffset": "color/ring-offset",
+      "ringOffsetWidth": 2
+    },
+    "solutionTriggerHover": {
+      "background": "color/accent",
+      "text": "color/accent-foreground"
+    }
+  },
+  "divergences": [
+    {
+      "part": "container",
+      "figma": "paddingTop e paddingBottom em spacing/2 com altura fixa",
+      "code": "altura h-(--prizm-header-height) com itens centralizados, sem padding vertical",
+      "status": "equivalente: o padding vertical do Figma só centraliza as peças de 32px"
+    },
+    {
+      "part": "container",
+      "figma": "um espaçamento só (spacing/4)",
+      "code": "gap-2 abaixo de md e md:gap-4 (P1, telas estreitas)",
+      "status": "aceito: o Figma documenta só o desktop"
+    },
+    {
+      "part": "solutionTrigger",
+      "figma": "instância de Select sm",
+      "code": "button com o visual do Select sm (aria-haspopup=\"dialog\") que abre o AppLauncher",
+      "status": "decidido (P2, 04/12/2026): trocar de solução é navegação, não valor de formulário"
+    },
+    {
+      "part": "help",
+      "figma": "Icon / CircleHelp",
+      "code": "CircleQuestionMark",
+      "status": "mesmo ícone: CircleQuestionMark é o nome atual do Lucide"
+    },
+    {
+      "part": "search",
+      "figma": "InputGroup sm com 373px fixos",
+      "code": "zona flexível até max-w-sm (384px), escondida abaixo de md",
+      "status": "aceito"
+    }
+  ]
+}

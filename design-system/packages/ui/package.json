@@ -77,6 +77,16 @@
         "default": "./dist/aspect-ratio.cjs"
       }
     },
+    "./app-header": {
+      "import": {
+        "types": "./dist/app-header.d.mts",
+        "default": "./dist/app-header.mjs"
+      },
+      "require": {
+        "types": "./dist/app-header.d.cts",
+        "default": "./dist/app-header.cjs"
+      }
+    },
     "./avatar": {
       "import": {
         "types": "./dist/avatar.d.mts",
