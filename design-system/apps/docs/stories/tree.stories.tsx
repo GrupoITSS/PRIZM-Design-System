@@ -344,3 +344,88 @@ export const CriarERenomear: Story = {
     );
   },
 };
+
+type No = { id: string; label: string; pasta?: boolean; filhos?: No[] };
+
+/** Tira o nó da árvore e devolve [árvore sem ele, nó]. */
+function tirar(nos: No[], id: string): [No[], No | null] {
+  let achado: No | null = null;
+  const resto = nos.flatMap((n) => {
+    if (n.id === id) {
+      achado = n;
+      return [];
+    }
+    if (!n.filhos) return [n];
+    const [filhos, a] = tirar(n.filhos, id);
+    if (a) achado = a;
+    return [{ ...n, filhos }];
+  });
+  return [resto, achado];
+}
+
+/** Põe o nó antes, depois ou dentro do destino (`null` é a raiz). */
+function por(nos: No[], no: No, alvo: string | null, posicao: "before" | "after" | "inside"): No[] {
+  if (alvo === null) return [...nos, no];
+  return nos.flatMap((n) => {
+    if (n.id === alvo) {
+      if (posicao === "before") return [no, n];
+      if (posicao === "after") return [n, no];
+      return [{ ...n, filhos: [...(n.filhos ?? []), no] }];
+    }
+    return n.filhos ? [{ ...n, filhos: por(n.filhos, no, alvo, posicao) }] : [n];
+  });
+}
+
+function Nos({ nos }: { nos: No[] }) {
+  return nos.map((n) => (
+    <TreeItem key={n.id} id={n.id} label={n.label} folder={n.pasta} draggable={n.id !== "fixo"}>
+      {n.filhos?.length ? <Nos nos={n.filhos} /> : null}
+    </TreeItem>
+  ));
+}
+
+/**
+ * Arrastar e soltar. Com `onMove`, as linhas se arrastam: perto da borda de cima solta antes, da de
+ * baixo depois, e no meio de uma pasta, dentro (a pasta fechada abre sozinha). Destino inválido
+ * (dentro de si mesma ou de um descendente, ou recusado por `canDrop`) fica em `destructive`.
+ * "Mover para a raiz" aparece no fim enquanto se arrasta. Pelo teclado: Ctrl+X no item, Ctrl+V no
+ * destino, Esc cancela. Aqui, "Política (fixa)" não se move (`draggable={false}`) e artigos não
+ * recebem filhos (`canDrop`).
+ */
+export const ArrastarESoltar: Story = {
+  name: "Arrastar e soltar",
+  render: function Render() {
+    const [nos, setNos] = React.useState<No[]>([
+      {
+        id: "manual",
+        label: "Manual de uso",
+        pasta: true,
+        filhos: [
+          { id: "acesso", label: "Acesso" },
+          { id: "perfis", label: "Perfis" },
+        ],
+      },
+      { id: "contratos", label: "Contratos", pasta: true, filhos: [{ id: "c1", label: "Contrato 2026" }] },
+      { id: "ata", label: "Ata de reunião" },
+      { id: "fixo", label: "Política (fixa)" },
+    ]);
+    const pastas = new Set(["manual", "contratos"]);
+    return (
+      <div className="w-72">
+        <Tree
+          aria-label="Conteúdo"
+          defaultExpanded={["manual"]}
+          canDrop={(m) => m.position !== "inside" || m.targetId === null || pastas.has(m.targetId)}
+          onMove={({ id, targetId, position }) =>
+            setNos((atual) => {
+              const [sem, no] = tirar(atual, id);
+              return no ? por(sem, no, targetId, position) : atual;
+            })
+          }
+        >
+          <Nos nos={nos} />
+        </Tree>
+      </div>
+    );
+  },
+};
