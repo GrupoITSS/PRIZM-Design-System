@@ -37,7 +37,7 @@ import {
 import { Item } from "@grupoitss/prizm-ui/item";
 import { Progress } from "@grupoitss/prizm-ui/progress";
 import { Sheet } from "@grupoitss/prizm-ui/sheet";
-import { useRef, useState } from "react";
+import { useRef, useState, type ComponentProps } from "react";
 
 // Traceability: the Item set in [PRIZM] Componentes, the documentation frame and the CMS article.
 // The token map lives next to the component (item.tokens.json) and is checked in a test.
@@ -597,6 +597,41 @@ export const Link: Story = {
         media={<HomeIcon />}
         title="Dashboard"
         description="Overview of your account and activity."
+      />
+    </div>
+  ),
+};
+
+/** Link de roteador de exemplo (no app, o `Link` do Next ou do React Router). */
+function RouterLink(props: ComponentProps<"a">) {
+  return (
+    <a
+      {...props}
+      data-router-link=""
+      onClick={(e) => {
+        props.onClick?.(e);
+        e.preventDefault();
+      }}
+    />
+  );
+}
+
+/**
+ * Com link do roteador. `linkComponent` troca o `<a>` pelo link do roteador (prefetch e navegação
+ * sem recarregar); media, título, descrição e meta continuam montados pelo Item.
+ */
+export const ComLinkDoRoteador: Story = {
+  name: "Com link do roteador",
+  render: () => (
+    <div className="flex w-full max-w-md flex-col gap-4">
+      <Item
+        href="/artigos/proximo"
+        linkComponent={RouterLink}
+        interactive
+        variant="outline"
+        title="Próximo"
+        description="Instalação do pacote"
+        actions={<ChevronRightIcon className="size-4" />}
       />
     </div>
   ),

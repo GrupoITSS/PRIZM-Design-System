@@ -53,6 +53,7 @@ const Item = ({
   href,
   target,
   rel,
+  linkComponent,
   onClick,
   "aria-current": ariaCurrent,
   "aria-label": ariaLabel,
@@ -68,7 +69,9 @@ const Item = ({
   // Corpo clicável com actions fora (03/12/2026): a raiz é um div e o corpo é o botão ou link.
   const separate = separateActions && clickable && actionsProp != null && !asChild;
   const asButton = interactive && !href && !asChild && !separate;
-  const Comp = asChild ? Slot.Root : separate ? "div" : href ? "a" : asButton ? "button" : "div";
+  // Link do roteador (pedido 20 do CMS): o componente de link entra no lugar do <a>.
+  const Link = linkComponent ?? "a";
+  const Comp = asChild ? Slot.Root : separate ? "div" : href ? Link : asButton ? "button" : "div";
   const inBody = asButton || separate;
   const Part = inBody ? "span" : "div";
   const Desc = inBody ? "span" : "p";
@@ -134,11 +137,10 @@ const Item = ({
     </Part>
   );
 
-  const Target = href ? "a" : "button";
+  const Target = href ? Link : "button";
 
   return (
     <Comp
-      // @ts-expect-error Polymorphic component, ref/type may mismatch on div/a/Slot
       ref={ref}
       data-slot="item"
       data-variant={variant}

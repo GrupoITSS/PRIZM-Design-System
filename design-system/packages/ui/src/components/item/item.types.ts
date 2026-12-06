@@ -89,6 +89,17 @@ export interface ItemProps
    */
   rel?: React.AnchorHTMLAttributes<HTMLAnchorElement>["rel"];
   /**
+   * Componente de link usado no lugar do `<a>` quando há `href`, como o `Link` do Next ou do
+   * React Router. Recebe `href`, `target`, `rel`, `className`, `onClick`, os `aria-*`, o `ref` e
+   * os filhos; media, título, descrição e meta continuam montados pelo Item. Sem `href`, não é
+   * usado.
+   *
+   * @example
+   * import Link from "next/link";
+   * <Item href="/artigos/2" linkComponent={Link} title="Próximo" interactive />
+   */
+  linkComponent?: React.ElementType;
+  /**
    * If true, renders as Slot.Root, allowing advanced composition.
    * @default false
    */
