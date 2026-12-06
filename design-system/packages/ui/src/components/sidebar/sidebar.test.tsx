@@ -349,6 +349,27 @@ describe("Gaveta no celular", () => {
   });
 });
 
+describe("Gaveta no celular abaixo do header", () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("a gaveta e o overlay começam abaixo do header global", async () => {
+    vi.stubGlobal(
+      "matchMedia",
+      vi.fn(() => ({ matches: true, addEventListener: () => {}, removeEventListener: () => {} })),
+    );
+    render(<Exemplo providerProps={{ headerHeight: "3rem" }} />);
+    fireEvent.click(gatilho());
+    const gaveta = await screen.findByRole("dialog", { name: "Navegação" });
+    // O portal fica fora do sidebar-wrapper: a altura do header vem pelo style.
+    expect(gaveta.style.getPropertyValue("--header-height")).toBe("3rem");
+    expect(gaveta).toHaveClass("top-(--header-height)", "bottom-0", "h-auto");
+    expect(gaveta).not.toHaveClass("inset-y-0", "h-full");
+    const overlay = document.querySelector("[data-slot=sidebar-overlay]") as HTMLElement;
+    expect(overlay).toHaveClass("top-(--header-height)");
+    expect(overlay.style.getPropertyValue("--header-height")).toBe("3rem");
+  });
+});
+
 describe("useSidebar", () => {
   it("fora do SidebarProvider, avisa em pt-BR", () => {
     vi.spyOn(console, "error").mockImplementation(() => {});

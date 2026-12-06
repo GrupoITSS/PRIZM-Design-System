@@ -44,6 +44,12 @@ import type {
 
 const SidebarContext = React.createContext<SidebarContextProps | null>(null);
 
+/**
+ * Altura do header global, para a gaveta do celular. A gaveta vai para um portal no `body`, fora
+ * do `sidebar-wrapper`, e não herda o `--header-height` dele.
+ */
+const HeaderHeightContext = React.createContext("0px");
+
 /** Estado da Sidebar. Só funciona dentro de um `SidebarProvider`. */
 function useSidebar() {
   const context = React.use(SidebarContext);
@@ -161,26 +167,28 @@ function SidebarProvider({
 
   return (
     <SidebarContext value={contextValue}>
-      <TooltipProvider delayDuration={0}>
-        <div
-          data-slot="sidebar-wrapper"
-          style={
-            {
-              "--sidebar-width": SIDEBAR_WIDTH,
-              "--sidebar-width-icon": SIDEBAR_WIDTH_ICON,
-              "--header-height": headerHeight,
-              ...style,
-            } as React.CSSProperties
-          }
-          className={cn(
-            "group/sidebar-wrapper flex min-h-[calc(100svh-var(--header-height))] w-full",
-            className,
-          )}
-          {...props}
-        >
-          {children}
-        </div>
-      </TooltipProvider>
+      <HeaderHeightContext value={headerHeight}>
+        <TooltipProvider delayDuration={0}>
+          <div
+            data-slot="sidebar-wrapper"
+            style={
+              {
+                "--sidebar-width": SIDEBAR_WIDTH,
+                "--sidebar-width-icon": SIDEBAR_WIDTH_ICON,
+                "--header-height": headerHeight,
+                ...style,
+              } as React.CSSProperties
+            }
+            className={cn(
+              "group/sidebar-wrapper flex min-h-[calc(100svh-var(--header-height))] w-full",
+              className,
+            )}
+            {...props}
+          >
+            {children}
+          </div>
+        </TooltipProvider>
+      </HeaderHeightContext>
     </SidebarContext>
   );
 }
@@ -201,6 +209,7 @@ function Sidebar({
   ...props
 }: SidebarProps) {
   const { isMobile, state, openMobile, setOpenMobile } = useSidebar();
+  const headerHeight = React.use(HeaderHeightContext);
   // A gaveta abre por estado, sem Dialog.Trigger: o Radix não sabe para onde devolver o foco ao
   // fechar e o manda para o body (2.4.3). Guarda quem tinha o foco ao abrir e devolve a ele.
   const returnFocusRef = React.useRef<HTMLElement | null>(null);
@@ -226,16 +235,34 @@ function Sidebar({
     return (
       <RadixDialog.Root open={openMobile} onOpenChange={setOpenMobile}>
         <RadixDialog.Portal>
-          <RadixDialog.Overlay data-slot="sidebar-overlay" className={sheetOverlayStyles} />
+          {/* A gaveta e o overlay começam abaixo do header global: nada fica por cima dele (S2). */}
+          <RadixDialog.Overlay
+            data-slot="sidebar-overlay"
+            className={cn(sheetOverlayStyles, "top-(--header-height)")}
+            style={{ "--header-height": headerHeight } as React.CSSProperties}
+          />
           <RadixDialog.Content
             data-sidebar="sidebar"
             data-slot="sidebar"
             data-mobile="true"
             className={cn(
               sheetContentVariants({ side }),
+              "top-(--header-height) bottom-0 h-auto",
               "w-(--sidebar-width) gap-0 bg-sidebar p-0 text-sidebar-foreground",
             )}
-            style={{ "--sidebar-width": SIDEBAR_WIDTH_MOBILE } as React.CSSProperties}
+            style={
+              {
+                "--sidebar-width": SIDEBAR_WIDTH_MOBILE,
+                "--header-height": headerHeight,
+              } as React.CSSProperties
+            }
+            onInteractOutside={(event) => {
+              // Se o clique chegar ao SidebarTrigger do header, ele mesmo fecha a gaveta. Sem isto,
+              // o clique fora fechava e o clique do botão abria de novo. (Com o modal, o Radix
+              // desliga os cliques fora, e o clique no header só fecha.)
+              const target = event.target as HTMLElement | null;
+              if (target?.closest?.('[data-slot="sidebar-trigger"]')) event.preventDefault();
+            }}
             onOpenAutoFocus={() => {
               const active = document.activeElement;
               returnFocusRef.current =
