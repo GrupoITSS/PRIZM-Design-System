@@ -16,6 +16,17 @@ export interface TreeProps extends Omit<React.HTMLAttributes<HTMLUListElement>, 
   defaultExpanded?: string[];
   /** Chamado com a lista nova de pastas abertas. */
   onExpandedChange?: (expanded: string[]) => void;
+  /**
+   * Texto da busca: o trecho do rótulo que casa fica realçado em cada item, sem diferenciar
+   * maiúscula nem acento. A árvore não filtra: quem busca decide quais itens mostrar.
+   */
+  highlight?: string;
+  /**
+   * Rola até o item escolhido quando ele muda ou quando a pasta dele abre (por exemplo, ao abrir
+   * um artigo por link). Só rola o necessário para o item aparecer.
+   * @default false
+   */
+  scrollToSelected?: boolean;
 }
 
 export interface TreeItemProps
@@ -29,6 +40,17 @@ export interface TreeItemProps
    * Decorativo: fica com `aria-hidden`.
    */
   icon?: React.ReactNode;
+  /**
+   * Segunda linha, abaixo do nome (ex.: o código do artigo). A linha cresce para caber. É lida
+   * como descrição do item (`aria-describedby`).
+   */
+  description?: React.ReactNode;
+  /**
+   * Dica ao passar o mouse na linha, com o Tooltip do Prizm (ex.: o nome inteiro e o código).
+   * Só complementa: o que importa precisa estar no nome ou na `description`, que o teclado e o
+   * leitor de tela alcançam.
+   */
+  tooltip?: React.ReactNode;
   /** Selo no fim da linha (ex.: `<Badge size="sm">Rascunho</Badge>`). */
   badge?: React.ReactNode;
   /**

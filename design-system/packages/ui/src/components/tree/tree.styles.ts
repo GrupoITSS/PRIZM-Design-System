@@ -31,6 +31,20 @@ export const treeItemChevronStyles =
 
 export const treeItemLabelStyles = "min-w-0 flex-1 truncate";
 
+/**
+ * Linha com `description`: o nome e a segunda linha empilhados, e a linha cresce (mínimo de 32px).
+ * Pedido 9 do CMS, 06/12/2026.
+ */
+export const treeItemRowWithDescriptionStyles = "h-auto min-h-8 py-1";
+
+export const treeItemTextStyles = "flex min-w-0 flex-1 flex-col";
+
+/** Segunda linha: `text-xs` em `muted-foreground`, cortada com reticências. */
+export const treeItemDescriptionStyles = "truncate text-xs text-muted-foreground";
+
+/** Trecho que casa com a busca (`highlight`): o par weak/strong do primary, como uma tag (D1). */
+export const treeItemHighlightStyles = "rounded-xs bg-primary-weak text-primary-strong";
+
 export const treeItemActionsStyles = [
   "ml-auto flex shrink-0 items-center opacity-0",
   "group-hover/tree-row:opacity-100 group-data-[selected=true]/tree-row:opacity-100 group-data-[focused=true]/tree-row:opacity-100",

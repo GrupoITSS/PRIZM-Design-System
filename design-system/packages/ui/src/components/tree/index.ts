@@ -3,9 +3,14 @@ export {
   treeGroupStyles,
   treeItemActionsStyles,
   treeItemChevronStyles,
+  treeItemDescriptionStyles,
+  treeItemHighlightStyles,
   treeItemLabelStyles,
   treeItemRowStyles,
+  treeItemRowWithDescriptionStyles,
   treeItemStyles,
+  treeItemTextStyles,
   treeStyles,
 } from "./tree.styles";
 export type { TreeItemActionProps, TreeItemProps, TreeProps } from "./tree.types";
+export { splitHighlight } from "./tree.utils";

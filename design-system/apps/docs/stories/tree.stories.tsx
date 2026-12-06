@@ -171,3 +171,56 @@ export const LinhaNova: Story = {
     );
   },
 };
+
+/**
+ * Árvore do portal. `description` põe uma segunda linha (o código do artigo), `tooltip` a dica do
+ * Prizm na linha, `highlight` realça o trecho da busca (sem diferenciar maiúscula nem acento) e
+ * `scrollToSelected` rola até o artigo aberto.
+ */
+export const Portal: Story = {
+  name: "Portal: busca, código e dica",
+  render: function Render() {
+    const [busca, setBusca] = React.useState("acesso");
+    return (
+      <div className="flex w-80 flex-col gap-3">
+        <input
+          aria-label="Buscar"
+          value={busca}
+          onChange={(e) => setBusca(e.target.value)}
+          className="h-8 rounded-md border border-input px-2 text-sm"
+        />
+        <div className="h-64 overflow-auto">
+          <Tree
+            aria-label="Artigos"
+            highlight={busca}
+            scrollToSelected
+            defaultExpanded={["manual", "primeiros"]}
+            defaultSelected="acesso"
+          >
+            <TreeItem id="manual" label="Manual de uso">
+              <TreeItem id="primeiros" label="Primeiros passos">
+                {["Por que escolher o Docnix?", "Instalação", "Configuração", "Permissões", "Perfis"].map(
+                  (nome, i) => (
+                    <TreeItem
+                      key={nome}
+                      id={`p${i}`}
+                      label={nome}
+                      description={<span className="font-mono">ART-00{i + 10}</span>}
+                      tooltip={`${nome} · ART-00${i + 10}`}
+                    />
+                  ),
+                )}
+                <TreeItem
+                  id="acesso"
+                  label="Acesso ao sistema"
+                  description={<span className="font-mono">ART-0042</span>}
+                  tooltip="Acesso ao sistema · ART-0042"
+                />
+              </TreeItem>
+            </TreeItem>
+          </Tree>
+        </div>
+      </div>
+    );
+  },
+};
