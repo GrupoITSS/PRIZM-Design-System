@@ -5,12 +5,15 @@ import { ChevronRight, FileText, Folder, FolderOpen } from "../icons";
 import { Input } from "../input";
 import { Spinner } from "../spinner";
 import { Tooltip } from "../tooltip";
+import { createPortal } from "react-dom";
+import { TreeDndProvider, TreeRootDropZone, useTreeItemDnd } from "./tree-dnd";
 import {
   treeGroupStyles,
   treeItemActionStyles,
   treeItemActionsStyles,
   treeItemChevronStyles,
   treeItemDescriptionStyles,
+  treeItemDropStyles,
   treeItemHighlightStyles,
   treeItemLabelStyles,
   treeItemRowStyles,
@@ -21,7 +24,7 @@ import {
   treeStatusStyles,
   treeStyles,
 } from "./tree.styles";
-import type { TreeItemActionProps, TreeItemProps, TreeProps } from "./tree.types";
+import type { TreeItemActionProps, TreeItemProps, TreeMove, TreeProps } from "./tree.types";
 import { splitHighlight } from "./tree.utils";
 
 interface TreeContextValue {
@@ -72,9 +75,15 @@ function Tree({
   onExpand,
   highlight,
   scrollToSelected = false,
+  onMove,
+  canDrop,
+  rootDropLabel = "Mover para a raiz",
   children,
   ...props
 }: TreeProps) {
+  // Mover pelo teclado (pedido 9 do CMS): Ctrl+X marca, Ctrl+V solta no destino, Esc cancela.
+  const [cutId, setCutId] = React.useState<string | null>(null);
+  const [announcement, setAnnouncement] = React.useState("");
   const rootRef = React.useRef<HTMLUListElement>(null);
   const [selectedState, setSelectedState] = React.useState<string | null>(defaultSelected);
   const [expandedState, setExpandedState] = React.useState<string[]>(defaultExpanded);
@@ -140,6 +149,40 @@ function Tree({
       el.focus();
     };
 
+    const mod = event.ctrlKey || event.metaKey;
+    if (onMove && mod && event.key.toLowerCase() === "x") {
+      if (target.dataset.draggable !== "true") return;
+      event.preventDefault();
+      setCutId(id);
+      setAnnouncement(
+        `${target.dataset.label} recortado. Vá até o destino e aperte Ctrl+V. Esc cancela.`,
+      );
+      return;
+    }
+    if (onMove && mod && event.key.toLowerCase() === "v" && cutId) {
+      event.preventDefault();
+      const cutEl = rootRef.current?.querySelector<HTMLElement>(`[data-id="${CSS.escape(cutId)}"]`);
+      const move: TreeMove = { id: cutId, targetId: id, position: isFolder ? "inside" : "after" };
+      const valid =
+        cutId !== id && !(cutEl && cutEl.contains(target)) && (canDrop?.(move) ?? true);
+      if (!valid) {
+        setAnnouncement(`Não é possível mover ${cutEl?.dataset.label ?? ""} para ${target.dataset.label}.`);
+        return;
+      }
+      setCutId(null);
+      onMove(move);
+      setAnnouncement(
+        `${cutEl?.dataset.label ?? ""} movido ${isFolder ? "para dentro de" : "para depois de"} ${target.dataset.label}.`,
+      );
+      return;
+    }
+    if (event.key === "Escape" && cutId) {
+      event.preventDefault();
+      setCutId(null);
+      setAnnouncement("Movimento cancelado.");
+      return;
+    }
+
     switch (event.key) {
       case "ArrowDown":
         return focus(items[index + 1]);
@@ -199,7 +242,7 @@ function Tree({
     }
   }, [props]);
 
-  return (
+  const tree = (
     <TreeContext value={ctx}>
       <ul
         ref={rootRef}
@@ -210,8 +253,36 @@ function Tree({
         {...props}
       >
         {children}
+        {onMove ? <TreeRootDropZone label={rootDropLabel} /> : null}
       </ul>
     </TreeContext>
+  );
+
+  return (
+    <>
+      {onMove ? (
+        <TreeDndProvider
+          onMove={onMove}
+          canDrop={canDrop}
+          rootLabel={rootDropLabel}
+          setExpanded={setExpanded}
+          isExpanded={isExpanded}
+          cutId={cutId}
+        >
+          {tree}
+        </TreeDndProvider>
+      ) : (
+        tree
+      )}
+      {onMove && typeof document !== "undefined"
+        ? createPortal(
+            <div role="status" aria-live="polite" className="sr-only" data-slot="tree-announcer">
+              {announcement}
+            </div>,
+            document.body,
+          )
+        : null}
+    </>
   );
 }
 
@@ -225,6 +296,7 @@ function TreeItem({
   actions,
   children,
   folder,
+  draggable = true,
   loading = false,
   loadingLabel = "Carregando…",
   error,
@@ -255,6 +327,12 @@ function TreeItem({
   const labelId = React.useId();
   const descriptionId = React.useId();
   const hasDescription = description != null && !editing;
+  const { bindRow, listeners, isDragging, isCut, dropPosition, dropValid } = useTreeItemDnd({
+    id,
+    label,
+    isFolder,
+    draggable: draggable && !editing,
+  });
 
   const defaultIcon = isFolder ? open ? <FolderOpen /> : <Folder /> : <FileText />;
 
@@ -266,11 +344,21 @@ function TreeItem({
 
   const row = (
     <div
+      ref={bindRow}
       data-slot="tree-item-row"
       data-selected={isSelected}
       data-focused={focused}
-      className={cn(treeItemRowStyles, hasDescription && treeItemRowWithDescriptionStyles)}
+      data-drop={dropPosition}
+      data-drop-valid={dropPosition ? dropValid : undefined}
+      data-dragging={isDragging || undefined}
+      data-cut={isCut || undefined}
+      className={cn(
+        treeItemRowStyles,
+        treeItemDropStyles,
+        hasDescription && treeItemRowWithDescriptionStyles,
+      )}
       onClick={editing ? undefined : onRowClick}
+      {...listeners}
     >
       <span aria-hidden="true" data-open={open} className={treeItemChevronStyles}>
         {isFolder ? <ChevronRight /> : null}
@@ -344,6 +432,7 @@ function TreeItem({
       role="treeitem"
       data-slot="tree-item"
       data-id={id}
+      data-draggable={draggable && !editing ? "true" : undefined}
       data-label={label}
       aria-level={level}
       aria-selected={isSelected}

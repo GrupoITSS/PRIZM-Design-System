@@ -72,3 +72,28 @@ export const treeItemActionStyles = [
   "hover:bg-[color-mix(in_srgb,var(--prizm-color-accent),var(--prizm-color-foreground)_10%)] hover:text-accent-foreground",
   "in-data-[sidebar=sidebar]:hover:bg-[color-mix(in_srgb,var(--prizm-color-sidebar-accent),var(--prizm-color-sidebar-foreground)_10%)] in-data-[sidebar=sidebar]:hover:text-sidebar-accent-foreground",
 ].join(" ");
+
+/**
+ * Destino ao arrastar (pedido 9 do CMS): linha de 2px em `primary` antes ou depois, e anel
+ * `primary` para dentro de uma pasta. Destino inválido em `destructive`. O item arrastado e o
+ * recortado (Ctrl+X) ficam a 50%.
+ */
+export const treeItemDropStyles = [
+  "data-[drop=before]:before:absolute data-[drop=before]:before:inset-x-0 data-[drop=before]:before:-top-0.5 data-[drop=before]:before:h-0.5 data-[drop=before]:before:rounded-full data-[drop=before]:before:bg-primary",
+  "data-[drop=after]:after:absolute data-[drop=after]:after:inset-x-0 data-[drop=after]:after:-bottom-0.5 data-[drop=after]:after:h-0.5 data-[drop=after]:after:rounded-full data-[drop=after]:after:bg-primary",
+  "data-[drop=inside]:ring-2 data-[drop=inside]:ring-primary",
+  // Inválido: o seletor repete a posição para ganhar das regras de cima.
+  "data-[drop-valid=false]:cursor-not-allowed",
+  "data-[drop-valid=false]:data-[drop=before]:before:bg-destructive data-[drop-valid=false]:data-[drop=after]:after:bg-destructive data-[drop-valid=false]:data-[drop=inside]:ring-destructive",
+  "data-[dragging=true]:opacity-50 data-[cut=true]:opacity-50",
+].join(" ");
+
+/** O que segue o ponteiro ao arrastar: o nome do item num cartão. */
+export const treeDragOverlayStyles =
+  "inline-flex h-8 items-center rounded-md border border-border bg-popover px-2 text-sm text-popover-foreground shadow-md";
+
+/** Zona que move para a raiz, no fim da árvore, enquanto se arrasta. */
+export const treeRootDropStyles = [
+  "flex h-8 items-center justify-center rounded-md border border-dashed border-border px-2 text-xs text-muted-foreground",
+  "data-[drop=valid]:border-primary data-[drop=valid]:text-foreground data-[drop=invalid]:border-destructive",
+].join(" ");

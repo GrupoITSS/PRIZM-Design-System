@@ -1,6 +1,16 @@
 import type * as React from "react";
 import type { ButtonProps } from "../button";
 
+/** Onde soltar: antes ou depois do item de destino, ou dentro dele (pasta). */
+export type TreeDropPosition = "before" | "after" | "inside";
+
+/** Um movimento: o item `id` vai para `position` do `targetId` (`null` é a raiz). */
+export interface TreeMove {
+  id: string;
+  targetId: string | null;
+  position: TreeDropPosition;
+}
+
 export interface TreeProps extends Omit<React.HTMLAttributes<HTMLUListElement>, "onSelect"> {
   /** Nome da árvore para leitor de tela (ex.: "Pastas e artigos"). Use este ou `aria-labelledby`. */
   "aria-label"?: string;
@@ -32,6 +42,22 @@ export interface TreeProps extends Omit<React.HTMLAttributes<HTMLUListElement>, 
    * @default false
    */
   scrollToSelected?: boolean;
+  /**
+   * Liga arrastar e soltar (pedido 9 do CMS). Chamado quando a pessoa solta um item num destino
+   * válido: `{ id, targetId, position }`, com `position` em `before`, `after` ou `inside`, e
+   * `targetId: null` para a raiz. A árvore não muda sozinha: quem usa move o dado.
+   *
+   * Pelo teclado: Ctrl+X (Cmd+X) no item, Ctrl+V (Cmd+V) no destino (dentro, se for pasta; depois,
+   * se for item); Esc cancela.
+   */
+  onMove?: (move: TreeMove) => void;
+  /**
+   * Regra de destino, além das da árvore (não soltar no próprio item, nem dentro de um
+   * descendente, e `inside` só em pasta). Ex.: artigo não recebe filhos de outro tipo.
+   */
+  canDrop?: (move: TreeMove) => boolean;
+  /** Texto da zona que move para a raiz, que aparece enquanto se arrasta. Padrão: "Mover para a raiz". */
+  rootDropLabel?: string;
 }
 
 export interface TreeItemProps
@@ -67,6 +93,12 @@ export interface TreeItemProps
   children?: React.ReactNode;
   /** Força o item a se comportar como pasta, mesmo sem filhos (ex.: pasta vazia). */
   folder?: boolean;
+  /**
+   * Com `onMove` no Tree, o item pode ser arrastado (padrão). `false` tira o arrastar e o
+   * Ctrl+X dele, por exemplo para quem não tem permissão de mover. Ele continua recebendo itens.
+   * @default true
+   */
+  draggable?: boolean;
   /**
    * Filhos carregando (carga sob demanda): com a pasta aberta, mostra "Carregando…" no lugar dos
    * filhos, e o item fica com `aria-busy`. Use com `folder`.
