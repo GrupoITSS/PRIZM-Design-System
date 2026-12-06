@@ -55,6 +55,11 @@ export interface SidebarProps extends React.ComponentProps<"div"> {
    * @default "Navegação"
    */
   label?: string;
+  /**
+   * Classe do elemento de fora (`[data-slot=sidebar]`). O `className` vai para o contêiner da
+   * barra; use `rootClassName` para o que vale para a Sidebar inteira, como `print:hidden`.
+   */
+  rootClassName?: string;
 }
 
 export type SidebarTooltipContentProps = React.ComponentProps<typeof TooltipPrimitive.Content>;

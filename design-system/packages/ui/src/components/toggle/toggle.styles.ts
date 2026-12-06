@@ -14,6 +14,11 @@ const toggleBase = [
   "disabled:pointer-events-none disabled:opacity-50",
   "data-[state=on]:bg-primary data-[state=on]:text-primary-foreground",
   "data-[state=on]:hover:bg-[color-mix(in_srgb,var(--prizm-color-primary),black_10%)] data-[state=on]:hover:text-primary-foreground",
+  // O Tooltip escreve data-state="closed" no gatilho e apagava o "on" (pedido 16 do CMS). O ligado
+  // vale também por aria-pressed (Toggle e ToggleGroup múltiplo) e aria-checked (ToggleGroup único).
+  "aria-pressed:bg-primary aria-pressed:text-primary-foreground aria-checked:bg-primary aria-checked:text-primary-foreground",
+  "aria-pressed:hover:bg-[color-mix(in_srgb,var(--prizm-color-primary),black_10%)] aria-pressed:hover:text-primary-foreground",
+  "aria-checked:hover:bg-[color-mix(in_srgb,var(--prizm-color-primary),black_10%)] aria-checked:hover:text-primary-foreground",
   "[&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 [&_svg]:shrink-0",
 ].join(" ");
 
@@ -23,7 +28,7 @@ export const toggleVariants = cva(toggleBase, {
       default: "bg-transparent",
       // P1 (23/11/2026): o mesmo Outline do Button, com input-background e shadow-xs.
       outline:
-        "border border-input bg-input-background shadow-xs data-[state=on]:border-primary",
+        "border border-input bg-input-background shadow-xs data-[state=on]:border-primary aria-pressed:border-primary aria-checked:border-primary",
     },
     // TG1 (23/11/2026): altura e largura mínima em control-height, como o Button. O item só
     // de ícone fica quadrado. Antes, h-9, h-10 e h-11, com texto xs no sm e base no lg.

@@ -5,6 +5,7 @@ import {
   toastCloseButtonClassName,
   toastErrorClassName,
   toastInfoClassName,
+  toastLoadingClassName,
   toastNeutralClassName,
   toastSuccessClassName,
   toastTitleClassName,
@@ -47,8 +48,8 @@ describe("Sonner × mapa de tokens (sonner.tokens.json)", () => {
       const icon = iconClass[type];
       if (icon) expect(cls(icon)).toContain(`[&_[data-icon]]:text-${color(t.icon)}`);
       if (t.description === "color/muted-foreground")
-        expect(cls(toastNeutralClassName)).toContain(
-          `[&_[data-description]]:!text-${color(t.description)}`,
+        expect(cls(type === "loading" ? toastLoadingClassName : toastNeutralClassName)).toContainEqual(
+          expect.stringMatching(new RegExp(`_\\[data-description\\]\\]:!text-${color(t.description)}$`)),
         );
       else expect(t.description).toBe(t.title);
     });

@@ -107,4 +107,25 @@ describe("Toaster (Sonner)", () => {
       expect(item).toHaveClass("!text-sm", "focus-visible:!ring-ring");
     });
   });
+
+  describe("pedido 17 do CMS", () => {
+    it("o cinza da descrição vale só no tipo default e no loading", async () => {
+      render(<Toaster />);
+      act(() => {
+        toast.success("Salvo", { description: "Artigo publicado." });
+        toast("Aviso neutro", { description: "Sem tom." });
+      });
+      await screen.findByText("Salvo");
+      const sucesso = toastOf("Salvo");
+      const neutro = toastOf("Aviso neutro");
+      expect(sucesso).toHaveAttribute("data-type", "success");
+      // O toast() simples não tem data-type.
+      expect(neutro).not.toHaveAttribute("data-type");
+      // O Sonner põe classNames.default em todos; o seletor só pega o data-type=default.
+      for (const el of [sucesso, neutro]) {
+        expect(el).toHaveClass("[&:is(:not([data-type]),[data-type=default])_[data-description]]:!text-muted-foreground");
+        expect(el).not.toHaveClass("[&_[data-description]]:!text-muted-foreground");
+      }
+    });
+  });
 });

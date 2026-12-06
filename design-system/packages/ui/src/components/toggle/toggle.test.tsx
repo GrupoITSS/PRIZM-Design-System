@@ -102,3 +102,17 @@ describe("Toggle (PRIZM / Radix)", () => {
     expect(warn).not.toHaveBeenCalled();
   });
 });
+
+describe("pedido 16 do CMS", () => {
+  it("ligado também por aria-pressed: o Tooltip pode sobrescrever o data-state", () => {
+    render(
+      <Toggle defaultPressed data-state="closed">
+        Negrito
+      </Toggle>,
+    );
+    const button = screen.getByRole("button", { name: /negrito/i });
+    expect(button).toHaveAttribute("aria-pressed", "true");
+    expect(button).toHaveClass("aria-pressed:bg-primary", "aria-pressed:text-primary-foreground");
+    expect(button).toHaveClass("aria-checked:bg-primary");
+  });
+});

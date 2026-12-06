@@ -197,6 +197,7 @@ function Sidebar({
   collapsible = "icon",
   label = SIDEBAR_LABELS.nav,
   className,
+  rootClassName,
   children,
   ...props
 }: SidebarProps) {
@@ -211,6 +212,7 @@ function Sidebar({
         data-slot="sidebar"
         className={cn(
           "flex h-full w-(--sidebar-width) flex-col bg-sidebar text-sidebar-foreground",
+          rootClassName,
           className,
         )}
         {...props}
@@ -234,6 +236,7 @@ function Sidebar({
             className={cn(
               sheetContentVariants({ side }),
               "w-(--sidebar-width) gap-0 bg-sidebar p-0 text-sidebar-foreground",
+              rootClassName,
             )}
             style={{ "--sidebar-width": SIDEBAR_WIDTH_MOBILE } as React.CSSProperties}
             onOpenAutoFocus={() => {
@@ -264,7 +267,7 @@ function Sidebar({
 
   return (
     <div
-      className="group peer hidden text-sidebar-foreground md:block"
+      className={cn("group peer hidden text-sidebar-foreground md:block", rootClassName)}
       data-state={state}
       data-collapsible={state === "collapsed" ? collapsible : ""}
       data-variant="sidebar"
@@ -546,10 +549,18 @@ function SidebarMenuTooltip({
   children: React.ReactNode;
 }) {
   const [open, setOpen] = React.useState(false);
+  // Com a Sidebar aberta o Root fica fechado à força, e o Radix não avisa o fecho do hover: o
+  // estado ficava true e, ao recolher, todos os itens já visitados abriam juntos (pedido 19 do CMS).
+  // Ao ficar desativado, zera; e desativado, ignora o pedido de abrir.
+  const [wasDisabled, setWasDisabled] = React.useState(disabled);
+  if (disabled !== wasDisabled) {
+    setWasDisabled(disabled);
+    if (disabled) setOpen(false);
+  }
   const { className, children: label, ...contentProps } = content;
 
   return (
-    <TooltipPrimitive.Root open={!disabled && open} onOpenChange={setOpen}>
+    <TooltipPrimitive.Root open={!disabled && open} onOpenChange={(next) => setOpen(!disabled && next)}>
       <TooltipPrimitive.Trigger asChild>{children}</TooltipPrimitive.Trigger>
       <TooltipPrimitive.Portal>
         <TooltipPrimitive.Content
