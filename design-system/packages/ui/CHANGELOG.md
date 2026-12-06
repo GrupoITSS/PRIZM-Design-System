@@ -1,5 +1,70 @@
 # @grupoitss/prizm-ui
 
+## 0.5.0
+
+### Minor Changes
+
+- e452e14: **AppHeader: o header de todas as soluções vira componente (DS-102).**
+
+  - Novo `AppHeader` em `@grupoitss/prizm-ui/app-header`, com três zonas: logo e seletor de solução, busca opcional (`search`) e conta (`aiAction`, encaixe `actions`, `onHelp` e o usuário). Altura em `header-height` (48px no PAS, Docnix e Tchello; 44px no AFIPE; 56px no Digitrol). O padding esquerdo de 8px põe o centro do logo a 24px da borda, na coluna dos ícones da sidebar recolhida.
+  - Novo `AppLauncher`: o seletor de solução abre um diálogo "Soluções" com busca e a grade de soluções (Item com `href`; "Saiba mais" separado, em nova aba; selo "Quero conhecer!" nas não contratadas; `aria-current` na atual). Abaixo de md, abre num Sheet.
+  - Seletor de empresa no menu do usuário (`companies`, `currentCompanyId`, `onCompanyChange`), com busca acima de 7 empresas. Conteúdo extra do menu em `accountMenu`.
+  - Acessibilidade: `<header>` como banner, link "Pular para o conteúdo" como primeiro foco, logo com nome "Início · <organização>", ajuda em Button ghost icon-sm com nome. Abaixo de md, a ação de IA fica só com o ícone (mantém o nome), nome e empresa saem e fica o avatar, e a busca some.
+
+- 53c2481: `Breadcrumb`: item que é uma ação, sem navegação. Novo `BreadcrumbButton` (um `<button type="button">` com o visual do `BreadcrumbLink`) e `onClick` nos `items`: com `onClick` e sem `href`, o item vira o botão (pedido 14 do CMS). Story "Item que é ação".
+- 612306d: `Dialog` (pedido 13 do CMS):
+
+  - `size="fullscreen"`: cobre a tela inteira, sem a folga de 16px, sem raio e sem borda.
+  - `height`: `auto` (padrão) segue o conteúdo; `fill` ocupa a tela menos 32px, e o `DialogBody` rola. Também na API simplificada.
+  - `variant="plain"` no `DialogContent`: sem o cartão (fundo, borda, padding e sombra), para o visualizador de imagem; o botão fechar ganha fundo `color/background`.
+  - Com `modal={false}`, o `DialogContent` põe um overlay que não bloqueia os cliques da página (o Radix não renderiza o `Dialog.Overlay` fora do modo modal).
+
+  Stories "Tela cheia", "Altura que ocupa a tela", "Visualizador de imagem" e "Não modal".
+
+- 1ffb8c1: Ícones: entram 70 ícones do Lucide em `@grupoitss/prizm-ui/icons`, de editor de texto e tabela (alinhamento, títulos, listas, sobrescrito, mesclar e dividir células etc.) e de interface e arquivos (`Headset`, `FileArchive`, `FolderPlus`, `Printer`, `Video` etc.). Todos com o nome atual do Lucide; os nomes antigos continuam fora (`AlignLeft` é `TextAlignStart`, `CheckSquare` é `SquareCheckBig`). Cada ícone tem o componente correspondente na página Icons do Figma, registrado em `icons.tokens.json`.
+- cf8bb2b: `Item`: nova prop `linkComponent`, usada no lugar do `<a>` quando há `href` (por exemplo, o `Link` do Next ou do React Router). Media, título, descrição e meta continuam montados pelo Item; vale também com `separateActions`, no corpo clicável (pedido 20 do CMS). Story "Com link do roteador".
+- 8bedf1e: `Table` e `TableRoot`: nova prop `bordered`, com a moldura do card do DataTable (borda `color/border`, cantos `radius/2xl`, fundo `color/background`) no contêiner de rolagem. A última linha do corpo perde a borda de baixo, que a moldura já desenha. Dispensa o `Card` em volta (pedido 22 do CMS). Story "Com moldura".
+- 6d4f810: `Tree`: arrastar e soltar (pedido 9 do CMS), com o `@dnd-kit/core`, dependência nova do pacote.
+
+  - `onMove({ id, targetId, position })`: perto da borda de cima solta antes, da de baixo depois, e no meio de uma pasta, dentro; `targetId: null` é a raiz, pela zona "Mover para a raiz" (`rootDropLabel`) que aparece no fim enquanto se arrasta. A árvore não muda sozinha: quem usa move o dado.
+  - Regras: não solta no próprio item nem dentro de um descendente, e `inside` só em pasta; `canDrop` acrescenta as do produto. Destino válido em `primary`, inválido em `destructive`.
+  - A pasta fechada abre depois de 600ms com o item sobre ela. O item arrastado fica a 50%, e o nome dele segue o ponteiro.
+  - `TreeItem draggable={false}` tira o arrastar (por exemplo, sem permissão); o item continua recebendo outros.
+  - Teclado: Ctrl+X (Cmd+X) no item, Ctrl+V (Cmd+V) no destino (dentro da pasta ou depois do item), Esc cancela, com aviso para leitor de tela em pt-BR.
+
+  Story "Arrastar e soltar".
+
+- c6e1d9f: `Tree` (pedido 9 do CMS, carga sob demanda e criação):
+
+  - `Tree` `onExpand`: avisa a pasta que acabou de abrir, para carregar os filhos sob demanda.
+  - `TreeItem` `loading` (e `loadingLabel`): com a pasta aberta, "Carregando…" no lugar dos filhos, fora da navegação da árvore, com `aria-busy` no item.
+  - `TreeItem` `error`, `onRetry` (e `retryLabel`): a mensagem de erro da carga e o botão de tentar de novo.
+  - `editing` num item que existe abre o campo com o nome, selecionado, para renomear; sair sem mudar cancela. Numa linha nova (`label=""`), o campo continua começando vazio.
+
+  Stories "Carga sob demanda" e "Criar e renomear".
+
+- a9a1dc1: `Tree` (pedido 9 do CMS, parte dos itens do portal):
+
+  - `TreeItem` `description`: segunda linha abaixo do nome (por exemplo, o código do artigo), lida como descrição do item.
+  - `TreeItem` `tooltip`: a dica do Tooltip do Prizm na linha.
+  - `Tree` `highlight`: realça no rótulo o trecho que casa com a busca, sem diferenciar maiúscula nem acento (`primary-weak`/`primary-strong`). A árvore não filtra.
+  - `Tree` `scrollToSelected`: rola até o item escolhido quando ele muda ou quando a pasta dele abre.
+  - Exportado `splitHighlight`. Story "Portal: busca, código e dica".
+
+### Patch Changes
+
+- e50352a: `ButtonGroup`: o `Input` com `startIcon` (que vem dentro de um `div[data-slot=input-with-icon]`) entra no grupo como o campo simples, com cantos, borda, foco e `flex-1` (pedido 18 do CMS). Story "Com campo e ícone".
+- dee29a5: `ButtonGroup`: os cantos, a borda e o foco alcançam o botão dentro de um envoltório, como o `<span>` que o `Tooltip` pede no botão desativado, e o `ButtonGroupSeparator` segue a variante desse botão (pedido 15 do CMS). O separador vertical passa a esticar na altura do grupo: com `h-full`, ficava com 1px de altura e só o vão entre os botões aparecia. Story "Com Tooltip".
+- 3699bd7: Hover dos botões de ação da linha na `Tree` (`TreeItemAction`) e na `Sidebar` (`SidebarMenuAction`): o `accent` com um véu de 10% do `foreground`. Antes, o hover era o mesmo `accent` da linha em hover e da linha escolhida, e o botão sumia. Decisão de 06/12/2026.
+- a1d3d49: Correções pedidas pelo CMS (GIES-1723):
+
+  - `BreadcrumbLink` com `asChild` volta a funcionar: usava o namespace `Slot` do `radix-ui` no lugar de `Slot.Root`, e o React falhava com "Element type is invalid" (pedido 14).
+  - `Toggle` e `ToggleGroupItem` mostram o estado ligado também por `aria-pressed` e `aria-checked`. Dentro de um `Tooltip`, que escreve `data-state` no gatilho, o ligado sumia (pedido 16).
+  - Toast: a descrição cinza vale só no toast neutro (`toast()`) e no de carregamento. O Sonner aplica `classNames.default` a todos os toasts, e sucesso, erro, aviso e info saíam com a descrição cinza (pedido 17).
+  - `Sidebar`: o Tooltip de um item visitado com a barra aberta não abre mais ao recolher (pedido 19). Nova prop `rootClassName`, para a classe do elemento de fora (`[data-slot=sidebar]`), como `print:hidden`; o `className` continua no contêiner.
+
+- 8629626: `Sidebar`: no celular, a gaveta e o overlay começam abaixo do header global (`headerHeight` do `SidebarProvider`), como a Sidebar no desktop: nada fica por cima do header.
+
 ## 0.4.0
 
 ### Minor Changes
