@@ -43,17 +43,54 @@ export const dialogContentVariants = cva(dialogContentStyles, {
       "3xl": "max-w-3xl",
       "4xl": "max-w-4xl",
       full: "max-w-none",
+      // Tela cheia de verdade (pedido 13 do CMS, 06/12/2026): sem a folga de 16px, sem raio e sem
+      // borda. Para conteúdo que ocupa a tela (pré-visualização, editor de desenho).
+      fullscreen:
+        "inset-0 left-0 top-0 translate-x-0 translate-y-0 w-full max-w-none h-dvh max-h-none rounded-none border-0 data-[state=closed]:zoom-out-100 data-[state=open]:zoom-in-100",
+    },
+    /**
+     * Altura (pedido 13). `auto` segue o conteúdo, o certo para formulários. `fill` ocupa a altura
+     * disponível (a tela menos 32px), e o `DialogBody` rola: para conteúdo sem altura própria
+     * (iframe, canvas) ou lista que carrega, sem o Dialog mudar de tamanho.
+     */
+    height: {
+      auto: "",
+      fill: "h-[calc(100dvh-2rem)]",
+    },
+    /**
+     * `plain` (pedido 13): sem o cartão (fundo, borda, padding e sombra), para o visualizador de
+     * imagem. O overlay continua; o botão fechar ganha fundo próprio.
+     */
+    variant: {
+      card: "",
+      plain: "bg-transparent border-0 p-0 shadow-none gap-0 overflow-visible",
     },
   },
   defaultVariants: {
     size: "lg",
+    height: "auto",
+    variant: "card",
   },
 });
 
 export type DialogContentVariantProps = VariantProps<typeof dialogContentVariants>;
 
 /** Os tamanhos do Dialog, na ordem da escala. */
-export const dialogSizes = ["sm", "md", "lg", "xl", "2xl", "3xl", "4xl", "full"] as const;
+export const dialogSizes = [
+  "sm",
+  "md",
+  "lg",
+  "xl",
+  "2xl",
+  "3xl",
+  "4xl",
+  "full",
+  "fullscreen",
+] as const;
+
+export type DialogHeight = "auto" | "fill";
+
+export type DialogVariant = "card" | "plain";
 
 export type DialogSize = (typeof dialogSizes)[number];
 
@@ -107,6 +144,20 @@ export const dialogCloseButtonStyles =
  * ficar a 16px do canto, como no Figma.
  */
 export const dialogCloseStyles = "absolute right-2 top-2";
+
+/**
+ * Fechar no `variant="plain"`: sobre o overlay escuro, o X ganha o fundo e o texto da superfície
+ * (`color/background` e `color/foreground`), como os botões sobre imagem. Não há
+ * `overlay-foreground`: o overlay não leva texto.
+ */
+export const dialogClosePlainStyles =
+  "rounded-full bg-background text-foreground shadow-md hover:bg-accent";
+
+/**
+ * Overlay do Dialog não modal (`modal={false}`): o Radix não renderiza o overlay fora do modo
+ * modal. Este escurece a tela sem bloquear os eventos da página (pedido 13).
+ */
+export const dialogOverlayNonModalStyles = "pointer-events-none";
 
 /** Seção de confirmação por digitação (ex.: exclusão destrutiva). */
 export const dialogConfirmSectionStyles = "flex w-full flex-col gap-2";
