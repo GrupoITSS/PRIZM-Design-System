@@ -14,6 +14,11 @@ export interface BreadcrumbItemData {
    */
   href?: string;
   /**
+   * Ação do item, sem navegação (por exemplo, focar uma pasta na árvore). Com `onClick` e sem
+   * `href`, o item vira um botão (`BreadcrumbButton`). Com `href`, vale o link.
+   */
+  onClick?: React.MouseEventHandler<HTMLButtonElement>;
+  /**
    * Ícone opcional exibido antes do label.
    */
   icon?: React.ReactNode;
@@ -58,6 +63,9 @@ export type BreadcrumbLinkProps = React.ComponentPropsWithoutRef<"a"> & {
    */
   asChild?: boolean;
 };
+
+/** Item que é uma ação, sem `href`. Tem o mesmo visual do `BreadcrumbLink`. */
+export type BreadcrumbButtonProps = React.ComponentPropsWithoutRef<"button">;
 
 export type BreadcrumbPageProps = React.ComponentPropsWithoutRef<"span">;
 

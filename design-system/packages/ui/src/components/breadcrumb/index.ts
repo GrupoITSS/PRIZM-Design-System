@@ -1,5 +1,6 @@
 export {
   Breadcrumb,
+  BreadcrumbButton,
   BreadcrumbEllipsis,
   BreadcrumbItem,
   BreadcrumbLink,
@@ -9,6 +10,7 @@ export {
 } from "./breadcrumb";
 export type { BreadcrumbItemData } from "./breadcrumb";
 export type {
+  BreadcrumbButtonProps,
   BreadcrumbEllipsisProps,
   BreadcrumbItemProps,
   BreadcrumbLinkProps,
@@ -18,6 +20,7 @@ export type {
   BreadcrumbSeparatorProps,
 } from "./breadcrumb.types";
 export {
+  breadcrumbButtonStyles,
   breadcrumbEllipsisStyles,
   breadcrumbItemStyles,
   breadcrumbLinkStyles,
