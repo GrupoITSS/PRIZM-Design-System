@@ -17,6 +17,11 @@ export interface TreeProps extends Omit<React.HTMLAttributes<HTMLUListElement>, 
   /** Chamado com a lista nova de pastas abertas. */
   onExpandedChange?: (expanded: string[]) => void;
   /**
+   * Chamado com o id da pasta que acabou de abrir (clique, Enter na seta ou seta para a direita).
+   * Lugar para carregar os filhos sob demanda: marque o item com `loading` até chegarem.
+   */
+  onExpand?: (id: string) => void;
+  /**
    * Texto da busca: o trecho do rótulo que casa fica realçado em cada item, sem diferenciar
    * maiúscula nem acento. A árvore não filtra: quem busca decide quais itens mostrar.
    */
@@ -62,7 +67,27 @@ export interface TreeItemProps
   children?: React.ReactNode;
   /** Força o item a se comportar como pasta, mesmo sem filhos (ex.: pasta vazia). */
   folder?: boolean;
-  /** Linha nova em edição: mostra o campo do nome no lugar do rótulo. Enter salva, Esc cancela. */
+  /**
+   * Filhos carregando (carga sob demanda): com a pasta aberta, mostra "Carregando…" no lugar dos
+   * filhos, e o item fica com `aria-busy`. Use com `folder`.
+   */
+  loading?: boolean;
+  /** Texto da carga. Padrão: "Carregando…". */
+  loadingLabel?: string;
+  /**
+   * Erro ao carregar os filhos: com a pasta aberta, mostra a mensagem no lugar dos filhos e, com
+   * `onRetry`, o botão de tentar de novo.
+   */
+  error?: React.ReactNode;
+  /** Chamado pelo botão de tentar de novo, junto com `error`. */
+  onRetry?: () => void;
+  /** Texto do botão de tentar de novo. Padrão: "Tentar de novo". */
+  retryLabel?: string;
+  /**
+   * Linha em edição: mostra o campo do nome no lugar do rótulo. Enter salva, Esc cancela. Numa linha
+   * nova (`label=""`), o campo começa vazio; num item que existe, começa com o nome e selecionado,
+   * para renomear.
+   */
   editing?: boolean;
   /** Chamado com o nome digitado quando a pessoa aperta Enter na linha em edição. */
   onRename?: (name: string) => void;

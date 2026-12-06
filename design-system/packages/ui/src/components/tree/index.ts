@@ -10,6 +10,8 @@ export {
   treeItemRowWithDescriptionStyles,
   treeItemStyles,
   treeItemTextStyles,
+  treeErrorStyles,
+  treeStatusStyles,
   treeStyles,
 } from "./tree.styles";
 export type { TreeItemActionProps, TreeItemProps, TreeProps } from "./tree.types";
