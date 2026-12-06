@@ -241,3 +241,25 @@ describe("pedido 15 do CMS: botão dentro do envoltório do Tooltip", () => {
     expect(separador).toHaveClass("data-[orientation=vertical]:h-auto");
   });
 });
+
+describe("pedido 18 do CMS: Input com startIcon no grupo", () => {
+  it("o campo dentro do input-with-icon recebe cantos, borda e flex-1 do grupo", async () => {
+    const { Button } = await import("../button");
+    const { Input } = await import("../input");
+    const { container } = render(
+      <ButtonGroup aria-label="Busca">
+        <Input aria-label="Buscar" startIcon={<span>lupa</span>} />
+        <Button variant="outline">Avançada</Button>
+      </ButtonGroup>,
+    );
+    const grupo = container.querySelector("[data-slot=button-group]") as HTMLElement;
+    const envoltorio = container.querySelector("[data-slot=input-with-icon]") as HTMLElement;
+    const campo = screen.getByRole("textbox", { name: "Buscar" });
+    expect(envoltorio.parentElement).toBe(grupo);
+    expect(grupo).toHaveClass(
+      "[&>[data-slot=input-with-icon]]:flex-1",
+      "[&>*:not(:last-child)>input]:rounded-r-none",
+    );
+    expect(grupo.querySelectorAll(":scope > *:not(:last-child) > input")).toContain(campo);
+  });
+});
