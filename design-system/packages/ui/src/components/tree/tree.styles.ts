@@ -51,6 +51,13 @@ export const treeItemActionsStyles = [
   "has-[[data-state=open]]:opacity-100",
 ].join(" ");
 
+/** Linha de estado da pasta (carregando ou erro), no lugar dos filhos. Pedido 9 do CMS. */
+export const treeStatusStyles =
+  "flex min-h-8 items-center gap-2 px-2 text-sm text-muted-foreground [&_svg]:size-4 [&_svg]:shrink-0";
+
+/** Mensagem de erro da carga: `destructive-strong`, como o texto de erro dos campos. */
+export const treeErrorStyles = "text-destructive-strong";
+
 /** Subnível: recuo de 14px com a guia à esquerda, como o Figma (`Tree / Group`). */
 export const treeGroupStyles =
   "ml-3.5 flex flex-col gap-1 border-l border-border pl-2 pt-1 in-data-[sidebar=sidebar]:border-sidebar-border";

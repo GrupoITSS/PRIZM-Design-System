@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import * as React from "react";
 import { Badge } from "@grupoitss/prizm-ui/badge";
+import { Button } from "@grupoitss/prizm-ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -220,6 +221,125 @@ export const Portal: Story = {
             </TreeItem>
           </Tree>
         </div>
+      </div>
+    );
+  },
+};
+
+/**
+ * Carga sob demanda. `onExpand` avisa a pasta que abriu; enquanto os filhos não chegam, o item fica
+ * com `loading` ("Carregando…"). Se a carga falha, `error` e `onRetry` mostram a mensagem e o botão
+ * de tentar de novo. "Arquivos" falha na primeira vez.
+ */
+export const CargaSobDemanda: Story = {
+  name: "Carga sob demanda",
+  render: function Render() {
+    const [filhos, setFilhos] = React.useState<Record<string, string[]>>({});
+    const [carregando, setCarregando] = React.useState<string[]>([]);
+    const [erros, setErros] = React.useState<Record<string, string>>({});
+    const tentativasRef = React.useRef<Record<string, number>>({});
+
+    const carregar = (id: string) => {
+      if (filhos[id]) return;
+      tentativasRef.current[id] = (tentativasRef.current[id] ?? 0) + 1;
+      setErros((e) => ({ ...e, [id]: "" }));
+      setCarregando((c) => [...c, id]);
+      window.setTimeout(() => {
+        setCarregando((c) => c.filter((x) => x !== id));
+        if (id === "arquivos" && tentativasRef.current[id] === 1) {
+          setErros((e) => ({ ...e, [id]: "Não foi possível carregar." }));
+          return;
+        }
+        setFilhos((f) => ({ ...f, [id]: [`${id}-1`, `${id}-2`] }));
+      }, 1200);
+    };
+
+    return (
+      <Tree aria-label="Pastas" onExpand={carregar}>
+        {[
+          { id: "documentos", label: "Documentos" },
+          { id: "arquivos", label: "Arquivos" },
+        ].map((pasta) => (
+          <TreeItem
+            key={pasta.id}
+            id={pasta.id}
+            label={pasta.label}
+            folder
+            loading={carregando.includes(pasta.id)}
+            error={erros[pasta.id] || undefined}
+            onRetry={() => carregar(pasta.id)}
+          >
+            {filhos[pasta.id]?.map((filho, i) => (
+              <TreeItem key={filho} id={filho} label={`${pasta.label} ${i + 1}`} />
+            ))}
+          </TreeItem>
+        ))}
+      </Tree>
+    );
+  },
+};
+
+/**
+ * Criar e renomear. As linhas de criação são `TreeItem` com `editing` e `label=""`, com o ícone
+ * do tipo (pasta, artigo, smart link). Num item que existe, `editing` abre o campo com o nome
+ * selecionado: Enter salva, Esc ou sair sem mudar cancela.
+ */
+export const CriarERenomear: Story = {
+  name: "Criar e renomear",
+  render: function Render() {
+    const [itens, setItens] = React.useState([{ id: "manual", label: "Manual de uso", tipo: "pasta" }]);
+    const [criando, setCriando] = React.useState<null | "pasta" | "artigo" | "link">(null);
+    const [renomeando, setRenomeando] = React.useState<string | null>(null);
+    const icone = { pasta: <Folder />, artigo: <FileText />, link: <Link /> };
+    return (
+      <div className="flex w-72 flex-col gap-3">
+        <div className="flex gap-2">
+          <Button size="sm" variant="outline" onClick={() => setCriando("pasta")}>
+            Pasta
+          </Button>
+          <Button size="sm" variant="outline" onClick={() => setCriando("artigo")}>
+            Artigo
+          </Button>
+          <Button size="sm" variant="outline" onClick={() => setCriando("link")}>
+            Smart link
+          </Button>
+        </div>
+        <Tree aria-label="Conteúdo">
+          {itens.map((item) => (
+            <TreeItem
+              key={item.id}
+              id={item.id}
+              label={item.label}
+              icon={icone[item.tipo as keyof typeof icone]}
+              folder={item.tipo === "pasta"}
+              editing={renomeando === item.id}
+              onRename={(nome) => {
+                setItens((l) => l.map((x) => (x.id === item.id ? { ...x, label: nome } : x)));
+                setRenomeando(null);
+              }}
+              onCancelEdit={() => setRenomeando(null)}
+              actions={
+                <TreeItemAction aria-label={`Renomear ${item.label}`} onClick={() => setRenomeando(item.id)}>
+                  <Pencil />
+                </TreeItemAction>
+              }
+            />
+          ))}
+          {criando ? (
+            <TreeItem
+              id="nova"
+              label=""
+              icon={icone[criando]}
+              folder={criando === "pasta"}
+              editing
+              onRename={(nome) => {
+                setItens((l) => [...l, { id: `${criando}-${l.length}`, label: nome, tipo: criando }]);
+                setCriando(null);
+              }}
+              onCancelEdit={() => setCriando(null)}
+            />
+          ) : null}
+        </Tree>
       </div>
     );
   },

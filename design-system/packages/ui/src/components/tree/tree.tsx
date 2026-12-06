@@ -3,6 +3,7 @@ import * as React from "react";
 import { Button } from "../button";
 import { ChevronRight, FileText, Folder, FolderOpen } from "../icons";
 import { Input } from "../input";
+import { Spinner } from "../spinner";
 import { Tooltip } from "../tooltip";
 import {
   treeGroupStyles,
@@ -15,6 +16,8 @@ import {
   treeItemRowWithDescriptionStyles,
   treeItemStyles,
   treeItemTextStyles,
+  treeErrorStyles,
+  treeStatusStyles,
   treeStyles,
 } from "./tree.styles";
 import type { TreeItemActionProps, TreeItemProps, TreeProps } from "./tree.types";
@@ -65,6 +68,7 @@ function Tree({
   expanded: expandedProp,
   defaultExpanded = [],
   onExpandedChange,
+  onExpand,
   highlight,
   scrollToSelected = false,
   children,
@@ -90,8 +94,10 @@ function Tree({
       const next = open ? Array.from(new Set([...expanded, id])) : expanded.filter((x) => x !== id);
       if (expandedProp === undefined) setExpandedState(next);
       onExpandedChange?.(next);
+      // Carga sob demanda (pedido 9 do CMS): avisa a pasta que acabou de abrir.
+      if (open && !expanded.includes(id)) onExpand?.(id);
     },
-    [expanded, expandedProp, onExpandedChange],
+    [expanded, expandedProp, onExpandedChange, onExpand],
   );
 
   const isExpanded = React.useCallback((id: string) => expanded.includes(id), [expanded]);
@@ -218,6 +224,11 @@ function TreeItem({
   actions,
   children,
   folder,
+  loading = false,
+  loadingLabel = "Carregando…",
+  error,
+  onRetry,
+  retryLabel = "Tentar de novo",
   editing,
   onRename,
   onCancelEdit,
@@ -232,7 +243,13 @@ function TreeItem({
   const open = isFolder && tree.isExpanded(id);
   const isSelected = tree.selected === id;
   const [focused, setFocused] = React.useState(false);
-  const [name, setName] = React.useState("");
+  // Num item que existe, o campo começa com o nome (renomear); numa linha nova, vazio.
+  const [name, setName] = React.useState(label);
+  const [wasEditing, setWasEditing] = React.useState(editing);
+  if (editing !== wasEditing) {
+    setWasEditing(editing);
+    if (editing) setName(label);
+  }
   // O nome do treeitem vem só do rótulo, sem os filhos (senão a pasta lê a lista inteira).
   const labelId = React.useId();
   const descriptionId = React.useId();
@@ -275,7 +292,10 @@ function TreeItem({
             if (e.key === "Enter" && name.trim()) onRename?.(name.trim());
             if (e.key === "Escape") onCancelEdit?.();
           }}
-          onBlur={() => (name.trim() ? onRename?.(name.trim()) : onCancelEdit?.())}
+          onFocus={(e) => e.currentTarget.select()}
+        onBlur={() =>
+          name.trim() && name.trim() !== label ? onRename?.(name.trim()) : onCancelEdit?.()
+        }
         />
       ) : (
         <span className={treeItemTextStyles}>
@@ -330,6 +350,7 @@ function TreeItem({
       aria-label={editing ? editPlaceholder : undefined}
       aria-labelledby={editing ? undefined : labelId}
       aria-describedby={hasDescription ? descriptionId : undefined}
+      aria-busy={isFolder && loading ? true : undefined}
       tabIndex={tree.activeId === id ? 0 : -1}
       className={cn(treeItemStyles, className)}
       onFocus={(e) => {
@@ -344,10 +365,29 @@ function TreeItem({
       {...props}
     >
       {tooltip != null && !editing ? <Tooltip content={tooltip}>{row}</Tooltip> : row}
-      {open && hasChildren ? (
+      {open && (hasChildren || loading || error != null) ? (
         <LevelContext value={level + 1}>
           <ul role="group" data-slot="tree-group" className={treeGroupStyles}>
-            {children}
+            {loading ? (
+              // Fora da navegação da árvore (não é treeitem): o aviso é lido pelo role="status".
+              <li role="none" data-slot="tree-item-loading" className={treeStatusStyles}>
+                <Spinner size="sm" aria-hidden="true" />
+                <span role="status">{loadingLabel}</span>
+              </li>
+            ) : error != null ? (
+              <li role="none" data-slot="tree-item-error" className={treeStatusStyles}>
+                <span role="alert" className={treeErrorStyles}>
+                  {error}
+                </span>
+                {onRetry ? (
+                  <Button variant="link" size="xs" className="h-auto px-0" onClick={onRetry}>
+                    {retryLabel}
+                  </Button>
+                ) : null}
+              </li>
+            ) : (
+              children
+            )}
           </ul>
         </LevelContext>
       ) : null}
