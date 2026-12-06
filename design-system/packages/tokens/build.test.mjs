@@ -171,3 +171,30 @@ test('composition density per brand (DS-86)', async () => {
     assert.equal(declarations.get('prizm-section-gap'), sectionGap, `${file}: --prizm-section-gap`);
   }
 });
+
+test('motion tokens: one value for every brand, as Tailwind duration-* and ease-*', async () => {
+  const declarations = await readDeclarations(path.join('css', 'foundations.css'));
+  const expected = {
+    'prizm-motion-duration-fast': '150ms',
+    'prizm-motion-duration-base': '200ms',
+    'prizm-motion-duration-slow': '300ms',
+    'prizm-motion-easing-out': 'cubic-bezier(0, 0, 0.2, 1)',
+    'prizm-motion-easing-in': 'cubic-bezier(0.4, 0, 1, 1)',
+    'prizm-motion-easing-in-out': 'cubic-bezier(0.4, 0, 0.2, 1)',
+  };
+  for (const [name, value] of Object.entries(expected)) {
+    assert.equal(declarations.get(name), value, `--${name}`);
+  }
+  const preset = (await import(path.join(DIST_DIR, 'tailwind', 'preset.cjs'))).default;
+  const { transitionDuration, transitionTimingFunction } = preset.theme.extend;
+  assert.deepEqual(transitionDuration, {
+    fast: 'var(--prizm-motion-duration-fast)',
+    base: 'var(--prizm-motion-duration-base)',
+    slow: 'var(--prizm-motion-duration-slow)',
+  });
+  assert.deepEqual(transitionTimingFunction, {
+    out: 'var(--prizm-motion-easing-out)',
+    in: 'var(--prizm-motion-easing-in)',
+    'in-out': 'var(--prizm-motion-easing-in-out)',
+  });
+});

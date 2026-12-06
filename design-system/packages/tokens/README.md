@@ -95,6 +95,21 @@ Referências viram `var(--...)`, exceto as que apontam para primitivos (saem res
 
 O nome no Figma não muda (`color/primary` → `--prizm-color-primary`, `prizm_color_primary`). Quem usa Tailwind não escreve o prefixo, porque o preset já aponta para ele. Para trocá-lo, altere `PREFIX` no `build.mjs` (é uma versão major).
 
+### Movimento
+
+Duração e curva, iguais em todas as marcas, em `css/foundations.css`:
+
+| Token | Valor | Tailwind | Uso |
+|---|---|---|---|
+| `motion/duration/fast` | 150ms | `duration-fast` | Microinterações: hover, foco, troca de estado de um controle |
+| `motion/duration/base` | 200ms | `duration-base` | Superfícies pequenas: popover, tooltip, menu, toast |
+| `motion/duration/slow` | 300ms | `duration-slow` | Superfícies grandes e troca de vista: dialog, sheet, drawer |
+| `motion/easing/out` | `cubic-bezier(0, 0, 0.2, 1)` | `ease-out` | Entrada |
+| `motion/easing/in` | `cubic-bezier(0.4, 0, 1, 1)` | `ease-in` | Saída |
+| `motion/easing/in-out` | `cubic-bezier(0.4, 0, 0.2, 1)` | `ease-in-out` | Movimento dentro da tela |
+
+As curvas têm os nomes e os valores das do Tailwind: `ease-out` continua igual, agora pelo token. Fora do Tailwind, use a variável (`transition: opacity var(--prizm-motion-duration-base) var(--prizm-motion-easing-out)`). Com `prefers-reduced-motion`, quem anima decide o que tirar; os tokens não mudam.
+
 ### TypeScript (`ts/`)
 
 - `vars.js` — cada token como referência à variável CSS (`colorPrimary = 'var(--prizm-color-primary)'`). É o que usar em estilos inline e CSS-in-JS, porque continua seguindo o tema ativo.
