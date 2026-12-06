@@ -252,6 +252,14 @@ function resolveTailwindEntry(token) {
   if (top === 'control-height') {
     return { themeKey: 'spacing', tokenKey: token.path.join('-') };
   }
+  // Motion: duration-fast, duration-base, duration-slow and ease-out, ease-in, ease-in-out. The
+  // easing names match Tailwind's own, with the same curves.
+  if (top === 'motion' && rest[0] === 'duration') {
+    return { themeKey: 'transitionDuration', tokenKey: rest.slice(1).join('-') };
+  }
+  if (top === 'motion' && rest[0] === 'easing') {
+    return { themeKey: 'transitionTimingFunction', tokenKey: rest.slice(1).join('-') };
+  }
   // Composition density per brand (DS-86): p-page-padding, gap-section-gap…
   if (top === 'page-padding' || top === 'section-gap') {
     return { themeKey: 'spacing', tokenKey: top };
