@@ -23,6 +23,9 @@ export const breadcrumbItemStyles = "inline-flex items-center gap-1.5";
 /** Link do item. Serve também para o gatilho de um item com menu (BC3). */
 export const breadcrumbLinkStyles = `inline-flex items-center gap-1.5 transition-colors hover:text-foreground ${breadcrumbIconStyles} ${breadcrumbFocusStyles}`;
 
+/** Item que é botão: o visual do link, com o cursor de clique. */
+export const breadcrumbButtonStyles = `${breadcrumbLinkStyles} cursor-pointer`;
+
 export const breadcrumbPageStyles = `inline-flex items-center gap-1.5 font-normal text-foreground ${breadcrumbIconStyles}`;
 
 /** Item do meio sem link: texto simples, sem aria-current. */

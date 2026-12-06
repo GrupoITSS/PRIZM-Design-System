@@ -3,6 +3,7 @@ import { cn } from "../../lib/cn";
 import { Slot } from "radix-ui";
 import * as React from "react";
 import {
+  breadcrumbButtonStyles,
   breadcrumbEllipsisStyles,
   breadcrumbItemStyles,
   breadcrumbLinkStyles,
@@ -12,6 +13,7 @@ import {
   breadcrumbTextStyles,
 } from "./breadcrumb.styles";
 import type {
+  BreadcrumbButtonProps,
   BreadcrumbEllipsisProps,
   BreadcrumbItemData,
   BreadcrumbItemProps,
@@ -91,6 +93,13 @@ const Breadcrumb = ({
                 {item.label}
               </BreadcrumbLink>
             );
+          } else if (item.onClick) {
+            content = (
+              <BreadcrumbButton onClick={item.onClick}>
+                {item.icon}
+                {item.label}
+              </BreadcrumbButton>
+            );
           } else {
             // Item do meio sem link: texto simples, para não anunciar duas páginas atuais.
             content = (
@@ -162,6 +171,26 @@ const BreadcrumbLink = ({
 };
 BreadcrumbLink.displayName = "BreadcrumbLink";
 
+/**
+ * Item que é uma ação, sem navegação: o mesmo visual do `BreadcrumbLink`, num `<button>`. Use
+ * quando o item faz algo na página (focar uma pasta na árvore) em vez de abrir outra página.
+ */
+const BreadcrumbButton = ({
+  className,
+  type = "button",
+  ref,
+  ...props
+}: BreadcrumbButtonProps & { ref?: React.Ref<HTMLButtonElement> }) => (
+  <button
+    ref={ref}
+    type={type}
+    data-slot="breadcrumb-button"
+    className={cn(breadcrumbButtonStyles, className)}
+    {...props}
+  />
+);
+BreadcrumbButton.displayName = "BreadcrumbButton";
+
 const BreadcrumbPage = ({
   className,
   ref,
@@ -227,6 +256,7 @@ BreadcrumbEllipsis.displayName = "BreadcrumbEllipsis";
 
 export {
   Breadcrumb,
+  BreadcrumbButton,
   BreadcrumbEllipsis,
   BreadcrumbItem,
   BreadcrumbLink,

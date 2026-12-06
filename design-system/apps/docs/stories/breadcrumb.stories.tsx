@@ -161,6 +161,21 @@ export const ItemSemLink: Story = {
   },
 };
 
+/**
+ * Item que é ação. Com `onClick` e sem `href`, o item vira um botão (`BreadcrumbButton`), com o
+ * mesmo visual do link. Para uma ação na página, como focar uma pasta na árvore.
+ */
+export const ItemAcao: Story = {
+  name: "Item que é ação",
+  args: {
+    items: [
+      { label: "Início", href: "#" },
+      { label: "Documentos", onClick: () => {} },
+      { label: "Relatório anual" },
+    ],
+  },
+};
+
 export const SeparadorCustomizado: Story = {
   name: "Separador customizado",
   args: {
