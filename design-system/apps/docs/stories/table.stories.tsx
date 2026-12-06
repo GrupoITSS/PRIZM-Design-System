@@ -313,6 +313,21 @@ export const WithFooter: InvoiceStory = {
   },
 };
 
+/**
+ * Com moldura. `bordered` põe borda `color/border`, cantos `radius/2xl` e fundo
+ * `color/background`, como o card do DataTable, sem o `Card` em volta.
+ */
+export const Bordered: InvoiceStory = {
+  name: "Com moldura",
+  args: {
+    columns: invoiceColumns,
+    rows: invoices.slice(0, 3),
+    footerRows: invoiceFooter,
+    getRowKey: (row) => row.invoice,
+    bordered: true,
+  },
+};
+
 export const Empty: Story = {
   name: "Vazio",
   parameters: {

@@ -112,6 +112,11 @@ export interface TableProps<T = Record<string, unknown>> extends Omit<
   getRowKey?: (row: T, index: number) => string;
   /** Optional class for the wrapper (scroll container). */
   className?: string;
+  /**
+   * Moldura em volta da tabela: borda `color/border`, cantos `radius/2xl` e fundo
+   * `color/background`, como o card do DataTable. Dispensa o `Card` em volta. @default false
+   */
+  bordered?: boolean;
   /** Optional class for the <table> element. */
   tableClassName?: string;
   /**

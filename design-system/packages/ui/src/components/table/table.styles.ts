@@ -9,6 +9,13 @@
  */
 
 export const tableWrapper = "relative w-full overflow-auto";
+/**
+ * Moldura opcional (`bordered`): a mesma do card do DataTable (`radius/2xl`, `color/border`,
+ * `color/background`). A última linha do corpo perde a borda de baixo, que a moldura já desenha
+ * (pedido 22 do CMS, 06/12/2026).
+ */
+export const tableWrapperBordered =
+  "rounded-2xl border border-border bg-background [&_tbody>tr:last-child]:border-b-0";
 export const tableBase = "w-full caption-bottom text-sm border-collapse";
 export const tableHeader = "[&_tr]:border-b border-border";
 export const tableBody = "[&_tr:last-child]:border-0";
