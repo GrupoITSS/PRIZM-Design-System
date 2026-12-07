@@ -8,8 +8,8 @@
     "code": "design-system/packages/ui/src/components/tree/tree.tsx",
     "story": "design-system/apps/docs/stories/tree.stories.tsx",
     "article": "https://sgq.pas.app.br/cms/prizm_design_system/articles?articleId=815a339b-2860-48ef-9bb3-9a430d63b21c&version=v1",
-    "pullRequests": ["https://github.com/GrupoITSS/PRIZM-Design-System/pull/246"],
-    "jira": ["GIES-2149"]
+    "pullRequests": ["https://github.com/GrupoITSS/PRIZM-Design-System/pull/246", "https://github.com/GrupoITSS/PRIZM-Design-System/pull/272", "https://github.com/GrupoITSS/PRIZM-Design-System/pull/273", "https://github.com/GrupoITSS/PRIZM-Design-System/pull/275", "https://github.com/GrupoITSS/PRIZM-Design-System/pull/276"],
+    "jira": ["GIES-2149", "GIES-1723"]
   },
   "parts": {
     "row": {
@@ -31,6 +31,31 @@
     },
     "tree": {
       "gap": "spacing/1"
+    },
+    "description": {
+      "fontSize": "text/xs",
+      "text": "color/muted-foreground",
+      "textOnAccent": "cor do texto da linha (accent-foreground), em hover e escolhida",
+      "textInSidebar": "color/sidebar-muted-foreground"
+    },
+    "highlight": {
+      "background": "color/primary-weak",
+      "text": "color/primary-strong",
+      "radius": "radius/xs"
+    },
+    "status": {
+      "text": "color/muted-foreground",
+      "errorText": "color/destructive-strong"
+    },
+    "actionHover": {
+      "background": "color/accent com 10% de color/foreground (color-mix)",
+      "text": "color/accent-foreground"
+    },
+    "drop": {
+      "indicator": "color/primary, 2px",
+      "inside": "anel color/primary de 2px",
+      "invalid": "color/destructive",
+      "dragging": "opacidade 50%"
     }
   },
   "states": {
@@ -110,6 +135,12 @@
       "figma": "sem variante de contexto (T1); quem usa aplica o modo de cores da Sidebar",
       "code": "in-data-[sidebar=sidebar]: troca para sidebar-*",
       "status": "decidida em 01/12 (T1)"
+    },
+    {
+      "where": "Segunda linha, carga, erro, realce e arrastar (PRs #272 a #276)",
+      "figma": "o set Tree / Item não tem essas partes nem estados",
+      "code": "description, tooltip, highlight, loading, error, renomear, arrastar e soltar",
+      "status": "aberta: entram no Figma na atualização de 07/12"
     }
   ]
 }

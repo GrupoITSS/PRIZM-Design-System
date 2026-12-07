@@ -39,8 +39,19 @@ export const treeItemRowWithDescriptionStyles = "h-auto min-h-8 py-1";
 
 export const treeItemTextStyles = "flex min-w-0 flex-1 flex-col";
 
-/** Segunda linha: `text-xs` em `muted-foreground`, cortada com reticências. */
-export const treeItemDescriptionStyles = "truncate text-xs text-muted-foreground";
+/**
+ * Segunda linha: `text-xs` em `muted-foreground`, cortada com reticências.
+ *
+ * Contraste (07/12/2026, tokens de origin/main): sobre o `accent` da linha em hover ou escolhida, o
+ * `muted-foreground` fica em 4,06–4,13:1 no escuro de todas as marcas (texto de 12px pede 4,5).
+ * Nesses estados a descrição usa a cor do texto da linha (`accent-foreground`, 9,86:1 ou mais).
+ * Dentro da Sidebar, usa `sidebar-muted-foreground`: o `muted-foreground` da página fica em 1,78:1
+ * na sidebar do Docnix claro; o da sidebar fica em 5,53:1 ou mais.
+ */
+export const treeItemDescriptionStyles = [
+  "truncate text-xs text-muted-foreground in-data-[sidebar=sidebar]:text-sidebar-muted-foreground",
+  "group-hover/tree-row:text-current! group-data-[selected=true]/tree-row:text-current!",
+].join(" ");
 
 /** Trecho que casa com a busca (`highlight`): o par weak/strong do primary, como uma tag (D1). */
 export const treeItemHighlightStyles = "rounded-xs bg-primary-weak text-primary-strong";
