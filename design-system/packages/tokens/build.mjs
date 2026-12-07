@@ -238,6 +238,16 @@ const STYLE_TO_THEME_KEY = {
   'inset-shadow': 'insetShadow',
 };
 
+// Text styles that are not headings: body (reading and interface text), label
+// and code. Same for every brand and platform.
+const TEXT_STYLE_GROUPS = ['body', 'label', 'code'];
+const ATOM_TO_FONT_SIZE_KEY = {
+  'font-size': 'fontSize',
+  'line-height': 'lineHeight',
+  'font-weight': 'fontWeight',
+  'letter-spacing': 'letterSpacing',
+};
+
 function toCamelCase(value) {
   return value.replace(/[-_](\w)/g, (_, char) => char.toUpperCase());
 }
@@ -277,6 +287,23 @@ StyleDictionary.registerFormat({
   format({ dictionary }) {
     const theme = {};
     for (const token of dictionary.allTokens) {
+      // Body, label and code styles: one text-<group>-<size> utility each, carrying
+      // size, line height, weight and letter spacing (text-body-sm, text-label-xs…).
+      // The font family can't ride along in Tailwind's fontSize, so code-sm is used
+      // with font-mono.
+      const [group, size, atom] = token.path;
+      if (TEXT_STYLE_GROUPS.includes(group) && size && atom) {
+        if (ATOM_TO_FONT_SIZE_KEY[atom]) {
+          theme.fontSize ??= {};
+          const entry = (theme.fontSize[`${group}-${size}`] ??= ['', {}]);
+          const value = `var(--${token.name})`;
+          if (atom === 'font-size') entry[0] = value;
+          else entry[1][ATOM_TO_FONT_SIZE_KEY[atom]] = value;
+        }
+        continue;
+      }
+      // The spacing unit is read as `--spacing`, not as a utility (see styles.css of prizm-ui).
+      if (group === 'spacing-unit') continue;
       const { themeKey, tokenKey } = resolveTailwindEntry(token);
       theme[themeKey] ??= {};
       theme[themeKey][tokenKey] = `var(--${token.name})`;
