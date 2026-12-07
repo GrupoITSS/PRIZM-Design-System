@@ -1,6 +1,8 @@
 export { Tree, TreeItem, TreeItemAction } from "./tree";
 export {
+  treeGroupClipStyles,
   treeGroupStyles,
+  treeGroupWrapperStyles,
   treeItemActionStyles,
   treeItemActionsStyles,
   treeItemChevronStyles,

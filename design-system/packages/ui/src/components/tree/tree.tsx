@@ -8,7 +8,9 @@ import { Tooltip } from "../tooltip";
 import { createPortal } from "react-dom";
 import { TreeDndProvider, TreeRootDropZone, useTreeItemDnd } from "./tree-dnd";
 import {
+  treeGroupClipStyles,
   treeGroupStyles,
+  treeGroupWrapperStyles,
   treeItemActionStyles,
   treeItemActionsStyles,
   treeItemChevronStyles,
@@ -50,7 +52,53 @@ const ITEM_SELECTOR = '[role="treeitem"]';
 
 /** Itens visíveis na ordem da tela: pastas fechadas não renderizam os filhos. */
 function visibleItems(root: HTMLElement | null) {
-  return root ? Array.from(root.querySelectorAll<HTMLElement>(ITEM_SELECTOR)) : [];
+  // Um grupo que está fechando fica no DOM até a transição acabar, com `inert`: não entra na navegação.
+  return root
+    ? Array.from(root.querySelectorAll<HTMLElement>(ITEM_SELECTOR)).filter(
+        (el) => !el.closest("[inert]"),
+      )
+    : [];
+}
+
+/** Prazo para tirar o grupo do DOM se o `transitionend` não vier (animação desligada). */
+const GROUP_EXIT_FALLBACK_MS = 350;
+
+/**
+ * Presença do grupo de filhos, para animar a altura (pedido 15 do CMS). `present` é "está no DOM";
+ * `shown` é "está aberto" (decide a altura, 0 ou 1 `fr`). Ao abrir, o grupo monta fechado e abre
+ * dois quadros depois, para a transição ter de onde partir. Ao fechar, fica no DOM, fechando,
+ * e sai quando a transição termina. Se já nasce aberto (`defaultExpanded`), não anima.
+ */
+function useGroupPresence(wantOpen: boolean) {
+  const [present, setPresent] = React.useState(wantOpen);
+  const [shown, setShown] = React.useState(wantOpen);
+  if (wantOpen && !present) setPresent(true);
+  if (!wantOpen && shown) setShown(false);
+
+  React.useEffect(() => {
+    if (!wantOpen || !present || shown) return;
+    let second = 0;
+    const first = requestAnimationFrame(() => {
+      second = requestAnimationFrame(() => setShown(true));
+    });
+    return () => {
+      cancelAnimationFrame(first);
+      cancelAnimationFrame(second);
+    };
+  }, [wantOpen, present, shown]);
+
+  React.useEffect(() => {
+    if (wantOpen || !present) return;
+    const timer = window.setTimeout(() => setPresent(false), GROUP_EXIT_FALLBACK_MS);
+    return () => window.clearTimeout(timer);
+  }, [wantOpen, present]);
+
+  const onTransitionEnd = (event: React.TransitionEvent<HTMLElement>) => {
+    if (wantOpen || event.target !== event.currentTarget) return;
+    if (event.propertyName === "grid-template-rows") setPresent(false);
+  };
+
+  return { present, shown, onTransitionEnd };
 }
 
 /**
@@ -314,6 +362,7 @@ function TreeItem({
   const hasChildren = Array.isArray(children) ? children.some(Boolean) : Boolean(children);
   const isFolder = folder || hasChildren;
   const open = isFolder && tree.isExpanded(id);
+  const group = useGroupPresence(open && (hasChildren || loading || error != null));
   const isSelected = tree.selected === id;
   const [focused, setFocused] = React.useState(false);
   // Num item que existe, o campo começa com o nome (renomear); numa linha nova, vazio.
@@ -455,30 +504,40 @@ function TreeItem({
       {...props}
     >
       {tooltip != null && !editing ? <Tooltip content={tooltip}>{row}</Tooltip> : row}
-      {open && (hasChildren || loading || error != null) ? (
+      {group.present ? (
         <LevelContext value={level + 1}>
-          <ul role="group" data-slot="tree-group" className={treeGroupStyles}>
-            {loading ? (
-              // Fora da navegação da árvore (não é treeitem): o aviso é lido pelo role="status".
-              <li role="none" data-slot="tree-item-loading" className={treeStatusStyles}>
-                <Spinner size="sm" aria-hidden="true" />
-                <span role="status">{loadingLabel}</span>
-              </li>
-            ) : error != null ? (
-              <li role="none" data-slot="tree-item-error" className={treeStatusStyles}>
-                <span role="alert" className={treeErrorStyles}>
-                  {error}
-                </span>
-                {onRetry ? (
-                  <Button variant="link" size="xs" className="h-auto px-0" onClick={onRetry}>
-                    {retryLabel}
-                  </Button>
-                ) : null}
-              </li>
-            ) : (
-              children
-            )}
-          </ul>
+          <div
+            data-slot="tree-group-wrapper"
+            data-state={group.shown ? "open" : "closed"}
+            inert={!group.shown}
+            onTransitionEnd={group.onTransitionEnd}
+            className={treeGroupWrapperStyles}
+          >
+            <div data-slot="tree-group-clip" className={treeGroupClipStyles}>
+              <ul role="group" data-slot="tree-group" className={treeGroupStyles}>
+                {loading ? (
+                  // Fora da navegação da árvore (não é treeitem): o aviso é lido pelo role="status".
+                  <li role="none" data-slot="tree-item-loading" className={treeStatusStyles}>
+                    <Spinner size="sm" aria-hidden="true" />
+                    <span role="status">{loadingLabel}</span>
+                  </li>
+                ) : error != null ? (
+                  <li role="none" data-slot="tree-item-error" className={treeStatusStyles}>
+                    <span role="alert" className={treeErrorStyles}>
+                      {error}
+                    </span>
+                    {onRetry ? (
+                      <Button variant="link" size="xs" className="h-auto px-0" onClick={onRetry}>
+                        {retryLabel}
+                      </Button>
+                    ) : null}
+                  </li>
+                ) : (
+                  children
+                )}
+              </ul>
+            </div>
+          </div>
         </LevelContext>
       ) : null}
     </li>
