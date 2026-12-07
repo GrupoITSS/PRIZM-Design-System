@@ -15,5 +15,11 @@ export {
   treeStatusStyles,
   treeStyles,
 } from "./tree.styles";
-export type { TreeItemActionProps, TreeItemProps, TreeProps } from "./tree.types";
+export type {
+  TreeDropPosition,
+  TreeItemActionProps,
+  TreeItemProps,
+  TreeMove,
+  TreeProps,
+} from "./tree.types";
 export { splitHighlight } from "./tree.utils";
