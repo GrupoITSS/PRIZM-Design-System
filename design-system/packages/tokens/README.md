@@ -110,6 +110,37 @@ Duração e curva, iguais em todas as marcas, em `css/foundations.css`:
 
 As curvas têm os nomes e os valores das do Tailwind: `ease-out` continua igual, agora pelo token. Fora do Tailwind, use a variável (`transition: opacity var(--prizm-motion-duration-base) var(--prizm-motion-easing-out)`). Com `prefers-reduced-motion`, quem anima decide o que tirar; os tokens não mudam.
 
+### Texto de corpo (`body`, `label`, `code`)
+
+Seis estilos de texto compostos (tamanho, entrelinha, peso e espaçamento entre letras), iguais em todas as marcas, plataformas e modos. Ficam nos sets `platforms/*`, junto dos `heading-*`, e a família vem da fonte do tema.
+
+| Token | Valor | Uso |
+|---|---|---|
+| `body-md` | 16 / 24 / 400 | Texto de leitura e parágrafos maiores |
+| `body-sm` | 14 / 20 / 400 | Texto padrão da interface: linhas de tabela, descrições, menus |
+| `body-xs` | 12 / 16 / 400 | Metadados: datas, autor, contadores, dicas |
+| `label-sm` | 14 / 20 / 500 | Rótulos, títulos de item, botões |
+| `label-xs` | 12 / 16 / 500 | Rótulos pequenos, cabeçalho de seção da barra lateral, selos |
+| `code-sm` | mono 12 / 16 / 400 | Código, prefixo de token, IDs |
+
+No CSS: `--prizm-body-sm-font-size`, `--prizm-body-sm-line-height`, `--prizm-body-sm-font-weight`, `--prizm-body-sm-letter-spacing` e `--prizm-body-sm-font-family`. No preset do Tailwind, cada um vira um utilitário que aplica tamanho, entrelinha, peso e espaçamento: `text-body-sm`, `text-label-xs`, `text-code-sm`. A família não vai no utilitário (o Tailwind não a aceita no `fontSize`): use `text-code-sm font-mono`.
+
+Não há `caption` (seria o `body-xs` com `muted-foreground`, e cor não entra no token de tipografia) nem `body-lg` (empata com o `heading-2xs`).
+
+### Espaçamento
+
+A escala numérica do Tailwind (`p-4`, `gap-2`, `h-8`…) é a escala oficial para espaço interno de componentes e telas. A base é o token `spacing-unit` (`--prizm-spacing-unit`, 4px, igual em todas as marcas). O `@grupoitss/prizm-ui/styles.css` já liga o Tailwind a ele (`--spacing: var(--prizm-spacing-unit)`), então os usos existentes passam a vir do token sem trocar uma linha. Quem não usa o `styles.css` põe no próprio CSS, depois do Tailwind:
+
+```css
+@theme inline {
+  --spacing: var(--prizm-spacing-unit);
+}
+```
+
+Passos recomendados: 0.5, 1, 1.5, 2, 3, 4, 6, 8, 10, 12 e 16. Os ímpares (5, 7, 9, 14, 20, 28) ficam fora da escala.
+
+Para espaço de **composição**, use os semânticos: `page-padding` (respiro da página), `section-gap` (espaço entre blocos de uma tela), `section-padding-y` (padding vertical de seção) e `container-padding-x`. Dentro de componente (ícone e texto, campos), use a escala numérica.
+
 ### TypeScript (`ts/`)
 
 - `vars.js` — cada token como referência à variável CSS (`colorPrimary = 'var(--prizm-color-primary)'`). É o que usar em estilos inline e CSS-in-JS, porque continua seguindo o tema ativo.

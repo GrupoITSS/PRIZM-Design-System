@@ -8,6 +8,14 @@
 /* animate-in/out, accordion, collapsible and caret-blink animations. */
 @import "tw-animate-css";
 
+/*
+ * Tailwind's numeric spacing scale (p-4, gap-2, h-8…) is calc(var(--spacing) * n). Pointing the
+ * base at the token makes every step follow @grupoitss/prizm-tokens (4px, same for every brand).
+ */
+@theme inline {
+  --spacing: var(--prizm-spacing-unit);
+}
+
 /* The component classes, so Tailwind generates them (it reads this folder). */
 @source "./";
 

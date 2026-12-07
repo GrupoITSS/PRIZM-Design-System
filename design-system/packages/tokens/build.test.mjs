@@ -198,3 +198,48 @@ test('motion tokens: one value for every brand, as Tailwind duration-* and ease-
     'in-out': 'var(--prizm-motion-easing-in-out)',
   });
 });
+
+test('body, label and code text styles: same value on every platform, as text-<group>-<size>', async () => {
+  const expected = {
+    'body-md': ['16px', '24px', '400'],
+    'body-sm': ['14px', '20px', '400'],
+    'body-xs': ['12px', '16px', '400'],
+    'label-sm': ['14px', '20px', '500'],
+    'label-xs': ['12px', '16px', '500'],
+    'code-sm': ['12px', '16px', '400'],
+  };
+  for (const platform of ['desktop', 'mobile']) {
+    const declarations = await readDeclarations(path.join('css', 'platforms', `${platform}.css`));
+    for (const [name, [size, lineHeight, weight]] of Object.entries(expected)) {
+      assert.equal(declarations.get(`prizm-${name}-font-size`), size, `${platform}: ${name} font-size`);
+      assert.equal(declarations.get(`prizm-${name}-line-height`), lineHeight, `${platform}: ${name} line-height`);
+      assert.equal(declarations.get(`prizm-${name}-font-weight`), weight, `${platform}: ${name} font-weight`);
+      assert.equal(
+        declarations.get(`prizm-style-${name}-font-size`),
+        `var(--prizm-${name}-font-size)`,
+        `${platform}: style ${name} points at its atom`,
+      );
+    }
+    assert.equal(declarations.get('prizm-code-sm-font-family'), 'var(--prizm-font-mono)');
+    assert.equal(declarations.get('prizm-body-sm-font-family'), 'var(--prizm-font-sans)');
+  }
+  const preset = (await import(path.join(DIST_DIR, 'tailwind', 'preset.cjs'))).default;
+  const { fontSize } = preset.theme.extend;
+  assert.deepEqual(Object.keys(fontSize).sort(), Object.keys(expected).sort());
+  assert.deepEqual(fontSize['body-sm'], [
+    'var(--prizm-body-sm-font-size)',
+    {
+      lineHeight: 'var(--prizm-body-sm-line-height)',
+      fontWeight: 'var(--prizm-body-sm-font-weight)',
+      letterSpacing: 'var(--prizm-body-sm-letter-spacing)',
+    },
+  ]);
+  for (const key of ['body', 'label', 'code', 'spacingUnit']) {
+    assert.equal(preset.theme.extend[key], undefined, `the preset has no loose "${key}" key`);
+  }
+});
+
+test('spacing unit: 4px for every brand, the base of the numeric scale', async () => {
+  const declarations = await readDeclarations(path.join('css', 'foundations.css'));
+  assert.equal(declarations.get('prizm-spacing-unit'), '4px');
+});
