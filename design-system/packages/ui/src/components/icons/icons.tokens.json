@@ -657,6 +657,12 @@
       "origin": "lucide"
     },
     {
+      "name": "History",
+      "figma": "Icon / History",
+      "figmaNode": "5197:4238",
+      "origin": "lucide"
+    },
+    {
       "name": "Home",
       "figma": "Icon / Home",
       "figmaNode": "5197:4236",
@@ -666,6 +672,12 @@
       "name": "Image",
       "figma": "Icon / Image",
       "figmaNode": "5197:4208",
+      "origin": "lucide"
+    },
+    {
+      "name": "ImageOff",
+      "figma": "Icon / ImageOff",
+      "figmaNode": "5197:4216",
       "origin": "lucide"
     },
     {
