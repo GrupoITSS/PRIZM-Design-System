@@ -27,7 +27,7 @@ export const treeItemRowStyles = [
 
 /** Seta da pasta: gira 90° com a pasta aberta. No item, o mesmo espaço fica vazio. */
 export const treeItemChevronStyles =
-  "inline-flex size-4 shrink-0 items-center justify-center transition-transform duration-200 data-[open=true]:rotate-90";
+  "inline-flex size-4 shrink-0 items-center justify-center transition-transform duration-base motion-reduce:transition-none data-[open=true]:rotate-90";
 
 export const treeItemLabelStyles = "min-w-0 flex-1 truncate";
 
@@ -78,6 +78,24 @@ export const treeErrorStyles = "text-destructive-strong";
 /** Subnível: recuo de 14px com a guia à esquerda, como o Figma (`Tree / Group`). */
 export const treeGroupStyles =
   "ml-3.5 flex flex-col gap-1 border-l border-border pl-2 pt-1 in-data-[sidebar=sidebar]:border-sidebar-border";
+
+/**
+ * Envoltório do grupo de filhos: anima a altura de 0 a 1 `fr` ao abrir e ao fechar (pedido 15 do
+ * CMS). Duração `base` do DS; abre com `ease-out` e fecha com `ease-in`. Sem animação com
+ * `prefers-reduced-motion`.
+ */
+export const treeGroupWrapperStyles = [
+  "grid grid-rows-[0fr]",
+  "transition-[grid-template-rows] duration-base ease-in",
+  "data-[state=open]:grid-rows-[1fr] data-[state=open]:ease-out",
+  "motion-reduce:transition-none",
+].join(" ");
+
+/**
+ * Recorte dentro do envoltório. Sem padding de propósito: o `pt-1` da lista não deixa a faixa
+ * fechar abaixo de 4px, e o grupo "fechado" ainda ocuparia esse vão.
+ */
+export const treeGroupClipStyles = "min-h-0 overflow-hidden";
 
 /**
  * Botão de ação da linha (`TreeItemAction`). O hover do Button ghost é `accent`, a mesma cor da
