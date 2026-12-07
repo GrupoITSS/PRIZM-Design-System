@@ -51,3 +51,12 @@ export const appHeaderUserTriggerStyles =
 export const appHeaderUserTextStyles = "hidden min-w-0 flex-col items-end text-xs leading-4 md:flex";
 
 export const appHeaderCompanyStyles = "inline-flex items-center gap-1 font-medium [&_svg]:size-3 [&_svg]:text-muted-foreground";
+
+/** Aviso de carga ou de erro do painel de soluções, acima da lista. */
+export const appLauncherStatusStyles = "mt-4 flex items-center gap-2 text-sm text-muted-foreground [&_svg]:size-4 [&_svg]:shrink-0";
+
+/** Erro do painel de soluções: `destructive-strong`, como o texto de erro dos campos. */
+export const appLauncherErrorStyles = "text-destructive-strong";
+
+/** Botão da IA aberto (`aiAction.open`): o fundo de hover fica fixo enquanto o painel está aberto. */
+export const appHeaderAiOpenStyles = "aria-expanded:bg-accent aria-expanded:text-accent-foreground";

@@ -1,4 +1,7 @@
 import type * as React from "react";
+import type { AppHeaderLabels } from "./app-header.labels";
+
+export type { AppHeaderLabels } from "./app-header.labels";
 
 /** Uma solução do AppLauncher (o seletor de solução do AppHeader). */
 export interface AppHeaderSolution {
@@ -40,6 +43,11 @@ export interface AppHeaderAiAction {
   /** Ícone da IA (arte de marca). */
   icon?: React.ReactNode;
   onClick: () => void;
+  /**
+   * O painel da IA (o chat) está aberto. Marca o botão com `aria-expanded` e o fundo de aberto,
+   * para quem usa o botão para abrir e fechar. Sem isso, o botão é só um gatilho.
+   */
+  open?: boolean;
 }
 
 /**
@@ -69,6 +77,18 @@ export interface AppHeaderProps extends Omit<React.HTMLAttributes<HTMLElement>, 
   logoHref?: string;
   /** Soluções do AppLauncher. */
   solutions: AppHeaderSolution[];
+  /**
+   * As soluções ainda estão carregando: o painel mostra "Carregando soluções…" acima da lista.
+   * `solutions` pode ter só a solução local enquanto isso.
+   */
+  solutionsLoading?: boolean;
+  /**
+   * A carga das soluções falhou: o painel mostra o aviso e, com `onRetrySolutions`, o botão de
+   * tentar de novo, acima da lista (que fica com o que `solutions` tiver, como a solução local).
+   */
+  solutionsError?: boolean;
+  /** Chamado pelo "Tentar novamente" do painel, junto com `solutionsError`. */
+  onRetrySolutions?: () => void;
   /** Solução em uso: aparece no gatilho e com `aria-current` no AppLauncher. */
   currentSolutionId: string;
   /** Busca global, ao centro (por exemplo, um InputGroup sm). Some abaixo de md. */
@@ -79,10 +99,15 @@ export interface AppHeaderProps extends Omit<React.HTMLAttributes<HTMLElement>, 
   actions?: React.ReactNode;
   /** Abre a ajuda. Sem isso, o botão de ajuda não aparece. */
   onHelp?: () => void;
-  /** Nome acessível do botão de ajuda. @default "Ajuda" */
+  /** Nome acessível do botão de ajuda. Atalho de `labels.help`. @default "Ajuda" */
   helpLabel?: string;
-  /** Quem está usando. */
-  user: AppHeaderUser;
+  /**
+   * Quem está usando. Sem `user` (portal público, visitante sem login), o header não mostra o
+   * avatar nem o menu da conta; `companies` e `accountMenu` não se aplicam.
+   */
+  user?: AppHeaderUser;
+  /** Conteúdo no fim do header, depois do usuário: por exemplo, o link "Entrar" do visitante. */
+  trailingSlot?: React.ReactNode;
   /** Empresas que a pessoa pode usar. Com duas ou mais, o menu do usuário ganha o seletor. */
   companies?: AppHeaderCompany[];
   /** Empresa em uso. */
@@ -93,16 +118,30 @@ export interface AppHeaderProps extends Omit<React.HTMLAttributes<HTMLElement>, 
   accountMenu?: React.ReactNode;
   /** Destino do link "Pular para o conteúdo": o `id` do `<main>`. @default "#conteudo" */
   skipLinkHref?: string;
-  /** Texto do link de pular. @default "Pular para o conteúdo" */
+  /** Texto do link de pular. Atalho de `labels.skipLink`. @default "Pular para o conteúdo" */
   skipLinkLabel?: string;
+  /**
+   * Textos do header e do painel de soluções (parcial). Troque o que precisar, por exemplo para
+   * inglês ou espanhol; o resto fica em português. `helpLabel` e `skipLinkLabel` valem mais que
+   * `labels.help` e `labels.skipLink`.
+   */
+  labels?: Partial<AppHeaderLabels>;
 }
 
 /** Props do `AppLauncher`, o painel de soluções aberto pelo seletor de solução. */
 export interface AppLauncherProps {
   solutions: AppHeaderSolution[];
   currentSolutionId: string;
-  /** Texto do campo de busca. @default "Localizar soluções..." */
+  /** Texto do campo de busca. Atalho de `labels.searchSolutionsPlaceholder`. @default "Localizar soluções..." */
   searchPlaceholder?: string;
+  /** Carregando: mostra o aviso acima da lista. */
+  loading?: boolean;
+  /** Falhou: mostra o aviso e, com `onRetry`, o botão de tentar de novo. */
+  error?: boolean;
+  /** Chamado pelo "Tentar novamente". */
+  onRetry?: () => void;
+  /** Textos do painel (parcial). */
+  labels?: Partial<AppHeaderLabels>;
   /** Classe adicional do gatilho. */
   className?: string;
 }

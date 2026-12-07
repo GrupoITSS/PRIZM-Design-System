@@ -10,8 +10,11 @@ import { Item } from "../item";
 import { Popover } from "../popover";
 import { Separator } from "../separator";
 import { Sheet } from "../sheet";
+import { Spinner } from "../spinner";
+import { fillAppHeaderLabel, resolveAppHeaderLabels } from "./app-header.labels";
 import {
   appHeaderAccountStyles,
+  appHeaderAiOpenStyles,
   appHeaderAnchorStyles,
   appHeaderCompanyStyles,
   appHeaderLogoStyles,
@@ -21,9 +24,11 @@ import {
   appHeaderUserTextStyles,
   appHeaderUserTriggerStyles,
   appLauncherContentStyles,
+  appLauncherErrorStyles,
   appLauncherGridStyles,
   appLauncherLearnMoreStyles,
   appLauncherSolutionStyles,
+  appLauncherStatusStyles,
   appLauncherTriggerStyles,
 } from "./app-header.styles";
 import type { AppHeaderProps, AppLauncherProps } from "./app-header.types";
@@ -47,9 +52,14 @@ const normalize = (s: string) =>
 function AppLauncher({
   solutions,
   currentSolutionId,
-  searchPlaceholder = "Localizar soluções...",
+  searchPlaceholder,
+  loading = false,
+  error = false,
+  onRetry,
+  labels: labelsProp,
   className,
 }: AppLauncherProps) {
+  const labels = resolveAppHeaderLabels(labelsProp);
   const isMobile = useIsMobile();
   const [query, setQuery] = React.useState("");
   const [open, setOpen] = React.useState(false);
@@ -70,7 +80,9 @@ function AppLauncher({
       type="button"
       data-slot="app-launcher-trigger"
       aria-haspopup="dialog"
-      aria-label={current ? `Solução: ${current.name}` : "Escolher solução"}
+      aria-label={
+        current ? fillAppHeaderLabel(labels.currentSolution, { name: current.name }) : labels.chooseSolution
+      }
       className={cn(appLauncherTriggerStyles, className)}
     >
       {current?.icon != null && (
@@ -78,7 +90,7 @@ function AppLauncher({
           {current.icon}
         </span>
       )}
-      <span className="min-w-0 flex-1 truncate text-left">{current?.name ?? "Soluções"}</span>
+      <span className="min-w-0 flex-1 truncate text-left">{current?.name ?? labels.solutions}</span>
       <ChevronDown aria-hidden="true" className="text-muted-foreground" />
     </button>
   );
@@ -90,14 +102,32 @@ function AppLauncher({
           <Search aria-hidden="true" />
         </InputGroupAddon>
         <InputGroupInput
-          aria-label="Localizar soluções"
-          placeholder={searchPlaceholder}
+          aria-label={labels.searchSolutions}
+          placeholder={searchPlaceholder ?? labels.searchSolutionsPlaceholder}
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           autoFocus
         />
       </InputGroup>
-      <ul aria-label="Soluções" className={appLauncherGridStyles}>
+      {loading && (
+        <div data-slot="app-launcher-status" className={appLauncherStatusStyles}>
+          <Spinner size="sm" aria-hidden="true" />
+          <span role="status">{labels.solutionsLoading}</span>
+        </div>
+      )}
+      {!loading && error && (
+        <div data-slot="app-launcher-error" className={appLauncherStatusStyles}>
+          <span role="alert" className={appLauncherErrorStyles}>
+            {labels.solutionsError}
+          </span>
+          {onRetry && (
+            <Button variant="link" size="sm" className="h-auto px-0" onClick={onRetry}>
+              {labels.retry}
+            </Button>
+          )}
+        </div>
+      )}
+      <ul aria-label={labels.solutions} className={appLauncherGridStyles}>
         {filtered.map((s) => (
           <li key={s.id} data-slot="app-launcher-solution" className={appLauncherSolutionStyles}>
             <Item
@@ -108,7 +138,7 @@ function AppLauncher({
               title={
                 <span className="inline-flex items-center gap-2">
                   {s.name}
-                  {s.upsell && <Badge variant="default" size="sm">Quero conhecer!</Badge>}
+                  {s.upsell && <Badge variant="default" size="sm">{labels.upsell}</Badge>}
                 </span>
               }
               description={s.description}
@@ -120,9 +150,9 @@ function AppLauncher({
                   href={s.learnMoreHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`Saiba mais sobre ${s.name} (abre em nova aba)`}
+                  aria-label={fillAppHeaderLabel(labels.learnMoreAbout, { name: s.name })}
                 >
-                  Saiba mais
+                  {labels.learnMore}
                   <ArrowUpRight aria-hidden="true" />
                 </a>
               </Button>
@@ -130,9 +160,9 @@ function AppLauncher({
           </li>
         ))}
       </ul>
-      {filtered.length === 0 && (
+      {filtered.length === 0 && !loading && !error && (
         <p role="status" className="mt-4 text-sm text-muted-foreground">
-          Nenhuma solução encontrada.
+          {labels.noSolutions}
         </p>
       )}
     </div>
@@ -140,7 +170,7 @@ function AppLauncher({
 
   if (isMobile) {
     return (
-      <Sheet side="left" open={open} onOpenChange={onOpenChange} trigger={trigger} title="Soluções" body={panel} />
+      <Sheet side="left" open={open} onOpenChange={onOpenChange} trigger={trigger} title={labels.solutions} body={panel} />
     );
   }
 
@@ -154,7 +184,7 @@ function AppLauncher({
       size="auto"
       padding="none"
       className={appLauncherContentStyles}
-      contentProps={{ "aria-label": "Soluções" }}
+      contentProps={{ "aria-label": labels.solutions }}
     />
   );
 }
@@ -171,22 +201,28 @@ function AppHeader({
   organizationName,
   logoHref = "/",
   solutions,
+  solutionsLoading,
+  solutionsError,
+  onRetrySolutions,
   currentSolutionId,
   search,
   aiAction,
   actions,
   onHelp,
-  helpLabel = "Ajuda",
+  helpLabel,
   user,
+  trailingSlot,
   companies,
   currentCompanyId,
   onCompanyChange,
   accountMenu,
   skipLinkHref = "#conteudo",
-  skipLinkLabel = "Pular para o conteúdo",
+  skipLinkLabel,
+  labels: labelsProp,
   className,
   ...props
 }: AppHeaderProps) {
+  const labels = resolveAppHeaderLabels(labelsProp);
   const [companyQuery, setCompanyQuery] = React.useState("");
   const [accountOpen, setAccountOpen] = React.useState(false);
   const hasCompanies = (companies?.length ?? 0) > 1;
@@ -196,19 +232,31 @@ function AppHeader({
     return (companies ?? []).filter((c) => !q || normalize(c.name).includes(q));
   }, [companies, companyQuery]);
 
-  const accountLabel = currentCompany ? `Conta de ${user.name}, ${currentCompany.name}` : `Conta de ${user.name}`;
+  const accountLabel = user
+    ? currentCompany
+      ? fillAppHeaderLabel(labels.accountWithCompany, { name: user.name, company: currentCompany.name })
+      : fillAppHeaderLabel(labels.account, { name: user.name })
+    : undefined;
+  const hasLeading = Boolean(aiAction) || actions != null || Boolean(onHelp);
 
   return (
     <header data-slot="app-header" className={cn(appHeaderStyles, className)} {...props}>
       <a href={skipLinkHref} data-slot="app-header-skip-link" className={appHeaderSkipLinkStyles}>
-        {skipLinkLabel}
+        {skipLinkLabel ?? labels.skipLink}
       </a>
 
       <div data-slot="app-header-anchor" className={appHeaderAnchorStyles}>
-        <a href={logoHref} aria-label={`Início · ${organizationName}`} className={appHeaderLogoStyles}>
+        <a href={logoHref} aria-label={fillAppHeaderLabel(labels.home, { name: organizationName })} className={appHeaderLogoStyles}>
           {logo}
         </a>
-        <AppLauncher solutions={solutions} currentSolutionId={currentSolutionId} />
+        <AppLauncher
+          solutions={solutions}
+          currentSolutionId={currentSolutionId}
+          loading={solutionsLoading}
+          error={solutionsError}
+          onRetry={onRetrySolutions}
+          labels={labelsProp}
+        />
       </div>
 
       {search != null && (
@@ -219,7 +267,14 @@ function AppHeader({
 
       <div data-slot="app-header-account" className={appHeaderAccountStyles}>
         {aiAction && (
-          <Button variant="outline" size="sm" onClick={aiAction.onClick} aria-label={aiAction.label}>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={aiAction.onClick}
+            aria-label={aiAction.label}
+            aria-expanded={aiAction.open}
+            className={aiAction.open === undefined ? undefined : appHeaderAiOpenStyles}
+          >
             {aiAction.icon}
             {/* P1: abaixo de md, fica só o ícone; o nome acessível continua no aria-label. */}
             <span className="hidden md:inline">{aiAction.label}</span>
@@ -231,31 +286,32 @@ function AppHeader({
           </div>
         )}
         {onHelp && (
-          <Button variant="ghost" size="icon-sm" onClick={onHelp} aria-label={helpLabel}>
+          <Button variant="ghost" size="icon-sm" onClick={onHelp} aria-label={helpLabel ?? labels.help}>
             <CircleQuestionMark aria-hidden="true" />
           </Button>
         )}
-        <Separator orientation="vertical" className="h-5" />
-        <Popover
-          open={accountOpen}
-          onOpenChange={(next) => {
-            setAccountOpen(next);
-            if (!next) setCompanyQuery("");
-          }}
-          align="end"
-          size="md"
-          padding="none"
-          contentProps={{ "aria-label": accountLabel }}
-          trigger={
-            <button type="button" data-slot="app-header-user" aria-label={accountLabel} aria-haspopup="dialog" className={appHeaderUserTriggerStyles}>
-              {/* P1: abaixo de md, nome e empresa saem e fica o avatar. */}
-              <span aria-hidden="true" className={appHeaderUserTextStyles}>
-                <span className="truncate">{user.name}</span>
-                {currentCompany && (
-                  <span className={appHeaderCompanyStyles}>
-                    {currentCompany.name}
-                    <ChevronDown />
-                  </span>
+        {(user || (trailingSlot != null && hasLeading)) && <Separator orientation="vertical" className="h-5" />}
+        {user && (
+          <Popover
+            open={accountOpen}
+            onOpenChange={(next) => {
+              setAccountOpen(next);
+              if (!next) setCompanyQuery("");
+            }}
+            align="end"
+            size="md"
+            padding="none"
+            contentProps={{ "aria-label": accountLabel }}
+            trigger={
+              <button type="button" data-slot="app-header-user" aria-label={accountLabel} aria-haspopup="dialog" className={appHeaderUserTriggerStyles}>
+                {/* P1: abaixo de md, nome e empresa saem e fica o avatar. */}
+                <span aria-hidden="true" className={appHeaderUserTextStyles}>
+                  <span className="truncate">{user.name}</span>
+                  {currentCompany && (
+                    <span className={appHeaderCompanyStyles}>
+                      {currentCompany.name}
+                      <ChevronDown />
+                    </span>
                 )}
               </span>
               <Avatar size="md" src={user.avatarSrc} alt="" fallback={user.initials} />
@@ -265,21 +321,21 @@ function AppHeader({
             <div data-slot="app-header-account-menu" className="flex flex-col gap-2 p-2">
               {hasCompanies && (
                 <div className="flex flex-col gap-2">
-                  <p className="px-2 pt-1 text-xs font-medium text-muted-foreground">Empresa</p>
+                  <p className="px-2 pt-1 text-xs font-medium text-muted-foreground">{labels.company}</p>
                   {(companies?.length ?? 0) > COMPANY_SEARCH_THRESHOLD && (
                     <InputGroup size="sm">
                       <InputGroupAddon>
                         <Search aria-hidden="true" />
                       </InputGroupAddon>
                       <InputGroupInput
-                        aria-label="Localizar empresa"
-                        placeholder="Localizar empresa..."
+                        aria-label={labels.searchCompany}
+                        placeholder={labels.searchCompanyPlaceholder}
                         value={companyQuery}
                         onChange={(e) => setCompanyQuery(e.target.value)}
                       />
                     </InputGroup>
                   )}
-                  <ul aria-label="Empresas" className="flex max-h-64 flex-col gap-1 overflow-y-auto">
+                  <ul aria-label={labels.companies} className="flex max-h-64 flex-col gap-1 overflow-y-auto">
                     {filteredCompanies.map((c) => {
                       const selected = c.id === currentCompanyId;
                       return (
@@ -312,6 +368,12 @@ function AppHeader({
             </div>
           }
         />
+        )}
+        {trailingSlot != null && (
+          <div data-slot="app-header-trailing" className="flex items-center gap-2">
+            {trailingSlot}
+          </div>
+        )}
       </div>
     </header>
   );
