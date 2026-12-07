@@ -13,6 +13,7 @@ import {
   treeItemActionsStyles,
   treeItemChevronStyles,
   treeItemDescriptionStyles,
+  treeItemEditSuffixStyles,
   treeItemDropStyles,
   treeItemHighlightStyles,
   treeItemLabelStyles,
@@ -306,6 +307,7 @@ function TreeItem({
   onRename,
   onCancelEdit,
   editPlaceholder = "Sem título",
+  editSuffix,
   className,
   ...props
 }: TreeItemProps) {
@@ -326,6 +328,8 @@ function TreeItem({
   // O nome do treeitem vem só do rótulo, sem os filhos (senão a pasta lê a lista inteira).
   const labelId = React.useId();
   const descriptionId = React.useId();
+  const editSuffixId = React.useId();
+  const hasEditSuffix = editing && editSuffix != null;
   const hasDescription = description != null && !editing;
   const { bindRow, listeners, isDragging, isCut, dropPosition, dropValid } = useTreeItemDnd({
     id,
@@ -367,25 +371,33 @@ function TreeItem({
         {icon ?? defaultIcon}
       </span>
       {editing ? (
-        <Input
-          size="sm"
-          autoFocus
-          aria-label="Nome"
-          placeholder={editPlaceholder}
-          value={name}
-          className="h-7 flex-1"
-          onChange={(e) => setName(e.target.value)}
-          onClick={(e) => e.stopPropagation()}
-          onKeyDown={(e) => {
-            e.stopPropagation();
-            if (e.key === "Enter" && name.trim()) onRename?.(name.trim());
-            if (e.key === "Escape") onCancelEdit?.();
-          }}
-          onFocus={(e) => e.currentTarget.select()}
-        onBlur={() =>
-          name.trim() && name.trim() !== label ? onRename?.(name.trim()) : onCancelEdit?.()
-        }
-        />
+        <>
+          <Input
+            size="sm"
+            autoFocus
+            aria-label="Nome"
+            aria-describedby={hasEditSuffix ? editSuffixId : undefined}
+            placeholder={editPlaceholder}
+            value={name}
+            className="h-7 flex-1"
+            onChange={(e) => setName(e.target.value)}
+            onClick={(e) => e.stopPropagation()}
+            onKeyDown={(e) => {
+              e.stopPropagation();
+              if (e.key === "Enter" && name.trim()) onRename?.(name.trim());
+              if (e.key === "Escape") onCancelEdit?.();
+            }}
+            onFocus={(e) => e.currentTarget.select()}
+          onBlur={() =>
+            name.trim() && name.trim() !== label ? onRename?.(name.trim()) : onCancelEdit?.()
+          }
+          />
+          {hasEditSuffix ? (
+            <span id={editSuffixId} data-slot="tree-item-edit-suffix" className={treeItemEditSuffixStyles}>
+              {editSuffix}
+            </span>
+          ) : null}
+        </>
       ) : (
         <span className={treeItemTextStyles}>
           <span id={labelId} data-slot="tree-item-label" className={treeItemLabelStyles}>
