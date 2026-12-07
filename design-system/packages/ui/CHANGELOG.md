@@ -1,5 +1,63 @@
 # @grupoitss/prizm-ui
 
+## 0.6.0
+
+### Minor Changes
+
+- a267eb5: **AppHeader: portal público, estados do launcher, textos traduzíveis e botão da IA com estado (pedido 16).**
+
+  - `user` agora é opcional. Sem ele, o header não mostra avatar nem menu da conta (nem `companies` e `accountMenu`, que moram nesse menu). Novo encaixe `trailingSlot`, no fim da zona da conta, para o botão "Entrar" do portal. O separador só aparece quando há o que separar.
+  - `solutionsLoading`, `solutionsError` e `onRetrySolutions`: o painel do seletor de solução mostra "Carregando soluções…" (`role="status"`) ou o erro (`role="alert"`) com "Tentar novamente". As soluções que já existem continuam na lista, e "Nenhuma solução encontrada." não aparece nesses dois estados. `AppLauncher` ganhou `loading`, `error`, `onRetry` e `labels`.
+  - `labels` (parcial): troca qualquer texto do header e do painel. Os padrões seguem em português. Os textos com nome usam `{name}` e `{company}`. `helpLabel` e `skipLinkLabel` continuam valendo e têm precedência sobre `labels.help` e `labels.skipLink`.
+  - `aiAction.open`: quando definido, o botão da IA ganha `aria-expanded` e o fundo de aberto. Sem `open`, nada muda.
+  - Novas exportações: `appHeaderDefaultLabels`, `resolveAppHeaderLabels`, `fillAppHeaderLabel`, `appLauncherStatusStyles`, `appLauncherErrorStyles`, `appHeaderAiOpenStyles` e o tipo `AppHeaderLabels`.
+
+  Sem quebra: quem já passa `user` e não usa as novas props tem o mesmo header de antes.
+
+- 126c520: **Dialog: `size="full"` removido e `fullscreen` com `height="fill"` na altura da tela (pedido 13 do CMS, ponto a verificar).**
+
+  - **Removido:** `size="full"`, que tirava só o limite de largura e deixava a folga de 16px de cada lado. Saem também `full` de `dialogSizes` e do tipo `DialogSize`, e a entrada do `dialog.tokens.json`. O CMS já não usava; o Figma tinha uma variante só no celular, que não tem equivalente no código.
+    - Quem usava `size="full"` e quer a tela inteira passa `size="fullscreen"`.
+    - Quem quer a largura da tela menos 32px, como antes, passa `className="max-w-none"`.
+  - **Corrigido:** `size="fullscreen"` com `height="fill"` ficava 32px mais baixo que a tela. O `fill` (`h-[calc(100dvh-2rem)]` ) vinha depois do `h-dvh` do `fullscreen` e vencia no `cn`. Agora a combinação resolve para `h-dvh`. No `fullscreen`, o `fill` não muda nada e pode ser omitido; a documentação da prop diz isso.
+  - Testes: `fullscreen` com `fill` mantém `h-dvh`, e `dialogSizes` não traz mais o `full`.
+
+- 71a701c: **Icons: `History` e `ImageOff` (pedido 11 do CMS).** Entram em `@grupoitss/prizm-ui/icons` com o nome do Lucide e no `icons.tokens.json`, ligados aos componentes `Icon / History` e `Icon / ImageOff` da página Icons do Figma. Com eles, o CMS deixa de importar o `lucide-react` direto.
+- 13fdfc7: **Tree: abrir e recolher animam a altura (pedido 15 do CMS).**
+
+  - O grupo de filhos abre e fecha pela altura (`grid-template-rows`, de 0 a 1 `fr`), com os tokens de movimento do DS: `duration-base` (200ms), `ease-out` ao abrir e `ease-in` ao fechar. A seta também usa `duration-base`, no lugar do `duration-200` solto.
+  - Com `prefers-reduced-motion`, abre e fecha sem animação, e a seta sem transição.
+  - Ao fechar, o grupo fica no DOM até a transição acabar (ou 350ms, se o `transitionend` não vier) e sai. Enquanto isso, ele tem `inert` e `data-state="closed"`: os filhos que estão saindo não recebem foco nem entram na navegação por setas.
+  - Uma pasta que já nasce aberta (`defaultExpanded`) não anima. O arrastar e soltar e a abertura automática por pairar (600ms) seguem como antes.
+  - **Atenção:** a lista de filhos passa a ficar dentro de dois `div` (`data-slot="tree-group-wrapper"` e `"tree-group-clip"`), e a pasta fechada mantém os filhos no DOM por cerca de 200ms. Quem selecionava `li > ul` direto, ou testava que os filhos somem logo depois de fechar, deve ajustar (por exemplo, com `waitFor`).
+  - Novos exports: `treeGroupWrapperStyles` e `treeGroupClipStyles`.
+
+- bca212e: **Tree: `editSuffix` no `TreeItem` (pedido 17 do CMS).** Texto fixo mostrado logo depois do campo enquanto `editing` está ligado, como a extensão de um arquivo (`editSuffix=".pdf"`). A pessoa vê que a extensão não muda e não precisa digitá-la.
+
+  - Não faz parte do valor do campo: o `onRename` continua recebendo só o que foi digitado.
+  - É lido junto com o campo (`aria-describedby`) e não recebe o foco do teclado.
+  - Herda a cor da linha, para não cair abaixo de 4,5:1 em hover ou escolhida no escuro.
+  - Com `editSuffix`, passe em `label` só o nome, sem a extensão, enquanto `editing` está ligado.
+  - Novo export: `treeItemEditSuffixStyles`. Story "Renomear com extensão fixa".
+
+### Patch Changes
+
+- 3954c41: **Tokens de texto de corpo e unidade de espaçamento (pedido 18 do CMS).**
+
+  - Seis estilos de texto compostos, iguais em todas as marcas e plataformas: `body-md` (16/24/400), `body-sm` (14/20/400), `body-xs` (12/16/400), `label-sm` (14/20/500), `label-xs` (12/16/500) e `code-sm` (mono 12/16/400). Em `css/platforms/*.css` como `--prizm-body-sm-font-size` e seus pares (entrelinha, peso, espaçamento entre letras, família), e como `--prizm-style-body-sm-*`.
+  - No preset do Tailwind, utilitários `text-body-md`, `text-body-sm`, `text-body-xs`, `text-label-sm`, `text-label-xs` e `text-code-sm`, que aplicam tamanho, entrelinha, peso e espaçamento. A família não vai junto: use `text-code-sm font-mono`.
+  - Token `spacing-unit` (`--prizm-spacing-unit`, 4px) em `css/foundations.css`. O `@grupoitss/prizm-ui/styles.css` aponta o `--spacing` do Tailwind para ele, então `p-4`, `gap-2` e `h-8` passam a sair como `calc(var(--prizm-spacing-unit) * n)`, com os mesmos valores de antes.
+  - Documentação no README do pacote: quando usar `page-padding`, `section-gap`, `section-padding-y` e `container-padding-x`, e a lista de passos recomendados da escala.
+
+  Os tokens foram criados à mão no `tokens.json`, como os de movimento. Para não sumirem no próximo sync, é preciso criá-los também no Tokens Studio e no Figma (estilos de texto `body/*`, `label/*`, `code/sm` e a variável `spacing-unit`).
+
+- f40d390: **Tree: contraste da segunda linha (`description`).**
+
+  - Na linha em hover ou escolhida, a descrição passa a usar a cor do texto da linha (`accent-foreground`). Em `muted-foreground` sobre o `accent`, ela ficava em 4,06–4,13:1 no escuro de todas as marcas; texto de 12px pede 4,5:1. Agora fica em 9,86:1 ou mais.
+  - Dentro da Sidebar, a descrição usa `sidebar-muted-foreground`. Com o `muted-foreground` da página, ficava em 1,78:1 na sidebar do Docnix claro e em 1,80:1 na do Digitrol claro. Agora fica em 5,53:1 ou mais.
+
+- 9ae2126: **Tree: exporta `TreeMove` e `TreeDropPosition`.** São os tipos do argumento de `onMove` e `canDrop`, que já estavam nas props mas não saíam de `@grupoitss/prizm-ui/tree` nem da raiz. Só `export type`; nada muda em tempo de execução. Quem escrevia `Parameters<NonNullable<TreeProps["onMove"]>>[0]` pode importar o tipo.
+
 ## 0.5.0
 
 ### Minor Changes
