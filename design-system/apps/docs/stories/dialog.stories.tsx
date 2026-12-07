@@ -85,7 +85,6 @@ const larguraPorSize = {
   "2xl": "672px",
   "3xl": "768px",
   "4xl": "896px",
-  full: "sem limite",
   fullscreen: "a tela inteira, sem folga nem raio",
 } as const;
 

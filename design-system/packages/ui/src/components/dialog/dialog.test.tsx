@@ -235,7 +235,6 @@ describe("Dialog · size (09/11/2026)", () => {
     "2xl": "max-w-2xl",
     "3xl": "max-w-3xl",
     "4xl": "max-w-4xl",
-    full: "max-w-none",
   } as const;
 
   it("padrão lg, com data-size", async () => {
