@@ -127,6 +127,13 @@ export interface TreeItemProps
   onCancelEdit?: () => void;
   /** Placeholder do campo de nome. Padrão: "Sem título". */
   editPlaceholder?: string;
+  /**
+   * Texto fixo mostrado logo depois do campo enquanto `editing` está ligado, como a extensão de um
+   * arquivo (`".pdf"`): a pessoa vê que ela não muda e não precisa digitá-la. Não faz parte do
+   * valor do campo (o `onRename` recebe só o que foi digitado), é lido junto com o campo
+   * (`aria-describedby`) e não recebe o foco. Com ele, passe em `label` só o nome, sem a extensão.
+   */
+  editSuffix?: React.ReactNode;
 }
 
 export interface TreeItemActionProps extends Omit<ButtonProps, "variant" | "size"> {

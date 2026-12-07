@@ -5,6 +5,7 @@ export {
   treeItemActionsStyles,
   treeItemChevronStyles,
   treeItemDescriptionStyles,
+  treeItemEditSuffixStyles,
   treeItemHighlightStyles,
   treeItemLabelStyles,
   treeItemRowStyles,

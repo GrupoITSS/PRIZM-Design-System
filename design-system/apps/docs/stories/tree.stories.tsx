@@ -345,6 +345,51 @@ export const CriarERenomear: Story = {
   },
 };
 
+/**
+ * Renomear com extensão fixa. Com `editSuffix`, o campo mostra só o nome e o texto fixo (a
+ * extensão) aparece logo depois, fora do valor: `onRename` recebe só o que foi digitado, e o
+ * leitor de tela lê a extensão junto com o campo. Em `label`, passe só o nome enquanto edita.
+ */
+export const RenomearComExtensaoFixa: Story = {
+  name: "Renomear com extensão fixa",
+  render: function Render() {
+    const [arquivos, setArquivos] = React.useState([
+      { id: "manual", nome: "manual", extensao: ".pdf" },
+      { id: "planilha", nome: "planilha de custos", extensao: ".xlsx" },
+    ]);
+    const [renomeando, setRenomeando] = React.useState<string | null>(null);
+    return (
+      <div className="w-80">
+        <Tree aria-label="Arquivos">
+          {arquivos.map((arquivo) => (
+            <TreeItem
+              key={arquivo.id}
+              id={arquivo.id}
+              label={renomeando === arquivo.id ? arquivo.nome : `${arquivo.nome}${arquivo.extensao}`}
+              icon={<FileText />}
+              editing={renomeando === arquivo.id}
+              editSuffix={arquivo.extensao}
+              onRename={(nome) => {
+                setArquivos((l) => l.map((x) => (x.id === arquivo.id ? { ...x, nome } : x)));
+                setRenomeando(null);
+              }}
+              onCancelEdit={() => setRenomeando(null)}
+              actions={
+                <TreeItemAction
+                  aria-label={`Renomear ${arquivo.nome}${arquivo.extensao}`}
+                  onClick={() => setRenomeando(arquivo.id)}
+                >
+                  <Pencil />
+                </TreeItemAction>
+              }
+            />
+          ))}
+        </Tree>
+      </div>
+    );
+  },
+};
+
 type No = { id: string; label: string; pasta?: boolean; filhos?: No[] };
 
 /** Tira o nó da árvore e devolve [árvore sem ele, nó]. */

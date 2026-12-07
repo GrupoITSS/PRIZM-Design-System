@@ -62,6 +62,12 @@ export const treeItemActionsStyles = [
   "has-[[data-state=open]]:opacity-100",
 ].join(" ");
 
+/**
+ * Texto fixo depois do campo em edição (`editSuffix`). Herda a cor da linha: em hover ou escolhida,
+ * `muted-foreground` não passa de 4,5:1 sobre o `accent` no escuro.
+ */
+export const treeItemEditSuffixStyles = "shrink-0 text-sm";
+
 /** Linha de estado da pasta (carregando ou erro), no lugar dos filhos. Pedido 9 do CMS. */
 export const treeStatusStyles =
   "flex min-h-8 items-center gap-2 px-2 text-sm text-muted-foreground [&_svg]:size-4 [&_svg]:shrink-0";
