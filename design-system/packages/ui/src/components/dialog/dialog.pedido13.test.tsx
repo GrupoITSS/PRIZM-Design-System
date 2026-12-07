@@ -2,6 +2,7 @@ import "@testing-library/jest-dom/vitest";
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { Dialog, DialogBody, DialogContent, DialogTitle } from "./dialog";
+import { dialogSizes } from "./dialog.styles";
 
 const conteudo = () => document.querySelector("[data-slot=dialog-content]") as HTMLElement;
 const overlay = () => document.querySelector("[data-slot=dialog-overlay]") as HTMLElement;
@@ -23,6 +24,24 @@ describe("Dialog · pedido 13", () => {
     // O tailwind-merge tira as classes do cartão centralizado que conflitam.
     expect(c).not.toHaveClass("w-[calc(100%-2rem)]", "max-h-[calc(100dvh-2rem)]", "rounded-lg");
     expect(c).not.toHaveClass("left-[50%]", "translate-x-[-50%]");
+  });
+
+  it("fullscreen com height fill continua na altura da tela, sem os 32px a menos", () => {
+    render(
+      <Dialog defaultOpen>
+        <DialogContent size="fullscreen" height="fill" aria-describedby={undefined}>
+          <DialogTitle>Pré-visualização</DialogTitle>
+        </DialogContent>
+      </Dialog>,
+    );
+    const c = conteudo();
+    expect(c).toHaveClass("h-dvh");
+    expect(c).not.toHaveClass("h-[calc(100dvh-2rem)]");
+  });
+
+  it("o size full saiu: fullscreen é o único sem limite de largura", () => {
+    expect(dialogSizes).not.toContain("full");
+    expect(dialogSizes).toContain("fullscreen");
   });
 
   it("height fill ocupa a tela menos 32px e o corpo rola; auto é o padrão", () => {

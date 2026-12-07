@@ -120,9 +120,8 @@ export interface DialogProps extends React.ComponentPropsWithoutRef<typeof Radix
 
   /**
    * Largura máxima, na escala `max-width/*` do Core: `sm` 384px, `md` 448px, `lg` 512px,
-   * `xl` 576px, `2xl` 672px, `3xl` 768px, `4xl` 896px, `full` sem limite. A largura é sempre a
-   * tela menos 32px; o `size` só limita. `fullscreen` cobre a tela inteira, sem folga, raio nem
-   * borda.
+   * `xl` 576px, `2xl` 672px, `3xl` 768px, `4xl` 896px. A largura é sempre a tela menos 32px; o
+   * `size` só limita. `fullscreen` cobre a tela inteira, sem folga, raio nem borda.
    *
    * @default "lg"
    * @example size="xl"
@@ -130,8 +129,9 @@ export interface DialogProps extends React.ComponentPropsWithoutRef<typeof Radix
   size?: DialogSize;
 
   /**
-   * Altura do conteúdo: `auto` segue o conteúdo; `fill` ocupa a altura da tela menos 32px, e o
-   * corpo rola. Ver `DialogContentProps.height`.
+   * Altura do conteúdo: `auto` segue o conteúdo; `fill` ocupa a altura da tela menos 32px (no
+   * `fullscreen`, a tela toda, então `fill` não muda nada), e o corpo rola. Ver
+   * `DialogContentProps.height`.
    *
    * @default "auto"
    */

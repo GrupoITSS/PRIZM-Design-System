@@ -29,7 +29,8 @@ export const dialogContentStyles =
 
 /**
  * Largura máxima do conteúdo, na escala `max-width/*` do Core (a de `max-w-*` do Tailwind).
- * A largura é sempre a tela menos 32px; o `size` só limita. `full` não limita.
+ * A largura é sempre a tela menos 32px; o `size` só limita. Sem limite de largura: `fullscreen`,
+ * que cobre a tela inteira (o antigo `full` saiu em 07/12/2026).
  * Padrão `lg` (512px). Decisão de 09/11/2026, a pedido do Pricing.
  */
 export const dialogContentVariants = cva(dialogContentStyles, {
@@ -42,7 +43,6 @@ export const dialogContentVariants = cva(dialogContentStyles, {
       "2xl": "max-w-2xl",
       "3xl": "max-w-3xl",
       "4xl": "max-w-4xl",
-      full: "max-w-none",
       // Tela cheia de verdade (pedido 13 do CMS, 06/12/2026): sem a folga de 16px, sem raio e sem
       // borda. Para conteúdo que ocupa a tela (pré-visualização, editor de desenho).
       fullscreen:
@@ -50,7 +50,7 @@ export const dialogContentVariants = cva(dialogContentStyles, {
     },
     /**
      * Altura (pedido 13). `auto` segue o conteúdo, o certo para formulários. `fill` ocupa a altura
-     * disponível (a tela menos 32px), e o `DialogBody` rola: para conteúdo sem altura própria
+     * disponível (a tela menos 32px; no `fullscreen`, a tela toda), e o `DialogBody` rola: para conteúdo sem altura própria
      * (iframe, canvas) ou lista que carrega, sem o Dialog mudar de tamanho.
      */
     height: {
@@ -71,6 +71,11 @@ export const dialogContentVariants = cva(dialogContentStyles, {
     height: "auto",
     variant: "card",
   },
+  compoundVariants: [
+    // `fullscreen` já ocupa a altura toda. Sem isto, o `fill` (tela menos 32px) vinha depois e
+    // deixava o Dialog 32px mais baixo que a tela (pedido 13, ponto a verificar de 07/12/2026).
+    { size: "fullscreen", height: "fill", class: "h-dvh" },
+  ],
 });
 
 export type DialogContentVariantProps = VariantProps<typeof dialogContentVariants>;
@@ -84,7 +89,6 @@ export const dialogSizes = [
   "2xl",
   "3xl",
   "4xl",
-  "full",
   "fullscreen",
 ] as const;
 
