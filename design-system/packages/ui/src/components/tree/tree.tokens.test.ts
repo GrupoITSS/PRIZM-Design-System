@@ -1,5 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { treeGroupStyles, treeItemRowStyles, treeStyles } from "./tree.styles";
+import {
+  treeErrorStyles,
+  treeGroupStyles,
+  treeItemActionStyles,
+  treeItemDescriptionStyles,
+  treeItemHighlightStyles,
+  treeItemRowStyles,
+  treeStyles,
+} from "./tree.styles";
 import map from "./tree.tokens.json";
 
 // Figma token → Tailwind: "color/accent" → "accent", "spacing/2" → "2", "radius/md" → "md",
@@ -67,6 +75,25 @@ describe("Tree × mapa de tokens (tree.tokens.json)", () => {
     expect(c).toContain(`${SIDEBAR}:data-[selected=true]:bg-${step(sb.selectedBackground)}`);
     expect(c).toContain(`${SIDEBAR}:data-[selected=true]:text-${step(sb.selectedText)}`);
     expect(cls(treeGroupStyles)).toContain(`${SIDEBAR}:border-${step(sb.border)}`);
+  });
+
+  it("segunda linha: xs em muted-foreground; cor do texto da linha em hover e escolhida; sidebar-muted-foreground na Sidebar", () => {
+    const c = cls(treeItemDescriptionStyles);
+    expect(c).toContain(`text-${step(p.description.fontSize)}`);
+    expect(c).toContain(`text-${step(p.description.text)}`);
+    // Contraste (07/12): muted-foreground sobre accent fica em 4,06–4,13:1 no escuro.
+    expect(c).toContain("group-hover/tree-row:text-current!");
+    expect(c).toContain("group-data-[selected=true]/tree-row:text-current!");
+    expect(c).toContain(`${SIDEBAR}:text-${step(p.description.textInSidebar)}`);
+  });
+
+  it("realce da busca, erro e ações em hover", () => {
+    const h = cls(treeItemHighlightStyles);
+    expect(h).toContain(`bg-${step(p.highlight.background)}`);
+    expect(h).toContain(`text-${step(p.highlight.text)}`);
+    expect(h).toContain(`rounded-${step(p.highlight.radius)}`);
+    expect(cls(treeErrorStyles)).toContain(`text-${step(p.status.errorText)}`);
+    expect(treeItemActionStyles).toContain("hover:bg-[color-mix(in_srgb,var(--prizm-color-accent),var(--prizm-color-foreground)_10%)]");
   });
 
   it("divergências abertas estão registradas", () => {
