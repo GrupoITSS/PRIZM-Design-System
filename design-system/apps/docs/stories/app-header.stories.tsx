@@ -142,3 +142,100 @@ export const ComAcoes: Story = {
     />
   ),
 };
+
+/** Portal público: sem `user`, não há avatar nem menu da conta. O botão de entrar vai no `trailingSlot`. */
+export const PortalPublico: Story = {
+  name: "Portal público (sem login)",
+  render: () => (
+    <Exemplo
+      user={undefined}
+      companies={undefined}
+      aiAction={undefined}
+      trailingSlot={
+        <Button size="sm" asChild>
+          <a href="#entrar">Entrar</a>
+        </Button>
+      }
+    />
+  ),
+};
+
+/** Com `user`, o `trailingSlot` fica depois do avatar. */
+export const ComTrailingSlot: Story = {
+  name: "Com trailingSlot",
+  render: () => (
+    <Exemplo
+      trailingSlot={
+        <Button variant="outline" size="sm">
+          Trocar de ambiente
+        </Button>
+      }
+    />
+  ),
+};
+
+/** `solutionsLoading`: o painel avisa que está buscando e mantém as soluções que já existem. Abra o seletor de solução. */
+export const LauncherCarregando: Story = {
+  name: "Launcher carregando",
+  render: () => <Exemplo solutionsLoading />,
+};
+
+/** `solutionsError` com `onRetrySolutions`: o painel mostra o aviso e o botão "Tentar novamente". Abra o seletor de solução. */
+export const LauncherComErro: Story = {
+  name: "Launcher com erro",
+  render: () => <Exemplo solutionsError onRetrySolutions={() => {}} />,
+};
+
+/** `labels` troca todos os textos; `{name}` e `{company}` são preenchidos pelo componente. */
+export const TextosEmIngles: Story = {
+  name: "Textos em inglês",
+  render: () => (
+    <Exemplo
+      aiAction={{ label: "Ask Vanessa", icon: <Brain />, onClick: () => {} }}
+      labels={{
+        home: "Home · {name}",
+        skipLink: "Skip to content",
+        help: "Help",
+        solutions: "Solutions",
+        chooseSolution: "Choose solution",
+        currentSolution: "Solution: {name}",
+        searchSolutions: "Find solutions",
+        searchSolutionsPlaceholder: "Find solutions...",
+        noSolutions: "No solutions found.",
+        learnMore: "Learn more",
+        learnMoreAbout: "Learn more about {name} (opens in a new tab)",
+        upsell: "Get to know it!",
+        solutionsLoading: "Loading solutions…",
+        solutionsError: "Could not load the solutions.",
+        retry: "Try again",
+        company: "Company",
+        companies: "Companies",
+        searchCompany: "Find company",
+        searchCompanyPlaceholder: "Find company...",
+        account: "{name}'s account",
+        accountWithCompany: "{name}'s account, {company}",
+      }}
+    />
+  ),
+};
+
+/** `aiAction.open` liga o `aria-expanded` e o fundo de "aberto" no botão da IA, para quando ele controla um painel. */
+export const BotaoDaIAComEstado: Story = {
+  name: "Botão da IA com estado",
+  render: () => {
+    function Controlado() {
+      const [aberto, setAberto] = React.useState(false);
+      return (
+        <Exemplo
+          aiAction={{
+            label: "Pergunte a Vanessa",
+            icon: <Brain />,
+            open: aberto,
+            onClick: () => setAberto((v) => !v),
+          }}
+        />
+      );
+    }
+    return <Controlado />;
+  },
+};
