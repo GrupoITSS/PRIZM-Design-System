@@ -201,6 +201,7 @@ test('motion tokens: one value for every brand, as Tailwind duration-* and ease-
 
 test('body, label and code text styles: same value on every platform, as text-<group>-<size>', async () => {
   const expected = {
+    'body-lg': ['18px', '28px', '400'],
     'body-md': ['16px', '24px', '400'],
     'body-sm': ['14px', '20px', '400'],
     'body-xs': ['12px', '16px', '400'],

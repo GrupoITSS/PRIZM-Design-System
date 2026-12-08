@@ -112,10 +112,11 @@ As curvas têm os nomes e os valores das do Tailwind: `ease-out` continua igual,
 
 ### Texto de corpo (`body`, `label`, `code`)
 
-Seis estilos de texto compostos (tamanho, entrelinha, peso e espaçamento entre letras), iguais em todas as marcas, plataformas e modos. Ficam nos sets `platforms/*`, junto dos `heading-*`, e a família vem da fonte do tema.
+Sete estilos de texto compostos (tamanho, entrelinha, peso e espaçamento entre letras), iguais em todas as marcas, plataformas e modos. Ficam nos sets `platforms/*`, junto dos `heading-*`, e a família vem da fonte do tema.
 
 | Token | Valor | Uso |
 |---|---|---|
+| `body-lg` | 18 / 28 / 400 | Texto de leitura em destaque: introduções e parágrafos de abertura |
 | `body-md` | 16 / 24 / 400 | Texto de leitura e parágrafos maiores |
 | `body-sm` | 14 / 20 / 400 | Texto padrão da interface: linhas de tabela, descrições, menus |
 | `body-xs` | 12 / 16 / 400 | Metadados: datas, autor, contadores, dicas |
@@ -125,7 +126,7 @@ Seis estilos de texto compostos (tamanho, entrelinha, peso e espaçamento entre 
 
 No CSS: `--prizm-body-sm-font-size`, `--prizm-body-sm-line-height`, `--prizm-body-sm-font-weight`, `--prizm-body-sm-letter-spacing` e `--prizm-body-sm-font-family`. No preset do Tailwind, cada um vira um utilitário que aplica tamanho, entrelinha, peso e espaçamento: `text-body-sm`, `text-label-xs`, `text-code-sm`. A família não vai no utilitário (o Tailwind não a aceita no `fontSize`): use `text-code-sm font-mono`.
 
-Não há `caption` (seria o `body-xs` com `muted-foreground`, e cor não entra no token de tipografia) nem `body-lg` (empata com o `heading-2xs`).
+Não há `caption` (seria o `body-xs` com `muted-foreground`, e cor não entra no token de tipografia).
 
 ### Espaçamento
 
