@@ -1,6 +1,6 @@
 # Política de versionamento
 
-Como numeramos as versões do PRIZM, o que cada número significa e como avisamos quem usa quando algo quebra. Vale para os dois pacotes publicados no GitHub Packages:
+Como numeramos as versões do PRIZM, o que cada número significa e como avisamos quem usa quando algo quebra. Vale para os dois pacotes publicados no feed `pas-npm` do Azure Artifacts (projeto PAS):
 
 | Pacote | O que é | Quem usa |
 |---|---|---|

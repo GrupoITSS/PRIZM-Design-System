@@ -2,8 +2,8 @@
 # Publicar pacotes
 # =============================================================================
 #
-# Versiona e publica @grupoitss/prizm-tokens e @grupoitss/prizm-ui no GitHub
-# Packages, com Changesets:
+# Versiona @grupoitss/prizm-tokens e @grupoitss/prizm-ui com Changesets e os
+# publica no feed pas-npm do Azure Artifacts (projeto PAS):
 #
 # 1. A cada push na main, os changesets pendentes (design-system/.changeset)
 #    viram a PR "Versão dos pacotes": versões novas + CHANGELOG. Os syncs do
@@ -15,8 +15,14 @@
 #    Android e iOS.
 #
 # A PR de versão é aberta com o TOKENS_PR_TOKEN (não o GITHUB_TOKEN) para que
-# os checks obrigatórios rodem nela. A publicação usa o GITHUB_TOKEN, com
-# permissão packages: write.
+# os checks obrigatórios rodem nela.
+#
+# Publicação no feed: só acontece se o secret AZURE_ARTIFACTS_TOKEN existir
+# (PAT de uma conta de serviço com Packaging Read & write no pas-npm). Sem ele,
+# o merge da PR de versão cria as tags e os GitHub Releases (com os zips de
+# Android e iOS), mas não publica: a publicação no feed é manual (DS-95,
+# GIES-2142). Quando o secret for criado, a publicação passa a ser automática
+# sem mudar este arquivo.
 # =============================================================================
 
 name: Publicar pacotes
@@ -35,7 +41,6 @@ on:
 permissions:
   contents: write
   pull-requests: write
-  packages: write
 
 # Uma execução por vez, sem cancelar a anterior: uma publicação interrompida
 # deixaria tags e pacotes pela metade.
@@ -47,6 +52,9 @@ jobs:
   release:
     name: Versionar e publicar
     runs-on: ubuntu-latest
+    # Secrets não entram em `if`; por isso esta variável.
+    env:
+      HAS_AZURE_TOKEN: ${{ secrets.AZURE_ARTIFACTS_TOKEN != '' }}
     steps:
       # Histórico e tags completos: o tokens-changeset.mjs compara com a tag
       # da última versão publicada.
@@ -76,25 +84,37 @@ jobs:
         run: node .github/scripts/tokens-changeset.mjs
 
       # Fora do repositório, para não entrar no commit da PR de versão.
-      - name: Autenticar no GitHub Packages
+      # O token vai em base64 no _password, como pede o Azure Artifacts.
+      - name: Autenticar no Azure Artifacts
+        if: env.HAS_AZURE_TOKEN == 'true'
+        env:
+          AZURE_ARTIFACTS_TOKEN: ${{ secrets.AZURE_ARTIFACTS_TOKEN }}
         run: |
-          cat << 'EOF' > "$HOME/.npmrc"
-          @grupoitss:registry=https://npm.pkg.github.com
-          //npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
+          feed="//pkgs.dev.azure.com/grupoitss/PAS/_packaging/pas-npm/npm"
+          password=$(printf '%s' "$AZURE_ARTIFACTS_TOKEN" | base64 -w0)
+          cat << EOF > "$HOME/.npmrc"
+          @grupoitss:registry=https:${feed}/registry/
+          ${feed}/registry/:username=pas
+          ${feed}/registry/:_password=${password}
+          ${feed}/registry/:email=npm requires email to be set but doesn't use the value
+          ${feed}/:username=pas
+          ${feed}/:_password=${password}
+          ${feed}/:email=npm requires email to be set but doesn't use the value
           EOF
 
+      # Sem o secret, "release:tag" só cria as tags; o changesets/action cria
+      # os GitHub Releases a partir delas.
       - name: PR de versão ou publicação
         id: changesets
         uses: changesets/action@v1.9.0
         with:
           cwd: design-system
           version: pnpm version-packages
-          publish: pnpm release
+          publish: ${{ env.HAS_AZURE_TOKEN == 'true' && 'pnpm release' || 'pnpm release:tag' }}
           title: "chore: versão dos pacotes"
           commit: "chore: versão dos pacotes"
         env:
           GITHUB_TOKEN: ${{ secrets.TOKENS_PR_TOKEN }}
-          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       # Apps nativos (hoje, o Docnix) baixam os tokens pelo release, não pelo npm.
       - name: Anexar Android e iOS ao release dos tokens

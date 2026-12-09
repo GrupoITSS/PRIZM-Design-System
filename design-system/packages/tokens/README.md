@@ -4,14 +4,13 @@ Design tokens do design system, gerados com [Style Dictionary](https://styledict
 
 ## Instalação
 
-**Web:** o pacote é publicado no GitHub Packages. Mesmo com o repositório público, instalar exige um token do GitHub com a permissão `read:packages` (Settings > Developer settings > Personal access tokens). No projeto que consome, crie um `.npmrc`:
+**Web:** o pacote é publicado no feed `pas-npm` do Azure Artifacts (projeto PAS), o mesmo do `@pas/ui`. No `.npmrc` do projeto que consome, ao lado da linha do `@pas`, acrescente:
 
 ```
-@grupoitss:registry=https://npm.pkg.github.com
-//npm.pkg.github.com/:_authToken=${GITHUB_TOKEN}
+@grupoitss:registry=https://pkgs.dev.azure.com/grupoitss/PAS/_packaging/pas-npm/npm/registry/
 ```
 
-e instale com `npm install @grupoitss/prizm-tokens` (com a variável `GITHUB_TOKEN` definida).
+e instale com `npm install @grupoitss/prizm-tokens`. Não precisa de token novo: quem já instala o `@pas/ui` usa a mesma autenticação do feed. Se o install responder `404 Not Found - @grupoitss/prizm-tokens`, falta essa linha no `.npmrc`.
 
 **Android e iOS:** cada versão publicada tem um [GitHub Release](https://github.com/GrupoITSS/PRIZM-Design-System/releases) com `prizm-tokens-android-<versão>.zip` e `prizm-tokens-ios-<versão>.zip`. Dentro, uma pasta por tema (ex.: `android/docnix/`). Veja [Android](#android-androidtema) e [iOS](#ios-iostema).
 

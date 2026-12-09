@@ -6,12 +6,13 @@ Os componentes são estilizados com classes do Tailwind que apontam para os desi
 
 ## Instalação
 
-Os pacotes ficam no GitHub Packages: instalar exige um token do GitHub com a permissão `read:packages`. No `.npmrc` do app:
+Os pacotes ficam no feed `pas-npm` do Azure Artifacts (projeto PAS), o mesmo do `@pas/ui`. No `.npmrc` do app, ao lado da linha do `@pas`, acrescente:
 
 ```
-@grupoitss:registry=https://npm.pkg.github.com
-//npm.pkg.github.com/:_authToken=${GITHUB_TOKEN}
+@grupoitss:registry=https://pkgs.dev.azure.com/grupoitss/PAS/_packaging/pas-npm/npm/registry/
 ```
+
+Não precisa de token novo: quem já instala o `@pas/ui` usa a mesma autenticação do feed. Se o install responder `404 Not Found - @grupoitss/prizm-ui`, falta essa linha no `.npmrc`.
 
 ```sh
 npm install @grupoitss/prizm-ui @grupoitss/prizm-tokens

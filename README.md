@@ -5,7 +5,7 @@ Design system multimarca: tokens gerados a partir do Figma, componentes React e 
 | | |
 |---|---|
 | **Storybook** | https://grupoitss.github.io/PRIZM-Design-System/ (atualizado a cada merge na `main`) |
-| **Pacotes** | [`@grupoitss/prizm-tokens`](design-system/packages/tokens/README.md) e [`@grupoitss/prizm-ui`](design-system/packages/ui/README.md), no GitHub Packages |
+| **Pacotes** | [`@grupoitss/prizm-tokens`](design-system/packages/tokens/README.md) e [`@grupoitss/prizm-ui`](design-system/packages/ui/README.md), no feed `pas-npm` do Azure Artifacts (projeto PAS) |
 | **Versões e arquivos para Android e iOS** | [Releases](https://github.com/GrupoITSS/PRIZM-Design-System/releases) |
 
 ## Como funciona
@@ -111,10 +111,11 @@ Caminhos a partir de `design-system/`:
 
 ## Publicação
 
-`@grupoitss/prizm-tokens` e `@grupoitss/prizm-ui` são publicados no GitHub Packages pelo workflow **Publicar pacotes** (`.github/workflows/release.yml`):
+`@grupoitss/prizm-tokens` e `@grupoitss/prizm-ui` são publicados no feed `pas-npm` do Azure Artifacts (projeto PAS), o mesmo do `@pas/ui`. O versionamento é feito pelo workflow **Publicar pacotes** (`.github/workflows/release.yml`):
 
 1. A cada merge na `main`, os changesets pendentes viram (ou atualizam) a PR **"chore: versão dos pacotes"**, com as versões novas e o CHANGELOG. Mudanças de tokens vindas do Figma ganham changeset automático (major se um token sumiu, minor se entrou token, patch se só mudaram valores); mudanças nos componentes precisam de `pnpm changeset` na PR.
-2. Ao mergear essa PR, os pacotes são publicados e cada um ganha um GitHub Release. O release dos tokens leva os zips de Android e iOS.
+2. Ao mergear essa PR, cada pacote ganha uma tag e um GitHub Release. O release dos tokens leva os zips de Android e iOS.
+3. A publicação no feed é **manual** por enquanto (DS-95): depois do merge da PR de versão, quem tem permissão de Contributor no `pas-npm` roda, a partir da `main` atualizada, `pnpm install && pnpm build` em `design-system/` e `npm publish` em `design-system/packages/tokens` e `design-system/packages/ui`. Quando o secret `AZURE_ARTIFACTS_TOKEN` (conta de serviço) for criado no repositório, o passo 3 passa a ser automático.
 
 **Depois de mergear uma PR na `main`, espere a PR de versão ser atualizada (1 a 2 minutos) antes de mergeá-la.** Se ela for mergeada antes, sai uma versão sem a mudança.
 
