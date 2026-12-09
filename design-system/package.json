@@ -11,6 +11,7 @@
     "changeset": "changeset",
     "version-packages": "changeset version",
     "release": "turbo run build --filter=docs^... && changeset publish",
+    "release:tag": "turbo run build --filter=docs^... && changeset tag",
     "preview-storybook": "turbo run preview-storybook"
   },
   "devDependencies": {

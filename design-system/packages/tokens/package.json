@@ -27,7 +27,7 @@
     "./ios/*": "./dist/ios/*"
   },
   "publishConfig": {
-    "registry": "https://npm.pkg.github.com"
+    "registry": "https://pkgs.dev.azure.com/grupoitss/PAS/_packaging/pas-npm/npm/registry/"
   },
   "scripts": {
     "dev": "node build.mjs --watch",
