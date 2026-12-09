@@ -111,3 +111,25 @@ export const FormLabelsGallery: Story = {
     </div>
   ),
 };
+
+/**
+ * Ajuda curta ao lado do rótulo: um botão (Info) fora do `<label>` com Tooltip no hover e no foco.
+ */
+export const ComAjuda: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "`help` abre um Tooltip a partir de um botão de ícone ao lado do texto. O botão é irmão do `<label>` (não filho), tem nome acessível próprio (`Ajuda sobre {rótulo}`) e não muda o nome do campo. Use para um complemento curto; o que o usuário precisa para preencher vai no `FieldDescription`. Texto longo, link ou toque pedem um Popover.",
+      },
+    },
+  },
+  render: () => (
+    <div className="flex max-w-sm flex-col gap-1.5">
+      <Label htmlFor="label-ajuda" required help="Só os 11 números, sem pontos nem traço.">
+        CPF
+      </Label>
+      <Input id="label-ajuda" inputMode="numeric" required />
+    </div>
+  ),
+};

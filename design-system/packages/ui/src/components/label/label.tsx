@@ -1,6 +1,9 @@
 import { cn } from "../../lib/cn";
 import { Label as RadixLabel } from "radix-ui";
 import * as React from "react";
+import { Info } from "lucide-react";
+import { Button } from "../button";
+import { Tooltip } from "../tooltip";
 import { labelVariants } from "./label.styles";
 import type { LabelProps } from "./label.types";
 
@@ -18,29 +21,61 @@ import type { LabelProps } from "./label.types";
  * </div>
  * ```
  *
+ * Com `help`, mostra um botão de ajuda ao lado do texto (Tooltip no hover e no foco):
+ * ```tsx
+ * <Label htmlFor="cpf" help="Só os 11 números, sem pontos.">CPF</Label>
+ * ```
+ *
  * @see https://ui.shadcn.com/docs/components/radix/label
  */
 const Label = ({
   className,
   required,
+  help,
+  helpLabel,
   children,
   ref,
   ...props
-}: LabelProps & { ref?: React.Ref<React.ComponentRef<typeof RadixLabel.Root>> }) => (
-  <RadixLabel.Root
-    ref={ref}
-    data-slot="label"
-    className={cn(labelVariants(), className)}
-    {...props}
-  >
-    {children}
-    {required ? (
-      <span data-slot="label-required" className="ml-0.5 text-destructive" aria-hidden="true">
-        *
-      </span>
-    ) : null}
-  </RadixLabel.Root>
-);
+}: LabelProps & { ref?: React.Ref<React.ComponentRef<typeof RadixLabel.Root>> }) => {
+  const label = (
+    <RadixLabel.Root
+      ref={ref}
+      data-slot="label"
+      className={cn(labelVariants(), className)}
+      {...props}
+    >
+      {children}
+      {required ? (
+        <span data-slot="label-required" className="ml-0.5 text-destructive" aria-hidden="true">
+          *
+        </span>
+      ) : null}
+    </RadixLabel.Root>
+  );
+
+  if (help === undefined || help === null || help === false) return label;
+
+  const helpName = helpLabel ?? (typeof children === "string" ? `Ajuda sobre ${children}` : "Ajuda");
+
+  // O botão é irmão do <label>, nunca filho: conteúdo interativo dentro de label é HTML inválido,
+  // entra no nome acessível do campo e o clique no botão ativaria o controle ligado por htmlFor.
+  return (
+    <span data-slot="label-group" className="inline-flex w-fit items-center gap-0.5">
+      {label}
+      <Tooltip content={help}>
+        <Button
+          type="button"
+          variant="ghost"
+          size="icon-xs"
+          data-slot="label-help"
+          aria-label={helpName}
+        >
+          <Info aria-hidden="true" />
+        </Button>
+      </Tooltip>
+    </span>
+  );
+};
 
 Label.displayName = RadixLabel.Root.displayName ?? "Label";
 

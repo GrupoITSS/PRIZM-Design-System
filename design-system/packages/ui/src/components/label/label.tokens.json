@@ -38,7 +38,22 @@
     },
     "asterisk": {
       "gap": "spacing/0-5"
+    },
+    "helpButton": {
+      "component": "Button",
+      "variant": "ghost",
+      "size": "icon-xs",
+      "icon": "Icon / Info",
+      "gap": "spacing/0-5",
+      "optional": "Show Help Button (BOOLEAN)"
     }
   },
-  "divergences": []
+  "divergences": [
+    {
+      "item": "Disabled com ajuda",
+      "figma": "As variantes State=Disabled ficam a opacity/70 inteiras, com o botão de ajuda junto.",
+      "code": "O botão de ajuda não escurece e continua operável com o campo disabled: botão disabled não recebe foco e a ajuda é justo o que explica o campo.",
+      "status": "aberta, o dono do DS decide"
+    }
+  ]
 }
