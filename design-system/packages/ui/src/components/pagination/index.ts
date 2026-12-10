@@ -8,5 +8,5 @@ export {
   paginationSummaryStyles,
   paginationSizes,
 } from "./pagination.styles";
-export type { PaginationProps } from "./pagination.types";
+export type { PaginationProps, PaginationRange } from "./pagination.types";
 export type { PaginationSize, PaginationVariantProps } from "./pagination.styles";

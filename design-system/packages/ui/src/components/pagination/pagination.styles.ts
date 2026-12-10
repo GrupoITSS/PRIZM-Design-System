@@ -36,7 +36,7 @@ export const paginationPageVariants = cva("", {
   defaultVariants: { size: "default" },
 });
 
-/** Ellipsis: the control height of the brand, icon in muted-foreground (not clickable). */
+/** Ellipsis sem ação (sem onPageChange e sem getHref): a altura de controle da marca, ícone em muted-foreground. Com ação, é um botão ghost que abre o Popover. */
 export const paginationEllipsisVariants = cva(
   "flex shrink-0 items-center justify-center text-muted-foreground [&_svg]:pointer-events-none",
   {
