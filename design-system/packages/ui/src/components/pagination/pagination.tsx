@@ -105,7 +105,9 @@ function PaginationMore({
       }}
       content={
         <ul
-          className="grid max-h-56 list-none grid-cols-5 gap-1 overflow-y-auto p-1"
+          className="grid max-h-56 list-none gap-1 overflow-y-auto p-1"
+          // Até 5 colunas: com menos páginas escondidas, o painel fica na largura do conteúdo.
+          style={{ gridTemplateColumns: `repeat(${Math.min(pages.length, 5)}, minmax(0, 1fr))` }}
           onClick={(e) => {
             if ((e.target as HTMLElement).closest("button, a")) {
               pickedRef.current = true;
