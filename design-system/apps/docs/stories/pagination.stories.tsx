@@ -176,6 +176,26 @@ export const NasPontas: Story = {
 };
 
 /**
+ * **Reticências clicáveis** — O "…" abre um Popover só com as páginas que a janela esconde daquele
+ * lado. Na página 20 de 30, o da esquerda lista de 2 a 18 e o da direita, de 22 a 29.
+ */
+export const Reticencias: Story = {
+  render: function Render(args) {
+    const [page, setPage] = useState(args.page ?? 20);
+    return <Pagination {...args} page={page} onPageChange={setPage} />;
+  },
+  args: { page: 20, totalPages: 30 },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "Escolher uma página fecha o painel e leva o foco para a página atual. Com `getHref`, o painel traz links. Sem `onPageChange` e sem `getHref`, o \"…\" fica só como ícone.",
+      },
+    },
+  },
+};
+
+/**
  * **Linhas por página e total** — Barra completa (GIES-2088): à esquerda, "Linhas por página" e o total
  * num grupo, com um separador; à direita, a navegação. A janela de páginas tem tamanho fixo.
  */

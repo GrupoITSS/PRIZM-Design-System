@@ -2,6 +2,7 @@ import { cn } from "../../lib/cn";
 import { buttonVariants } from "../button";
 import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, Ellipsis } from "../icons";
 import * as React from "react";
+import { Popover } from "../popover";
 import { Select } from "../select";
 import { Separator } from "../separator";
 import {
@@ -62,6 +63,66 @@ const isSmall = (size: PaginationSize) => size === "sm" || size === "icon-sm";
 
 type Nav = "first" | "previous" | "next" | "last";
 
+/**
+ * Reticências clicáveis (30/11/2026): abre um Popover só com as páginas que a janela esconde
+ * daquele lado. A da esquerda lista as páginas antes da atual; a da direita, as depois dela.
+ * Escolher uma página fecha o painel e leva o foco para a página atual.
+ */
+function PaginationMore({
+  pages,
+  renderPage,
+  buttonClassName,
+  onSelect,
+}: {
+  pages: number[];
+  renderPage: (p: number) => React.ReactNode;
+  buttonClassName: string;
+  onSelect: () => void;
+}) {
+  const [open, setOpen] = React.useState(false);
+  const pickedRef = React.useRef(false);
+  const from = pages[0];
+  const to = pages[pages.length - 1];
+  const range = from === to ? `página ${from}` : `páginas ${from} a ${to}`;
+  return (
+    <Popover
+      open={open}
+      onOpenChange={setOpen}
+      size="auto"
+      padding="sm"
+      trigger={
+        <button type="button" aria-label={`Mais páginas: ${range}`} className={buttonClassName}>
+          <Ellipsis aria-hidden="true" />
+        </button>
+      }
+      contentProps={{
+        "aria-label": `Páginas escondidas: ${range}`,
+        // Depois de escolher, o foco vai para a página atual (feito pelo Pagination), não para o gatilho.
+        onCloseAutoFocus: (e) => {
+          if (pickedRef.current) e.preventDefault();
+          pickedRef.current = false;
+        },
+      }}
+      content={
+        <ul
+          className="grid max-h-56 list-none grid-cols-5 gap-1 overflow-y-auto p-1"
+          onClick={(e) => {
+            if ((e.target as HTMLElement).closest("button, a")) {
+              pickedRef.current = true;
+              onSelect();
+              setOpen(false);
+            }
+          }}
+        >
+          {pages.map((p) => (
+            <li key={p}>{renderPage(p)}</li>
+          ))}
+        </ul>
+      }
+    />
+  );
+}
+
 /** Opções do seletor de linhas por página (decisão de 30/11/2026, GIES-2088). */
 export const DEFAULT_PAGE_SIZE_OPTIONS = [10, 25, 50, 100];
 
@@ -85,6 +146,9 @@ const NAV_ARIA: Record<Nav, string> = {
  *   Anterior e Primeira na primeira página, Próxima e Última na última. Com uma página só, some a
  *   navegação inteira (o resumo, se houver, continua). Se a seta que sumiu tinha o foco, ele vai
  *   para a página atual.
+ * - As reticências abrem um Popover só com as páginas que a janela esconde daquele lado: a da
+ *   esquerda lista as anteriores à atual, a da direita, as posteriores. Sem `onPageChange` e sem
+ *   `getHref`, ficam como ícone, sem ação.
  * - Resumo: "Mostrando 10 de 23" = itens da página atual do total encontrado.
  *
  * @see [Pagination — shadcn/ui](https://ui.shadcn.com/docs/components/pagination) — Documentação de referência.
@@ -151,7 +215,7 @@ function Pagination({
   const navRef = React.useRef<HTMLElement>(null);
   // Anterior e Próxima somem nas pontas. Se o foco estava na seta que sumiu, ele vai para a página
   // atual (ou para a seta que sobrou, em iconsOnly), em vez de cair no início da página (WCAG 2.4.3).
-  const refocusRef = React.useRef<Nav | null>(null);
+  const refocusRef = React.useRef<Nav | "page" | null>(null);
   React.useEffect(() => {
     const kind = refocusRef.current;
     if (!kind) return;
@@ -307,24 +371,46 @@ function Pagination({
         )}
         {showPrevNext && !isFirst && <li>{renderNav("previous")}</li>}
 
-        {pageItems.map((item, i) =>
-          item === "ellipsis" ? (
+        {pageItems.map((item, i) => {
+          if (item !== "ellipsis") return <li key={item}>{renderPage(item)}</li>;
+          // Páginas que esta reticência esconde: entre o número antes dela e o número depois.
+          const before = pageItems[i - 1];
+          const after = pageItems[i + 1];
+          const hidden =
+            typeof before === "number" && typeof after === "number"
+              ? Array.from({ length: after - before - 1 }, (_, k) => before + 1 + k)
+              : [];
+          return (
             // eslint-disable-next-line @eslint-react/no-array-index-key -- positional list, items have no stable id
             <li key={`ellipsis-${i}`}>
-              <span
-                className={cn(
-                  paginationEllipsisVariants({ size }),
-                  !arrowsIconOnly && paginationNarrowEllipsisStyles,
-                )}
-              >
-                <Ellipsis aria-hidden="true" />
-                <span className="sr-only">Mais páginas</span>
-              </span>
+              {hidden.length > 0 && !inerte ? (
+                <PaginationMore
+                  pages={hidden}
+                  renderPage={renderPage}
+                  onSelect={() => {
+                    refocusRef.current = "page";
+                  }}
+                  buttonClassName={cn(
+                    buttonVariants({ variant: "ghost", size: pageSize }),
+                    paginationPageVariants({ size: pageSize }),
+                    !arrowsIconOnly && paginationNarrowItemStyles,
+                    "text-muted-foreground [&_svg]:size-4",
+                  )}
+                />
+              ) : (
+                <span
+                  className={cn(
+                    paginationEllipsisVariants({ size }),
+                    !arrowsIconOnly && paginationNarrowEllipsisStyles,
+                  )}
+                >
+                  <Ellipsis aria-hidden="true" />
+                  <span className="sr-only">Mais páginas</span>
+                </span>
+              )}
             </li>
-          ) : (
-            <li key={item}>{renderPage(item)}</li>
-          ),
-        )}
+          );
+        })}
 
         {showPrevNext && !isLast && <li>{renderNav("next")}</li>}
         {showFirstLast && !isLast && (

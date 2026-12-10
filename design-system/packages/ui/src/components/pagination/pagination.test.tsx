@@ -1,5 +1,5 @@
 import "@testing-library/jest-dom/vitest";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import * as React from "react";
 import { describe, expect, it, vi } from "vitest";
 import { buttonVariants } from "../button";
@@ -103,7 +103,7 @@ describe("Pagination: decisões de 03/11/2026", () => {
     expect(onPageChange).toHaveBeenLastCalledWith(1);
     fireEvent.click(screen.getByRole("button", { name: "Ir para a última página" }));
     expect(onPageChange).toHaveBeenLastCalledWith(10);
-    expect(container.querySelectorAll("button svg")).toHaveLength(4);
+    expect(container.querySelectorAll("button[data-nav] svg")).toHaveLength(4);
   });
 
   it("P1: em size icon, as setas ficam só com o ícone", () => {
@@ -261,7 +261,11 @@ describe("Pagination: combinações inválidas (decisão de 03/11/2026)", () => 
         .length;
     const numeros = () =>
       Array.from(screen.getByRole("list").querySelectorAll("li"))
-        .map((li) => (li.textContent?.includes("Mais páginas") ? "…" : li.textContent?.trim()))
+        .map((li) =>
+          li.textContent?.includes("Mais páginas") || li.querySelector('[aria-label^="Mais páginas"]')
+            ? "…"
+            : li.textContent?.trim(),
+        )
         .filter((t) => t && /^(\d+|…)$/.test(t));
 
     it("a janela tem sempre 7 itens (siblingCount=1): começo, meio e fim", () => {
@@ -359,5 +363,67 @@ describe("Pagination: combinações inválidas (decisão de 03/11/2026)", () => 
       expect(prev.querySelector("span")).toHaveClass("hidden", "@lg/pagination:inline");
       expect(prev).toHaveClass("@max-lg/pagination:aspect-square");
     });
+  });
+});
+
+describe("Pagination: reticências clicáveis (30/11/2026)", () => {
+  function Controlada({ start, total }: { start: number; total: number }) {
+    const [page, setPage] = React.useState(start);
+    return <Pagination page={page} totalPages={total} onPageChange={setPage} />;
+  }
+
+  it("a reticência da esquerda lista só as páginas antes da atual", () => {
+    render(<Controlada start={20} total={30} />);
+    fireEvent.click(screen.getByRole("button", { name: "Mais páginas: páginas 2 a 18" }));
+    const painel = screen.getByRole("dialog", { name: "Páginas escondidas: páginas 2 a 18" });
+    const numeros = Array.from(painel.querySelectorAll("button")).map((b) => Number(b.textContent));
+    expect(numeros[0]).toBe(2);
+    expect(numeros[numeros.length - 1]).toBe(18);
+    expect(Math.max(...numeros)).toBeLessThan(20);
+  });
+
+  it("a reticência da direita lista só as páginas depois da atual", () => {
+    render(<Controlada start={5} total={30} />);
+    fireEvent.click(screen.getByRole("button", { name: /Mais páginas: páginas 7 a 29/ }));
+    const painel = screen.getByRole("dialog");
+    const numeros = Array.from(painel.querySelectorAll("button")).map((b) => Number(b.textContent));
+    expect(Math.min(...numeros)).toBeGreaterThan(5);
+    expect(numeros[numeros.length - 1]).toBe(29);
+  });
+
+  it("no meio, as duas reticências abrem listas diferentes", () => {
+    render(<Controlada start={15} total={30} />);
+    expect(screen.getByRole("button", { name: "Mais páginas: páginas 2 a 13" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Mais páginas: páginas 17 a 29" })).toBeInTheDocument();
+  });
+
+  it("escolher uma página muda a página, fecha o painel e leva o foco para a página atual", () => {
+    render(<Controlada start={20} total={30} />);
+    fireEvent.click(screen.getByRole("button", { name: /Mais páginas: páginas 2 a 18/ }));
+    fireEvent.click(within(screen.getByRole("dialog")).getByRole("button", { name: "3" }));
+    expect(screen.queryByRole("dialog")).toBeNull();
+    const atual = screen.getByRole("button", { current: "page" });
+    expect(atual).toHaveTextContent("3");
+    expect(atual).toHaveFocus();
+  });
+
+  it("com getHref, o painel traz links", () => {
+    render(<Pagination page={20} totalPages={30} getHref={(p) => `#p${p}`} />);
+    fireEvent.click(screen.getByRole("button", { name: /Mais páginas: páginas 2 a 18/ }));
+    expect(within(screen.getByRole("dialog")).getByRole("link", { name: "3" })).toHaveAttribute(
+      "href",
+      "#p3",
+    );
+  });
+
+  it("sem onPageChange e sem getHref, a reticência fica sem ação", () => {
+    render(<Pagination page={20} totalPages={30} />);
+    expect(screen.queryByRole("button", { name: /Mais páginas/ })).toBeNull();
+    expect(screen.getAllByText("Mais páginas").length).toBe(2);
+  });
+
+  it("até 7 páginas não tem reticência", () => {
+    render(<Controlada start={3} total={7} />);
+    expect(screen.queryByRole("button", { name: /Mais páginas/ })).toBeNull();
   });
 });
