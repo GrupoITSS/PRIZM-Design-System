@@ -29,8 +29,22 @@ describe("Label × mapa de tokens (label.tokens.json)", () => {
     expect(asterisco).toHaveClass(`ml-${suffix(map.parts.asterisk.gap).replace("-", ".")}`);
   });
 
-  it("peso: o do mapa, sem divergência com o Figma", () => {
+  it("peso: o do mapa", () => {
     expect(classes).toContain(`font-${suffix(map.parts.text.fontWeight)}`);
-    expect(map.divergences).toEqual([]);
+  });
+
+  it("botão de ajuda: Button ghost icon-xs, a spacing/0-5 do texto", () => {
+    render(<Label help="Ajuda">Nome</Label>);
+    const grupo = document.querySelector("[data-slot=label-group]");
+    expect(grupo).toHaveClass(`gap-${suffix(map.parts.helpButton.gap).replace("-", ".")}`);
+    const botao = screen.getByRole("button", { name: "Ajuda sobre Nome" });
+    expect(botao).toHaveClass("size-control-height-xs"); // icon-xs
+    expect(botao).toHaveClass("hover:bg-accent"); // ghost
+    expect(map.parts.helpButton.variant).toBe("ghost");
+    expect(map.parts.helpButton.size).toBe("icon-xs");
+  });
+
+  it("divergência com o Figma registrada: ajuda no disabled", () => {
+    expect(map.divergences.map((d) => d.item)).toEqual(["Disabled com ajuda"]);
   });
 });
