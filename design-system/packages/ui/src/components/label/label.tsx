@@ -59,8 +59,13 @@ const Label = ({
 
   // O botão é irmão do <label>, nunca filho: conteúdo interativo dentro de label é HTML inválido,
   // entra no nome acessível do campo e o clique no botão ativaria o controle ligado por htmlFor.
+  // O `peer-disabled` do label só alcança irmãos do campo: com o grupo no meio, o grupo repete a
+  // regra para o <label> (e só para ele, o botão de ajuda continua normal e operável).
   return (
-    <span data-slot="label-group" className="inline-flex w-fit items-center gap-0.5">
+    <span
+      data-slot="label-group"
+      className="inline-flex w-fit items-center gap-0.5 peer-disabled:[&>[data-slot=label]]:cursor-not-allowed peer-disabled:[&>[data-slot=label]]:opacity-70"
+    >
       {label}
       <Tooltip content={help}>
         <Button

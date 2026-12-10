@@ -152,4 +152,16 @@ describe("Label · botão de ajuda (help)", () => {
     expect(ref.current?.tagName).toBe("LABEL");
     expect(ref.current).toHaveClass("text-xs");
   });
+
+  it("o grupo repete o peer-disabled só para o <label>, não para o botão", () => {
+    render(
+      <Label help="x">
+        Nome
+      </Label>,
+    );
+    const grupo = document.querySelector("[data-slot=label-group]");
+    expect(grupo).toHaveClass("peer-disabled:[&>[data-slot=label]]:opacity-70");
+    expect(grupo).toHaveClass("peer-disabled:[&>[data-slot=label]]:cursor-not-allowed");
+    expect(grupo).not.toHaveClass("peer-disabled:opacity-70");
+  });
 });

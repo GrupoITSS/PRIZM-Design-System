@@ -133,3 +133,18 @@ export const ComAjuda: Story = {
     </div>
   ),
 };
+
+/**
+ * Com o campo desabilitado e a classe `peer`, só o rótulo escurece. O botão de ajuda continua normal
+ * e operável: a ajuda é o que explica por que o campo está desabilitado.
+ */
+export const ComAjudaDesabilitado: Story = {
+  render: () => (
+    <div className="flex items-center gap-2">
+      <input id="label-ajuda-desab" type="checkbox" disabled className="peer" />
+      <Label htmlFor="label-ajuda-desab" help="Disponível só para contas com plano Pro.">
+        Receber avisos
+      </Label>
+    </div>
+  ),
+};
