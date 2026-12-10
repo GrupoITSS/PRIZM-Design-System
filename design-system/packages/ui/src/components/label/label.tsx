@@ -1,8 +1,8 @@
 import { cn } from "../../lib/cn";
 import { Label as RadixLabel } from "radix-ui";
 import * as React from "react";
-import { Info } from "lucide-react";
 import { Button } from "../button";
+import { Info } from "../icons";
 import { Tooltip } from "../tooltip";
 import { labelVariants } from "./label.styles";
 import type { LabelProps } from "./label.types";
