@@ -1,5 +1,6 @@
 import "@testing-library/jest-dom/vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
+import * as React from "react";
 import { describe, expect, it, vi } from "vitest";
 import { buttonVariants } from "../button";
 import { Pagination } from "./pagination";
@@ -140,30 +141,90 @@ describe("Pagination: acessibilidade (pendências de 03/11/2026)", () => {
     }
   });
 
-  it("pendência 3: nas pontas, as setas ficam aria-disabled e o foco não se perde", () => {
-    const onPageChange = vi.fn();
-    const { rerender } = render(<Pagination page={4} totalPages={5} onPageChange={onPageChange} />);
+  it("nas pontas, a seta some e o foco vai para a página atual (WCAG 2.4.3)", () => {
+    function Controlada() {
+      const [page, setPage] = React.useState(4);
+      return <Pagination page={page} totalPages={5} onPageChange={setPage} />;
+    }
+    render(<Controlada />);
     const next = screen.getByRole("button", { name: "Ir para a próxima página" });
     next.focus();
-    rerender(<Pagination page={5} totalPages={5} onPageChange={onPageChange} />);
-    const nextNaPonta = screen.getByRole("button", { name: "Ir para a próxima página" });
-    expect(nextNaPonta).toHaveAttribute("aria-disabled", "true");
-    expect(nextNaPonta).not.toBeDisabled();
-    expect(nextNaPonta).toHaveFocus();
-    fireEvent.click(nextNaPonta);
-    expect(onPageChange).not.toHaveBeenCalled();
+    fireEvent.click(next);
+    expect(screen.queryByRole("button", { name: "Ir para a próxima página" })).toBeNull();
+    expect(screen.getByRole("button", { current: "page" })).toHaveTextContent("5");
+    expect(screen.getByRole("button", { current: "page" })).toHaveFocus();
   });
 
-  it("Anterior e Primeira indisponíveis na primeira página", () => {
-    render(<Pagination page={1} totalPages={5} showFirstLast />);
-    expect(screen.getByRole("button", { name: "Ir para a página anterior" })).toHaveAttribute(
-      "aria-disabled",
-      "true",
+  it("iconsOnly: sem números, o foco vai para a seta que sobrou", () => {
+    function Controlada() {
+      const [page, setPage] = React.useState(4);
+      return <Pagination page={page} totalPages={5} iconsOnly onPageChange={setPage} />;
+    }
+    render(<Controlada />);
+    const next = screen.getByRole("button", { name: "Ir para a próxima página" });
+    next.focus();
+    fireEvent.click(next);
+    expect(screen.getByRole("button", { name: "Ir para a página anterior" })).toHaveFocus();
+  });
+
+  it("Anterior e Primeira somem na primeira página; Próxima e Última, na última", () => {
+    const { rerender } = render(<Pagination page={1} totalPages={5} showFirstLast />);
+    expect(screen.queryByRole("button", { name: "Ir para a página anterior" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Ir para a primeira página" })).toBeNull();
+    expect(screen.getByRole("button", { name: "Ir para a próxima página" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Ir para a última página" })).toBeInTheDocument();
+    rerender(<Pagination page={5} totalPages={5} showFirstLast />);
+    expect(screen.queryByRole("button", { name: "Ir para a próxima página" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Ir para a última página" })).toBeNull();
+    expect(screen.getByRole("button", { name: "Ir para a página anterior" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Ir para a primeira página" })).toBeInTheDocument();
+  });
+
+  it("no meio, as quatro setas aparecem", () => {
+    render(<Pagination page={3} totalPages={5} showFirstLast />);
+    for (const n of ["primeira", "última"]) {
+      expect(screen.getByRole("button", { name: `Ir para a ${n} página` })).toBeInTheDocument();
+    }
+    expect(screen.getByRole("button", { name: "Ir para a página anterior" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Ir para a próxima página" })).toBeInTheDocument();
+  });
+});
+
+describe("Pagination: uma página só (30/11/2026)", () => {
+  it("sem resumo, não renderiza nada", () => {
+    const { container } = render(<Pagination page={1} totalPages={1} showFirstLast />);
+    expect(container).toBeEmptyDOMElement();
+  });
+
+  it("totalPages 0 também não renderiza a navegação", () => {
+    const { container } = render(<Pagination page={1} totalPages={0} />);
+    expect(container).toBeEmptyDOMElement();
+  });
+
+  it("com resumo, fica o seletor e o total, sem nada de trocar de página", () => {
+    render(
+      <Pagination
+        page={1}
+        totalPages={1}
+        onPageChange={() => {}}
+        pageSize={10}
+        onPageSizeChange={() => {}}
+        totalItems={3}
+      />,
     );
-    expect(screen.getByRole("button", { name: "Ir para a primeira página" })).toHaveAttribute(
-      "aria-disabled",
-      "true",
+    expect(screen.getByRole("combobox", { name: "Linhas por página" })).toBeInTheDocument();
+    expect(screen.getByRole("status")).toHaveTextContent("Mostrando 3 de 3");
+    expect(screen.queryByRole("navigation")).toBeNull();
+    expect(screen.queryByRole("button", { name: /página/i })).toBeNull();
+    expect(screen.queryByText("Mais páginas")).toBeNull();
+  });
+
+  it("showNav={false} deixa só o resumo, mesmo com várias páginas", () => {
+    render(
+      <Pagination page={1} totalPages={5} showNav={false} pageSize={10} totalItems={50} />,
     );
+    expect(screen.queryByRole("navigation")).toBeNull();
+    expect(screen.getByRole("status")).toHaveTextContent("Mostrando 10 de 50");
   });
 });
 
@@ -242,7 +303,7 @@ describe("Pagination: combinações inválidas (decisão de 03/11/2026)", () => 
       const resumo = bar.querySelector("[data-slot=pagination-summary]") as HTMLElement;
       expect(resumo.nextElementSibling?.tagName).toBe("NAV");
       expect(screen.getByRole("combobox", { name: "Linhas por página" })).toHaveTextContent("10");
-      expect(screen.getByRole("status")).toHaveTextContent("Mostrando 11–20 de 23");
+      expect(screen.getByRole("status")).toHaveTextContent("Mostrando 10 de 23");
       expect(resumo.querySelector("[data-orientation=vertical]")).not.toBeNull();
     });
 
@@ -250,9 +311,41 @@ describe("Pagination: combinações inválidas (decisão de 03/11/2026)", () => 
       const { rerender } = render(
         <Pagination page={3} totalPages={3} onPageChange={() => {}} pageSize={10} totalItems={23} />,
       );
-      expect(screen.getByRole("status")).toHaveTextContent("Mostrando 21–23 de 23");
+      expect(screen.getByRole("status")).toHaveTextContent("Mostrando 3 de 23");
       rerender(<Pagination page={1} totalPages={1} onPageChange={() => {}} pageSize={10} totalItems={0} />);
       expect(screen.getByRole("status")).toHaveTextContent("Mostrando 0 de 0");
+    });
+
+    it("resumo: quantos itens a página mostra, do total (3 de 3, 10 de 20, 10 de 23, 3 de 23)", () => {
+      const casos: [number, number, number, number, string][] = [
+        // [page, totalPages, pageSize, totalItems, texto]
+        [1, 1, 10, 3, "Mostrando 3 de 3"],
+        [1, 2, 10, 20, "Mostrando 10 de 20"],
+        [2, 2, 10, 20, "Mostrando 10 de 20"],
+        [2, 3, 10, 23, "Mostrando 10 de 23"],
+        [3, 3, 10, 23, "Mostrando 3 de 23"],
+        [1, 1, 25, 10, "Mostrando 10 de 10"],
+      ];
+      for (const [page, totalPages, pageSize, totalItems, texto] of casos) {
+        const { unmount } = render(
+          <Pagination page={page} totalPages={totalPages} pageSize={pageSize} totalItems={totalItems} />,
+        );
+        expect(screen.getByRole("status")).toHaveTextContent(texto);
+        unmount();
+      }
+    });
+
+    it("formatTotal recebe start, end, count e total (dá para voltar à faixa 1–10)", () => {
+      render(
+        <Pagination
+          page={2}
+          totalPages={3}
+          pageSize={10}
+          totalItems={23}
+          formatTotal={({ start, end, count, total }) => `${start}–${end} (${count}) de ${total}`}
+        />,
+      );
+      expect(screen.getByRole("status")).toHaveTextContent("11–20 (10) de 23");
     });
 
     it("em contêiner estreito, Anterior e Próxima ficam só com o ícone e mantêm o nome", () => {

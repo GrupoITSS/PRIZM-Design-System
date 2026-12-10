@@ -115,6 +115,67 @@ export const Default: Story = {
 };
 
 /**
+ * **Uma página só** — Com todos os itens numa página, a navegação inteira some (sem Anterior,
+ * Próxima nem números). Fica o resumo: "Mostrando 3 de 3".
+ */
+export const SinglePage: Story = {
+  render: function Render() {
+    const [pageSize, setPageSize] = useState(10);
+    return (
+      <Pagination
+        page={1}
+        totalPages={Math.max(1, Math.ceil(3 / pageSize))}
+        pageSize={pageSize}
+        onPageSizeChange={setPageSize}
+        totalItems={3}
+      />
+    );
+  },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "Com `totalPages` igual a 1, só o resumo aparece. Sem `pageSize`/`totalItems`, o componente não renderiza nada. Use `showNav={false}` para esconder a navegação mesmo com várias páginas.",
+      },
+    },
+  },
+};
+
+/**
+ * **Nas pontas** — Anterior some na primeira página e Próxima na última. O texto mostra quantos itens
+ * a página atual tem, do total: "10 de 23", e na última "3 de 23".
+ */
+export const NasPontas: Story = {
+  render: function Render() {
+    const total = 23;
+    const [page, setPage] = useState(1);
+    const [pageSize, setPageSize] = useState(10);
+    return (
+      <Pagination
+        page={page}
+        totalPages={Math.ceil(total / pageSize)}
+        onPageChange={setPage}
+        pageSize={pageSize}
+        onPageSizeChange={(n) => {
+          setPageSize(n);
+          setPage(1);
+        }}
+        totalItems={total}
+        showFirstLast
+      />
+    );
+  },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "Vá até a última página: Próxima e Última somem, o foco vai para a página atual e o texto passa a \"Mostrando 3 de 23\".",
+      },
+    },
+  },
+};
+
+/**
  * **Linhas por página e total** — Barra completa (GIES-2088): à esquerda, "Linhas por página" e o total
  * num grupo, com um separador; à direita, a navegação. A janela de páginas tem tamanho fixo.
  */

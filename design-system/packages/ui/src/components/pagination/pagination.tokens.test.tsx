@@ -78,11 +78,11 @@ describe("Pagination × mapa de tokens (pagination.tokens.json)", () => {
     );
   });
 
-  it("estados: indisponível com aria-disabled", () => {
-    render(<Pagination page={1} totalPages={5} />);
-    expect(screen.getByRole("button", { name: "Ir para a página anterior" })).toHaveAttribute(
-      map.states.unavailable.attribute,
-      "true",
-    );
+  it("estados: nas pontas a seta some, em vez de ficar desabilitada", () => {
+    render(<Pagination page={1} totalPages={5} showFirstLast />);
+    expect(map.states.unavailable.behavior).toBe("hidden");
+    expect(screen.queryByRole("button", { name: "Ir para a página anterior" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Ir para a primeira página" })).toBeNull();
+    expect(screen.getByRole("button", { name: "Ir para a próxima página" })).toBeInTheDocument();
   });
 });

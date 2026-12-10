@@ -140,10 +140,18 @@ describe("DataTable (PRIZM / TanStack Table)", () => {
   });
 
   describe("Pagination", () => {
-    it("mostra controles de paginação com pagination", () => {
-      render(<DataTable columns={basicColumns} data={mockData} pagination={{ perPage: 10 }} />);
-      expect(screen.getByRole("button", { name: /página anterior/i })).toBeInTheDocument();
+    it("mostra controles de paginação com pagination (mais de uma página)", () => {
+      render(<DataTable columns={basicColumns} data={mockData} pagination={{ perPage: 1 }} />);
       expect(screen.getByRole("button", { name: /próxima página/i })).toBeInTheDocument();
+      // Na primeira página, Anterior não aparece.
+      expect(screen.queryByRole("button", { name: /página anterior/i })).not.toBeInTheDocument();
+    });
+
+    it("com uma página só, mostra o total e nenhum controle de trocar de página", () => {
+      render(<DataTable columns={basicColumns} data={mockData} pagination={{ perPage: 10 }} />);
+      expect(screen.getByRole("status")).toHaveTextContent(`Mostrando ${mockData.length} de ${mockData.length}`);
+      expect(screen.queryByRole("button", { name: /próxima página/i })).not.toBeInTheDocument();
+      expect(screen.queryByRole("button", { name: /página anterior/i })).not.toBeInTheDocument();
     });
 
     it("não mostra controles de paginação por padrão", () => {
@@ -941,11 +949,11 @@ describe("DataTable (PRIZM / TanStack Table)", () => {
       expect(screen.getAllByRole("rowgroup")[0]).toHaveClass("sticky", "top-0");
     });
 
-    it("paginação com o Pagination do Prizm: Anterior indisponível na primeira página (GIES-2088)", () => {
-      render(<DataTable columns={basicColumns} data={mockData} pagination={{ perPage: 10 }} />);
-      const prev = screen.getByRole("button", { name: "Ir para a página anterior" });
-      expect(prev).not.toHaveClass("rounded-full");
-      expect(prev).toHaveAttribute("aria-disabled", "true");
+    it("paginação com o Pagination do Prizm: Anterior some na primeira página (GIES-2088)", () => {
+      render(<DataTable columns={basicColumns} data={mockData} pagination={{ perPage: 1 }} />);
+      expect(screen.queryByRole("button", { name: "Ir para a página anterior" })).toBeNull();
+      const next = screen.getByRole("button", { name: "Ir para a próxima página" });
+      expect(next).not.toHaveClass("rounded-full");
     });
 
     it("nome da tabela por aria-label", () => {
@@ -1054,11 +1062,11 @@ describe("DataTable (PRIZM / TanStack Table)", () => {
         email: `u${i}@x.com`,
       }));
       render(<DataTable columns={basicColumns} data={muitos} pagination={{ perPage: 2 }} />);
-      expect(screen.getByRole("status")).toHaveTextContent("Mostrando 1–2 de 5");
+      expect(screen.getByRole("status")).toHaveTextContent("Mostrando 2 de 5");
       expect(screen.getByRole("combobox", { name: "Linhas por página" })).toHaveTextContent("2");
       fireEvent.click(screen.getByRole("button", { name: "Ir para a próxima página" }));
       expect(screen.getByText("u2@x.com")).toBeInTheDocument();
-      expect(screen.getByRole("status")).toHaveTextContent("Mostrando 3–4 de 5");
+      expect(screen.getByRole("status")).toHaveTextContent("Mostrando 2 de 5");
       expect(screen.getByRole("button", { name: "2" })).toHaveAttribute("aria-current", "page");
     });
 
@@ -1075,7 +1083,7 @@ describe("DataTable (PRIZM / TanStack Table)", () => {
       const footer = container.querySelector("[data-slot=data-table-footer]")!;
       expect(within(footer as HTMLElement).getByText("Total R$ 600")).toBeInTheDocument();
       expect(within(footer as HTMLElement).getByRole("status")).toHaveTextContent(
-        "Mostrando 1–10 de 40",
+        "Mostrando 10 de 40",
       );
       // Sem onPerPageChange, o produto não troca as linhas por página: sem seletor.
       expect(screen.queryByRole("combobox", { name: "Linhas por página" })).toBeNull();

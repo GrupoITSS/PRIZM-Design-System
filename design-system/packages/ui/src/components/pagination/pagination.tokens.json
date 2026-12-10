@@ -71,7 +71,7 @@
         100
       ],
       "separator": "Separator vertical, height/4",
-      "total": "role=status, 'Mostrando 1–10 de 23'"
+      "total": "role=status, 'Mostrando 10 de 23'"
     },
     "window": {
       "siblingCount": 1,
@@ -109,8 +109,8 @@
     "focus": "Button",
     "pressed": "Button",
     "unavailable": {
-      "attribute": "aria-disabled",
-      "note": "Anterior e Primeira na primeira página; Próxima e Última na última."
+      "behavior": "hidden",
+      "note": "Anterior e Primeira somem na primeira página; Próxima e Última, na última. Com uma página só, some a navegação inteira (30/11/2026)."
     },
     "note": "O Pagination não tem estado próprio: o State do Figma é o do Button exposto."
   },

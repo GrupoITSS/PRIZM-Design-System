@@ -1,6 +1,14 @@
 import type * as React from "react";
 import type { PaginationVariantProps } from "./pagination.styles";
 
+/** Faixa mostrada na página atual. `count` = itens da página (`end - start + 1`). */
+export interface PaginationRange {
+  start: number;
+  end: number;
+  count: number;
+  total: number;
+}
+
 export interface PaginationProps
   extends Omit<React.ComponentProps<"nav">, "children">, PaginationVariantProps {
   /**
@@ -21,12 +29,18 @@ export interface PaginationProps
    */
   getHref?: (page: number) => string;
   /**
-   * Show the Previous / Next buttons.
+   * Mostra a navegação (setas e números). Some sozinha com uma página só, mesmo com `true`.
+   * @default true
+   */
+  showNav?: boolean;
+  /**
+   * Show the Previous / Next buttons. Anterior some na primeira página e Próxima na última.
    * @default true
    */
   showPrevNext?: boolean;
   /**
-   * Show the First / Last buttons (icons ChevronsLeft / ChevronsRight).
+   * Show the First / Last buttons (icons ChevronsLeft / ChevronsRight). Primeira some na primeira
+   * página e Última na última.
    * @default false
    */
   showFirstLast?: boolean;
@@ -85,7 +99,8 @@ export interface PaginationProps
    */
   onPageSizeChange?: (pageSize: number) => void;
   /**
-   * Total de itens. Com `pageSize`, mostra "Mostrando 1–10 de 23" no grupo da esquerda.
+   * Total de itens encontrados. Com `pageSize`, mostra "Mostrando 10 de 23" no grupo da esquerda:
+   * quantos itens a página atual mostra, do total. Com 3 itens, "Mostrando 3 de 3".
    */
   totalItems?: number;
   /**
@@ -94,8 +109,9 @@ export interface PaginationProps
    */
   pageSizeLabel?: string;
   /**
-   * Texto do total.
-   * @default ({ start, end, total }) => `Mostrando ${start}–${end} de ${total}`
+   * Texto do total. Recebe a faixa da página (`start`, `end`), o `count` de itens dela e o `total`.
+   * @default ({ count, total }) => `Mostrando ${count} de ${total}`
+   * @example ({ start, end, total }) => `Mostrando ${start}–${end} de ${total}`
    */
-  formatTotal?: (range: { start: number; end: number; total: number }) => React.ReactNode;
+  formatTotal?: (range: PaginationRange) => React.ReactNode;
 }
