@@ -57,8 +57,9 @@ const Label = ({
 
   const helpName = helpLabel ?? (typeof children === "string" ? `Ajuda sobre ${children}` : "Ajuda");
 
-  // O botão é irmão do <label>, nunca filho: conteúdo interativo dentro de label é HTML inválido,
-  // entra no nome acessível do campo e o clique no botão ativaria o controle ligado por htmlFor.
+  // O botão é irmão do <label>, nunca filho: botão é elemento rotulável, então dentro do <label> é
+  // HTML inválido, entra no nome acessível do campo ("CPF Ajuda sobre CPF") e, num label sem
+  // htmlFor, vira o controle do rótulo.
   // O `peer-disabled` do label só alcança irmãos do campo: com o grupo no meio, o grupo repete a
   // regra para o <label> (e só para ele, o botão de ajuda continua normal e operável).
   return (

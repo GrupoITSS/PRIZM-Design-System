@@ -7,7 +7,7 @@ export interface LabelProps extends React.LabelHTMLAttributes<HTMLLabelElement>,
   /**
    * Ajuda curta sobre o campo. Com ela, o Label mostra um botão de ícone (Info) ao lado do texto
    * e o conteúdo abre num Tooltip, no hover e no foco do teclado. O botão fica fora do `<label>`:
-   * botão dentro de rótulo entra no nome do campo e o clique ativaria o controle.
+   * botão dentro de rótulo é HTML inválido e entra no nome do campo ("CPF Ajuda sobre CPF").
    * Para texto longo, link ou toque, use um Popover com o mesmo botão. O que o usuário
    * precisa para preencher vai no `FieldDescription`, não aqui.
    */
