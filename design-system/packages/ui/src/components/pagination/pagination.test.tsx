@@ -407,6 +407,18 @@ describe("Pagination: reticências clicáveis (30/11/2026)", () => {
     expect(atual).toHaveFocus();
   });
 
+  it("o painel tem até 5 colunas e encolhe para a largura do conteúdo com menos páginas", () => {
+    const cols = () =>
+      (screen.getByRole("dialog").querySelector("ul") as HTMLElement).style.gridTemplateColumns;
+    const { unmount } = render(<Controlada start={20} total={30} />);
+    fireEvent.click(screen.getByRole("button", { name: /Mais páginas: páginas 2 a 18/ }));
+    expect(cols()).toBe("repeat(5, minmax(0, 1fr))");
+    unmount();
+    render(<Controlada start={5} total={9} />);
+    fireEvent.click(screen.getByRole("button", { name: "Mais páginas: páginas 2 a 3" }));
+    expect(cols()).toBe("repeat(2, minmax(0, 1fr))");
+  });
+
   it("com getHref, o painel traz links", () => {
     render(<Pagination page={20} totalPages={30} getHref={(p) => `#p${p}`} />);
     fireEvent.click(screen.getByRole("button", { name: /Mais páginas: páginas 2 a 18/ }));
