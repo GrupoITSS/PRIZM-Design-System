@@ -1,5 +1,18 @@
 # @grupoitss/prizm-ui
 
+## 0.7.0
+
+### Minor Changes
+
+- 4b91cde: Empty: nova mídia `mediaVariant="illustration"`, uma área de 200 × 200 sem fundo para uma ilustração (`<img>` ou `<svg>` passado em `icon`). Corresponde ao `Empty / Media › Variant=illustration` do Figma. O pacote não traz as ilustrações; quem usa passa a sua.
+- 243d03a: Novo `@grupoitss/prizm-ui/illustrations`, com as 9 ilustrações Sandy (VectorJuice) do `Empty / Media` do Figma: `MicrositeDevelopmentIllustration`, `NondisclosureAgreementIllustration`, `ResponsiveWebDesignIllustration`, `LowCodeDevelopmentIllustration`, `CompanyBrandingIllustration`, `LandingPageCreationIllustration`, `ExperienceDesignIllustration`, `CooperationIllustration` e `WebsiteAnalysisIllustration`. São 200 × 200 e decorativas por padrão (`aria-hidden`); com `aria-label`, `title` ou `role` passam a ser lidas. Uso: `<Empty mediaVariant="illustration" icon={<CooperationIllustration />} />`.
+- d9b0ad2: Label: nova prop `info` (e `infoLabel`). Com ela, o Label mostra um botão de ícone (Info) ao lado do texto, com Tooltip no hover e no foco. O botão fica fora do `<label>`, tem `type="button"` e nome acessível próprio ("Informações sobre {rótulo}"). O `FieldLabel` herda a prop. Sem `info`, nada muda.
+- 0bdd23e: Pagination: Anterior e Primeira somem na primeira página, e Próxima e Última na última (antes ficavam com `aria-disabled`). Com uma página só, a navegação inteira some e fica apenas o resumo; sem resumo, o componente não renderiza nada. Se a seta que tinha o foco desaparece, o foco vai para a página atual. O texto do resumo passa a mostrar quantos itens a página atual tem, do total encontrado ("Mostrando 10 de 23", e "Mostrando 3 de 3" com uma página). `formatTotal` agora recebe `{ start, end, count, total }`. Nova prop `showNav` (padrão `true`) liga e desliga a navegação, como "Show Nav" no Figma. No DataTable com `pagination`, o texto muda do mesmo jeito. As reticências viram um botão que abre um Popover só com as páginas escondidas daquele lado: a da esquerda lista as anteriores à atual, a da direita, as posteriores. Escolher uma página fecha o painel e leva o foco para a página atual. Sem `onPageChange` e sem `getHref`, ficam só como ícone.
+
+### Patch Changes
+
+- de5d77d: Pagination: o painel das reticências usa até 5 colunas e fica na largura do conteúdo quando há poucas páginas escondidas (antes ficava sempre com a largura de 5 colunas).
+
 ## 0.6.0
 
 ### Minor Changes
