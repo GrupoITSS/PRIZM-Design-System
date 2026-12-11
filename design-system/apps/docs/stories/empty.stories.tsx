@@ -12,6 +12,7 @@ import {
   Search,
 } from "@grupoitss/prizm-ui/icons";
 import { Empty } from "@grupoitss/prizm-ui/empty";
+import { MicrositeDevelopmentIllustration } from "@grupoitss/prizm-ui/illustrations";
 
 // Traceability: the component set in [PRIZM] Componentes, the documentation frame and the
 // CMS article. The token map lives next to the component (empty.tokens.json) and is
@@ -45,7 +46,7 @@ const meta: Meta<typeof Empty> = {
     appearance: { control: "select", options: ["dashed", "plain"] },
     mediaVariant: {
       control: "select",
-      options: ["default", "icon"],
+      options: ["default", "icon", "illustration"],
     },
     title: { control: "text" },
     description: { control: "text" },
@@ -108,6 +109,21 @@ export const MediaDefault: Story = {
     description: 'mediaVariant="default" — icon without background pill.',
     icon: <File className="size-6" />,
     mediaVariant: "default",
+  },
+  render: (args) => <Empty {...args} />,
+};
+
+/**
+ * mediaVariant="illustration" — área de 200 × 200 sem fundo. Passe uma ilustração de
+ * `@grupoitss/prizm-ui/illustrations` (ou um `<img>`/`<svg>` seu) em `icon`: ela preenche a área.
+ */
+export const MediaIllustration: Story = {
+  args: {
+    title: "No projects yet",
+    description: 'mediaVariant="illustration" — 200 × 200 area for an illustration.',
+    mediaVariant: "illustration",
+    icon: <MicrositeDevelopmentIllustration />,
+    content: <Button size="sm">Create project</Button>,
   },
   render: (args) => <Empty {...args} />,
 };

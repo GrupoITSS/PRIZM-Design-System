@@ -64,6 +64,17 @@ describe("Empty (PRIZM)", () => {
     expect(iconSlot).toHaveClass("bg-muted");
   });
 
+  it("mediaVariant illustration: área de 200 px sem fundo, com a imagem preenchendo", () => {
+    render(
+      <Empty title="Title" icon={<img src="/ilustracao.svg" alt="" />} mediaVariant="illustration" />,
+    );
+    const slot = document.querySelector('[data-slot="empty-icon"]');
+    expect(slot).toHaveAttribute("data-variant", "illustration");
+    expect(slot).toHaveClass("size-50", "bg-transparent");
+    expect(slot).not.toHaveClass("bg-muted");
+    expect(slot?.querySelector("img")).toBeInTheDocument();
+  });
+
   it("removes border and padding when appearance is plain", () => {
     render(<Empty appearance="plain" title="Title" description="Desc" />);
     const root = document.querySelector('[data-slot="empty"]');

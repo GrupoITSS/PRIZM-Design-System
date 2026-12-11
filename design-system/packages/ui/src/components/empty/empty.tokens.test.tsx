@@ -21,7 +21,7 @@ const split = (s: string) => s.split(" ");
 describe("Empty × mapa de tokens (empty.tokens.json)", () => {
   it("cobre as aparências e as mídias do código", () => {
     expect(Object.keys(map.appearances).sort()).toEqual(["dashed", "plain"]);
-    expect(Object.keys(map.parts.media).sort()).toEqual(["default", "icon"]);
+    expect(Object.keys(map.parts.media).sort()).toEqual(["default", "icon", "illustration"]);
   });
 
   it("dashed: borda tracejada, raio, espaço e largura do texto", () => {
@@ -48,6 +48,14 @@ describe("Empty × mapa de tokens (empty.tokens.json)", () => {
     expect(icon).toContain(`text-${color(map.appearances.dashed.mediaIcon)}`);
     expect(icon).toContain(`[&_svg:not([class*='size-'])]:size-${m.iconSize / 4}`);
     expect(split(emptyMediaVariants({ mediaVariant: "default" }))).toContain("bg-transparent");
+  });
+
+  it("mídia illustration: área de 200 px, sem fundo nem raio", () => {
+    const ill = split(emptyMediaVariants({ mediaVariant: "illustration" }));
+    const m = map.parts.media.illustration;
+    expect(ill).toContain(`size-${m.size / 4}`);
+    expect(ill).toContain("bg-transparent");
+    expect(ill.some((c) => c.startsWith("rounded-"))).toBe(false);
   });
 
   it("título e descrição: cor e tamanho do mapa", () => {
