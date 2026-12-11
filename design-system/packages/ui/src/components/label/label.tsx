@@ -21,9 +21,9 @@ import type { LabelProps } from "./label.types";
  * </div>
  * ```
  *
- * Com `help`, mostra um botão de ajuda ao lado do texto (Tooltip no hover e no foco):
+ * Com `info`, mostra um botão de informação ao lado do texto (Tooltip no hover e no foco):
  * ```tsx
- * <Label htmlFor="cpf" help="Só os 11 números, sem pontos.">CPF</Label>
+ * <Label htmlFor="cpf" info="Só os 11 números, sem pontos.">CPF</Label>
  * ```
  *
  * @see https://ui.shadcn.com/docs/components/radix/label
@@ -31,8 +31,8 @@ import type { LabelProps } from "./label.types";
 const Label = ({
   className,
   required,
-  help,
-  helpLabel,
+  info,
+  infoLabel,
   children,
   ref,
   ...props
@@ -53,28 +53,28 @@ const Label = ({
     </RadixLabel.Root>
   );
 
-  if (help === undefined || help === null || help === false) return label;
+  if (info === undefined || info === null || info === false) return label;
 
-  const helpName = helpLabel ?? (typeof children === "string" ? `Ajuda sobre ${children}` : "Ajuda");
+  const infoName = infoLabel ?? (typeof children === "string" ? `Informações sobre ${children}` : "Informações");
 
   // O botão é irmão do <label>, nunca filho: botão é elemento rotulável, então dentro do <label> é
-  // HTML inválido, entra no nome acessível do campo ("CPF Ajuda sobre CPF") e, num label sem
+  // HTML inválido, entra no nome acessível do campo ("CPF Informações sobre CPF") e, num label sem
   // htmlFor, vira o controle do rótulo.
   // O `peer-disabled` do label só alcança irmãos do campo: com o grupo no meio, o grupo repete a
-  // regra para o <label> (e só para ele, o botão de ajuda continua normal e operável).
+  // regra para o <label> (e só para ele, o botão de informação continua normal e operável).
   return (
     <span
       data-slot="label-group"
       className="inline-flex w-fit items-center gap-0.5 peer-disabled:[&>[data-slot=label]]:cursor-not-allowed peer-disabled:[&>[data-slot=label]]:opacity-70"
     >
       {label}
-      <Tooltip content={help}>
+      <Tooltip content={info}>
         <Button
           type="button"
           variant="ghost"
           size="icon-xs"
-          data-slot="label-help"
-          aria-label={helpName}
+          data-slot="label-info"
+          aria-label={infoName}
         >
           <Info aria-hidden="true" />
         </Button>

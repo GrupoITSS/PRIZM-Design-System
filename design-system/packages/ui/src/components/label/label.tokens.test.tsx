@@ -33,18 +33,18 @@ describe("Label × mapa de tokens (label.tokens.json)", () => {
     expect(classes).toContain(`font-${suffix(map.parts.text.fontWeight)}`);
   });
 
-  it("botão de ajuda: Button ghost icon-xs, a spacing/0-5 do texto", () => {
-    render(<Label help="Ajuda">Nome</Label>);
+  it("botão de informação: Button ghost icon-xs, a spacing/0-5 do texto", () => {
+    render(<Label info="Ajuda">Nome</Label>);
     const grupo = document.querySelector("[data-slot=label-group]");
-    expect(grupo).toHaveClass(`gap-${suffix(map.parts.helpButton.gap).replace("-", ".")}`);
-    const botao = screen.getByRole("button", { name: "Ajuda sobre Nome" });
+    expect(grupo).toHaveClass(`gap-${suffix(map.parts.infoButton.gap).replace("-", ".")}`);
+    const botao = screen.getByRole("button", { name: "Informações sobre Nome" });
     expect(botao).toHaveClass("size-control-height-xs"); // icon-xs
     expect(botao).toHaveClass("hover:bg-accent"); // ghost
-    expect(map.parts.helpButton.variant).toBe("ghost");
-    expect(map.parts.helpButton.size).toBe("icon-xs");
+    expect(map.parts.infoButton.variant).toBe("ghost");
+    expect(map.parts.infoButton.size).toBe("icon-xs");
   });
 
   it("divergência com o Figma registrada: ajuda no disabled", () => {
-    expect(map.divergences.map((d) => d.item)).toEqual(["Disabled com ajuda"]);
+    expect(map.divergences.map((d) => d.item)).toEqual(["Disabled com informação"]);
   });
 });
