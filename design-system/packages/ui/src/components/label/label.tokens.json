@@ -39,20 +39,20 @@
     "asterisk": {
       "gap": "spacing/0-5"
     },
-    "helpButton": {
+    "infoButton": {
       "component": "Button",
       "variant": "ghost",
       "size": "icon-xs",
       "icon": "Icon / Info",
       "gap": "spacing/0-5",
-      "optional": "Show Help Button (BOOLEAN)"
+      "optional": "Tooltipo Info (VARIANT: Yes | No)"
     }
   },
   "divergences": [
     {
-      "item": "Disabled com ajuda",
-      "figma": "As variantes State=Disabled ficam a opacity/70 inteiras, com o botão de ajuda junto.",
-      "code": "O botão de ajuda não escurece e continua operável com o campo disabled: botão disabled não recebe foco e a ajuda é justo o que explica o campo.",
+      "item": "Disabled com informação",
+      "figma": "As variantes State=Disabled ficam a opacity/70 inteiras, com o botão de informação junto.",
+      "code": "O botão de informação não escurece e continua operável com o campo disabled: botão disabled não recebe foco e a informação é justo o que explica o campo.",
       "status": "aberta, o dono do DS decide"
     }
   ]

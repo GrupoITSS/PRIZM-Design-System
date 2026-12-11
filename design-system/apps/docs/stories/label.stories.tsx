@@ -113,36 +113,36 @@ export const FormLabelsGallery: Story = {
 };
 
 /**
- * Ajuda curta ao lado do rótulo: um botão (Info) fora do `<label>` com Tooltip no hover e no foco.
+ * Informação curta ao lado do rótulo: um botão (Info) fora do `<label>` com Tooltip no hover e no foco.
  */
-export const ComAjuda: Story = {
+export const ComInfo: Story = {
   parameters: {
     docs: {
       description: {
         story:
-          "`help` abre um Tooltip a partir de um botão de ícone ao lado do texto. O botão é irmão do `<label>` (não filho), tem nome acessível próprio (`Ajuda sobre {rótulo}`) e não muda o nome do campo. Use para um complemento curto; o que o usuário precisa para preencher vai no `FieldDescription`. Texto longo, link ou toque pedem um Popover.",
+          "`info` abre um Tooltip a partir de um botão de ícone ao lado do texto. O botão é irmão do `<label>` (não filho), tem nome acessível próprio (`Informações sobre {rótulo}`) e não muda o nome do campo. Use para um complemento curto; o que o usuário precisa para preencher vai no `FieldDescription`. Texto longo, link ou toque pedem um Popover.",
       },
     },
   },
   render: () => (
     <div className="flex max-w-sm flex-col gap-1.5">
-      <Label htmlFor="label-ajuda" required help="Só os 11 números, sem pontos nem traço.">
+      <Label htmlFor="label-info" required info="Só os 11 números, sem pontos nem traço.">
         CPF
       </Label>
-      <Input id="label-ajuda" inputMode="numeric" required />
+      <Input id="label-info" inputMode="numeric" required />
     </div>
   ),
 };
 
 /**
- * Com o campo desabilitado e a classe `peer`, só o rótulo escurece. O botão de ajuda continua normal
- * e operável: a ajuda é o que explica por que o campo está desabilitado.
+ * Com o campo desabilitado e a classe `peer`, só o rótulo escurece. O botão de informação continua normal
+ * e operável: a informação é o que explica por que o campo está desabilitado.
  */
-export const ComAjudaDesabilitado: Story = {
+export const ComInfoDesabilitado: Story = {
   render: () => (
     <div className="flex items-center gap-2">
-      <input id="label-ajuda-desab" type="checkbox" disabled className="peer" />
-      <Label htmlFor="label-ajuda-desab" help="Disponível só para contas com plano Pro.">
+      <input id="label-info-desab" type="checkbox" disabled className="peer" />
+      <Label htmlFor="label-info-desab" info="Disponível só para contas com plano Pro.">
         Receber avisos
       </Label>
     </div>
