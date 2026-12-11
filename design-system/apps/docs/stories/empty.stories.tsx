@@ -12,6 +12,7 @@ import {
   Search,
 } from "@grupoitss/prizm-ui/icons";
 import { Empty } from "@grupoitss/prizm-ui/empty";
+import { MicrositeDevelopmentIllustration } from "@grupoitss/prizm-ui/illustrations";
 
 // Traceability: the component set in [PRIZM] Componentes, the documentation frame and the
 // CMS article. The token map lives next to the component (empty.tokens.json) and is
@@ -113,23 +114,15 @@ export const MediaDefault: Story = {
 };
 
 /**
- * mediaVariant="illustration" — área de 200 × 200 sem fundo. Passe um `<img>` ou `<svg>` em `icon`:
- * ele preenche a área mantendo a proporção. O pacote não traz ilustrações; esta é só um exemplo.
+ * mediaVariant="illustration" — área de 200 × 200 sem fundo. Passe uma ilustração de
+ * `@grupoitss/prizm-ui/illustrations` (ou um `<img>`/`<svg>` seu) em `icon`: ela preenche a área.
  */
 export const MediaIllustration: Story = {
   args: {
     title: "No projects yet",
     description: 'mediaVariant="illustration" — 200 × 200 area for an illustration.',
     mediaVariant: "illustration",
-    icon: (
-      <svg viewBox="0 0 200 200" fill="none" aria-hidden="true">
-        <circle cx="100" cy="100" r="80" className="fill-muted" />
-        <rect x="56" y="66" width="88" height="68" rx="8" className="fill-background stroke-border" strokeWidth="2" />
-        <rect x="68" y="80" width="40" height="6" rx="3" className="fill-muted-foreground" />
-        <rect x="68" y="94" width="64" height="6" rx="3" className="fill-border" />
-        <rect x="68" y="108" width="52" height="6" rx="3" className="fill-border" />
-      </svg>
-    ),
+    icon: <MicrositeDevelopmentIllustration />,
     content: <Button size="sm">Create project</Button>,
   },
   render: (args) => <Empty {...args} />,

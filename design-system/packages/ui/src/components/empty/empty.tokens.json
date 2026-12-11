@@ -64,6 +64,6 @@
     { "where": "mídia padrão", "figma": "a instância do Empty abre em icon", "code": "mediaVariant padrão é default", "status": "representação" },
     { "where": "descrição", "figma": "altura de linha sem ligação a variável", "code": "text-sm/relaxed", "status": "aberta" },
     { "where": "mídia illustration · tamanho", "figma": "200 × 200, sem variável de largura", "code": "size-50 (200px na base de 4px)", "status": "representação" },
-    { "where": "ilustrações", "figma": "troca de instância com 9 ilustrações Sandy (VectorJuice) em illustration_sandy_vectorjuice", "code": "o código não traz as ilustrações; quem usa passa um <img> ou <svg> em icon", "status": "aberta" }
+    { "where": "ilustrações", "figma": "troca de instância com 9 ilustrações Sandy (VectorJuice) em illustration_sandy_vectorjuice", "code": "as 9 saem em @grupoitss/prizm-ui/illustrations", "status": "resolvida" }
   ]
 }

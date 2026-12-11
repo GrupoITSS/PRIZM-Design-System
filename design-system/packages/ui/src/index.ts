@@ -37,6 +37,7 @@ export * from "./components/empty";
 export * from "./components/field";
 export * from "./components/hover-card";
 export * from "./components/icons";
+export * from "./components/illustrations";
 export * from "./components/input";
 export * from "./components/input-group";
 export * from "./components/input-otp";

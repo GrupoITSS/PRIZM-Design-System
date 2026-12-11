@@ -317,6 +317,16 @@
         "default": "./dist/icons.cjs"
       }
     },
+    "./illustrations": {
+      "import": {
+        "types": "./dist/illustrations.d.mts",
+        "default": "./dist/illustrations.mjs"
+      },
+      "require": {
+        "types": "./dist/illustrations.d.cts",
+        "default": "./dist/illustrations.cjs"
+      }
+    },
     "./input": {
       "import": {
         "types": "./dist/input.d.mts",
