@@ -20,7 +20,8 @@ export interface EmptyProps
    */
   description?: React.ReactNode;
   /**
-   * Icon or illustration shown above the title. Rendered inside the media area.
+   * Icon, avatar or illustration shown above the title. Rendered inside the media area.
+   * With `mediaVariant="illustration"`, pass an `<img>` or `<svg>`: it fills a 200 × 200 area.
    * @example <Inbox className="size-6" />
    */
   icon?: React.ReactNode;

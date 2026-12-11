@@ -45,7 +45,7 @@ const meta: Meta<typeof Empty> = {
     appearance: { control: "select", options: ["dashed", "plain"] },
     mediaVariant: {
       control: "select",
-      options: ["default", "icon"],
+      options: ["default", "icon", "illustration"],
     },
     title: { control: "text" },
     description: { control: "text" },
@@ -108,6 +108,29 @@ export const MediaDefault: Story = {
     description: 'mediaVariant="default" — icon without background pill.',
     icon: <File className="size-6" />,
     mediaVariant: "default",
+  },
+  render: (args) => <Empty {...args} />,
+};
+
+/**
+ * mediaVariant="illustration" — área de 200 × 200 sem fundo. Passe um `<img>` ou `<svg>` em `icon`:
+ * ele preenche a área mantendo a proporção. O pacote não traz ilustrações; esta é só um exemplo.
+ */
+export const MediaIllustration: Story = {
+  args: {
+    title: "No projects yet",
+    description: 'mediaVariant="illustration" — 200 × 200 area for an illustration.',
+    mediaVariant: "illustration",
+    icon: (
+      <svg viewBox="0 0 200 200" fill="none" aria-hidden="true">
+        <circle cx="100" cy="100" r="80" className="fill-muted" />
+        <rect x="56" y="66" width="88" height="68" rx="8" className="fill-background stroke-border" strokeWidth="2" />
+        <rect x="68" y="80" width="40" height="6" rx="3" className="fill-muted-foreground" />
+        <rect x="68" y="94" width="64" height="6" rx="3" className="fill-border" />
+        <rect x="68" y="108" width="52" height="6" rx="3" className="fill-border" />
+      </svg>
+    ),
+    content: <Button size="sm">Create project</Button>,
   },
   render: (args) => <Empty {...args} />,
 };

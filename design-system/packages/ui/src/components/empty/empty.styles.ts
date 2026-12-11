@@ -11,6 +11,11 @@ export const emptyHeaderStyles = "flex max-w-sm flex-col items-center gap-2 text
 
 /**
  * Media (icon) area variants.
+ *
+ * - `default`: espaço livre (avatar, grupo de avatares).
+ * - `icon`: quadrado em `color/muted` atrás do ícone.
+ * - `illustration`: área de 200 × 200 para uma ilustração (`<img>` ou `<svg>`), sem fundo.
+ *   Imagem e SVG preenchem a área; a proporção é mantida.
  */
 export const emptyMediaVariants = cva(
   "mb-2 flex shrink-0 items-center justify-center [&_svg]:pointer-events-none [&_svg]:shrink-0",
@@ -19,6 +24,8 @@ export const emptyMediaVariants = cva(
       mediaVariant: {
         default: "bg-transparent",
         icon: "bg-muted text-foreground flex size-10 shrink-0 items-center justify-center rounded-lg [&_svg:not([class*='size-'])]:size-6",
+        illustration:
+          "size-50 bg-transparent [&>img]:size-full [&>img]:object-contain [&>svg]:size-full",
       },
     },
     defaultVariants: {
