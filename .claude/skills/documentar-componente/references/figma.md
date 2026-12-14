@@ -64,7 +64,7 @@ Crie o frame "<Componente> — Documentação Prizm" na página do componente, a
 | # | Seção | Como montar |
 | --- | --- | --- |
 | 01 | Cabeçalho | Nome, uma frase do que faz, versão, base (shadcn/ui), links Figma/código/CMS. |
-| 02 | Playground por tema | Grade 4 marcas (PAS, Docnix, ITSS · AFIPE, ITSS · Digitrol) × claro/escuro. Cada célula é um frame com **modo explícito** nas coleções Theme e Mode do Core (`setExplicitVariableModeForCollection`), fundo `color/background`. Não troque cor à mão: só o modo. Se a instância md não cabe na célula (InputOTP), use o tamanho sm e diga no subtítulo. |
+| 02 | Playground | Não monte mais a grade estática de marcas × modos: o playground é o Code Layer da etapa 9, ao lado do frame. Nos frames antigos, a grade fica até a revisão do componente. Se precisar refazer uma, cada célula é um frame com **modo explícito** nas coleções Theme e Mode do Core (`setExplicitVariableModeForCollection`), fundo `color/background`; não troque cor à mão. |
 | 03 | Variantes | Uma instância de cada variante do component set, com as decisões da etapa 1, tamanho padrão, rótulo com o nome do código. Com mais de um eixo, uma grade com as combinações. |
 | 04 | Quando usar | Sempre no formato do Popover. Copie a seção do Item (`26360:3672`, ver "Quando usar" abaixo) e troque o conteúdo; não monte outro layout. |
 | 05 | API | Gerada de `componentPropertyDefinitions` do set: propriedade Figma, tipo, valores, padrão. Confira com as props do código e marque o que só existe de um lado (a tabela de paridade da etapa 1). |
@@ -125,3 +125,37 @@ Se o set apontava para o shadcn, o shadcn passa a ficar só na seção Rastreabi
 Ponha o mesmo link nos outros sets da página (o slot do InputOTP, o Menu Item do Combobox). Para fechar: acrescente 🟣 ao nome da página (é como se vê, na lista de páginas, o que já passou por este fluxo) e confira se o frame de exemplo do kit tem o selo "Legado do kit · não usar como referência" no topo; se não tiver, clone o selo de outra página já documentada (o do DatePicker, dentro do frame `17086:199333`).
 
 Nos painéis claro e escuro desse frame de exemplo do kit, ponha os modos explícitos do Core (`setExplicitVariableModeForCollection`): Theme PAS nos dois, Mode Light num e Dark no outro. Confira o nome dos painéis: no Item, o segundo também se chamava "Light" e foi renomeado para "Dark". Foi feito assim em Field, Popover, Item e Table (04–09/11).
+
+## Etapa 9 — Code Layer do playground
+
+O Code Layer clona um app Vite pequeno, o `GrupoITSS/prizm-playgrounds`, e não o Prizm: o monorepo deu erro M6 no import e o Storybook compilado não carregou (30/10). O app roda as stories copiadas de `apps/docs/stories` com o `composeStories`, sobre os pacotes do Prizm em `vendor/`. Como o repositório funciona e quando alguém precisa agir: README dele.
+
+Posicionar e renomear a layer nova (troque `<id da página>` e `<Nome>`):
+
+```js
+const page = await figma.getNodeByIdAsync('<id da página>');
+await figma.setCurrentPageAsync(page);
+const codigos = page.children.filter((n) => n.type === 'CODE_INSTANCE');
+const nova = codigos.find((n) => /^Code \d+$/.test(n.name));
+const antiga = codigos.find((n) => n.name.startsWith('Playground · '));
+// Conteúdo = o nó visível mais à esquerda que não é Code Layer (frame de exemplo do kit ou seção).
+const conteudo = page.children
+  .filter((n) => n.visible && n.type !== 'CODE_INSTANCE')
+  .sort((a, b) => a.x - b.x)[0];
+nova.name = 'Playground · <Nome>';
+if (antiga) { nova.x = antiga.x; nova.y = antiga.y; } // a antiga só se apaga com o ok
+else { nova.x = conteudo.x - 200 - nova.width; nova.y = conteudo.y; }
+return { nova: nova.id, antiga: antiga?.id, x: nova.x, y: nova.y };
+```
+
+Se a layer nova é mais larga que a antiga, ela pode passar por cima do frame ao lado (Tooltip, 18/11): confira a interseção com os outros nós da página e recue para manter os 200 px.
+
+Para ler várias páginas numa chamada só, use `await page.loadAsync()` em cada uma, sem `setCurrentPageAsync`.
+
+O que não fazer:
+
+- **Não peça mudança pelo agente do Figma na layer** (pull, editar, "fix"). Gasta créditos, e a edição gratuita acabou em 04/11. Para atualizar, clone de novo: não custa nada.
+- **Não confira pelo `get_screenshot`**: ele falha em CODE_INSTANCE. A conferência é pelo Play, ou rodando o `prizm-playgrounds` localmente (`npm ci && npm run dev`).
+- **Não edite o `prizm-playgrounds` gerando o lockfile com npm 11.** O Code Layer usa npm 10 (`.figma/make/mise.toml`), e um lockfile do npm 11 faz o `npm ci` dele falhar e o agente do Figma entrar para consertar. Use `npx -y npm@10 install`.
+
+A layer fica na versão em que foi clonada. O rodapé dela mostra o commit do playground, o do Prizm e a data, e avisa quando a main do Prizm já passou. Mudança no componente depois da documentação só chega à página com um clone novo.
