@@ -1,6 +1,6 @@
 ---
 name: documentar-componente
-description: Documenta um componente do design system Prizm (Grupo ITSS) de ponta a ponta, no processo do piloto do Button (19–20/10/2026) — lê código e Figma, levanta pelo repositório e pelo Storybook as variantes, tamanhos e estados que o time usa hoje (vindos do @pas/ui) e a paridade com o Figma, confere a ligação ao [PRIZM] Design Tokens_Core, monta o frame de documentação no Figma, aplica o checklist de acessibilidade WCAG 2.2 AA com contraste medido nos tokens, abre PR com as correções aprovadas, escreve o artigo no CMS (prizm_design_system) como rascunho e liga as pontas (mapa de tokens em arquivo com teste, links na story, seção Rastreabilidade no artigo, link no Figma). Use SEMPRE que o usuário pedir "documentar o componente X", "doc do X", "doc do X no CMS", "montar a página do X", "página de documentação do X no Figma", "artigo do X", "fazer o X como fizemos o Button", "levar o X pelo mesmo fluxo do Button", "auditar a acessibilidade do X", "mapa de tokens do X", "rastreabilidade do X", "inventário do X", "quais variantes e tamanhos o X tem", "paridade Figma × código do X" ou variação sobre documentar, religar ao Core ou publicar a doc de um componente do Prizm (Input, Badge, Select, Dialog…), mesmo citando só uma etapa.
+description: Documenta um componente do design system Prizm (Grupo ITSS) de ponta a ponta, no processo do piloto do Button (19–20/10/2026) — lê código e Figma, levanta pelo repositório e pelo Storybook as variantes, tamanhos e estados que o time usa hoje (vindos do @pas/ui) e a paridade com o Figma, confere a ligação ao [PRIZM] Design Tokens_Core, monta o frame de documentação no Figma, aplica o checklist de acessibilidade WCAG 2.2 AA com contraste medido nos tokens, abre PR com as correções aprovadas, escreve o artigo no CMS (prizm_design_system) como rascunho e liga as pontas (mapa de tokens em arquivo com teste, links na story, seção Rastreabilidade no artigo, link no Figma) e põe o playground do componente num Code Layer da página. Use SEMPRE que o usuário pedir "documentar o componente X", "doc do X", "doc do X no CMS", "montar a página do X", "página de documentação do X no Figma", "artigo do X", "fazer o X como fizemos o Button", "levar o X pelo mesmo fluxo do Button", "auditar a acessibilidade do X", "mapa de tokens do X", "rastreabilidade do X", "inventário do X", "quais variantes e tamanhos o X tem", "paridade Figma × código do X" ou variação sobre documentar, religar ao Core ou publicar a doc de um componente do Prizm (Input, Badge, Select, Dialog…), mesmo citando só uma etapa.
 ---
 
 # Documentar um componente do Prizm
@@ -43,7 +43,7 @@ A exceção é o texto de exemplo dentro dos componentes do Figma: fica em ingl�
 
 ## Plano
 
-Abra o plano de tarefas com as 8 etapas e avance uma por vez. Guarde ids encontrados (página, set, frame de doc, seções, artigo) num `<nome>-doc-state.json` no scratchpad, para retomar sem procurar de novo.
+Abra o plano de tarefas com as 9 etapas e avance uma por vez. Guarde ids encontrados (página, set, frame de doc, seções, artigo) num `<nome>-doc-state.json` no scratchpad, para retomar sem procurar de novo.
 
 ### 1. Fontes e inventário de uso
 
@@ -72,7 +72,7 @@ Se não estiver: levante as ligações, monte o mapa local → Core, **⏸ valid
 
 ### 3. Doc no Figma
 
-Monte o frame "<Componente> — Documentação Prizm" com as 11 seções do template do Button. Variantes, tamanhos, props e estados seguem o component set com as decisões da etapa 1; o que está em uso e ainda não tem decisão entra em "Propostas para decidir". As seções: cabeçalho, playground por tema (5 marcas × claro/escuro, com modo explícito), variantes, quando usar (no formato do Popover: tabela "Preciso de… / Use" e pares Faça / Evite com exemplos diferentes, e a alternativa certa em cada Evite), API (gerada de `componentPropertyDefinitions` e conferida com o código), anatomia, tamanhos (gerado das ligações + `control-height` por marca), tokens por variante (gerado), estados, acessibilidade e changelog. Como montar cada uma, a regra de hover, a regra de foco e as regras de token em `references/figma.md`.
+Monte o frame "<Componente> — Documentação Prizm" com as 11 seções do template do Button. Variantes, tamanhos, props e estados seguem o component set com as decisões da etapa 1; o que está em uso e ainda não tem decisão entra em "Propostas para decidir". As seções: cabeçalho, playground (não se monta mais a grade estática: o playground é o Code Layer da etapa 9), variantes, quando usar (no formato do Popover: tabela "Preciso de… / Use" e pares Faça / Evite com exemplos diferentes, e a alternativa certa em cada Evite), API (gerada de `componentPropertyDefinitions` e conferida com o código), anatomia, tamanhos (gerado das ligações + `control-height` por marca), tokens por variante (gerado), estados, acessibilidade e changelog. Como montar cada uma, a regra de hover, a regra de foco e as regras de token em `references/figma.md`.
 
 Divergências que pedem decisão (variante que só existe de um lado, token que falha, regra que o kit não segue) vão para uma seção "Propostas para decidir". **⏸ O dono do DS valida o frame e decide as propostas.**
 
@@ -112,7 +112,22 @@ Os arquivos de código vão em worktree e PR, como na etapa 5. Divergências que
 
 **⏸ Com o ok**, atualize `description` e `documentationLinks` do component set (e dos outros sets da página) apontando para o artigo, acrescente 🟣 ao nome da página, confira o selo "Legado do kit" no frame de exemplo do kit e ponha os modos do Core (Theme PAS, Mode Light e Dark) nos painéis dele (ver `references/figma.md`).
 
-Ao terminar, resuma: o que mudou no Figma (ids), PRs abertos, artigo (código e id, rascunho), divergências do mapa, pendências que ficaram e o que depende do dono do DS (publicar o Core, mergear, publicar o artigo, ajustes à mão no Figma).
+### 9. Playground com Code Layer
+
+O playground do componente é um Code Layer na página, à esquerda do conteúdo, clonado da branch `playground/<id>` do repositório `GrupoITSS/prizm-playgrounds`. Ele roda as stories do Prizm com o componente real, em todas as marcas e modos, com controles e código, e substitui a grade estática do frame de doc. O repositório se atualiza sozinho a partir da main do Prizm (dias úteis às 9h, com merge automático quando compila), então a etapa só começa depois que os PRs das etapas 5 e 7 forem mergeados.
+
+1. **Story que responde aos controles.** Se as stories do componente têm controles mas todas têm `render` fixo, os controles do playground não mudam nada. Nesse caso, a story `Playground` ligada aos `args` entra no PR da etapa 7 (modelo: Item, PR #205).
+2. **Branch.** Confira se `playground/<id>` existe: `gh api repos/GrupoITSS/prizm-playgrounds/branches/playground/<id> -q .name`. Se não existe, veja nesta ordem:
+   - O id está em `componentes-ignorados.json` do `prizm-playgrounds`? Componente que já existia no Prizm antes de ter página fica lá. Tire o id da lista, num commit na main do `prizm-playgrounds`.
+   - A atualização ainda não rodou desde o merge? Rode `gh workflow run atualizar-prizm.yml -R GrupoITSS/prizm-playgrounds -f forcar=true` e espere o `branches-por-componente`.
+   - O build quebrou? O PR `atualizacao/prizm` fica aberto com aviso; leia o log do workflow.
+   - Composição sem pasta em `packages/ui/src/components` (TreeNavigation, Menu-Pastas) não ganha playground.
+3. **⏸ Clone.** O clone é feito pela pessoa, na interface do Figma: Code Layer → Clone from GitHub → `GrupoITSS/prizm-playgrounds` → branch `playground/<id>`. Peça e espere o aviso.
+4. **Posição e nome.** Com `use_figma`, ache o CODE_INSTANCE novo na página (nome "Code 1"), dê o nome "Playground · <Nome>" e ponha à esquerda do conteúdo, com 200 px de vão. Se a página já tinha um playground, a layer nova vai para o lugar da antiga e **⏸ com o ok**, a antiga é apagada. Confira que a layer não ficou por cima de outro nó.
+
+Como conferir e o que não fazer com a layer em `references/figma.md`, Etapa 9.
+
+Ao terminar, resuma: o que mudou no Figma (ids), PRs abertos, artigo (código e id, rascunho), divergências do mapa, pendências que ficaram e o que depende do dono do DS (publicar o Core, mergear, publicar o artigo, ajustes à mão no Figma, clonar o playground).
 
 ## Armadilhas
 
@@ -214,7 +229,7 @@ Outras, menores:
 | Arquivo | Para quê |
 | --- | --- |
 | `references/inventario.md` | Etapa 1: inventário de uso pelo código, stories e Storybook, e paridade com o Figma |
-| `references/figma.md` | Etapas 2, 3 e 8: mapa local → Core, seções do frame, regras de hover e foco, link no set |
+| `references/figma.md` | Etapas 2, 3, 8 e 9: mapa local → Core, seções do frame, regras de hover e foco, link no set, Code Layer |
 | `references/acessibilidade.md` | Etapa 4: checklist, pares a medir, teste de foco e teclado, formato das pendências |
 | `references/codigo.md` | Etapa 5: worktree, pnpm, testes, changeset, PR |
 | `references/artigo-cms.md` | Etapa 6: ids do CMS, estrutura do artigo, imagens |
