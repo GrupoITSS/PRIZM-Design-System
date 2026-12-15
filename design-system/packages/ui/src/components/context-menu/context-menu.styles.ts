@@ -31,7 +31,7 @@ export const contextMenuCheckboxItemStyles =
 export const contextMenuRadioItemStyles =
   "relative flex cursor-default select-none items-center rounded-sm py-1.5 pl-8 pr-2 text-sm outline-none transition-colors focus:bg-accent focus:text-accent-foreground focus:[&_.text-muted-foreground]:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50";
 
-export const contextMenuLabelStyles = "px-2 py-1.5 text-sm font-semibold text-foreground";
+export const contextMenuLabelStyles = "px-2 py-1.5 text-sm font-semibold";
 
 export const contextMenuSeparatorStyles = "-mx-1 my-1 h-px bg-border";
 

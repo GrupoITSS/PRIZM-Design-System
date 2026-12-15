@@ -1,0 +1,132 @@
+{
+  "component": "ContextMenu",
+  "description": "Mapa de tokens do ContextMenu. Desde 15/12/2026 o ContextMenu segue o DropdownMenu (DS-114): no Figma, o componente ContextMenu é montado com as peças DropdownMenu / Item / Default, Item / Label, Item / Separator e Item / SubTrigger, e o contêiner usa as mesmas ligações do DropdownMenu / Menu; no código, as classes são as mesmas. Partes e estados copiados de dropdown-menu.tokens.json e conferidos contra context-menu.styles.ts pelo teste context-menu.tokens.test.tsx. Nomes no formato do Figma (color/popover, spacing/1-5); no código viram classes Tailwind.",
+  "sources": {
+    "figmaComponent": "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=249-5013",
+    "figmaItem": "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=330-8549",
+    "figmaMenu": "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=105-55",
+    "code": "design-system/packages/ui/src/components/context-menu/context-menu.tsx",
+    "story": "design-system/apps/docs/stories/context-menu.stories.tsx",
+    "article": "https://sgq.pas.app.br/cms/prizm_design_system/articles?articleId=7f2c7732-6103-41e2-b0d2-9c668b111f1d&version=v1",
+    "familyMap": "design-system/packages/ui/src/components/dropdown-menu/dropdown-menu.tokens.json",
+    "pullRequests": [
+      "https://github.com/GrupoITSS/PRIZM-Design-System/pull/299"
+    ],
+    "jira": [
+      "GIES-2207"
+    ]
+  },
+  "parts": {
+    "content": {
+      "background": "color/popover",
+      "text": "color/popover-foreground",
+      "border": "color/border",
+      "borderWidth": "border-width/1",
+      "radius": "radius/md",
+      "padding": "spacing/1",
+      "shadow": "shadow/md",
+      "shadowSubContent": "shadow/lg"
+    },
+    "item": {
+      "text": "color/popover-foreground",
+      "fontSize": "text/sm",
+      "paddingX": "spacing/2",
+      "paddingY": "spacing/1-5",
+      "gap": "spacing/2",
+      "radius": "radius/sm",
+      "icon": "color/muted-foreground",
+      "iconSize": "width/4"
+    },
+    "label": {
+      "text": "color/popover-foreground",
+      "fontWeight": "font-weight/semibold",
+      "paddingX": "spacing/2",
+      "paddingY": "spacing/1-5"
+    },
+    "separator": {
+      "color": "color/border",
+      "height": "height/px"
+    },
+    "shortcut": {
+      "text": "color/muted-foreground",
+      "fontSize": "text/xs"
+    },
+    "description": {
+      "text": "color/muted-foreground",
+      "fontSize": "text/xs"
+    },
+    "inset": {
+      "paddingLeft": "spacing/8"
+    }
+  },
+  "states": {
+    "highlighted": {
+      "background": "color/accent",
+      "text": "color/accent-foreground",
+      "icon": "color/accent-foreground",
+      "secondaryText": "color/accent-foreground",
+      "note": "Hover no Figma; no código, data-highlighted (mouse e teclado)."
+    },
+    "disabled": {
+      "opacity": "opacity/50",
+      "pointerEvents": "none"
+    },
+    "destructive": {
+      "text": "color/destructive",
+      "icon": "color/destructive"
+    },
+    "destructiveHighlighted": {
+      "background": "color/accent",
+      "text": "color/destructive"
+    },
+    "subTriggerOpen": {
+      "background": "color/accent",
+      "text": "color/popover-foreground",
+      "note": "Active=Yes no Figma; no código, data-state=open do SubTrigger."
+    }
+  },
+  "divergences": [
+    {
+      "where": "submenu aberto (SubTrigger Active=Yes)",
+      "figma": "fundo color/accent enquanto o submenu está aberto",
+      "code": "data-[state=open]:bg-accent no SubTrigger; o texto fica em popover-foreground, como no Figma",
+      "status": "corrigida (04/11, PR #171): popover-foreground sobre accent de 9,86 a 18,30:1"
+    },
+    {
+      "where": "item destrutivo",
+      "figma": "color/destructive em repouso e no destaque",
+      "code": "text-destructive",
+      "status": "exceção decidida (04/11): 3,24:1 no Docnix escuro e 2,24 a 4,43:1 sobre accent"
+    },
+    {
+      "where": "destaque do item",
+      "figma": "color/accent",
+      "code": "focus:bg-accent",
+      "status": "exceção da família (04/11): 1,09 a 1,46:1 contra o menu"
+    },
+    {
+      "where": "Item › State = Hover",
+      "figma": "variante Hover",
+      "code": "data-highlighted (mouse e teclado), estilizado por focus:",
+      "status": "representação"
+    },
+    {
+      "where": "texto de exemplo",
+      "figma": "inglês (Context Menu Text, Title Text)",
+      "code": "sem texto padrão",
+      "status": "representação"
+    },
+    {
+      "where": "sets antigos do kit",
+      "figma": "_ContextMenu / Item / Default, Title, SubTrigger e Separator, descontinuados em 15/12 (fora da publicação)",
+      "code": "sem par",
+      "status": "descontinuados; o ContextMenu usa as peças do DropdownMenu"
+    },
+    {
+      "where": "gatilho",
+      "figma": "sem representação (a área do clique direito é do produto)",
+      "code": "ContextMenuTrigger, clique direito, toque longo, tecla de menu e Shift+F10",
+      "status": "representação"
+    }
+  ]
+}
