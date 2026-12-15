@@ -8,6 +8,16 @@ import {
   ComboboxItem,
   ComboboxList,
 } from "@grupoitss/prizm-ui/combobox";
+import {
+  Dialog,
+  DialogBody,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@grupoitss/prizm-ui/dialog";
+import { Button } from "@grupoitss/prizm-ui/button";
 
 // Traceability: the component set in [PRIZM] Componentes, its documentation
 // frame and the CMS article. The token map lives next to the component
@@ -166,4 +176,28 @@ export const Invalid: Story = {
 /** Auto highlight do primeiro item ao digitar. */
 export const AutoHighlight: Story = {
   render: (args) => <Combobox items={frameworks} autoHighlight {...args} />,
+};
+
+/**
+ * Dentro de um Dialog modal. O Dialog desliga o ponteiro do resto da página; a lista do
+ * Combobox, que abre fora do painel, precisa continuar clicável.
+ */
+export const InsideDialog: Story = {
+  name: "Dentro do Dialog",
+  render: (args) => (
+    <Dialog>
+      <DialogTrigger asChild>
+        <Button variant="outline">Abrir o diálogo</Button>
+      </DialogTrigger>
+      <DialogContent size="sm">
+        <DialogHeader>
+          <DialogTitle>Novo projeto</DialogTitle>
+          <DialogDescription>Escolha o framework do projeto.</DialogDescription>
+        </DialogHeader>
+        <DialogBody>
+          <Combobox items={frameworks} placeholder="Selecionar um framework" {...args} />
+        </DialogBody>
+      </DialogContent>
+    </Dialog>
+  ),
 };
