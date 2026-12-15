@@ -5,13 +5,14 @@ import * as React from "react";
 import {
   contextMenuCheckboxItemStyles,
   contextMenuContentStyles,
-  contextMenuItemDestructiveStyles,
+  contextMenuItemDescriptionStyles,
   contextMenuItemStyles,
   contextMenuLabelStyles,
   contextMenuRadioItemStyles,
   contextMenuSeparatorStyles,
   contextMenuShortcutStyles,
   contextMenuSubContentStyles,
+  contextMenuSubTriggerStyles,
 } from "./context-menu.styles";
 import type {
   ContextMenuCheckboxItemProps,
@@ -76,6 +77,7 @@ ContextMenuContent.displayName = RadixContextMenu.Content.displayName ?? "Contex
 const ContextMenuItem = ({
   className,
   inset,
+  variant = "default",
   ref,
   ...props
 }: ContextMenuItemProps & {
@@ -83,6 +85,7 @@ const ContextMenuItem = ({
 }) => (
   <RadixContextMenu.Item
     ref={ref}
+    data-variant={variant}
     className={cn(contextMenuItemStyles, inset && "pl-8", className)}
     {...props}
   />
@@ -186,7 +189,7 @@ const ContextMenuSubTrigger = ({
 }) => (
   <RadixContextMenu.SubTrigger
     ref={ref}
-    className={cn(contextMenuItemStyles, inset && "pl-8", className)}
+    className={cn(contextMenuItemStyles, contextMenuSubTriggerStyles, inset && "pl-8", className)}
     {...props}
   >
     {children}
@@ -227,6 +230,35 @@ function isItemsSection(x: ContextMenuSection | ContextMenuRadioSection): x is C
   return "items" in x && Array.isArray(x.items);
 }
 
+/**
+ * Item da API por props. Como no DropdownMenu (decisão 3 de 04/11/2026): o nome acessível é só o
+ * rótulo, o atalho fica com `aria-hidden` e a descrição é ligada por `aria-describedby`.
+ */
+function ContextMenuItemFromData({ item }: { item: ContextMenuItemData }) {
+  const descriptionId = React.useId();
+  return (
+    <ContextMenuItem
+      disabled={item.disabled}
+      onSelect={item.onSelect}
+      variant={item.variant}
+      aria-describedby={item.description ? descriptionId : undefined}
+    >
+      {item.icon}
+      <div className="flex flex-1 flex-col text-left">
+        <span>{item.label}</span>
+        {item.description ? (
+          <span id={descriptionId} aria-hidden="true" className={contextMenuItemDescriptionStyles}>
+            {item.description}
+          </span>
+        ) : null}
+      </div>
+      {item.shortcut ? (
+        <ContextMenuShortcut aria-hidden="true">{item.shortcut}</ContextMenuShortcut>
+      ) : null}
+    </ContextMenuItem>
+  );
+}
+
 function renderItem(item: ContextMenuItemData, key: string): React.ReactNode {
   const raw = item.subItems;
   const hasSubItems =
@@ -234,25 +266,10 @@ function renderItem(item: ContextMenuItemData, key: string): React.ReactNode {
     raw.length > 0 &&
     (!("items" in raw[0]) || (raw as ContextMenuSection[]).some((s) => (s.items?.length ?? 0) > 0));
 
-  const itemContent = (
-    <>
-      {item.icon}
-      <div className="flex flex-1 flex-col text-left">
-        <span>{item.label}</span>
-        {item.description ? (
-          <span className="text-xs text-muted-foreground">{item.description}</span>
-        ) : null}
-      </div>
-      {item.shortcut ? <ContextMenuShortcut>{item.shortcut}</ContextMenuShortcut> : null}
-    </>
-  );
-
-  const itemClassName = cn(item.variant === "destructive" && contextMenuItemDestructiveStyles);
-
   if (hasSubItems) {
     return (
       <ContextMenuSub key={key}>
-        <ContextMenuSubTrigger className={itemClassName}>
+        <ContextMenuSubTrigger disabled={item.disabled}>
           {item.icon}
           <div className="flex flex-1 flex-col text-left">
             <span>{item.label}</span>
@@ -263,16 +280,7 @@ function renderItem(item: ContextMenuItemData, key: string): React.ReactNode {
     );
   }
 
-  return (
-    <ContextMenuItem
-      key={key}
-      className={itemClassName}
-      disabled={item.disabled}
-      onSelect={item.onSelect}
-    >
-      {itemContent}
-    </ContextMenuItem>
-  );
+  return <ContextMenuItemFromData key={key} item={item} />;
 }
 
 function renderItemsOrSections(data: ContextMenuProps["items"]): React.ReactNode {
@@ -295,11 +303,7 @@ function renderItemsOrSections(data: ContextMenuProps["items"]): React.ReactNode
                 {section.label ? <ContextMenuLabel>{section.label}</ContextMenuLabel> : null}
                 <ContextMenuRadioGroup value={section.value} onValueChange={section.onValueChange}>
                   {section.options.map((opt) => (
-                    <ContextMenuRadioItem
-                      key={opt.value}
-                      value={opt.value}
-                      onSelect={() => section.onValueChange(opt.value)}
-                    >
+                    <ContextMenuRadioItem key={opt.value} value={opt.value}>
                       {opt.label}
                     </ContextMenuRadioItem>
                   ))}

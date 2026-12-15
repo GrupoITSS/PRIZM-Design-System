@@ -19,6 +19,7 @@ export type { ContextMenuItemData } from "./context-menu";
 export {
   contextMenuCheckboxItemStyles,
   contextMenuContentStyles,
+  contextMenuItemDescriptionStyles,
   contextMenuItemDestructiveStyles,
   contextMenuItemStyles,
   contextMenuLabelStyles,
@@ -26,11 +27,13 @@ export {
   contextMenuSeparatorStyles,
   contextMenuShortcutStyles,
   contextMenuSubContentStyles,
+  contextMenuSubTriggerStyles,
 } from "./context-menu.styles";
 export type {
   ContextMenuCheckboxItemProps,
   ContextMenuContentProps,
   ContextMenuItemProps,
+  ContextMenuItemVariant,
   ContextMenuLabelProps,
   ContextMenuProps,
   ContextMenuRadioGroupProps,

@@ -11,8 +11,22 @@ import {
 } from "@grupoitss/prizm-ui/context-menu";
 import type { ContextMenuRadioSection, ContextMenuSection } from "@grupoitss/prizm-ui/context-menu";
 
-const triggerArea = (fine = "Right click here", coarse = "Long press here") => (
-  <div className="flex aspect-video w-full max-w-xs items-center justify-center rounded-xl border border-dashed border-muted-foreground/25 bg-muted/50 text-sm text-muted-foreground">
+// Traceability: the ContextMenu component in [PRIZM] Componentes (built with the DropdownMenu
+// pieces since 15/12/2026) and the CMS article. The token map lives next to the component
+// (context-menu.tokens.json) and is checked against the classes in a test.
+const FIGMA_URL = "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=249-5013";
+const CMS_URL =
+  "https://sgq.pas.app.br/cms/prizm_design_system/articles?articleId=7f2c7732-6103-41e2-b0d2-9c668b111f1d&version=v1";
+
+// A área recebe foco para o menu abrir também pelo teclado (tecla de menu ou Shift+F10).
+const triggerArea = (
+  fine = "Clique com o botão direito aqui",
+  coarse = "Toque e segure aqui",
+) => (
+  <div
+    tabIndex={0}
+    className="flex aspect-video w-full max-w-xs items-center justify-center rounded-xl border border-dashed border-muted-foreground/25 bg-muted/50 text-sm text-muted-foreground outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+  >
     <span className="hidden pointer-fine:inline-block">{fine}</span>
     <span className="hidden pointer-coarse:inline-block">{coarse}</span>
   </div>
@@ -21,11 +35,13 @@ const triggerArea = (fine = "Right click here", coarse = "Long press here") => (
 const meta: Meta<typeof ContextMenu> = {
   title: "Primários/ContextMenu",
   component: ContextMenu,
-  tags: ["autodocs"],
+  tags: ["autodocs", "documentado"],
   parameters: {
     docs: {
       description: {
         component:
+          "Segue o **DropdownMenu**: mesmas peças, tokens e visual; muda só o gatilho (clique direito, toque longo, tecla de menu ou Shift+F10).\n\n" +
+          `[Componente no Figma](${FIGMA_URL}) · [Artigo no CMS](${CMS_URL}).\n\n` +
           "API preferencial **por props** (sem subcomponentes). Base: [shadcn/ui](https://ui.shadcn.com) + Radix, com tokens PRIZM.\n\n" +
           "ContextMenu do design system PRIZM. Menu de contexto ao **clique com o botão direito** (ou long press).\n\n" +
           '**Uso recomendado:** API por **props** — passe `items` (e opcionalmente seções com `label`, `subItems`, `variant: "destructive"`, ou seções do tipo `radio`) e use `children` como área de clique direito. ' +

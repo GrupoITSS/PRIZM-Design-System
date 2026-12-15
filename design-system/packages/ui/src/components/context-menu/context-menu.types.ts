@@ -35,7 +35,7 @@ export interface ContextMenuItemData {
    *
    * @default "default"
    */
-  variant?: "default" | "destructive";
+  variant?: ContextMenuItemVariant;
   /**
    * Subitens: abre um submenu ao passar o mouse / focar.
    */
@@ -89,8 +89,16 @@ export type ContextMenuContentProps = React.ComponentPropsWithoutRef<
   typeof RadixContextMenu.Content
 >;
 
+export type ContextMenuItemVariant = "default" | "destructive";
+
 export type ContextMenuItemProps = React.ComponentPropsWithoutRef<typeof RadixContextMenu.Item> & {
   inset?: boolean;
+  /**
+   * `destructive`: texto e ícone em `destructive`, também no destaque. Igual ao `DropdownMenuItem`.
+   *
+   * @default "default"
+   */
+  variant?: ContextMenuItemVariant;
 };
 
 export type ContextMenuCheckboxItemProps = React.ComponentPropsWithoutRef<
