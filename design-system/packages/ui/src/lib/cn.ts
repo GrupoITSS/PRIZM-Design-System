@@ -8,7 +8,7 @@ import { extendTailwindMerge } from "tailwind-merge";
 // text-code-sm…). Unknown, tailwind-merge reads them as a text color: then
 // `text-body-sm text-muted-foreground` loses one of the two, and
 // `text-body-sm text-xs` keeps both.
-const TEXT_STYLE_SIZE = /^(body|label|code)-[a-z0-9]+$/;
+const TEXT_STYLE_SIZE = /^(body|label|code)-[a-z0-9]+(-strong)?$/;
 
 const twMerge = extendTailwindMerge({
   extend: {
