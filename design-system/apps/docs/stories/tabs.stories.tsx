@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { Home, Settings, Users } from "@grupoitss/prizm-ui/icons";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@grupoitss/prizm-ui/tabs";
 
 const painel = (texto: string) => <div className="p-8 text-sm text-muted-foreground">{texto}</div>;
@@ -92,6 +93,29 @@ export const ComBadge: Story = {
       />
     </div>
   ),
+};
+
+/**
+ * `icon` vem antes do rótulo e não tem cor própria: herda a da aba. Inativa fica em `muted-foreground`,
+ * no hover vai para `foreground`, e a ativa usa a cor do texto (`foreground` no underline, `primary-foreground` no pills).
+ */
+export const ComIcone: Story = {
+  name: "Com ícone",
+  render: () => {
+    const comIcone = [
+      { value: "home", label: "Início", icon: <Home className="size-4" />, content: painel("Início") },
+      { value: "users", label: "Pessoas", icon: <Users className="size-4" />, content: painel("Pessoas") },
+      { value: "config", label: "Ajustes", icon: <Settings className="size-4" />, content: painel("Ajustes") },
+    ];
+    return (
+      <div className="flex w-full max-w-3xl flex-col gap-6">
+        <div className="overflow-hidden rounded-lg border border-border bg-background">
+          <Tabs listClassName="px-4" items={comIcone} />
+        </div>
+        <Tabs variant="pills" items={comIcone} />
+      </div>
+    );
+  },
 };
 
 /** A aba desabilitada não recebe foco nem clique; `tooltip` explica o motivo. */
