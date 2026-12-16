@@ -29,6 +29,18 @@ export const navigationMenuCardStyles =
 export const navigationMenuCardHighlightStyles =
   "bg-accent/40 hover:bg-accent/60 focus:bg-accent/60 hover:[&_.text-muted-foreground]:text-accent-foreground focus:[&_.text-muted-foreground]:text-accent-foreground";
 
+/**
+ * Cartão com subitens (P2, 16/12/2026): o cartão deixa de ser um link só. O título é o link
+ * principal e cada subitem é um link próprio, todos com foco do teclado.
+ */
+export const navigationMenuCardGroupStyles = "block space-y-1 rounded-sm p-3 leading-none";
+
+export const navigationMenuCardTitleLinkStyles =
+  "rounded-sm text-body-sm leading-none text-popover-foreground outline-none hover:underline focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-ring-offset";
+
+export const navigationMenuSubLinkStyles =
+  "rounded-sm text-body-xs text-muted-foreground underline-offset-2 outline-none hover:text-popover-foreground hover:underline focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-ring-offset";
+
 export const navigationMenuViewportWrapperStyles = "absolute left-0 top-full flex justify-center";
 
 export const navigationMenuViewportStyles =

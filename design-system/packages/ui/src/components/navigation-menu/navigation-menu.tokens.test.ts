@@ -3,6 +3,7 @@ import {
   navigationMenuCardStyles,
   navigationMenuContentInlineStyles,
   navigationMenuListItemStyles,
+  navigationMenuSubLinkStyles,
   navigationMenuTriggerVariants,
   navigationMenuViewportStyles,
 } from "./navigation-menu.styles";
@@ -50,5 +51,13 @@ describe("NavigationMenu × mapa de tokens (navigation-menu.tokens.json)", () =>
     expect(card).toContain(`rounded-${step(p.card.radius)}`);
     expect(card).toContain(`p-${step(p.card.padding)}`);
     expect(card).toContain(`hover:bg-${step(s.itemHighlighted.background)}`);
+  });
+
+  it("subitem do cartão: texto, hover e anel de foco do Prizm", () => {
+    const k = cls(navigationMenuSubLinkStyles);
+    expect(k).toContain(`text-${step(p.subLink.text)}`);
+    expect(k).toContain(`text-body-${step(p.subLink.fontSize)}`);
+    expect(k).toContain(`hover:text-${step(p.subLink.hoverText)}`);
+    expect(k).toContain(`focus-visible:ring-${step(s.triggerFocus.ring)}`);
   });
 });

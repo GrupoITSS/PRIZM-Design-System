@@ -33,6 +33,11 @@
     "card": {
       "radius": "radius/sm",
       "padding": "spacing/3"
+    },
+    "subLink": {
+      "text": "color/muted-foreground",
+      "fontSize": "text/xs",
+      "hoverText": "color/popover-foreground"
     }
   },
   "states": {
@@ -74,6 +79,18 @@
       "figma": "inglês (Navigation Text, Title Text)",
       "code": "sem texto padrão",
       "status": "representação"
+    },
+    {
+      "where": "subitens do cartão (children)",
+      "figma": "sem representação no set Menu Link",
+      "code": "cartão com children vira grupo: título e subitens são links com o anel de foco do Prizm",
+      "status": "decidido em 16/12 (P2); falta o exemplo no Figma"
+    },
+    {
+      "where": "selected e onSelect no item do painel",
+      "figma": "—",
+      "code": "obsoletos desde 16/12 (P1), com aviso no console em desenvolvimento",
+      "status": "remover na próxima major"
     },
     {
       "where": "uso",
