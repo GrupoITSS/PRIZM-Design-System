@@ -43,9 +43,9 @@ export const alertRoles = {
   info: "status",
 } as const;
 
-export const alertTitleStyles = "mb-1 text-sm font-medium leading-5 tracking-tight";
+export const alertTitleStyles = "mb-1 text-label-sm leading-5 tracking-tight";
 
-export const alertDescriptionStyles = "text-sm [&_p]:leading-relaxed";
+export const alertDescriptionStyles = "text-body-sm [&_p]:leading-relaxed";
 
 /**
  * Com `action` (decisão de 11/11/2026): o texto e a ação na mesma linha, a ação à direita e

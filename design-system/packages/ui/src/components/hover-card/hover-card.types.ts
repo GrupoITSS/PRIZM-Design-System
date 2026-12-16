@@ -17,13 +17,13 @@ type RadixHoverCardContentProps = React.ComponentPropsWithoutRef<typeof RadixHov
  *
  * ```tsx
  * <HoverCard
- *   trigger={<span>@prizm</span>}
- *   content={
- *     <div>
- *       <p className="text-sm font-semibold">@prizm</p>
- *       <p className="text-xs text-muted-foreground">Design system</p>
- *     </div>
- *   }
+ * trigger={<span>@prizm</span>}
+ * content={
+ * <div>
+ * <p className="text-label-sm">@prizm</p>
+ * <p className="text-body-xs text-muted-foreground">Design system</p>
+ * </div>
+ * }
  * />
  * ```
  *

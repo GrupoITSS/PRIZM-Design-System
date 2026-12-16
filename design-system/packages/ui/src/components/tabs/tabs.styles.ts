@@ -42,7 +42,7 @@ const focusRing =
   "focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-ring-offset";
 
 export const tabsTriggerVariants = cva(
-  `inline-flex items-center justify-center whitespace-nowrap text-sm transition-[color,box-shadow] outline-none hover:text-foreground disabled:pointer-events-none disabled:opacity-50 ${focusRing}`,
+  `inline-flex items-center justify-center whitespace-nowrap text-body-sm transition-[color,box-shadow] outline-none hover:text-foreground disabled:pointer-events-none disabled:opacity-50 ${focusRing}`,
   {
     variants: {
       variant: {

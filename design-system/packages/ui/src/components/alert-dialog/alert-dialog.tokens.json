@@ -51,15 +51,11 @@
     },
     "title": {
       "text": "color/foreground",
-      "fontSize": "text/lg/font-size",
-      "lineHeight": "text/lg/line-height",
-      "fontWeight": "font-weight/semibold"
+      "textStyle": "heading/2xs"
     },
     "description": {
       "text": "color/muted-foreground",
-      "fontSize": "text/sm/font-size",
-      "lineHeight": "text/sm/line-height",
-      "fontWeight": "font-weight/normal"
+      "textStyle": "body/sm"
     },
     "footer": {
       "gap": "spacing/2",

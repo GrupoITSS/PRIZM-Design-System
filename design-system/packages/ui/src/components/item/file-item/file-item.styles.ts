@@ -34,7 +34,7 @@ export const fileItemTitleContainerStyles =
 export const fileItemNameStyles =
   "block max-w-full overflow-hidden text-ellipsis whitespace-nowrap";
 
-export const fileItemMetaTextStyles = "text-muted-foreground text-xs";
+export const fileItemMetaTextStyles = "text-muted-foreground text-body-xs";
 
 export const fileItemTitleSlotStyles = "min-w-0 flex-1 overflow-hidden";
 
@@ -45,7 +45,7 @@ export const fileRemoveButtonStyles =
 
 export const fileRemoveIconStyles = "size-4";
 
-export const fileStatusVariants = cva("text-xs font-medium", {
+export const fileStatusVariants = cva("text-label-xs", {
   variants: {
     status: {
       WAITING: "text-primary",

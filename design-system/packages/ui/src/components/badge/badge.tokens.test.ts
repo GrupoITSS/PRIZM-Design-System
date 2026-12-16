@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { badgeDotPulse, badgeDotVariants, badgeVariants } from "./badge.styles";
 import map from "./badge.tokens.json";
+import { textStyleClass, fontWeightClass } from "../../lib/text-style";
 
 // Figma token name → Tailwind class suffix: "color/primary" → "primary",
 // "spacing/0-5" → "0.5", "radius/md" → "md", "text/xs" → "xs".
@@ -52,8 +53,8 @@ describe("Badge × mapa de tokens (badge.tokens.json)", () => {
         true,
       );
       expect(classes).toContain(`rounded-${step(s.radius)}`);
-      expect(classes).toContain(`text-${step(s.fontSize)}`);
-      expect(classes).toContain(`font-${step(s.fontWeight)}`);
+      expect(classes).toContain(textStyleClass(s.textStyle));
+      expect(classes).toContain(fontWeightClass(s));
     });
   }
 

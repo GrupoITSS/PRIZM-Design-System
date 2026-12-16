@@ -8,7 +8,7 @@ import { buttonVariants } from "../button";
  * - Tons no padrão do Alert: fundo `<tom>-weak`, borda e ícone no tom, título e descrição em
  *   `<tom>-strong`. `default` e `loading` são neutros (`card`, `border`, `foreground`), com a
  *   descrição em `muted-foreground`.
- * - Texto em `text-sm` (14px), não nos 13px do Sonner.
+ * - Texto em `text-body-sm` (14px), não nos 13px do Sonner.
  * - Ação com o Button `outline` `sm` do Prizm.
  * - Info com os tokens `info` (antes, `primary`).
  * - Foco com o anel do Prizm (etapa 4: o anel do Sonner, preto a 16%, não chegava a 3:1).
@@ -60,13 +60,13 @@ const focusRingClassName =
  * então a regra do host vencia e o toast do PAS ficava invisível no light DOM.
  */
 export const toastBaseClassName = [
-  "group prizm-toast !gap-2 !text-sm !shadow-lg",
+  "group prizm-toast !gap-2 !text-body-sm !shadow-lg",
   // O texto ocupa o espaço que sobra: ação e botão fechar ficam juntos no fim da linha.
   "[&_[data-content]]:flex-1",
   focusRingClassName,
 ].join(" ");
 
-/** Título: `text/sm` medium, com a altura de linha do `text-sm` (20px). */
+/** Título: `text/sm` medium, com a altura de linha do `text-body-sm` (20px). */
 export const toastTitleClassName = "!leading-5";
 
 /** Descrição: `text/sm` normal. A cor é a do tom; em `default` e `loading`, `muted-foreground`. */
@@ -87,7 +87,7 @@ export const toastNeutralClassName =
  */
 export const toastActionButtonClassName = [
   buttonVariants({ variant: "outline", size: "sm" }),
-  "!h-control-height-sm !rounded-md !border !border-input !bg-input-background !px-3 !text-xs !font-medium !text-foreground !shadow-xs",
+  "!h-control-height-sm !rounded-md !border !border-input !bg-input-background !px-3 !text-label-xs !text-foreground !shadow-xs",
   "hover:!bg-accent hover:!text-accent-foreground",
   focusRingClassName,
 ].join(" ");

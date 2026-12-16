@@ -55,8 +55,7 @@
     "groupLabel": {
       "text": "color/sidebar-foreground",
       "textOpacity": 0.7,
-      "fontSize": "text/xs",
-      "fontWeight": "font-weight/medium",
+      "textStyle": "label/xs",
       "height": "height/8",
       "paddingX": "spacing/2"
     },
@@ -82,8 +81,7 @@
     },
     "badge": {
       "text": "color/sidebar-foreground",
-      "fontSize": "text/xs",
-      "fontWeight": "font-weight/medium"
+      "textStyle": "label/xs"
     }
   },
   "sizes": {
@@ -92,7 +90,7 @@
       "padding": "spacing/2",
       "gap": "spacing/2",
       "radius": "radius/md",
-      "fontSize": "text/sm",
+      "textStyle": "body/sm",
       "iconSize": "width/4"
     },
     "lg": {
@@ -100,7 +98,7 @@
       "padding": "spacing/2",
       "gap": "spacing/2",
       "radius": "radius/md",
-      "fontSize": "text/sm",
+      "textStyle": "body/sm",
       "note": "Big Icon do Figma: seletor do topo, com mídia em color/sidebar-primary. Não leva isActive (P4)."
     }
   },

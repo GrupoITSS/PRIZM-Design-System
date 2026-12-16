@@ -40,7 +40,7 @@ const MaskedInput = ({
         className={className ?? "border-input bg-background"}
       />
       {error ? (
-        <p className="text-destructive text-xs" role="alert">
+        <p className="text-destructive text-body-xs" role="alert">
           {error}
         </p>
       ) : null}

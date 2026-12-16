@@ -16,7 +16,7 @@ export const tableWrapper = "relative w-full overflow-auto";
  */
 export const tableWrapperBordered =
   "rounded-2xl border border-border bg-background [&_tbody>tr:last-child]:border-b-0";
-export const tableBase = "w-full caption-bottom text-sm border-collapse";
+export const tableBase = "w-full caption-bottom text-body-sm border-collapse";
 export const tableHeader = "[&_tr]:border-b border-border";
 export const tableBody = "[&_tr:last-child]:border-0";
 export const tableFooter = "border-t border-border bg-muted/50 font-medium [&>tr]:last:border-b-0";
@@ -39,7 +39,7 @@ export const tableHead =
   "h-10 px-2 text-left align-middle font-medium whitespace-nowrap text-foreground [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px]";
 export const tableCell =
   "p-2 align-middle [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px]";
-export const tableCaption = "mt-4 text-sm text-muted-foreground";
+export const tableCaption = "mt-4 text-body-sm text-muted-foreground";
 
 /**
  * Botão de ordenar no cabeçalho (Table e DataTable, decisão de 17/11/2026). Ocupa o padding da

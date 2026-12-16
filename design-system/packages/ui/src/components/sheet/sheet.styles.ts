@@ -93,7 +93,7 @@ export const sheetHeaderStyles =
   "flex shrink-0 flex-col gap-1.5 pb-4 pl-4 pr-12 pt-4 text-center sm:text-left";
 
 /** Eyebrow: acima do título. */
-export const sheetEyebrowStyles = "text-xs font-medium text-muted-foreground";
+export const sheetEyebrowStyles = "text-label-xs text-muted-foreground";
 
 /**
  * Linha do título: título, Title Adornment (a `spacing/3`) e Header Actions à direita, alinhados ao
@@ -103,10 +103,10 @@ export const sheetTitleRowStyles =
   "flex flex-wrap items-center justify-center gap-x-3 gap-y-2 sm:justify-start";
 
 /** Título do sheet. */
-export const sheetTitleStyles = "text-lg font-semibold leading-none tracking-tight";
+export const sheetTitleStyles = "text-lg font-semibold";
 
 /** Descrição do sheet. */
-export const sheetDescriptionStyles = "text-sm text-muted-foreground";
+export const sheetDescriptionStyles = "text-body-sm text-muted-foreground";
 
 /** Ações do cabeçalho: até 2 botões ghost icon-sm, à direita da linha do título. */
 export const sheetHeaderActionsStyles = "flex items-center gap-2 sm:ml-auto";

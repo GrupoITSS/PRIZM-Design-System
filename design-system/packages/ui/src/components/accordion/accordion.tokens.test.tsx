@@ -9,6 +9,7 @@ import {
   accordionTriggerStyles,
 } from "./accordion.styles";
 import map from "./accordion.tokens.json";
+import { textStyleClass, fontWeightClass } from "../../lib/text-style";
 
 // Figma token → Tailwind: "color/accent" → "accent", "spacing/1-5" → "1.5", "radius/md" → "md",
 // "text/sm" → "sm", "width/4" → "4", "opacity/50" → "50".
@@ -31,8 +32,8 @@ describe("Accordion × mapa de tokens (accordion.tokens.json)", () => {
   it("título: texto, tamanho, peso, espaço, raio e gap até o chevron", () => {
     const c = cls(accordionTriggerStyles);
     expect(c).toContain(`text-${step(p.trigger.text)}`);
-    expect(c).toContain(`text-${step(p.trigger.fontSize)}`);
-    expect(c).toContain(`font-${step(p.trigger.fontWeight)}`);
+    expect(c).toContain(textStyleClass(p.trigger.textStyle));
+    expect(c).toContain(fontWeightClass(p.trigger));
     expect(c).toContain(`px-${step(p.trigger.paddingX)}`);
     expect(c).toContain(`py-${step(p.trigger.paddingY)}`);
     expect(c).toContain(`gap-${step(p.trigger.gap)}`);
@@ -75,7 +76,7 @@ describe("Accordion × mapa de tokens (accordion.tokens.json)", () => {
   it("conteúdo: texto, tamanho e espaço", () => {
     const c = cls(accordionContentStyles);
     expect(c).toContain(`text-${step(p.content.text)}`);
-    expect(c).toContain(`text-${step(p.content.fontSize)}`);
+    expect(c).toContain(textStyleClass(p.content.textStyle));
     const inner = cls(accordionContentInnerStyles);
     expect(inner).toContain(`px-${step(p.content.paddingX)}`);
     expect(inner).toContain(`pt-${step(p.content.paddingTop)}`);

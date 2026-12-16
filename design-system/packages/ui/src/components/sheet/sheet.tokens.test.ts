@@ -15,6 +15,7 @@ import {
   sheetTitleStyles,
 } from "./sheet.styles";
 import map from "./sheet.tokens.json";
+import { textStyleClass, fontWeightClass } from "../../lib/text-style";
 
 // Figma token → Tailwind: "color/background" → "background", "spacing/1-5" → "1.5",
 // "text/lg" → "lg", "shadow/lg" → "lg", "max-width/lg" → "lg".
@@ -94,8 +95,8 @@ describe("Sheet × mapa de tokens (sheet.tokens.json)", () => {
   it("eyebrow: cor, tamanho e peso", () => {
     const c = cls(sheetEyebrowStyles);
     expect(c).toContain(`text-${step(p.eyebrow.color)}`);
-    expect(c).toContain(`text-${step(p.eyebrow.fontSize)}`);
-    expect(c).toContain(`font-${step(p.eyebrow.fontWeight)}`);
+    expect(c).toContain(textStyleClass(p.eyebrow.textStyle));
+    expect(c).toContain(fontWeightClass(p.eyebrow));
   });
 
   it("linha do título: spacing/3 ao lado do título", () => {
@@ -104,15 +105,15 @@ describe("Sheet × mapa de tokens (sheet.tokens.json)", () => {
 
   it("título: tamanho e peso; a cor vem do conteúdo", () => {
     const c = cls(sheetTitleStyles);
-    expect(c).toContain(`text-${step(p.title.fontSize)}`);
-    expect(c).toContain(`font-${step(p.title.fontWeight)}`);
+    expect(c).toContain(textStyleClass(p.title.textStyle));
+    expect(c).toContain(fontWeightClass(p.title));
     expect(cls(sheetContentVariants())).toContain(`text-${step(p.title.color)}`);
   });
 
   it("descrição: cor e tamanho", () => {
     const c = cls(sheetDescriptionStyles);
     expect(c).toContain(`text-${step(p.description.color)}`);
-    expect(c).toContain(`text-${step(p.description.fontSize)}`);
+    expect(c).toContain(textStyleClass(p.description.textStyle));
   });
 
   it("corpo: padding lateral e embaixo; é a parte que rola", () => {

@@ -9,6 +9,7 @@ import {
   appLauncherTriggerStyles,
 } from "./app-header.styles";
 import map from "./app-header.tokens.json";
+import { textStyleClass } from "../../lib/text-style";
 
 // Figma token → Tailwind: "color/background" → "background", "spacing/2" → "2", "radius/md" → "md",
 // "text/xs" → "xs", "font-weight/medium" → "medium".
@@ -44,13 +45,13 @@ describe("AppHeader × mapa de tokens (app-header.tokens.json)", () => {
     expect(c).toContain(`shadow-${step(p.solutionTrigger.shadow)}`);
     expect(c).toContain(`rounded-${step(p.solutionTrigger.radius)}`);
     expect(c).toContain(`px-${step(p.solutionTrigger.paddingX)}`);
-    expect(c).toContain(`text-${step(p.solutionTrigger.fontSize)}`);
+    expect(c).toContain(textStyleClass(p.solutionTrigger.textStyle));
     expect(c).toContain(`hover:bg-${step(s.solutionTriggerHover.background)}`);
     expect(c).toContain(`hover:text-${step(s.solutionTriggerHover.text)}`);
   });
 
   it("usuário: texto xs, empresa em medium e chevron em muted-foreground", () => {
-    expect(cls(appHeaderUserTextStyles)).toContain(`text-${step(p.user.fontSize)}`);
+    expect(cls(appHeaderUserTextStyles)).toContain(textStyleClass(p.user.textStyle));
     const c = cls(appHeaderCompanyStyles);
     expect(c).toContain(`font-${step(p.user.companyWeight)}`);
     expect(c).toContain(`[&_svg]:text-${step(p.user.chevron)}`);

@@ -45,7 +45,7 @@ export const drawerHeaderStyles =
 export const drawerFooterStyles = "mt-auto flex flex-col gap-2 p-4";
 
 /** Título do drawer: herda color/card-foreground do conteúdo. */
-export const drawerTitleStyles = "text-lg font-semibold leading-none tracking-tight";
+export const drawerTitleStyles = "text-lg font-semibold";
 
 /** Descrição do drawer. */
-export const drawerDescriptionStyles = "text-sm text-muted-foreground";
+export const drawerDescriptionStyles = "text-body-sm text-muted-foreground";

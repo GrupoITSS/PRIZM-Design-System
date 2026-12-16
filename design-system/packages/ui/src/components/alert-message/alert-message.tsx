@@ -57,7 +57,7 @@ export function AlertMessage({
     <div
       role="alert"
       className={cn(
-        "flex w-full items-center gap-3 rounded-lg border p-3 text-xs",
+        "flex w-full items-center gap-3 rounded-lg border p-3 text-body-xs",
         styles.container,
         className,
       )}

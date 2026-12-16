@@ -130,10 +130,10 @@ export const dialogFooterActionsStyles = "flex flex-col-reverse gap-2 sm:flex-ro
 export const dialogFooterLeadingStyles = "flex items-center gap-2 sm:mr-auto";
 
 /** Título do dialog. */
-export const dialogTitleStyles = "text-lg font-semibold leading-none tracking-tight";
+export const dialogTitleStyles = "text-lg font-semibold";
 
 /** Descrição do dialog. */
-export const dialogDescriptionStyles = "text-sm text-muted-foreground";
+export const dialogDescriptionStyles = "text-body-sm text-muted-foreground";
 
 /**
  * Botão de fechar (X) antigo — 16px, `right-6 top-6`, foco antigo.
@@ -167,4 +167,4 @@ export const dialogOverlayNonModalStyles = "pointer-events-none";
 export const dialogConfirmSectionStyles = "flex w-full flex-col gap-2";
 
 /** Label acima do input de confirmação. */
-export const dialogConfirmLabelStyles = "select-none text-sm leading-5 text-muted-foreground";
+export const dialogConfirmLabelStyles = "select-none text-body-sm leading-5 text-muted-foreground";

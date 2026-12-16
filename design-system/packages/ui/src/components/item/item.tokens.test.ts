@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { itemDescriptionStyles, itemMediaVariants, itemTitleStyles, itemVariants } from "./item.styles";
 import map from "./item.tokens.json";
+import { textStyleClass } from "../../lib/text-style";
 
 // Figma token name -> Tailwind class suffix: "color/border" -> "border", "spacing/2-5" -> "2.5".
 const color = (token: string) => token.replace(/^color\//, "");
@@ -50,11 +51,10 @@ describe("Item × mapa de tokens (item.tokens.json)", () => {
 
   it("título e descrição: tamanho, peso e cor do mapa; no xs, text/xs", () => {
     const t = itemTitleStyles.split(" "), d = itemDescriptionStyles.split(" ");
-    expect(t).toContain(`text-${step(map.parts.title.fontSize)}`);
-    expect(t).toContain("font-medium");
+    expect(t).toContain(textStyleClass(map.parts.title.textStyle));
     expect(d).toContain(`text-${color(map.parts.description.text)}`);
-    expect(t).toContain(`group-data-[size=xs]/item:text-${step(map.sizes.xs.fontSize)}`);
-    expect(d).toContain(`group-data-[size=xs]/item:text-${step(map.sizes.xs.fontSize)}`);
+    expect(t).toContain(textStyleClass(map.sizes.xs.titleTextStyle, "group-data-[size=xs]/item:"));
+    expect(d).toContain(textStyleClass(map.sizes.xs.textStyle, "group-data-[size=xs]/item:"));
   });
 
   it("mídia Icon: fundo, borda, tamanho e raio do mapa estão nas classes", () => {

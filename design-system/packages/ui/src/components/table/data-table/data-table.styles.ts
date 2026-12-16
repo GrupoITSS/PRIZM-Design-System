@@ -10,7 +10,7 @@ import { tableSortButton } from "../table.styles";
 
 /** Cabeçalho: `height/10`, `spacing/2` dos lados, `foreground`, sem quebra. */
 export const dataTableHead =
-  "h-10 min-w-0 px-2 text-sm font-medium whitespace-nowrap text-foreground";
+  "h-10 min-w-0 px-2 text-label-sm whitespace-nowrap text-foreground";
 
 /** Célula: 52px de altura mínima, com a borda, e `spacing/2`. */
 export const dataTableCell = "h-13 min-w-0 p-2";
@@ -27,7 +27,7 @@ export const dataTableSortButton = tableSortButton;
 
 /** Linha de grupo: `muted`, 40px, texto `medium`, com a contagem em `muted-foreground`. */
 export const dataTableGroupRow = "border-b border-border bg-muted hover:bg-muted";
-export const dataTableGroupCell = "h-10 px-2 py-2 text-left text-sm font-medium text-foreground";
+export const dataTableGroupCell = "h-10 px-2 py-2 text-left text-label-sm text-foreground";
 /** Contagem na linha de grupo: Badge secondary sm, número (decisão de 18/11/2026, P1). */
 export const dataTableGroupCount = "ml-2";
 /**

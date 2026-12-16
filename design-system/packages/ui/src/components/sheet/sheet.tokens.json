@@ -33,8 +33,7 @@
     },
     "eyebrow": {
       "color": "color/muted-foreground",
-      "fontSize": "text/xs",
-      "fontWeight": "font-weight/medium",
+      "textStyle": "label/xs",
       "fontFamily": "font/sans"
     },
     "titleRow": {
@@ -44,14 +43,12 @@
     },
     "title": {
       "color": "color/card-foreground",
-      "fontSize": "text/lg",
-      "fontWeight": "font-weight/semibold",
+      "textStyle": "heading/2xs",
       "fontFamily": "font/sans"
     },
     "description": {
       "color": "color/muted-foreground",
-      "fontSize": "text/sm",
-      "fontWeight": "font-weight/normal",
+      "textStyle": "body/sm",
       "fontFamily": "font/sans"
     },
     "body": {

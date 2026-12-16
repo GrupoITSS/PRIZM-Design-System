@@ -71,7 +71,7 @@ describe("Collapsible (PRIZM / shadcn)", () => {
       "py-4",
       "gap-4",
       "rounded-md",
-      "text-sm",
+      "text-label-sm",
       "text-left",
     );
     expect(trigger).toHaveClass("hover:bg-accent", "hover:text-accent-foreground");

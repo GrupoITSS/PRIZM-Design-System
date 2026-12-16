@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import { DatePicker } from "./date-picker";
 import { datePickerTriggerVariants } from "./date-picker.styles";
 import map from "./date-picker.tokens.json";
+import { textStyleClass } from "../../lib/text-style";
 
 // Figma token name → Tailwind class suffix: "color/input" → "input",
 // "control-height/md" → "control-height-md", "shadow/xs" → "shadow-xs",
@@ -84,7 +85,7 @@ describe("DatePicker × mapa de tokens (date-picker.tokens.json)", () => {
       expect(classes).toContain(`gap-${spacing(tokens.gap)}`);
       expect(classes).toContain(`rounded-${suffix(tokens.radius)}`);
       // lg: text-base abaixo do breakpoint md (divergência aberta); o Figma mostra o desktop.
-      const fontClass = size === "lg" ? `md:text-${suffix(tokens.fontSize)}` : `text-${suffix(tokens.fontSize)}`;
+      const fontClass = size === "lg" ? textStyleClass(tokens.textStyle, "md:") : textStyleClass(tokens.textStyle);
       expect(classes).toContain(fontClass);
     });
   }

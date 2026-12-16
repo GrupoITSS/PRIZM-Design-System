@@ -76,15 +76,15 @@
   "sizes": {
     "sm": {
       "size": "control-height/sm",
-      "fontSize": "text/xs"
+      "textStyle": "body/xs"
     },
     "md": {
       "size": "control-height/md",
-      "fontSize": "text/sm"
+      "textStyle": "body/sm"
     },
     "lg": {
       "size": "control-height/lg",
-      "fontSize": "text/sm"
+      "textStyle": "body/sm"
     }
   },
   "divergences": [

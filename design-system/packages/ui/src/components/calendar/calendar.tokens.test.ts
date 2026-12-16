@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { calendarClassNames, calendarDayButtonStyles, calendarRootStyles } from "./calendar.styles";
 import map from "./calendar.tokens.json";
+import { textStyleClass } from "../../lib/text-style";
 
 // Figma token name → Tailwind class suffix: "color/accent" → "accent",
 // "spacing/3" → "3", "opacity/50" → "50".
@@ -23,21 +24,21 @@ describe("Calendar × mapa de tokens (calendar.tokens.json)", () => {
     expect(cls(calendarDayButtonStyles)).toContain(`rounded-${suffix(map.parts.day.radius)}`);
   });
 
-  it("dia com conteúdo extra: coluna, span em text-xs a 70% e 100% no dia escolhido", () => {
+  it("dia com conteúdo extra: coluna, span em text-body-xs a 70% e 100% no dia escolhido", () => {
     const c = cls(calendarDayButtonStyles);
-    expect(c).toEqual(expect.arrayContaining(["flex-col", "gap-1", "[&>span]:text-xs", "[&>span]:opacity-70"]));
+    expect(c).toEqual(expect.arrayContaining(["flex-col", "gap-1", "[&>span]:text-body-xs", "[&>span]:opacity-70"]));
     for (const attr of ["selected-single", "range-start", "range-end"]) {
       expect(c).toContain(`data-[${attr}=true]:[&>span]:opacity-100`);
     }
-    expect(map.parts.dayExtra.fontSize).toBe("text/xs");
+    expect(map.parts.dayExtra.textStyle).toBe("body/xs");
   });
 
-  it("dias da semana e número da semana em text-xs e muted-foreground", () => {
+  it("dias da semana e número da semana em text-body-xs e muted-foreground", () => {
     for (const [part, classes] of [
       [map.parts.weekday, calendarClassNames.weekday],
       [map.parts.weekNumber, calendarClassNames.weekNumber],
     ] as const) {
-      expect(cls(classes)).toContain(`text-${suffix(part.fontSize)}`);
+      expect(cls(classes)).toContain(textStyleClass(part.textStyle));
       expect(cls(classes)).toContain(`text-${color(part.color)}`);
     }
   });

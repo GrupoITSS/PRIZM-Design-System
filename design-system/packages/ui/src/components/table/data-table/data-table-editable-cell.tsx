@@ -70,7 +70,7 @@ export function DataTableEditableCell({
         }}
       />
       {error ? (
-        <p id={errorId} className="text-sm text-destructive-strong">
+        <p id={errorId} className="text-body-sm text-destructive-strong">
           {error}
         </p>
       ) : null}

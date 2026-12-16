@@ -15,7 +15,7 @@
  * @see https://ui.shadcn.com/docs/components/kbd
  */
 export const kbdStyles = [
-  "bg-muted text-muted-foreground pointer-events-none inline-flex h-5 w-fit min-w-5 select-none items-center justify-center gap-1 rounded-sm px-1 font-sans text-xs font-medium [&_svg:not([class*='size-'])]:size-3",
+  "bg-muted text-muted-foreground pointer-events-none inline-flex h-5 w-fit min-w-5 select-none items-center justify-center gap-1 rounded-sm px-1 font-sans text-label-xs [&_svg:not([class*='size-'])]:size-3",
   "[[data-slot=tooltip-content]_&]:bg-current/20 [[data-slot=tooltip-content]_&]:text-current",
   "[[data-slot=button][data-variant=default]_&]:bg-primary-foreground/20 [[data-slot=button][data-variant=default]_&]:text-primary-foreground",
   "[[data-slot=button][data-variant=destructive]_&]:bg-destructive-foreground/20 [[data-slot=button][data-variant=destructive]_&]:text-destructive-foreground",
@@ -25,7 +25,7 @@ export const kbdGroupStyles = "inline-flex items-center gap-1";
 
 /** The "+" between keys (Figma KbdGroup "+ Separated"): regular weight, in the key's text color. */
 export const kbdSeparatorStyles = [
-  "text-muted-foreground font-sans text-xs font-normal",
+  "text-muted-foreground font-sans text-body-xs",
   "[[data-slot=tooltip-content]_&]:text-current",
   "[[data-slot=button][data-variant=default]_&]:text-primary-foreground",
   "[[data-slot=button][data-variant=destructive]_&]:text-destructive-foreground",

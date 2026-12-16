@@ -9,7 +9,7 @@ export const comboboxListStyles =
   "max-h-[min(18rem,calc(var(--available-height)-2.25rem))] overflow-y-auto scroll-py-1 overscroll-contain p-1 data-empty:p-0";
 
 export const comboboxItemStyles =
-  "relative flex w-full cursor-default select-none items-center gap-2 rounded-sm py-1 pl-1.5 pr-8 text-sm text-foreground outline-hidden data-disabled:pointer-events-none data-disabled:opacity-50 data-highlighted:bg-accent data-highlighted:text-accent-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4";
+  "relative flex w-full cursor-default select-none items-center gap-2 rounded-sm py-1 pl-1.5 pr-8 text-body-sm text-foreground outline-hidden data-disabled:pointer-events-none data-disabled:opacity-50 data-highlighted:bg-accent data-highlighted:text-accent-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4";
 
 // Foco, erro e disabled seguem o InputGroup (decisões de 27/10/2026): anel de 2px
 // em `ring` com a borda transparente; no erro a borda fica `destructive` e o anel
@@ -20,10 +20,10 @@ export const comboboxChipsStyles =
 
 /** Altura mínima e texto da caixa do Multiple por tamanho, como o Input. */
 export const comboboxChipsSizeStyles = {
-  sm: "min-h-control-height-sm text-xs",
-  md: "min-h-control-height-md text-sm",
-  lg: "min-h-control-height-lg text-base md:text-sm",
+  sm: "min-h-control-height-sm text-body-xs",
+  md: "min-h-control-height-md text-body-sm",
+  lg: "min-h-control-height-lg text-body-md md:text-body-sm",
 } as const;
 
 export const comboboxChipStyles =
-  "flex h-[calc(--spacing(5.25))] w-fit items-center justify-center gap-1 whitespace-nowrap rounded-sm bg-muted px-1.5 text-xs font-medium text-foreground has-data-[slot=combobox-chip-remove]:pr-0 has-disabled:pointer-events-none has-disabled:cursor-not-allowed";
+  "flex h-[calc(--spacing(5.25))] w-fit items-center justify-center gap-1 whitespace-nowrap rounded-sm bg-muted px-1.5 text-label-xs text-foreground has-data-[slot=combobox-chip-remove]:pr-0 has-disabled:pointer-events-none has-disabled:cursor-not-allowed";

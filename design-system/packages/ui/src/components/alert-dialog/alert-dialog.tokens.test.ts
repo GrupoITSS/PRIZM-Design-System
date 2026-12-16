@@ -10,6 +10,7 @@ import {
   alertDialogTitleStyles,
 } from "./alert-dialog.styles";
 import map from "./alert-dialog.tokens.json";
+import { textStyleClass, fontWeightClass } from "../../lib/text-style";
 
 // Figma token → Tailwind: "color/muted" → "muted", "spacing/6" → "6", "max-width/lg" → "lg".
 const color = (token: string) => token.replace(/^color\//, "");
@@ -63,11 +64,11 @@ describe("AlertDialog × mapa de tokens (alert-dialog.tokens.json)", () => {
   it("título e descrição: cor, tamanho e peso", () => {
     const t = classes(alertDialogTitleStyles);
     expect(t).toContain(`text-${color(p.title.text)}`);
-    expect(t).toContain(`text-${step(p.title.fontSize)}`);
-    expect(t).toContain(`font-${step(p.title.fontWeight)}`);
+    expect(t).toContain(textStyleClass(p.title.textStyle));
+    expect(t).toContain(fontWeightClass(p.title));
     const d = classes(alertDialogDescriptionStyles);
     expect(d).toContain(`text-${color(p.description.text)}`);
-    expect(d).toContain(`text-${step(p.description.fontSize)}`);
+    expect(d).toContain(textStyleClass(p.description.textStyle));
   });
 
   it("rodapé: espaço entre os botões também no celular", () => {

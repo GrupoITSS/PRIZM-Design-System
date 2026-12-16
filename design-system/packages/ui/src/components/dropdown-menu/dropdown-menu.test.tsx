@@ -81,7 +81,7 @@ describe("DropdownMenu: decisões de 04/11/2026", () => {
     );
   });
 
-  it("2: descrição em text-xs muted-foreground", async () => {
+  it("2: descrição em text-body-xs muted-foreground", async () => {
     render(
       <DropdownMenu
         trigger={<Button>Ações</Button>}
@@ -89,7 +89,7 @@ describe("DropdownMenu: decisões de 04/11/2026", () => {
       />,
     );
     await abrir();
-    expect(screen.getByText("Ver e editar")).toHaveClass("text-xs", "text-muted-foreground");
+    expect(screen.getByText("Ver e editar")).toHaveClass("text-body-xs", "text-muted-foreground");
   });
 
   it("3, 4 e 5: rótulo herda o texto do menu, separador em border, atalho em muted-foreground", () => {

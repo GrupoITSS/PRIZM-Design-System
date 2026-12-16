@@ -29,7 +29,7 @@
     },
     "item": {
       "text": "color/popover-foreground",
-      "fontSize": "text/sm",
+      "textStyle": "body/sm",
       "paddingX": "spacing/2",
       "paddingY": "spacing/1-5",
       "gap": "spacing/2",
@@ -39,7 +39,7 @@
     },
     "label": {
       "text": "color/popover-foreground",
-      "fontWeight": "font-weight/semibold",
+      "textStyle": "label/sm",
       "paddingX": "spacing/2",
       "paddingY": "spacing/1-5"
     },
@@ -49,11 +49,11 @@
     },
     "shortcut": {
       "text": "color/muted-foreground",
-      "fontSize": "text/xs"
+      "textStyle": "body/xs"
     },
     "description": {
       "text": "color/muted-foreground",
-      "fontSize": "text/xs"
+      "textStyle": "body/xs"
     },
     "inset": {
       "paddingLeft": "spacing/8"

@@ -9,6 +9,7 @@ import {
   drawerTitleStyles,
 } from "./drawer.styles";
 import map from "./drawer.tokens.json";
+import { textStyleClass } from "../../lib/text-style";
 
 // Token do Figma → Tailwind: "color/card" → "card", "spacing/1-5" → "1.5", "text/lg" → "lg",
 // "radius/lg" → "lg", "spacing/24" → "24".
@@ -86,10 +87,10 @@ describe("Drawer × mapa de tokens (drawer.tokens.json)", () => {
 
   it("título herda color/card-foreground; descrição em color/muted-foreground", () => {
     const t = cls(drawerTitleStyles);
-    expect(t).toEqual(expect.arrayContaining([`text-${step(p.title.fontSize)}`, "font-semibold"]));
+    expect(t).toEqual(expect.arrayContaining([textStyleClass(p.title.textStyle), "font-semibold"]));
     expect(t.some((x) => /^text-(foreground|card-foreground)$/.test(x))).toBe(false);
     expect(cls(drawerDescriptionStyles)).toEqual(
-      expect.arrayContaining([`text-${step(p.description.fontSize)}`, `text-${step(p.description.text)}`]),
+      expect.arrayContaining([textStyleClass(p.description.textStyle), `text-${step(p.description.text)}`]),
     );
   });
 });

@@ -24,10 +24,10 @@ Campos, na ordem do modelo:
 | `sources` | `figmaComponent` (URL do set com node-id), `figmaDocumentation` (frame de doc), `code`, `story` (caminhos no repo), `article` (URL do CMS), `pullRequests` (URLs), `jira` (chaves GIES) |
 | `variants` | Por variante: `background`, `text`, `border` (`null` quando não há), `shadow` se houver, `hover` com `rule` (a regra por tipo de fundo, em texto) e os tokens e opacidades da regra |
 | `states` | `focus` (`ring`, `ringWidth`, `ringOffset`, `ringOffsetWidth`), `pressed`, `disabled`, `loading` (opacidade e atributo) |
-| `sizes` | Por tamanho: `height`, `width` (nos quadrados), `paddingX`, `gap`, `radius`, `fontSize` |
+| `sizes` | Por tamanho: `height`, `width` (nos quadrados), `paddingX`, `gap`, `radius`, `textStyle` |
 | `divergences` | Lista de `{ where, figma, code, status: "aberta" }` para cada diferença Figma × código, incluindo as da paridade do inventário (etapa 1) ainda sem decisão do dono do DS |
 
-Nomes de token no formato do Figma (`color/primary`, `control-height/md`). Componente sem variantes de cor (ex.: Input) usa só as chaves que fazem sentido; não invente variante. O modelo desse caso é o `input.tokens.json` (PR #104):
+Nomes de token no formato do Figma (`color/primary`, `control-height/md`). A tipografia vai em `textStyle`, com o nome do estilo de texto do Core sem o `style/` (`label/sm`, `body/xs`, `heading/2xs`), e não em `fontSize` e `fontWeight` soltos (DS-112). `fontWeight` só fica para o peso de um estado (linha escolhida em medium). No teste, `textStyleClass` e `fontWeightClass` de `src/lib/text-style.ts` traduzem o mapa para a classe do código. Componente sem variantes de cor (ex.: Input) usa só as chaves que fazem sentido; não invente variante. O modelo desse caso é o `input.tokens.json` (PR #104):
 - `states`: `default`, `focus`, `error`, `errorFocus` e `disabled`, cada um com fundo, texto, borda e anel.
 - `parts`: as peças internas, como ícone inicial, botão de senha e botão do File.
 - `sizes`: com `paddingY`.

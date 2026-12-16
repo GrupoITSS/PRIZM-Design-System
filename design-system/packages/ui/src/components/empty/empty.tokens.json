@@ -43,10 +43,10 @@
         "note": "Área de 200 × 200 para uma ilustração. No Figma, Empty / Media › Variant=illustration traz a troca de instância Illustration (conjunto illustration_sandy_vectorjuice). Sem variável de largura: o tamanho é o da própria ilustração."
       }
     },
-    "title": { "color": "color/foreground", "fontSize": "text/lg/font-size", "fontWeight": "font-weight/medium" },
+    "title": { "color": "color/foreground", "textStyle": "heading/2xs" },
     "description": {
       "color": "color/muted-foreground",
-      "fontSize": "text/sm/font-size",
+      "textStyle": "body/sm",
       "link": { "underline": true, "hover": { "rule": "sublinhado de 2px, como o variant link do Button", "underlineThickness": 2 } }
     },
     "content": { "maxWidth": "max-width/sm", "gap": "spacing/4" }

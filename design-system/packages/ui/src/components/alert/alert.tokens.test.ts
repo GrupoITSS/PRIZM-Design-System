@@ -62,8 +62,7 @@ describe("Alert × mapa de tokens (alert.tokens.json)", () => {
 
   it("título: text/sm e font-weight/medium, com o espaço até a descrição", () => {
     const t = alertTitleStyles.split(" ");
-    expect(t).toContain("text-sm");
-    expect(t).toContain("font-medium");
+    expect(t).toContain("text-label-sm");
     expect(t).toContain(`mb-${step(map.layout.titleGap)}`);
   });
 

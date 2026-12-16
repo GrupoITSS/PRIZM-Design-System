@@ -61,7 +61,7 @@
     },
     "summary": {
       "text": "color/muted-foreground",
-      "fontSize": "text/sm",
+      "textStyle": "body/sm",
       "gap": "spacing/3",
       "pageSizeSelect": "Select size sm",
       "pageSizeOptions": [

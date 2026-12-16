@@ -11,7 +11,7 @@
  * Includes a11y-friendly defaults for text and grid lines inside Recharts.
  */
 export const chartContainerStyles =
-  "flex aspect-video justify-center text-xs " +
+  "flex aspect-video justify-center text-body-xs " +
   "[&_.recharts-cartesian-axis-tick_text]:fill-muted-foreground " +
   "[&_.recharts-cartesian-grid_line[stroke='#ccc']]:stroke-border/50 " +
   "[&_.recharts-curve.recharts-tooltip-cursor]:stroke-border " +
@@ -27,6 +27,6 @@ export const chartContainerStyles =
 
 export const chartTooltipContentStyles =
   "grid min-w-[8rem] items-start gap-1.5 rounded-lg border " +
-  "border-border/50 bg-background px-2.5 py-1.5 text-xs shadow-xl";
+  "border-border/50 bg-background px-2.5 py-1.5 text-body-xs shadow-xl";
 
 export const chartLegendContentStyles = "flex items-center justify-center gap-4";

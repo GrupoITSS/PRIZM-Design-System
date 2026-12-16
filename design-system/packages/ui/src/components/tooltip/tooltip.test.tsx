@@ -68,7 +68,7 @@ describe("Tooltip (PRIZM / shadcn)", () => {
 });
 
 describe("Tooltip · decisões de 06/11/2026", () => {
-  it("balão em tooltip/tooltip-foreground, text-xs, sem sombra nem borda, max-w-sm", async () => {
+  it("balão em tooltip/tooltip-foreground, text-body-xs, sem sombra nem borda, max-w-sm", async () => {
     render(
       <Tooltip content="Hint" defaultOpen>
         <button type="button">Trigger</button>
@@ -79,8 +79,7 @@ describe("Tooltip · decisões de 06/11/2026", () => {
     expect(content).toHaveClass(
       "bg-tooltip",
       "text-tooltip-foreground",
-      "text-xs",
-      "font-normal",
+      "text-body-xs",
       "max-w-sm",
       "rounded-md",
       "px-3",

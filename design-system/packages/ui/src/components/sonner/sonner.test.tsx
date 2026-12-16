@@ -96,7 +96,7 @@ describe("Toaster (Sonner)", () => {
       expect(button).toHaveClass("!h-control-height-sm", "!border-input");
     });
 
-    it("texto em text-sm e anel de foco do Prizm no toast", async () => {
+    it("texto em text-body-sm e anel de foco do Prizm no toast", async () => {
       render(<Toaster />);
       act(() => {
         toast("Evento criado");
@@ -104,7 +104,7 @@ describe("Toaster (Sonner)", () => {
       await screen.findByText("Evento criado");
       const item = toastOf("Evento criado");
       for (const c of toastBaseClassName.split(" ")) expect(item).toHaveClass(c);
-      expect(item).toHaveClass("!text-sm", "focus-visible:!ring-ring");
+      expect(item).toHaveClass("!text-body-sm", "focus-visible:!ring-ring");
     });
   });
 

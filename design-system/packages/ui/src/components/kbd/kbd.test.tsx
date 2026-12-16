@@ -62,7 +62,7 @@ describe("Kbd (PRIZM / shadcn)", () => {
     const seps = container.querySelectorAll('[data-slot="kbd-separator"]');
     expect(seps).toHaveLength(2);
     expect(group?.textContent).toBe("Ctrl+Alt+B");
-    expect(seps[0]).toHaveClass("text-muted-foreground", "font-normal");
+    expect(seps[0]).toHaveClass("text-muted-foreground", "text-body-xs");
   });
 
   it("não mostra separador sem a prop separator", () => {

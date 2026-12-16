@@ -9,6 +9,7 @@ import {
   sidebarMenuSubStyles,
 } from "./sidebar.styles";
 import map from "./sidebar.tokens.json";
+import { textStyleClass, fontWeightClass } from "../../lib/text-style";
 
 // Figma token name → Tailwind class suffix: "color/sidebar-primary" → "sidebar-primary",
 // "height/8" → "8", "text/xs" → "xs", "font-weight/medium" → "medium".
@@ -35,7 +36,7 @@ describe("Sidebar × mapa de tokens (sidebar.tokens.json)", () => {
     const s = map.states.active;
     expect(classes).toContain(`data-[active=true]:bg-${color(s.background)}`);
     expect(classes).toContain(`data-[active=true]:text-${color(s.text)}`);
-    expect(classes).toContain(`data-[active=true]:font-${step(s.fontWeight)}`);
+    expect(classes).toContain(fontWeightClass(s, "data-[active=true]:"));
   });
 
   it("foco: anel e espaço do mapa estão no anel de todas as peças interativas", () => {
@@ -71,7 +72,7 @@ describe("Sidebar × mapa de tokens (sidebar.tokens.json)", () => {
       expect(classes).toContain(`p-${step(tokens.padding)}`);
       expect(classes).toContain(`gap-${step(tokens.gap)}`);
       expect(classes).toContain(`rounded-${step(tokens.radius)}`);
-      expect(classes).toContain(`text-${step(tokens.fontSize)}`);
+      expect(classes).toContain(textStyleClass(tokens.textStyle));
     });
   }
 
@@ -79,8 +80,8 @@ describe("Sidebar × mapa de tokens (sidebar.tokens.json)", () => {
     const p = map.parts.groupLabel;
     const classes = split(sidebarGroupLabelStyles);
     expect(classes).toContain(`text-${color(p.text)}/${p.textOpacity * 100}`);
-    expect(classes).toContain(`text-${step(p.fontSize)}`);
-    expect(classes).toContain(`font-${step(p.fontWeight)}`);
+    expect(classes).toContain(textStyleClass(p.textStyle));
+    expect(classes).toContain(fontWeightClass(p));
     expect(classes).toContain(`h-${step(p.height)}`);
     expect(classes).toContain(`px-${step(p.paddingX)}`);
   });
@@ -115,8 +116,8 @@ describe("Sidebar × mapa de tokens (sidebar.tokens.json)", () => {
     const p = map.parts.badge;
     const classes = split(sidebarMenuBadgeStyles);
     expect(classes).toContain(`text-${color(p.text)}`);
-    expect(classes).toContain(`text-${step(p.fontSize)}`);
-    expect(classes).toContain(`font-${step(p.fontWeight)}`);
+    expect(classes).toContain(textStyleClass(p.textStyle));
+    expect(classes).toContain(fontWeightClass(p));
   });
 
   it("toda divergência está registrada como aberta, com Figma e código", () => {

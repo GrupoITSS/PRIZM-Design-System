@@ -110,7 +110,7 @@ function TextCell({
 }) {
   const text = formatTableText(value, format ?? undefined);
   return (
-    <div className="truncate text-sm/6">
+    <div className="truncate text-body-sm/6">
       {link ? (
         <a className={cn("hover:underline hover:underline-offset-4", RENDERER_FOCUS)} href={link}>
           {text}
@@ -138,7 +138,7 @@ function TextButtonCell({
         type="button"
         onClick={onClick}
         className={cn(
-          "truncate text-sm/6 w-full text-left hover:underline hover:cursor-pointer hover:underline-offset-4",
+          "truncate text-body-sm/6 w-full text-left hover:underline hover:cursor-pointer hover:underline-offset-4",
           RENDERER_FOCUS,
         )}
       >
@@ -165,7 +165,7 @@ function TextImageCell({
           <img src={value.imageUrl} alt="" className="h-full w-full object-cover" />
         )}
       </div>
-      <div className="text-sm/6 truncate">
+      <div className="text-body-sm/6 truncate">
         {link ? (
           <a
             className={cn("font-normal hover:underline hover:underline-offset-4", RENDERER_FOCUS)}
@@ -259,7 +259,7 @@ function BadgeCell({ tags, maxVisible = 2 }: { tags: unknown; maxVisible?: numbe
   const [groupRef, truncated] = useBadgeTruncated(normalized.map((t) => t.name).join("\u0000"));
 
   if (!normalized.length) {
-    return <span className="text-sm text-muted-foreground">—</span>;
+    return <span className="text-body-sm text-muted-foreground">—</span>;
   }
 
   const visible = normalized.slice(0, Math.max(0, maxVisible));
@@ -373,7 +373,7 @@ function StatusSummaryWithPopoverCell({
     statusItems.length > 0 ? (
       <div className="max-h-80 min-w-0 max-w-full overflow-y-auto overflow-x-hidden">
         <div
-          className="grid grid-cols-[minmax(0,4.5rem)_minmax(0,1fr)_minmax(0,7rem)] gap-x-2 border-b border-border pb-2 text-left text-xs font-medium text-muted-foreground"
+          className="grid grid-cols-[minmax(0,4.5rem)_minmax(0,1fr)_minmax(0,7rem)] gap-x-2 border-b border-border pb-2 text-left text-label-xs text-muted-foreground"
           role="row"
         >
           <span className="min-w-0 truncate">{headers.type}</span>
@@ -385,7 +385,7 @@ function StatusSummaryWithPopoverCell({
             <li
               // eslint-disable-next-line @eslint-react/no-array-index-key -- positional list, items have no stable id
               key={`${item.type}-${item.value}-${index}`}
-              className="grid grid-cols-[minmax(0,4.5rem)_minmax(0,1fr)_minmax(0,7rem)] gap-x-2 border-b border-border py-2 text-sm last:border-0"
+              className="grid grid-cols-[minmax(0,4.5rem)_minmax(0,1fr)_minmax(0,7rem)] gap-x-2 border-b border-border py-2 text-body-sm last:border-0"
               role="listitem"
             >
               <span className="min-w-0 truncate capitalize text-foreground">{item.type}</span>
@@ -407,7 +407,7 @@ function StatusSummaryWithPopoverCell({
         </ul>
       </div>
     ) : (
-      <span className="text-sm text-muted-foreground">—</span>
+      <span className="text-body-sm text-muted-foreground">—</span>
     );
 
   return (
@@ -500,7 +500,7 @@ export function renderPrizmCell<TRow = unknown>({
 
     case ContentRenderType.HOVER: {
       const popover = meta?.renderPopover;
-      const triggerNode = <span className="truncate text-sm/6">{toText(value)}</span>;
+      const triggerNode = <span className="truncate text-body-sm/6">{toText(value)}</span>;
 
       if (!popover) return triggerNode;
       // The trigger is a real button (06/11/2026): a span never received focus, so the keyboard
@@ -508,7 +508,7 @@ export function renderPrizmCell<TRow = unknown>({
       const triggerButton = (cursor: string) => (
         <button
           type="button"
-          className={cn("max-w-full truncate text-left text-sm/6", cursor, RENDERER_FOCUS)}
+          className={cn("max-w-full truncate text-left text-body-sm/6", cursor, RENDERER_FOCUS)}
         >
           {toText(value)}
         </button>
@@ -522,7 +522,7 @@ export function renderPrizmCell<TRow = unknown>({
           trigger={triggerButton("cursor-pointer")}
           content={
             <div className="space-y-2">
-              {popover.title ? <div className="text-sm font-medium">{popover.title}</div> : null}
+              {popover.title ? <div className="text-label-sm">{popover.title}</div> : null}
               {content}
             </div>
           }
@@ -534,7 +534,7 @@ export function renderPrizmCell<TRow = unknown>({
           trigger={triggerButton("cursor-help")}
           content={
             <div className="space-y-2">
-              {popover.title ? <div className="text-sm font-medium">{popover.title}</div> : null}
+              {popover.title ? <div className="text-label-sm">{popover.title}</div> : null}
               {content}
             </div>
           }
@@ -548,7 +548,7 @@ export function renderPrizmCell<TRow = unknown>({
       // Decision of 06/11/2026: the value is the row's list of actions, shown in the ActionMenu
       // (Figma: Dropdown cell). Before, "actions" had no renderer and showed the value as text.
       const actions = Array.isArray(value) ? (value as GridAction[]) : [];
-      if (!actions.length) return <span className="text-sm text-muted-foreground">—</span>;
+      if (!actions.length) return <span className="text-body-sm text-muted-foreground">—</span>;
       return (
         // Opening the menu or choosing an action must not trigger the row click (DataTable).
         <span className="inline-flex" onClick={(event) => event.stopPropagation()}>

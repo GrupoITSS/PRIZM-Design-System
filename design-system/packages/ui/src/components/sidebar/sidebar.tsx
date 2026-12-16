@@ -490,7 +490,7 @@ function SidebarGroup({ className, children, ...props }: React.ComponentProps<"d
   );
 }
 
-/** Rótulo do grupo, em `text-xs` com o texto a 70% (P1). */
+/** Rótulo do grupo, em `text-body-xs` com o texto a 70% (P1). */
 function SidebarGroupLabel({ className, asChild = false, id, ...props }: SidebarGroupLabelProps) {
   const Comp = asChild ? Slot.Root : "div";
   const group = React.use(SidebarGroupContext);
@@ -537,7 +537,7 @@ function SidebarGroupContent({ className, ...props }: React.ComponentProps<"div"
     <div
       data-slot="sidebar-group-content"
       data-sidebar="group-content"
-      className={cn("w-full text-sm", className)}
+      className={cn("w-full text-body-sm", className)}
       {...props}
     />
   );
@@ -748,8 +748,8 @@ function SidebarMenuSubButton({
       aria-current={isActive ? "page" : undefined}
       className={cn(
         sidebarMenuSubButtonStyles,
-        size === "sm" && "text-xs",
-        size === "md" && "text-sm",
+        size === "sm" && "text-body-xs",
+        size === "md" && "text-body-sm",
         className,
       )}
       {...props}

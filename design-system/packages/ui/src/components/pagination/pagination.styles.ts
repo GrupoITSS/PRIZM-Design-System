@@ -60,7 +60,7 @@ export const paginationBarStyles = "flex w-full flex-wrap items-center justify-b
 
 /** Grupo da esquerda: "Linhas por página", o seletor, o separador e o total. */
 export const paginationSummaryStyles =
-  "flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-muted-foreground";
+  "flex flex-wrap items-center gap-x-3 gap-y-2 text-body-sm text-muted-foreground";
 
 /** O seletor fica do tamanho do número. */
 export const paginationPageSizeStyles = "w-auto min-w-16";

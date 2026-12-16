@@ -67,7 +67,7 @@ describe("Badge (PRIZM / Figma)", () => {
 
   it("tamanhos sm (padrão), md e lg, como no Figma", () => {
     const { rerender } = render(<Badge variant="default">Tamanho</Badge>);
-    expect(screen.getByText("Tamanho")).toHaveClass("h-5", "gap-1", "text-xs");
+    expect(screen.getByText("Tamanho")).toHaveClass("h-5", "gap-1", "text-label-xs");
     rerender(
       <Badge variant="default" size="md">
         Tamanho
@@ -76,22 +76,22 @@ describe("Badge (PRIZM / Figma)", () => {
     expect(screen.getByText("Tamanho")).toHaveClass(
       "h-6",
       "gap-1.5",
-      "text-xs",
+      "text-label-xs",
     );
     rerender(
       <Badge variant="default" size="lg">
         Tamanho
       </Badge>,
     );
-    expect(screen.getByText("Tamanho")).toHaveClass("h-7", "gap-2", "text-sm");
+    expect(screen.getByText("Tamanho")).toHaveClass("h-7", "gap-2", "text-label-sm");
   });
 
-  it("segue o Figma: pill (raio full), peso semibold, padding de 8px e 20px de altura", () => {
+  it("segue o Figma: pill (raio full), label/xs, padding de 8px e 20px de altura", () => {
     render(<Badge variant="default">Figma</Badge>);
     expect(screen.getByText("Figma")).not.toHaveClass("rounded-md");
     expect(screen.getByText("Figma")).toHaveClass(
       "rounded-full",
-      "font-semibold",
+      "text-label-xs",
       "px-2",
       "py-0.5",
       "h-5",

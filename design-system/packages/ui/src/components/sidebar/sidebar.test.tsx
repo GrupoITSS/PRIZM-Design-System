@@ -217,9 +217,9 @@ describe("SidebarGroup", () => {
     expect(screen.getByTestId("grupo")).not.toHaveAttribute("role");
   });
 
-  it("rótulo em text-xs com o texto a 70% (P1)", () => {
+  it("rótulo em text-label-xs com o texto a 70% (P1)", () => {
     render(<Exemplo />);
-    expect(screen.getByText("Plataforma")).toHaveClass("text-xs", "text-sidebar-foreground/70");
+    expect(screen.getByText("Plataforma")).toHaveClass("text-label-xs", "text-sidebar-foreground/70");
   });
 });
 

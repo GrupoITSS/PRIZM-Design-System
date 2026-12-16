@@ -21,7 +21,7 @@ import { cva, type VariantProps } from "class-variance-authority";
  */
 export const badgeVariants = cva(
   [
-    "inline-flex w-fit items-center whitespace-nowrap rounded-full border font-semibold leading-none",
+    "inline-flex w-fit items-center whitespace-nowrap rounded-full border",
     "px-2 py-0.5",
     "[&_svg]:pointer-events-none [&_svg]:shrink-0",
     // Badge link only (asChild with an <a>): pointer, transition and the Button focus ring.
@@ -59,9 +59,9 @@ export const badgeVariants = cva(
       },
       // Same sizes in Figma (Size = sm, md, lg): height/5, height/6 and height/7.
       size: {
-        sm: "h-5 gap-1 text-xs [&_svg:not([class*='size-'])]:size-3",
-        md: "h-6 gap-1.5 text-xs [&_svg:not([class*='size-'])]:size-3.5",
-        lg: "h-7 gap-2 text-sm [&_svg:not([class*='size-'])]:size-4",
+        sm: "h-5 gap-1 text-label-xs [&_svg:not([class*='size-'])]:size-3",
+        md: "h-6 gap-1.5 text-label-xs [&_svg:not([class*='size-'])]:size-3.5",
+        lg: "h-7 gap-2 text-label-sm [&_svg:not([class*='size-'])]:size-4",
       },
       // `number` is the Figma "Badge Number": a round counter (min 20px wide) for digits.
       shape: {

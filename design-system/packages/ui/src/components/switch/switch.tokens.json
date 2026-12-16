@@ -70,12 +70,11 @@
     },
     "label": {
       "color": "color/foreground",
-      "fontSize": "text/sm",
-      "fontWeight": "font-weight/medium"
+      "textStyle": "label/sm"
     },
     "description": {
       "color": "color/muted-foreground",
-      "fontSize": "text/sm"
+      "textStyle": "body/sm"
     },
     "card": {
       "radius": "radius/md",

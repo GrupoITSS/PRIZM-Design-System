@@ -221,7 +221,7 @@ export const PhotoUpload = ({
             fallback={fallback}
             className={cn(
               ENTITY_AVATAR_SIZE_CLASS,
-              "!size-12 border border-border [&_[data-slot=avatar-fallback]]:bg-muted [&_[data-slot=avatar-fallback]]:text-sm [&_[data-slot=avatar-fallback]]:font-semibold [&_[data-slot=avatar-fallback]]:text-muted-foreground",
+              "!size-12 border border-border [&_[data-slot=avatar-fallback]]:bg-muted [&_[data-slot=avatar-fallback]]:text-body-sm [&_[data-slot=avatar-fallback]]:font-semibold [&_[data-slot=avatar-fallback]]:text-muted-foreground",
             )}
           />
         )}
@@ -229,7 +229,7 @@ export const PhotoUpload = ({
 
       <div className="flex flex-col gap-2 flex-1 min-w-0">
         {label && (
-          <p className="text-sm font-light text-foreground leading-5">
+          <p className="text-body-sm font-light text-foreground leading-5">
             {label}
             {required ? (
               <span className="text-destructive ml-0.5" aria-hidden>

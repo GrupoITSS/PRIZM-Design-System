@@ -25,11 +25,11 @@ export const appHeaderLogoStyles =
  * Link "Pular para o conteúdo" (P3, WCAG 2.4.1): fora da tela até receber foco.
  */
 export const appHeaderSkipLinkStyles =
-  "sr-only rounded-md bg-background px-3 py-2 text-sm font-medium text-foreground focus:not-sr-only focus:absolute focus:top-1 focus:left-2 focus:z-50 focus:ring-[3px] focus:ring-ring";
+  "sr-only rounded-md bg-background px-3 py-2 text-label-sm text-foreground focus:not-sr-only focus:absolute focus:top-1 focus:left-2 focus:z-50 focus:ring-[3px] focus:ring-ring";
 
 /** Gatilho do AppLauncher: Button com o visual do Select sm (DS-102, P2). */
 export const appLauncherTriggerStyles =
-  "inline-flex h-control-height-sm w-48 min-w-28 shrink items-center gap-2 rounded-md border border-input bg-input-background px-3 text-xs text-foreground shadow-xs outline-none transition-[color,box-shadow] hover:bg-accent hover:text-accent-foreground focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-ring-offset aria-expanded:ring-[3px] aria-expanded:ring-ring [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0";
+  "inline-flex h-control-height-sm w-48 min-w-28 shrink items-center gap-2 rounded-md border border-input bg-input-background px-3 text-body-xs text-foreground shadow-xs outline-none transition-[color,box-shadow] hover:bg-accent hover:text-accent-foreground focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-ring-offset aria-expanded:ring-[3px] aria-expanded:ring-ring [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0";
 
 /** Painel do AppLauncher: até 672px, limitado à tela. */
 export const appLauncherContentStyles =
@@ -48,12 +48,12 @@ export const appLauncherLearnMoreStyles = "-mt-2 h-auto self-start py-1 pl-14";
 export const appHeaderUserTriggerStyles =
   "inline-flex min-w-0 items-center gap-2 rounded-md text-right outline-none focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-ring-offset";
 
-export const appHeaderUserTextStyles = "hidden min-w-0 flex-col items-end text-xs leading-4 md:flex";
+export const appHeaderUserTextStyles = "hidden min-w-0 flex-col items-end text-body-xs leading-4 md:flex";
 
 export const appHeaderCompanyStyles = "inline-flex items-center gap-1 font-medium [&_svg]:size-3 [&_svg]:text-muted-foreground";
 
 /** Aviso de carga ou de erro do painel de soluções, acima da lista. */
-export const appLauncherStatusStyles = "mt-4 flex items-center gap-2 text-sm text-muted-foreground [&_svg]:size-4 [&_svg]:shrink-0";
+export const appLauncherStatusStyles = "mt-4 flex items-center gap-2 text-body-sm text-muted-foreground [&_svg]:size-4 [&_svg]:shrink-0";
 
 /** Erro do painel de soluções: `destructive-strong`, como o texto de erro dos campos. */
 export const appLauncherErrorStyles = "text-destructive-strong";

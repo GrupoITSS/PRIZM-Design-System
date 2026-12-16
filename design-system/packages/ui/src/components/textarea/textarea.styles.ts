@@ -16,10 +16,10 @@ const textareaBase =
 export const textareaVariants = cva(textareaBase, {
   variants: {
     size: {
-      sm: "min-h-16 py-1.5 text-xs",
+      sm: "min-h-16 py-1.5 text-body-xs",
       /** Cockpit sheets/forms (PAS-2115 / PAS-2346). */
-      md: "min-h-16 py-2 text-sm",
-      lg: "min-h-20 py-2 text-base md:text-sm",
+      md: "min-h-16 py-2 text-body-sm",
+      lg: "min-h-20 py-2 text-body-md md:text-body-sm",
     },
   },
   defaultVariants: {

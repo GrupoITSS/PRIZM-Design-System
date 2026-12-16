@@ -43,9 +43,9 @@ function FieldLegend({ className, variant = "legend", ...props }: FieldLegendPro
       data-slot="field-legend"
       data-variant={variant}
       className={cn(
-        "mb-3 font-medium",
-        "data-[variant=legend]:text-base",
-        "data-[variant=label]:text-sm",
+        "mb-3",
+        "data-[variant=legend]:text-label-md",
+        "data-[variant=label]:text-label-sm",
         className,
       )}
       {...props}
@@ -87,7 +87,7 @@ function FieldContent({ className, ...props }: FieldContentProps) {
   return (
     <div
       data-slot="field-content"
-      className={cn("group/field-content flex flex-1 flex-col gap-1.5 leading-snug", className)}
+      className={cn("group/field-content flex flex-1 flex-col gap-0 leading-snug", className)}
       {...props}
     />
   );
@@ -101,10 +101,10 @@ function FieldLabel({ className, required, ...props }: FieldLabelProps) {
       data-slot="field-label"
       required={required ?? fieldRequired}
       className={cn(
-        "group/field-label peer/field-label flex w-fit gap-2 leading-snug group-data-[disabled=true]/field:opacity-50",
+        "group/field-label peer/field-label flex w-fit gap-2 group-data-[disabled=true]/field:opacity-50",
         // The asterisk is a flex item: pull it back so it sits spacing/0-5 from the text, not gap-2.
         "[&>[data-slot=label-required]]:-ml-1.5",
-        "has-[>[data-slot=field]]:w-full has-[>[data-slot=field]]:flex-col has-[>[data-slot=field]]:rounded-md has-[>[data-slot=field]]:border [&>[data-slot=field]]:p-4",
+        "has-[>[data-slot=field]]:w-full has-[>[data-slot=field]]:flex-col has-[>[data-slot=field]]:items-stretch has-[>[data-slot=field]]:rounded-md has-[>[data-slot=field]]:border [&>[data-slot=field]]:p-4",
         "has-data-[state=checked]:bg-primary/5 has-data-[state=checked]:border-primary",
         className,
       )}
@@ -118,7 +118,7 @@ function FieldTitle({ className, ...props }: FieldTitleProps) {
     <div
       data-slot="field-label"
       className={cn(
-        "flex w-fit items-center gap-2 text-sm font-medium text-foreground leading-snug group-data-[disabled=true]/field:opacity-100",
+        "flex min-h-6 w-fit items-center gap-2 text-label-sm text-foreground group-data-[disabled=true]/field:opacity-100",
         className,
       )}
       {...props}
@@ -131,7 +131,7 @@ function FieldDescription({ className, ...props }: FieldDescriptionProps) {
     <p
       data-slot="field-description"
       className={cn(
-        "text-muted-foreground text-sm font-normal leading-normal group-has-[[data-orientation=horizontal]]/field:text-balance",
+        "text-muted-foreground text-body-sm leading-normal group-has-[[data-orientation=horizontal]]/field:text-balance",
         "nth-last-2:-mt-1 last:mt-0 [[data-variant=legend]+&]:-mt-1.5",
         "[&>a:hover]:text-primary [&>a]:underline [&>a]:underline-offset-4",
         className,
@@ -147,7 +147,7 @@ function FieldSeparator({ children, className, ...props }: FieldSeparatorProps) 
       data-slot="field-separator"
       data-content={!!children}
       className={cn(
-        "relative -my-2 h-5 text-sm group-data-[variant=outline]/field-group:-mb-2",
+        "relative -my-2 h-5 text-body-sm group-data-[variant=outline]/field-group:-mb-2",
         className,
       )}
       {...props}
@@ -198,7 +198,7 @@ function FieldError({ className, children, errors, ...props }: FieldErrorProps) 
     <div
       role="alert"
       data-slot="field-error"
-      className={cn("text-destructive text-sm font-normal", className)}
+      className={cn("text-destructive text-body-sm", className)}
       {...props}
     >
       {content}

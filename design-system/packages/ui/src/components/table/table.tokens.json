@@ -27,8 +27,7 @@
       "height": "height/10",
       "paddingX": "spacing/2",
       "text": "color/foreground",
-      "fontWeight": "font-weight/medium",
-      "fontSize": "text/sm",
+      "textStyle": "label/sm",
       "border": "color/border",
       "wrap": false,
       "sort": {
@@ -52,7 +51,7 @@
     "cell": {
       "padding": "spacing/2",
       "text": "color/foreground",
-      "fontSize": "text/sm",
+      "textStyle": "body/sm",
       "border": "color/border",
       "wrap": true
     },
@@ -67,7 +66,7 @@
     },
     "caption": {
       "text": "color/muted-foreground",
-      "fontSize": "text/sm",
+      "textStyle": "body/sm",
       "marginTop": "spacing/4"
     },
     "expand": {

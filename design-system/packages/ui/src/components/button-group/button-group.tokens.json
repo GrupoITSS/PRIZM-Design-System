@@ -58,8 +58,7 @@
       "radius": "radius/md",
       "paddingX": "spacing/4",
       "gap": "spacing/2",
-      "fontSize": "text/sm",
-      "fontWeight": "font-weight/medium",
+      "textStyle": "label/sm",
       "shadow": "style/shadow/xs"
     }
   },

@@ -14,7 +14,7 @@ import { Spinner } from "../spinner";
 // Pressed → :active, Disabled → :disabled. Loading is the `loading` prop.
 export const buttonVariants = cva(
   [
-    "inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-md font-sans text-sm font-medium outline-none",
+    "inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-md font-sans text-label-sm outline-none",
     "transition-[color,background-color,box-shadow,opacity]",
     // The 2px offset in the background color keeps the ring apart from the
     // button: ring is the primary color in every brand, so without the gap it
@@ -58,8 +58,8 @@ export const buttonVariants = cva(
         default: "h-control-height-md px-4",
         // xs and icon-xs come from @pas/ui. control-height-xs is 24px in every
         // brand (the WCAG 2.2 minimum target), Digitrol included.
-        xs: "h-control-height-xs gap-1 px-2 text-xs [&_svg]:size-3",
-        sm: "h-control-height-sm px-3 text-xs",
+        xs: "h-control-height-xs gap-1 px-2 text-label-xs [&_svg]:size-3",
+        sm: "h-control-height-sm px-3 text-label-xs",
         lg: "h-control-height-lg px-6",
         icon: "size-control-height-md",
         "icon-xs": "size-control-height-xs [&_svg]:size-3",

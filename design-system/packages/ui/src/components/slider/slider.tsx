@@ -129,7 +129,7 @@ export const Slider = function Slider({
     <div className={cn("flex w-full flex-col gap-1", disabled && "cursor-not-allowed", className)}>
       <div className={cn("flex w-full items-center gap-2", disabled && "cursor-not-allowed")}>
         {showLabels && (
-          <span className="text-sm font-medium text-foreground">{resolvedMinLabel}</span>
+          <span className="text-label-sm text-foreground">{resolvedMinLabel}</span>
         )}
 
         <SliderPrimitive.Root
@@ -173,7 +173,7 @@ export const Slider = function Slider({
                     data-state={isActive ? "open" : "closed"}
                     className={cn(
                       "pointer-events-none absolute left-1/2 bottom-full mb-2 -translate-x-1/2",
-                      "rounded-md border border-sidebar-border bg-popover px-2 py-1 text-xs font-medium text-popover-foreground shadow-md",
+                      "rounded-md border border-sidebar-border bg-popover px-2 py-1 text-label-xs text-popover-foreground shadow-md",
                       "whitespace-nowrap tabular-nums",
                       "opacity-0 scale-95 transition-[opacity,transform] duration-100 ease-out",
                       "data-[state=open]:opacity-100 data-[state=open]:scale-100",
@@ -188,11 +188,11 @@ export const Slider = function Slider({
         </SliderPrimitive.Root>
 
         {showLabels && (
-          <span className="ml-auto text-sm font-medium text-foreground">{resolvedMaxLabel}</span>
+          <span className="ml-auto text-label-sm text-foreground">{resolvedMaxLabel}</span>
         )}
       </div>
 
-      {Boolean(helperText) && <p className="text-sm text-destructive text-right">{helperText}</p>}
+      {Boolean(helperText) && <p className="text-body-sm text-destructive text-right">{helperText}</p>}
     </div>
   );
 };

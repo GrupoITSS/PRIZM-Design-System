@@ -12,6 +12,7 @@ import {
   contextMenuSubTriggerStyles,
 } from "./context-menu.styles";
 import map from "./context-menu.tokens.json";
+import { textStyleClass, fontWeightClass } from "../../lib/text-style";
 
 // Figma token → Tailwind: "color/popover" → "popover", "spacing/1-5" → "1.5", "radius/md" → "md",
 // "text/sm" → "sm", "border-width/1" → "" (border), "height/px" → "px".
@@ -40,7 +41,7 @@ describe("ContextMenu × mapa de tokens (context-menu.tokens.json)", () => {
 
   it("item: tamanho do texto, espaço, raio, ícone e destaque", () => {
     const c = cls(contextMenuItemStyles);
-    expect(c).toContain(`text-${step(p.item.fontSize)}`);
+    expect(c).toContain(textStyleClass(p.item.textStyle));
     expect(c).toContain(`px-${step(p.item.paddingX)}`);
     expect(c).toContain(`py-${step(p.item.paddingY)}`);
     expect(c).toContain(`gap-${step(p.item.gap)}`);
@@ -83,11 +84,11 @@ describe("ContextMenu × mapa de tokens (context-menu.tokens.json)", () => {
 
   it("rótulo, separador, atalho e descrição", () => {
     const l = cls(contextMenuLabelStyles);
-    expect(l).toContain(`font-${step(p.label.fontWeight)}`);
+    expect(l).toContain(fontWeightClass(p.label));
     expect(l).toContain(`px-${step(p.label.paddingX)}`);
     expect(l).toContain(`py-${step(p.label.paddingY)}`);
     // O texto do rótulo é o do menu (popover-foreground): nenhuma cor própria.
-    expect(l.some((x) => x.startsWith("text-") && x !== "text-sm")).toBe(false);
+    expect(l.some((x) => x.startsWith("text-") && x !== "text-label-sm")).toBe(false);
     expect(cls(contextMenuSeparatorStyles)).toContain(`bg-${step(p.separator.color)}`);
     expect(cls(contextMenuSeparatorStyles)).toContain(`h-${step(p.separator.height)}`);
     for (const [styles, part] of [
@@ -95,7 +96,7 @@ describe("ContextMenu × mapa de tokens (context-menu.tokens.json)", () => {
       [contextMenuItemDescriptionStyles, p.description],
     ] as const) {
       expect(cls(styles)).toContain(`text-${step(part.text)}`);
-      expect(cls(styles)).toContain(`text-${step(part.fontSize)}`);
+      expect(cls(styles)).toContain(textStyleClass(part.textStyle));
     }
   });
 

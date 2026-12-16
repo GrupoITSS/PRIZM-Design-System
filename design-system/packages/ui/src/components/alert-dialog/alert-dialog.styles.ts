@@ -34,7 +34,7 @@ export const alertDialogFooterStyles = "flex flex-col-reverse gap-2 sm:flex-row 
 export const alertDialogTitleStyles =
   "text-lg font-semibold text-foreground sm:group-has-data-[slot=alert-dialog-media]/alert-dialog-content:col-start-2";
 
-export const alertDialogDescriptionStyles = "text-sm text-muted-foreground";
+export const alertDialogDescriptionStyles = "text-body-sm text-muted-foreground";
 
 /**
  * Mídia: quadrado width/16 em color/muted, radius/md, ícone de 32px em color/foreground.

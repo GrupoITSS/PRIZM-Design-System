@@ -42,9 +42,9 @@ export const cardActionStyles =
 /**
  * CardTitle — text/base semibold, matching Figma (`text/base` + `font-weight/semibold`).
  */
-export const cardTitleStyles = "text-base font-semibold leading-none tracking-tight";
+export const cardTitleStyles = "text-label-md-strong";
 
 /**
  * CardDescription — text/sm muted.
  */
-export const cardDescriptionStyles = "text-sm text-muted-foreground";
+export const cardDescriptionStyles = "text-body-sm text-muted-foreground";

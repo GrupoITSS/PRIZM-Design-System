@@ -124,30 +124,27 @@
       "paddingX": "spacing/2",
       "paddingY": "spacing/0-5",
       "radius": "radius/full",
-      "fontWeight": "font-weight/semibold",
       "gap": "spacing/1",
       "icon": "height/3",
-      "fontSize": "text/xs"
+      "textStyle": "label/xs"
     },
     "md": {
       "height": "height/6",
       "paddingX": "spacing/2",
       "paddingY": "spacing/0-5",
       "radius": "radius/full",
-      "fontWeight": "font-weight/semibold",
       "gap": "spacing/1-5",
       "icon": "height/3-5",
-      "fontSize": "text/xs"
+      "textStyle": "label/xs"
     },
     "lg": {
       "height": "height/7",
       "paddingX": "spacing/2",
       "paddingY": "spacing/0-5",
       "radius": "radius/full",
-      "fontWeight": "font-weight/semibold",
       "gap": "spacing/2",
       "icon": "height/4",
-      "fontSize": "text/sm"
+      "textStyle": "label/sm"
     }
   },
   "shapes": {

@@ -9,6 +9,7 @@ import {
   treeStyles,
 } from "./tree.styles";
 import map from "./tree.tokens.json";
+import { textStyleClass, fontWeightClass } from "../../lib/text-style";
 
 // Figma token → Tailwind: "color/accent" → "accent", "spacing/2" → "2", "radius/md" → "md",
 // "height/8" → "8", "text/sm" → "sm", "font-weight/medium" → "medium".
@@ -26,7 +27,7 @@ describe("Tree × mapa de tokens (tree.tokens.json)", () => {
     expect(c).toContain(`px-${step(p.row.paddingX)}`);
     expect(c).toContain(`gap-${step(p.row.gap)}`);
     expect(c).toContain(`rounded-${step(p.row.radius)}`);
-    expect(cls(treeStyles)).toContain(`text-${step(p.row.fontSize)}`);
+    expect(cls(treeStyles)).toContain(textStyleClass(p.row.textStyle));
   });
 
   it("padrão: texto em foreground", () => {
@@ -43,7 +44,7 @@ describe("Tree × mapa de tokens (tree.tokens.json)", () => {
     const c = cls(treeItemRowStyles);
     expect(c).toContain(`data-[selected=true]:bg-${step(s.selected.background)}`);
     expect(c).toContain(`data-[selected=true]:text-${step(s.selected.text)}`);
-    expect(c).toContain(`data-[selected=true]:font-${step(s.selected.fontWeight)}`);
+    expect(c).toContain(fontWeightClass(s.selected, "data-[selected=true]:"));
   });
 
   it("foco: anel ring de 3px com offset ring-offset de 2px e a linha acima das outras", () => {
@@ -79,7 +80,7 @@ describe("Tree × mapa de tokens (tree.tokens.json)", () => {
 
   it("segunda linha: xs em muted-foreground; cor do texto da linha em hover e escolhida; sidebar-muted-foreground na Sidebar", () => {
     const c = cls(treeItemDescriptionStyles);
-    expect(c).toContain(`text-${step(p.description.fontSize)}`);
+    expect(c).toContain(textStyleClass(p.description.textStyle));
     expect(c).toContain(`text-${step(p.description.text)}`);
     // Contraste (07/12): muted-foreground sobre accent fica em 4,06–4,13:1 no escuro.
     expect(c).toContain("group-hover/tree-row:text-current!");

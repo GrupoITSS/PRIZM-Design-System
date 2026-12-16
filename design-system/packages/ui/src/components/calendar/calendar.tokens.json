@@ -28,21 +28,21 @@
       "size": "--cell-size: --spacing(8)",
       "radius": "radius/md",
       "text": "color/foreground",
-      "fontSize": "text/sm"
+      "textStyle": "body/sm"
     },
     "dayExtra": {
       "layout": "coluna, número em cima e <span> embaixo, gap spacing/1",
-      "fontSize": "text/xs",
+      "textStyle": "body/xs",
       "opacity": "70%; 100% no dia escolhido (sobre primary, 70% fica entre 3,29 e 3,57:1)",
       "cellSize": "48px ([--cell-size:--spacing(12)]), como o Size md"
     },
     "weekday": {
       "color": "color/muted-foreground",
-      "fontSize": "text/xs"
+      "textStyle": "body/xs"
     },
     "weekNumber": {
       "color": "color/muted-foreground",
-      "fontSize": "text/xs"
+      "textStyle": "body/xs"
     },
     "navButton": {
       "variant": "ghost (buttonVariant)",

@@ -6,7 +6,7 @@ import { cva, type VariantProps } from "class-variance-authority";
  */
 
 const dropzoneBase =
-  "group flex w-full max-w-2xl min-h-40 flex-col items-center justify-center gap-4 rounded-2xl border border-dashed border-muted-foreground bg-input/30 p-9 text-center text-sm transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-ring-offset data-[state=invalid]:focus-visible:ring-destructive";
+  "group flex w-full max-w-2xl min-h-40 flex-col items-center justify-center gap-4 rounded-2xl border border-dashed border-muted-foreground bg-input/30 p-9 text-center text-body-sm transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-ring-offset data-[state=invalid]:focus-visible:ring-destructive";
 
 export const dropzoneVariants = cva(dropzoneBase, {
   variants: {
@@ -30,12 +30,12 @@ export const dropzoneIconWrapperStyles =
   "flex size-14 items-center justify-center text-foreground group-data-[state=loading]:text-muted-foreground group-data-[state=invalid]:text-destructive";
 
 export const dropzoneInnerInputStyles =
-  "flex min-h-9 w-full min-w-0 max-w-xl flex-col items-center justify-center gap-1 rounded-md px-3 text-center text-sm font-medium sm:flex-row sm:text-left";
+  "flex min-h-9 w-full min-w-0 max-w-xl flex-col items-center justify-center gap-1 rounded-md px-3 text-center text-label-sm sm:flex-row sm:text-left";
 
 export const dropzoneInnerPrimaryTextStyles =
-  "text-sm font-normal text-foreground group-data-[state=invalid]:text-destructive";
+  "text-body-sm text-foreground group-data-[state=invalid]:text-destructive";
 
 export const dropzoneInnerSecondaryTextStyles =
-  "text-sm font-normal text-muted-foreground/70 group-data-[state=invalid]:text-destructive";
+  "text-body-sm text-muted-foreground/70 group-data-[state=invalid]:text-destructive";
 
-export const dropzoneDescriptionStyles = "mt-2 text-xs text-muted-foreground/90";
+export const dropzoneDescriptionStyles = "mt-2 text-body-xs text-muted-foreground/90";

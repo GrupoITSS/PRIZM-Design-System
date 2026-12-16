@@ -48,15 +48,12 @@
     },
     "title": {
       "color": "color/card-foreground",
-      "fontSize": "text/lg",
-      "fontWeight": "font-weight/semibold",
-      "fontFamily": "font/sans",
-      "lineHeight": "100%"
+      "textStyle": "heading/2xs",
+      "fontFamily": "font/sans"
     },
     "description": {
       "color": "color/muted-foreground",
-      "fontSize": "text/sm",
-      "fontWeight": "font-weight/normal",
+      "textStyle": "body/sm",
       "fontFamily": "font/sans"
     },
     "footer": {
