@@ -206,6 +206,7 @@ test('body, label and code text styles: same value on every platform, as text-<g
     'body-sm': ['14px', '20px', '400'],
     'body-xs': ['12px', '16px', '400'],
     'label-md': ['16px', '24px', '500'],
+    'label-md-strong': ['16px', '24px', '600'],
     'label-sm': ['14px', '20px', '500'],
     'label-xs': ['12px', '16px', '500'],
     'code-sm': ['12px', '16px', '400'],
