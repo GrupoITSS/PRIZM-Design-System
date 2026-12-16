@@ -17,7 +17,7 @@ export const popoverContentBase =
   "data-[side=left]:slide-in-from-right-2 " +
   "data-[side=right]:slide-in-from-left-2 " +
   "data-[side=top]:slide-in-from-bottom-2 " +
-  "origin-[--radix-popover-content-transform-origin]";
+  "origin-[var(--radix-popover-content-transform-origin)]";
 
 export const popoverContentVariants = cva(popoverContentBase, {
   variants: {

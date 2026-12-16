@@ -1,0 +1,49 @@
+{
+  "component": "HoverCard",
+  "description": "Mapa de tokens do HoverCard. Desde 15/12/2026 o painel segue o Popover (DS-114): no Figma, o Hover Card / Card usa as mesmas ligações do Core que o Popover, na largura md (288 px); no código, as mesmas classes de popoverContentBase, com w-72 e p-4. O hover-card.tokens.test.ts confere o mapa contra as classes e a paridade com o Popover.",
+  "sources": {
+    "figmaComponent": "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=29018-12875",
+    "figmaComposition": "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=29018-12868",
+    "code": "design-system/packages/ui/src/components/hover-card/hover-card.tsx",
+    "story": "design-system/apps/docs/stories/hover-card.stories.tsx",
+    "familyMap": "design-system/packages/ui/src/components/popover/popover.tokens.json",
+    "jira": [
+      "GIES-2207"
+    ]
+  },
+  "parts": {
+    "container": {
+      "background": "color/popover",
+      "text": "color/popover-foreground",
+      "border": "color/border",
+      "radius": "radius/md",
+      "shadow": "shadow/md",
+      "padding": "spacing/4",
+      "width": "w-72"
+    }
+  },
+  "states": {
+    "open": "data-state=open",
+    "closed": "data-state=closed"
+  },
+  "divergences": [
+    {
+      "where": "gatilho",
+      "figma": "Hover Card / Trigger, link com Default, Hover, Focus, Disabled e Pressed (exemplo)",
+      "code": "qualquer elemento passado em trigger",
+      "status": "representação"
+    },
+    {
+      "where": "Hover Card Reference",
+      "figma": "exemplo do kit novo do shadcn (cartão de fonte com setas), fora da publicação",
+      "code": "sem par",
+      "status": "exemplo; botões dentro do painel não são alcançáveis pelo teclado"
+    },
+    {
+      "where": "texto de exemplo",
+      "figma": "inglês (@nextjs, Slot)",
+      "code": "sem texto padrão",
+      "status": "representação"
+    }
+  ]
+}
