@@ -111,7 +111,7 @@ As curvas têm os nomes e os valores das do Tailwind: `ease-out` continua igual,
 
 ### Texto de corpo (`body`, `label`, `code`)
 
-Sete estilos de texto compostos (tamanho, entrelinha, peso e espaçamento entre letras), iguais em todas as marcas, plataformas e modos. Ficam nos sets `platforms/*`, junto dos `heading-*`, e a família vem da fonte do tema.
+Oito estilos de texto compostos (tamanho, entrelinha, peso e espaçamento entre letras), iguais em todas as marcas, plataformas e modos. Ficam nos sets `platforms/*`, junto dos `heading-*`, e a família vem da fonte do tema.
 
 | Token | Valor | Uso |
 |---|---|---|
@@ -119,6 +119,7 @@ Sete estilos de texto compostos (tamanho, entrelinha, peso e espaçamento entre 
 | `body-md` | 16 / 24 / 400 | Texto de leitura e parágrafos maiores |
 | `body-sm` | 14 / 20 / 400 | Texto padrão da interface: linhas de tabela, descrições, menus |
 | `body-xs` | 12 / 16 / 400 | Metadados: datas, autor, contadores, dicas |
+| `label-md` | 16 / 24 / 500 | Legenda de grupo de campos (`FieldLegend`), título de card, valor em destaque |
 | `label-sm` | 14 / 20 / 500 | Rótulos, títulos de item, botões |
 | `label-xs` | 12 / 16 / 500 | Rótulos pequenos, cabeçalho de seção da barra lateral, selos |
 | `code-sm` | mono 12 / 16 / 400 | Código, prefixo de token, IDs |
