@@ -16,12 +16,12 @@
     "Responsive": "orientation=\"responsive\""
   },
   "parts": {
-    "field": { "gap": "spacing/3" },
-    "label": { "text": "color/foreground", "fontSize": "text/sm", "fontWeight": "font-weight/medium" },
-    "description": { "text": "color/muted-foreground", "fontSize": "text/sm", "fontWeight": "font-weight/normal" },
-    "error": { "text": "color/destructive", "fontSize": "text/sm", "fontWeight": "font-weight/normal" },
-    "legend": { "fontSize": "text/base", "fontWeight": "font-weight/medium", "marginBottom": "spacing/3" },
-    "legendLabel": { "fontSize": "text/sm" },
+    "field": { "gap": "spacing/2-5" },
+    "label": { "text": "color/foreground", "textStyle": "label/sm" },
+    "description": { "text": "color/muted-foreground", "textStyle": "body/sm" },
+    "error": { "text": "color/destructive", "textStyle": "body/sm" },
+    "legend": { "textStyle": "label/md", "marginBottom": "spacing/3" },
+    "legendLabel": { "textStyle": "body/sm" },
     "group": { "gap": "spacing/7" },
     "separator": { "border": "color/border", "text": "color/muted-foreground", "height": "height/5" }
   },

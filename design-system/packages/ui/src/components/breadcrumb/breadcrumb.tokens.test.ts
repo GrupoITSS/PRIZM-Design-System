@@ -7,6 +7,7 @@ import {
   breadcrumbSeparatorStyles,
 } from "./breadcrumb.styles";
 import map from "./breadcrumb.tokens.json";
+import { textStyleClass, fontWeightClass } from "../../lib/text-style";
 
 // Figma token name → Tailwind class suffix: "color/foreground" → "foreground",
 // "spacing/1-5" → "1.5", "radius/xs" → "xs", "width/9" → "9", "text/sm" → "sm".
@@ -18,7 +19,7 @@ describe("Breadcrumb × mapa de tokens (breadcrumb.tokens.json)", () => {
   it("lista: cor, tamanho do texto e espaço por tamanho", () => {
     const classes = split(breadcrumbListStyles);
     expect(classes).toContain(`text-${color(map.list.text)}`);
-    expect(classes).toContain(`text-${step(map.list.fontSize)}`);
+    expect(classes).toContain(textStyleClass(map.list.textStyle));
     expect(classes).toContain(`gap-${step(map.sizes.sm.gap)}`);
     expect(classes).toContain(`sm:gap-${step(map.sizes.md.gap)}`);
   });
@@ -45,7 +46,7 @@ describe("Breadcrumb × mapa de tokens (breadcrumb.tokens.json)", () => {
     const classes = split(breadcrumbPageStyles);
     expect(classes).toContain(`text-${color(p.text)}`);
     expect(classes).toContain(`gap-${step(p.gap)}`);
-    expect(classes).toContain(`font-${step(p.fontWeight)}`);
+    expect(classes).toContain(fontWeightClass(p));
   });
 
   it("reticências: tamanho, raio, cor e hover do mapa", () => {

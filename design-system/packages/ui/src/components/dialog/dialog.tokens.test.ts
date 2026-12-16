@@ -11,6 +11,7 @@ import {
   dialogTitleStyles,
 } from "./dialog.styles";
 import map from "./dialog.tokens.json";
+import { textStyleClass, fontWeightClass } from "../../lib/text-style";
 
 // Figma token → Tailwind: "color/background" → "background", "spacing/1-5" → "1.5",
 // "radius/lg" → "lg", "text/lg" → "lg", "shadow/lg" → "lg", "max-width/lg" → "lg".
@@ -72,9 +73,8 @@ describe("Dialog × mapa de tokens (dialog.tokens.json)", () => {
 
   it("título: cor, tamanho, peso e altura de linha 100%", () => {
     const c = cls(dialogTitleStyles);
-    expect(c).toContain(`text-${step(p.title.fontSize)}`);
-    expect(c).toContain(`font-${step(p.title.fontWeight)}`);
-    expect(c).toContain("leading-none");
+    expect(c).toContain(textStyleClass(p.title.textStyle));
+    expect(c).toContain(fontWeightClass(p.title));
     // A cor do título vem do conteúdo (text-card-foreground), sem classe própria.
     expect(cls(dialogContentStyles)).toContain(`text-${step(p.title.color)}`);
   });
@@ -82,7 +82,7 @@ describe("Dialog × mapa de tokens (dialog.tokens.json)", () => {
   it("descrição: cor e tamanho", () => {
     const c = cls(dialogDescriptionStyles);
     expect(c).toContain(`text-${step(p.description.color)}`);
-    expect(c).toContain(`text-${step(p.description.fontSize)}`);
+    expect(c).toContain(textStyleClass(p.description.textStyle));
   });
 
   it("rodapé: espaço entre os botões, coluna no celular com a principal em cima, linha à direita", () => {

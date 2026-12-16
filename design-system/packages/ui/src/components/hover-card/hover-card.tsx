@@ -20,15 +20,15 @@ import type { HoverCardProps } from "./hover-card.types";
  *
  * ```tsx
  * <HoverCard
- *   trigger={<span>@prizm</span>}
- *   content={
- *     <div className="space-y-1">
- *       <p className="text-sm font-semibold">@prizm</p>
- *       <p className="text-xs text-muted-foreground">
- *         Design system multi-apps da PAS.
- *       </p>
- *     </div>
- *   }
+ * trigger={<span>@prizm</span>}
+ * content={
+ * <div className="space-y-1">
+ * <p className="text-label-sm">@prizm</p>
+ * <p className="text-body-xs text-muted-foreground">
+ * Design system multi-apps da PAS.
+ * </p>
+ * </div>
+ * }
  * />
  * ```
  *

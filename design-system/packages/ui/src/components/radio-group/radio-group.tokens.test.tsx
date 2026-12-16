@@ -13,6 +13,7 @@ import {
   radioItemWrapperClasses,
 } from "./radio-group.styles";
 import map from "./radio-group.tokens.json";
+import { textStyleClass, fontWeightClass } from "../../lib/text-style";
 
 // Figma token name → Tailwind class suffix: "color/input-strong" → "input-strong",
 // "radius/full" → "full", "spacing/1-5" → "1.5", "width/4" → "4".
@@ -61,8 +62,8 @@ describe("RadioGroup × mapa de tokens (radio-group.tokens.json)", () => {
   });
 
   it("textos e espaçamento do mapa", () => {
-    expect(radioItemLabelClasses.split(" ")).toContain(`font-${suffix(map.parts.label.fontWeight)}`);
-    expect(radioItemDescriptionClasses.split(" ")).toContain(`text-${suffix(map.parts.description.fontSize)}`);
+    expect(radioItemLabelClasses.split(" ")).toContain(fontWeightClass(map.parts.label));
+    expect(radioItemDescriptionClasses.split(" ")).toContain(textStyleClass(map.parts.description.textStyle));
     expect(radioItemDescriptionClasses.split(" ")).toContain(`text-${color(map.parts.description.color)}`);
     expect(radioItemContentClasses.split(" ")).toContain(`gap-${size(map.spacing.labelToDescription)}`);
     expect(radioItemWrapperClasses.split(" ")).toContain(`gap-${size(map.spacing.circleToText)}`);

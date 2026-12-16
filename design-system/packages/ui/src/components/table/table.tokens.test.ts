@@ -8,6 +8,7 @@ import {
   tableRow,
 } from "./table.styles";
 import map from "./table.tokens.json";
+import { textStyleClass } from "../../lib/text-style";
 
 // Figma token name -> Tailwind class suffix: "color/border" -> "border", "spacing/2" -> "2".
 const color = (token: string) => token.replace(/^color\//, "");
@@ -61,7 +62,7 @@ describe("Table × mapa de tokens (table.tokens.json)", () => {
     const l = map.parts.caption;
     const c = cls(tableCaption);
     expect(c).toContain(`text-${color(l.text)}`);
-    expect(c).toContain(`text-${step(l.fontSize)}`);
+    expect(c).toContain(textStyleClass(l.textStyle));
     expect(c).toContain(`mt-${step(l.marginTop)}`);
   });
 

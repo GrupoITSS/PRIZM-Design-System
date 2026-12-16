@@ -161,7 +161,7 @@ function AppLauncher({
         ))}
       </ul>
       {filtered.length === 0 && !loading && !error && (
-        <p role="status" className="mt-4 text-sm text-muted-foreground">
+        <p role="status" className="mt-4 text-body-sm text-muted-foreground">
           {labels.noSolutions}
         </p>
       )}
@@ -321,7 +321,7 @@ function AppHeader({
             <div data-slot="app-header-account-menu" className="flex flex-col gap-2 p-2">
               {hasCompanies && (
                 <div className="flex flex-col gap-2">
-                  <p className="px-2 pt-1 text-xs font-medium text-muted-foreground">{labels.company}</p>
+                  <p className="px-2 pt-1 text-label-xs text-muted-foreground">{labels.company}</p>
                   {(companies?.length ?? 0) > COMPANY_SEARCH_THRESHOLD && (
                     <InputGroup size="sm">
                       <InputGroupAddon>

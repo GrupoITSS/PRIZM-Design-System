@@ -23,9 +23,9 @@ export const datePickerTriggerVariants = cva(
         false: "w-auto",
       },
       size: {
-        sm: "h-control-height-sm text-xs",
-        md: "h-control-height-md text-sm",
-        lg: "h-control-height-lg text-base md:text-sm",
+        sm: "h-control-height-sm text-body-xs",
+        md: "h-control-height-md text-body-sm",
+        lg: "h-control-height-lg text-body-md md:text-body-sm",
       },
     },
     defaultVariants: {

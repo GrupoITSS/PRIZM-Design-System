@@ -5,6 +5,7 @@ import {
   buttonGroupVariants,
 } from "./button-group.styles";
 import map from "./button-group.tokens.json";
+import { textStyleClass, fontWeightClass } from "../../lib/text-style";
 
 // Figma token name → Tailwind class suffix: "color/border" → "border", "spacing/4" → "4",
 // "text/sm" → "sm", "radius/md" → "md", "style/shadow/xs" → "shadow-xs".
@@ -74,8 +75,8 @@ describe("ButtonGroup × mapa de tokens (button-group.tokens.json)", () => {
     expect(classes).toContain(`rounded-${step(p.radius)}`);
     expect(classes).toContain(`px-${step(p.paddingX)}`);
     expect(classes).toContain(`gap-${step(p.gap)}`);
-    expect(classes).toContain(`text-${step(p.fontSize)}`);
-    expect(classes).toContain(`font-${step(p.fontWeight)}`);
+    expect(classes).toContain(textStyleClass(p.textStyle));
+    expect(classes).toContain(fontWeightClass(p));
     expect(classes).toContain(`shadow-${step(p.shadow)}`);
   });
 

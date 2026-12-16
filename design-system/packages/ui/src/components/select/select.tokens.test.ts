@@ -8,6 +8,7 @@ import {
   selectViewportStyles,
 } from "./select.styles";
 import map from "./select.tokens.json";
+import { textStyleClass, fontWeightClass } from "../../lib/text-style";
 
 // Figma token name → Tailwind class suffix: "color/input" → "input",
 // "control-height/md" → "control-height-md", "shadow/xs" → "shadow-xs",
@@ -96,7 +97,7 @@ describe("Select × mapa de tokens (select.tokens.json)", () => {
     expect(classes).toContain(`pl-${spacing(p.paddingLeft)}`);
     expect(classes).toContain(`pr-${spacing(p.paddingRight)}`);
     expect(classes).toContain(`py-${spacing(p.paddingY)}`);
-    expect(classes).toContain(`text-${suffix(p.fontSize)}`);
+    expect(classes).toContain(textStyleClass(p.textStyle));
     expect(classes).toContain(
       `data-[highlighted]:bg-${color(p.highlighted.background)}`,
     );
@@ -126,8 +127,8 @@ describe("Select × mapa de tokens (select.tokens.json)", () => {
     const classes = split(selectLabelStyles);
     const p = map.parts.label;
     expect(classes).toContain(`text-${color(p.text)}`);
-    expect(classes).toContain(`text-${suffix(p.fontSize)}`);
-    expect(classes).toContain(`font-${suffix(p.fontWeight)}`);
+    expect(classes).toContain(textStyleClass(p.textStyle));
+    expect(classes).toContain(fontWeightClass(p));
     expect(classes).toContain(`px-${spacing(p.paddingX)}`);
     expect(classes).toContain(`py-${spacing(p.paddingY)}`);
   });

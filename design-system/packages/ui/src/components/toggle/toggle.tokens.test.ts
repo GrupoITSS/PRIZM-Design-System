@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { toggleVariants } from "./toggle.styles";
 import map from "./toggle.tokens.json";
+import { textStyleClass, fontWeightClass } from "../../lib/text-style";
 
 // Figma token name → Tailwind class suffix: "color/primary" → "primary",
 // "control-height/md" → "control-height-md", "spacing/1-5" → "1.5", "text/sm" → "sm".
@@ -64,8 +65,8 @@ describe("Toggle × mapa de tokens (toggle.tokens.json)", () => {
 
   it("texto, raio, espaço e ícone do mapa", () => {
     const classes = classesOf("default");
-    expect(classes).toContain(`text-${step(map.typography.fontSize)}`);
-    expect(classes).toContain(`font-${step(map.typography.fontWeight)}`);
+    expect(classes).toContain(textStyleClass(map.typography.textStyle));
+    expect(classes).toContain(fontWeightClass(map.typography));
     expect(classes).toContain(`rounded-${step(map.radius)}`);
     expect(classes).toContain(`gap-${step(map.gap)}`);
     // width/4 = 16px = size-4

@@ -297,12 +297,12 @@ function NavigationMenuPanelLinkInstance({
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               {icon}
-              <span className="text-sm font-normal leading-none">{label}</span>
+              <span className="text-body-sm leading-none">{label}</span>
             </div>
             {badge}
           </div>
           {Boolean(description) && (
-            <p className="mt-1 line-clamp-2 text-sm leading-snug text-muted-foreground">
+            <p className="mt-1 line-clamp-2 text-body-sm leading-snug text-muted-foreground">
               {description}
             </p>
           )}
@@ -317,17 +317,17 @@ function NavigationMenuPanelLinkInstance({
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             {icon}
-            <span className="text-sm font-normal leading-none">{label}</span>
+            <span className="text-body-sm leading-none">{label}</span>
           </div>
           {badge}
         </div>
         {Boolean(description) && (
-          <p className="mt-1 line-clamp-2 text-sm leading-snug text-muted-foreground">
+          <p className="mt-1 line-clamp-2 text-body-sm leading-snug text-muted-foreground">
             {description}
           </p>
         )}
         {children && children.length > 0 && (
-          <ul className="mt-2 space-y-1 text-xs text-muted-foreground">
+          <ul className="mt-2 space-y-1 text-body-xs text-muted-foreground">
             {children.map((child, index) => (
               // eslint-disable-next-line @eslint-react/no-array-index-key -- positional list, items have no stable id
               <li key={child.id ?? index}>

@@ -33,14 +33,35 @@ Template: frame `25019:4489` "Button — Documentação Prizm", na página "Butt
 | `border-width/border` | `border-width/1` |
 | `stroke-width/stroke-[1-33]` | `stroke-width/1-33` |
 | `opacity/opacity-50`, `-60` | `opacity/50`, `opacity/60` |
-| `font/font-sans`, `font-weight/*`, `text/<t>/font-size`, `line-height` | `font/sans`, `font-weight/*`, `text/<t>/*` |
-| estilo de texto local | desligar; a tipografia fica nas variáveis |
+| `font/font-sans`, `font-weight/*`, `text/<t>/font-size`, `line-height` | o estilo de texto do Core da combinação (ver Tipografia, abaixo) |
+| estilo de texto local do kit (`text-sm/leading-normal/*`, Geist) | o estilo de texto do Core da combinação (ver Tipografia, abaixo) |
 | sombra local | `style/shadow/xs` (estilo do Core) |
 
 5. Com o ok, rode `scripts/rebind-core.js` primeiro com `__DRY__ = true`, mostre `unmapped` e `manual`, depois com `false`. Inclua nos `__ROOTS__` as dependências (ícones, Spinner, Kbd…) **e os componentes de apoio da página** (item de lista, busca, menus de exemplo, avatar dentro do set). No Combobox (27/10), só o set principal foi religado: o Menu Item, a busca, os quatro Command Menus e o avatar ficaram no kit, e o artigo afirmou o contrário.
 6. Os nós em `manual` (overrides em instância aninhada, id `I…;…`): quando o valor do override é o mesmo do componente principal, que já está no Core, `resetOverrides()` na instância grava e passa a herdar (os 30 chevrons do Combobox). Trocar o paint do nó `I…` pode não gravar; liste esses para conferir à mão. Filtre o reset pelo componente de origem: só as instâncias do que você está religando. Na Table (06/11), um reset em todas as células apagou o conteúdo de 8 instâncias de Progress e Toggle Group, que são de outro componente, e o plugin não traz de volta.
 7. Recontar as variáveis locais em todas as raízes da página numa chamada nova. O que sobrar tem de vir de outro componente ainda não religado (no Combobox, o Checkbox e o título de grupo do Command): registre quais, no frame e no artigo.
 8. Confira 2 ou 3 variantes em temas diferentes pelo `get_screenshot` (ver Armadilhas no SKILL.md).
+
+### Tipografia: estilos de texto do Core (DS-112, 16/12/2026)
+
+Todo texto de componente usa um estilo de texto do Core. O estilo leva tamanho, entrelinha, peso e espaçamento entre letras, ligados às variáveis da coleção Platform; a família vem do tema. Escolha pela combinação de tamanho e peso do texto:
+
+| Tamanho | Regular | Medium ou Semibold |
+|---|---|---|
+| 12 px | `style/body/xs` | `style/label/xs` |
+| 14 px | `style/body/sm` | `style/label/sm` |
+| 16 px | `style/body/md` | `style/label/md` (medium), `style/label/md-strong` (semibold) |
+| 18 px | `style/body/lg` | `style/heading/2xs` (título de Dialog, Sheet, Drawer, Empty) |
+| 20 px | | `style/heading/xs` |
+| mono 12 px | `style/code/sm` | |
+
+- Semibold em 12 e 14 px vira medium (`label/xs`, `label/sm`). Foi a decisão do Badge e dos rótulos de menu: não há `-strong` nesses tamanhos.
+- Entrelinha 100% (`leading-none`) vira a do estilo (14 → 20 no rótulo de formulário). Onde o rótulo precisa de 24 px, como o Label com o botão de info, a altura vem do quadro (altura mínima 24), não do texto.
+- Geist, Poppins e Nunito Sans viram Inter pelo estilo. A fonte da marca vem do modo do tema, não de outro estilo.
+- Fora da escala (capa de arquivo, iniciais de 8 e 10 px do Avatar, número de destaque de exemplo): estilo local oculto no `[PRIZM] Componentes`, com nome começando em `_` (`_thumbnail/*`, `_avatar/iniciais-8`), para não publicar. Não aumente a escala do Core para um caso só.
+- Nenhum texto de componente fica solto. Feche a etapa com a varredura: todo texto tem estilo `style/*` ou `_*`.
+
+No código, os estilos viram os utilitários do preset (`text-body-sm`, `text-label-xs`, `text-label-md-strong`); o `heading/*` vira `text-lg font-semibold` e equivalentes, porque o preset não tem utilitário de heading.
 
 Defeitos de kit que apareceram no Button e valem conferir em todo componente: tamanhos de ícone com min/max fixos e proporção travada (não seguem `control-height`), estado hover sem mudança visual, altura fixa em px em vez do token.
 

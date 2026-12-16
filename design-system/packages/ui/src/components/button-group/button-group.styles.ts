@@ -36,7 +36,7 @@ export type ButtonGroupVariantProps = VariantProps<typeof buttonGroupVariants>;
 
 /** Classes para o texto/label dentro do grupo (ButtonGroupText). */
 export const buttonGroupTextClass =
-  "bg-muted shadow-xs flex items-center gap-2 rounded-md border px-4 text-sm font-medium [&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none";
+  "bg-muted shadow-xs flex items-center gap-2 rounded-md border px-4 text-label-sm [&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none";
 
 /**
  * Classes para o separador dentro do grupo (ButtonGroupSeparator). A cor segue a variante do

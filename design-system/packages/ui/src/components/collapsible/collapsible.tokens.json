@@ -18,8 +18,7 @@
     "trigger": {
       "text": "color/foreground",
       "fontFamily": "font/sans",
-      "fontSize": "text/sm",
-      "fontWeight": "font-weight/medium",
+      "textStyle": "label/sm",
       "paddingX": "spacing/2",
       "paddingY": "spacing/4",
       "gap": "spacing/4",

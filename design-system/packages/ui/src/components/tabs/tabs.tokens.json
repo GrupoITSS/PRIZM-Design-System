@@ -54,7 +54,7 @@
     "disabled": { "opacity": "opacity/50", "attribute": "disabled" }
   },
   "sizes": {
-    "md": { "fontSize": "text/sm", "iconGap": "spacing/2" }
+    "md": { "textStyle": "body/sm", "iconGap": "spacing/2" }
   },
   "divergences": [
     {

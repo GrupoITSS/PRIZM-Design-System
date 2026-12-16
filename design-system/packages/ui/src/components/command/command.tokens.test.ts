@@ -9,6 +9,7 @@ import {
   commandShortcutStyles,
 } from "./command.styles";
 import map from "./command.tokens.json";
+import { textStyleClass } from "../../lib/text-style";
 
 // Figma token name → Tailwind class suffix: "color/popover" → "popover",
 // "radius/lg" → "lg", "spacing/1-5" → "1.5", "height/12" → "12".
@@ -60,6 +61,6 @@ describe("Command × mapa de tokens (command.tokens.json)", () => {
 
   it("atalho do mapa", () => {
     expect(cls(commandShortcutStyles)).toContain(`text-${color(map.parts.shortcut.color)}`);
-    expect(cls(commandShortcutStyles)).toContain(`text-${suffix(map.parts.shortcut.fontSize)}`);
+    expect(cls(commandShortcutStyles)).toContain(textStyleClass(map.parts.shortcut.textStyle));
   });
 });

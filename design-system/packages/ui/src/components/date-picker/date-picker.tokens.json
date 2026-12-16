@@ -88,7 +88,7 @@
       "paddingY": "spacing/2",
       "gap": "spacing/2",
       "radius": "radius/md",
-      "fontSize": "text/xs"
+      "textStyle": "body/xs"
     },
     "md": {
       "height": "control-height/md",
@@ -96,7 +96,7 @@
       "paddingY": "spacing/2",
       "gap": "spacing/2",
       "radius": "radius/md",
-      "fontSize": "text/sm"
+      "textStyle": "body/sm"
     },
     "lg": {
       "height": "control-height/lg",
@@ -104,7 +104,7 @@
       "paddingY": "spacing/2",
       "gap": "spacing/2",
       "radius": "radius/md",
-      "fontSize": "text/sm"
+      "textStyle": "body/sm"
     }
   },
   "divergences": [

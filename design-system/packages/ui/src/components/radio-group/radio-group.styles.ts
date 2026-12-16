@@ -21,7 +21,7 @@ export function getRadioGroupRootClasses(
   return ["group/radio-group flex", directionClass, gapClass].filter(Boolean).join(" ");
 }
 
-export const radioItemWrapperClasses = "flex items-start gap-2 text-sm text-foreground";
+export const radioItemWrapperClasses = "flex items-start gap-2 text-body-sm text-foreground";
 
 export const radioItemControlClasses = [
   // Layout e reset de botão nativo
@@ -46,8 +46,8 @@ export const radioItemIndicatorClasses =
 /** Ponto de 8px (width/2 no Figma). */
 export const radioItemDotClasses = "size-2 fill-current";
 
-export const radioItemContentClasses = "flex flex-col gap-1.5";
+export const radioItemContentClasses = "flex flex-col gap-0.5";
 
-export const radioItemLabelClasses = "font-medium leading-none text-foreground";
+export const radioItemLabelClasses = "text-label-sm text-foreground";
 
-export const radioItemDescriptionClasses = "text-sm text-muted-foreground leading-snug";
+export const radioItemDescriptionClasses = "text-body-sm text-muted-foreground leading-snug";

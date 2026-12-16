@@ -5,6 +5,7 @@ import { Field, FieldContent, FieldDescription, FieldLabel, FieldTitle } from ".
 import { Checkbox } from "./checkbox";
 import { checkboxRootVariants } from "./checkbox.styles";
 import map from "./checkbox.tokens.json";
+import { textStyleClass, fontWeightClass } from "../../lib/text-style";
 
 // Figma token name → Tailwind class suffix: "color/input-strong" → "input-strong",
 // "radius/xs" → "xs", "width/3-5" → "3.5", "spacing/4" → "4".
@@ -66,8 +67,8 @@ describe("Checkbox × mapa de tokens (checkbox.tokens.json)", () => {
     const rotulo = screen.getByText("Aceito os termos");
     const l = map.parts.label;
     expect(rotulo).toHaveClass(`text-${color(l.color)}`);
-    expect(rotulo).toHaveClass(`text-${suffix(l.fontSize)}`);
-    expect(rotulo).toHaveClass(`font-${suffix(l.fontWeight)}`);
+    expect(rotulo).toHaveClass(textStyleClass(l.textStyle));
+    expect(rotulo).toHaveClass(fontWeightClass(l));
   });
 
   it("Type Box: o FieldLabel que envolve um Field vira o cartão do mapa", () => {

@@ -11,6 +11,7 @@ import {
   inputOTPWrapperInvalid,
 } from "./input-otp.styles";
 import map from "./input-otp.tokens.json";
+import { textStyleClass } from "../../lib/text-style";
 
 // Figma token name → Tailwind class suffix: "color/input" → "input",
 // "control-height/md" → "control-height-md", "shadow/xs" → "shadow-xs",
@@ -83,7 +84,7 @@ describe("InputOTP × mapa de tokens (input-otp.tokens.json)", () => {
       const classes = slotClasses(size);
       expect(classes).toContain(`size-${scale(tokens.size)}`);
       // lg: text-base abaixo do breakpoint md (divergência aberta); o Figma mostra o desktop.
-      const fontClass = size === "lg" ? `md:text-${suffix(tokens.fontSize)}` : `text-${suffix(tokens.fontSize)}`;
+      const fontClass = size === "lg" ? textStyleClass(tokens.textStyle, "md:") : textStyleClass(tokens.textStyle);
       expect(classes).toContain(fontClass);
     });
   }

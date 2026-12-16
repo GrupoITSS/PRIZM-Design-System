@@ -12,6 +12,7 @@ import {
 import map from "./combobox.tokens.json";
 import { INPUT_GROUP_BASE_CLASSES } from "../input-group/input-group.styles";
 import { inputVariants } from "../input/input.styles";
+import { textStyleClass } from "../../lib/text-style";
 
 // Figma token name → Tailwind class suffix: "color/input" → "input",
 // "control-height/md" → "control-height-md", "shadow/xs" → "shadow-xs",
@@ -101,7 +102,7 @@ describe("Combobox × mapa de tokens (combobox.tokens.json)", () => {
     const p = map.parts.chip;
     expect(classes).toContain(`bg-${color(p.background)}`);
     expect(classes).toContain(`text-${color(p.text)}`);
-    expect(classes).toContain(`text-${suffix(p.fontSize)}`);
+    expect(classes).toContain(textStyleClass(p.textStyle));
     expect(classes).toContain(`rounded-${suffix(p.radius)}`);
   });
 
@@ -119,13 +120,13 @@ describe("Combobox × mapa de tokens (combobox.tokens.json)", () => {
     const p = map.parts.item;
     expect(classes).toContain(`text-${color(p.text)}`);
     expect(classes).toContain(`rounded-${suffix(p.radius)}`);
-    expect(classes).toContain(`text-${suffix(p.fontSize)}`);
+    expect(classes).toContain(textStyleClass(p.textStyle));
     expect(classes).toContain(`data-highlighted:bg-${color(p.highlighted.background)}`);
     expect(classes).toContain(`data-highlighted:text-${color(p.highlighted.text)}`);
   });
 
   it("group label e avatar: só no Figma, registrados como divergência", () => {
-    expect(map.parts.groupLabel.fontSize).toBe("text/xs");
+    expect(map.parts.groupLabel.textStyle).toBe("body/xs");
     expect(map.parts.avatar.size).toBe(20);
     expect(map.divergences.some((d) => d.where.includes("Show Avatar"))).toBe(true);
   });
@@ -140,7 +141,7 @@ describe("Combobox × mapa de tokens (combobox.tokens.json)", () => {
       expect(classes).toContain(`py-${spacing(tokens.paddingY)}`);
       // lg: text-base abaixo do breakpoint md (divergência aberta); o Figma mostra o desktop.
       const fontClass =
-        size === "lg" ? `md:text-${suffix(tokens.fontSize)}` : `text-${suffix(tokens.fontSize)}`;
+        size === "lg" ? textStyleClass(tokens.textStyle, "md:") : textStyleClass(tokens.textStyle);
       expect(classes).toContain(fontClass);
     });
 
@@ -159,7 +160,7 @@ describe("Combobox × mapa de tokens (combobox.tokens.json)", () => {
       expect(chips).toHaveClass(`min-h-${scale(tokens.height)}`);
       // lg: text-base abaixo do breakpoint md, como o Default (divergência aberta).
       expect(chips).toHaveClass(
-        size === "lg" ? `md:text-${suffix(tokens.fontSize)}` : `text-${suffix(tokens.fontSize)}`,
+        size === "lg" ? textStyleClass(tokens.textStyle, "md:") : textStyleClass(tokens.textStyle),
       );
       cleanup();
     });

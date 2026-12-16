@@ -74,21 +74,21 @@
       "paddingX": "spacing/3",
       "paddingY": "spacing/1-5",
       "radius": "radius/md",
-      "fontSize": "text/xs"
+      "textStyle": "body/xs"
     },
     "md": {
       "minHeight": "height/16",
       "paddingX": "spacing/3",
       "paddingY": "spacing/2",
       "radius": "radius/md",
-      "fontSize": "text/sm"
+      "textStyle": "body/sm"
     },
     "lg": {
       "minHeight": "height/20",
       "paddingX": "spacing/3",
       "paddingY": "spacing/2",
       "radius": "radius/md",
-      "fontSize": "text/sm"
+      "textStyle": "body/sm"
     }
   },
   "divergences": [

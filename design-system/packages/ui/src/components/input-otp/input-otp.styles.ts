@@ -44,9 +44,9 @@ export const inputOTPSlotLast = "";
 export const inputOTPSlotVariants = cva(slotBase, {
   variants: {
     size: {
-      sm: "size-control-height-sm text-xs",
-      md: "size-control-height-md text-sm",
-      lg: "size-control-height-lg text-base md:text-sm",
+      sm: "size-control-height-sm text-body-xs",
+      md: "size-control-height-md text-body-sm",
+      lg: "size-control-height-lg text-body-md md:text-body-sm",
     },
   },
   defaultVariants: {

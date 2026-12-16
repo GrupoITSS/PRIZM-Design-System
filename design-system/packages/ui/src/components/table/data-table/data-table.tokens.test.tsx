@@ -71,7 +71,7 @@ describe("DataTable × mapa de tokens (data-table.tokens.json)", () => {
       ]),
     );
     expect(cls(s.dataTableGroupCell)).toEqual(
-      expect.arrayContaining(["h-10", `px-${step(map.parts.groupRow.paddingX)}`, "font-medium"]),
+      expect.arrayContaining(["h-10", `px-${step(map.parts.groupRow.paddingX)}`, "text-label-sm"]),
     );
     expect(cls(s.dataTableSummaryRow)).toEqual(expect.arrayContaining(["border-t", "bg-muted/50"]));
     expect(cls(s.dataTableExpandCell)).toContain("w-12");

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { kbdGroupStyles, kbdSeparatorStyles, kbdStyles } from "./kbd.styles";
 import map from "./kbd.tokens.json";
+import { textStyleClass, fontWeightClass } from "../../lib/text-style";
 
 // Figma token name → Tailwind class suffix: "color/muted" → "muted",
 // "spacing/1" → "1", "radius/sm" → "sm", "text/xs" → "xs".
@@ -46,8 +47,8 @@ describe("Kbd × mapa de tokens (kbd.tokens.json)", () => {
     expect(kbd).toContain(`gap-${step(s.gap)}`);
     expect(kbd).toContain(`rounded-${step(s.radius)}`);
     expect(kbd).toContain(`font-${step(s.fontFamily)}`);
-    expect(kbd).toContain(`text-${step(s.fontSize)}`);
-    expect(kbd).toContain(`font-${step(s.fontWeight)}`);
+    expect(kbd).toContain(textStyleClass(s.textStyle));
+    expect(kbd).toContain(fontWeightClass(s));
     // 12px = size-3
     expect(kbd.some((c) => c.endsWith("]:size-3"))).toBe(true);
   });
@@ -59,8 +60,8 @@ describe("Kbd × mapa de tokens (kbd.tokens.json)", () => {
   it("separador: cor, tamanho e peso do mapa estão nas classes", () => {
     const sep = map.parts.separator;
     expect(separator).toContain(`text-${color(sep.text)}`);
-    expect(separator).toContain(`text-${step(sep.fontSize)}`);
-    expect(separator).toContain(`font-${step(sep.fontWeight)}`);
+    expect(separator).toContain(textStyleClass(sep.textStyle));
+    expect(separator).toContain(fontWeightClass(sep));
   });
 
   it("estados: o mapa registra que o Kbd é estático, e o código não tem hover nem foco", () => {

@@ -32,8 +32,7 @@
     },
     "heading": {
       "color": "color/muted-foreground",
-      "fontSize": "text/xs",
-      "fontWeight": "font-weight/medium",
+      "textStyle": "label/xs",
       "paddingX": "spacing/2",
       "paddingY": "spacing/1-5"
     },
@@ -43,11 +42,11 @@
       "paddingX": "spacing/2",
       "paddingY": "spacing/1-5",
       "gap": "spacing/2",
-      "fontSize": "text/sm"
+      "textStyle": "body/sm"
     },
     "shortcut": {
       "color": "color/muted-foreground",
-      "fontSize": "text/xs"
+      "textStyle": "body/xs"
     }
   },
   "states": {

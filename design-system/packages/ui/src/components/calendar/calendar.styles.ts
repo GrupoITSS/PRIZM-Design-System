@@ -35,20 +35,20 @@ export const calendarClassNames = {
   nav: "absolute inset-x-0 top-0 flex w-full items-center justify-between gap-1",
   navButton: "size-(--cell-size) aria-disabled:opacity-50 p-0 select-none",
   monthCaption: "flex items-center justify-center h-(--cell-size) w-full px-(--cell-size)",
-  dropdowns: "w-full flex items-center text-sm font-medium justify-center h-(--cell-size) gap-1.5",
+  dropdowns: "w-full flex items-center text-label-sm justify-center h-(--cell-size) gap-1.5",
   dropdownRoot:
     "border-input shadow-xs has-focus:border-transparent has-focus:ring-2 has-focus:ring-ring relative rounded-md border",
   dropdown: "bg-popover absolute inset-0 opacity-0",
   captionLabelBase: "select-none font-medium",
-  captionLabelAsLabel: "text-sm",
+  captionLabelAsLabel: "text-body-sm",
   captionLabelAsDropdown:
-    "[&>svg]:text-muted-foreground flex h-8 items-center gap-1 rounded-md pl-2 pr-1 text-sm [&>svg]:size-3.5",
+    "[&>svg]:text-muted-foreground flex h-8 items-center gap-1 rounded-md pl-2 pr-1 text-body-sm [&>svg]:size-3.5",
   table: "w-full border-collapse",
   weekdays: "flex",
-  weekday: "text-muted-foreground flex-1 select-none rounded-md text-xs font-normal",
+  weekday: "text-muted-foreground flex-1 select-none rounded-md text-body-xs",
   week: "mt-2 flex w-full",
   weekNumberHeader: "select-none w-(--cell-size)",
-  weekNumber: "text-muted-foreground select-none text-xs",
+  weekNumber: "text-muted-foreground select-none text-body-xs",
   dayBase:
     "relative w-full h-full p-0 text-center [&:last-child_[data-range-middle=true]]:rounded-r-md! group/day aspect-square select-none",
   dayRangeMiddleRoundingWithWeekNumber: "[&:nth-child(2)_[data-range-middle=true]]:rounded-l-md!",
@@ -70,7 +70,7 @@ export const calendarDayButtonStyles = [
   // Base size & shape (Figma: 32x32, rounded-md). Coluna, para o dia com conteúdo extra
   // (Custom Day Button no Figma): o número em cima e o <span> embaixo, em text-xs a 70%.
   "flex aspect-square size-auto w-full min-w-(--cell-size) flex-col items-center justify-center gap-1 rounded-md p-0 font-normal leading-none",
-  "[&>span]:text-xs [&>span]:opacity-70",
+  "[&>span]:text-body-xs [&>span]:opacity-70",
   // Sobre primary, o texto extra a 70% fica abaixo de 4,5:1 (3,29 a 3,57:1): 100% no dia selecionado.
   "data-[selected-single=true]:[&>span]:opacity-100 data-[range-start=true]:[&>span]:opacity-100 data-[range-end=true]:[&>span]:opacity-100",
 

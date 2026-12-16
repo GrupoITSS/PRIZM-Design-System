@@ -65,13 +65,10 @@
     "radius": "radius/lg",
     "borderWidth": "border-width/1",
     "title": {
-      "fontSize": "text/sm/font-size",
-      "lineHeight": "text/sm/line-height",
-      "fontWeight": "font-weight/medium"
+      "textStyle": "label/sm"
     },
     "description": {
-      "fontSize": "text/sm/font-size",
-      "fontWeight": "font-weight/normal"
+      "textStyle": "body/sm"
     },
     "action": {
       "gap": "spacing/4",

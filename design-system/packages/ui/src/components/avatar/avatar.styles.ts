@@ -44,7 +44,7 @@ export const avatarImageStyles =
 
 /** AvatarFallback: iniciais em text-sm (md, lg, xl), 10px no sm e 8px no xs (text-xs estourava o círculo de 20px), muted nos dois modos. */
 export const avatarFallbackStyles =
-  "flex size-full items-center justify-center rounded-full bg-muted text-sm text-muted-foreground group-data-[shape=square]/avatar:rounded-md group-data-[size=sm]/avatar:text-[10px] group-data-[size=xs]/avatar:text-[8px]";
+  "flex size-full items-center justify-center rounded-full bg-muted text-body-sm text-muted-foreground group-data-[shape=square]/avatar:rounded-md group-data-[size=sm]/avatar:text-[10px] group-data-[size=xs]/avatar:text-[8px]";
 
 /** AvatarBadge: indicador de status no canto inferior direito, no tamanho do avatar (6 a 14 px). */
 export const avatarBadgeVariants = cva(
@@ -85,4 +85,4 @@ export const avatarGroupStyles =
  * 22px num contador xs de 20px).
  */
 export const avatarGroupCountStyles =
-  "relative flex h-8 min-w-8 shrink-0 items-center justify-center rounded-full bg-muted px-0.5 text-sm font-medium whitespace-nowrap tabular-nums text-muted-foreground ring-2 ring-background group-has-data-[size=xs]/avatar-group:h-5 group-has-data-[size=xs]/avatar-group:min-w-5 group-has-data-[size=xs]/avatar-group:text-xs group-has-data-[size=sm]/avatar-group:h-6 group-has-data-[size=sm]/avatar-group:min-w-6 group-has-data-[size=sm]/avatar-group:text-xs group-has-data-[size=lg]/avatar-group:h-10 group-has-data-[size=lg]/avatar-group:min-w-10 group-has-data-[size=xl]/avatar-group:h-12 group-has-data-[size=xl]/avatar-group:min-w-12";
+  "relative flex h-8 min-w-8 shrink-0 items-center justify-center rounded-full bg-muted px-0.5 text-label-sm whitespace-nowrap tabular-nums text-muted-foreground ring-2 ring-background group-has-data-[size=xs]/avatar-group:h-5 group-has-data-[size=xs]/avatar-group:min-w-5 group-has-data-[size=xs]/avatar-group:text-label-xs group-has-data-[size=sm]/avatar-group:h-6 group-has-data-[size=sm]/avatar-group:min-w-6 group-has-data-[size=sm]/avatar-group:text-label-xs group-has-data-[size=lg]/avatar-group:h-10 group-has-data-[size=lg]/avatar-group:min-w-10 group-has-data-[size=xl]/avatar-group:h-12 group-has-data-[size=xl]/avatar-group:min-w-12";

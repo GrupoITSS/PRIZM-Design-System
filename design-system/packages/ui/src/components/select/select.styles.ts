@@ -15,10 +15,10 @@ const selectTriggerBase =
 export const selectTriggerVariants = cva(selectTriggerBase, {
   variants: {
     size: {
-      sm: "h-control-height-sm text-xs",
+      sm: "h-control-height-sm text-body-xs",
       /** Cockpit sheets/forms (PAS-2115 / PAS-2346). */
-      md: "h-control-height-md text-sm",
-      lg: "h-control-height-lg text-base md:text-sm",
+      md: "h-control-height-md text-body-sm",
+      lg: "h-control-height-lg text-body-md md:text-body-sm",
     },
     /**
      * `default` tem borda e fundo de campo. `ghost` não tem borda nem fundo, usa a largura do
@@ -53,11 +53,11 @@ export const selectViewportStyles =
 
 /** Estilos do item de opção do Select. */
 export const selectItemStyles =
-  "relative flex w-full cursor-default select-none items-center rounded-sm py-1.5 pl-2 pr-8 text-sm outline-none data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50";
+  "relative flex w-full cursor-default select-none items-center rounded-sm py-1.5 pl-2 pr-8 text-body-sm outline-none data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50";
 
 /** Estilos do label de grupo no dropdown (`Select.Label`). */
 export const selectLabelStyles =
-  "px-2 py-1.5 text-xs font-medium text-muted-foreground";
+  "px-2 py-1.5 text-label-xs text-muted-foreground";
 
 /** Estilos do separador de opções. */
 export const selectSeparatorStyles = "-mx-1 my-1 h-px bg-border";
@@ -74,7 +74,7 @@ export const selectFooterSeparatorStyles = "mx-1 mb-1 h-px shrink-0 bg-border";
 
 /** Estilos do item de ação no footer do Select. */
 export const selectFooterItemStyles =
-  "relative flex w-full cursor-pointer select-none items-center gap-2 rounded-sm px-2 py-1.5 text-sm text-foreground outline-none transition-colors hover:bg-accent hover:text-accent-foreground";
+  "relative flex w-full cursor-pointer select-none items-center gap-2 rounded-sm px-2 py-1.5 text-body-sm text-foreground outline-none transition-colors hover:bg-accent hover:text-accent-foreground";
 
 /** Cabeçalho fixo da lista (título de seção), acima das opções. Par do footer. */
 export const selectHeaderStyles = "p-1 pb-0";

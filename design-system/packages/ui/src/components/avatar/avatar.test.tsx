@@ -237,10 +237,10 @@ describe("Avatar: decisões de 04/11/2026", () => {
     expect(container.querySelector("[data-slot='avatar-badge']")).toBeInTheDocument();
   });
 
-  it("4: iniciais em 8px (xs), 10px (sm) e text-sm (md+)", () => {
+  it("4: iniciais em 8px (xs), 10px (sm) e text-body-sm (md+)", () => {
     render(<Avatar fallback="TX" />);
     const fb = screen.getByText("TX").closest("[data-slot='avatar-fallback']");
-    expect(fb).toHaveClass("text-sm");
+    expect(fb).toHaveClass("text-body-sm");
     expect(fb?.className).toContain("group-data-[size=xs]/avatar:text-[8px]");
     expect(fb?.className).toContain("group-data-[size=sm]/avatar:text-[10px]");
   });
@@ -292,7 +292,7 @@ describe("Avatar: decisões de 04/11/2026", () => {
     render(<AvatarGroupCount aria-label="Mais 3 pessoas">+3</AvatarGroupCount>);
     const c = screen.getByLabelText("Mais 3 pessoas");
     // Pílula (DS-73): altura e largura mínima do avatar; cresce com o número.
-    expect(c).toHaveClass("h-8", "min-w-8", "px-0.5", "text-sm", "font-medium");
+    expect(c).toHaveClass("h-8", "min-w-8", "px-0.5", "text-label-sm");
     expect(c).not.toHaveClass("size-8");
     for (const s of [
       "xs:h-5",

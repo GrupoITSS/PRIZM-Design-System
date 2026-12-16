@@ -17,7 +17,7 @@
       "paddingX": "spacing/2",
       "gap": "spacing/2",
       "radius": "radius/md",
-      "fontSize": "text/sm",
+      "textStyle": "body/sm",
       "fontFamily": "font/sans",
       "icon": "16px (size-4, sem token)"
     },
@@ -33,7 +33,7 @@
       "gap": "spacing/1"
     },
     "description": {
-      "fontSize": "text/xs",
+      "textStyle": "body/xs",
       "text": "color/muted-foreground",
       "textOnAccent": "cor do texto da linha (accent-foreground), em hover e escolhida",
       "textInSidebar": "color/sidebar-muted-foreground"

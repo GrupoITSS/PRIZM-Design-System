@@ -71,13 +71,13 @@
     "chip": {
       "background": "color/muted",
       "text": "color/foreground",
-      "fontSize": "text/xs",
+      "textStyle": "label/xs",
       "radius": "radius/sm",
       "removeAriaLabel": "Remover {valor}"
     },
     "groupLabel": {
       "text": "color/muted-foreground",
-      "fontSize": "text/xs",
+      "textStyle": "body/xs",
       "note": "No Figma, empilhado no campo (Show Group Label). No código o rótulo do campo é Field; ComboboxLabel rotula grupos da lista."
     },
     "avatar": {
@@ -93,7 +93,7 @@
     "item": {
       "text": "color/foreground",
       "radius": "radius/sm",
-      "fontSize": "text/sm",
+      "textStyle": "body/sm",
       "highlighted": {
         "background": "color/accent",
         "text": "color/accent-foreground"
@@ -111,7 +111,7 @@
       "paddingY": "spacing/2",
       "gap": "spacing/2",
       "radius": "radius/md",
-      "fontSize": "text/xs"
+      "textStyle": "body/xs"
     },
     "md": {
       "height": "control-height/md",
@@ -119,7 +119,7 @@
       "paddingY": "spacing/2",
       "gap": "spacing/2",
       "radius": "radius/md",
-      "fontSize": "text/sm"
+      "textStyle": "body/sm"
     },
     "lg": {
       "height": "control-height/lg",
@@ -127,7 +127,7 @@
       "paddingY": "spacing/2",
       "gap": "spacing/2",
       "radius": "radius/md",
-      "fontSize": "text/sm"
+      "textStyle": "body/sm"
     }
   },
   "divergences": [

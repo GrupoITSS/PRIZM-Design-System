@@ -42,7 +42,7 @@
     "default": { "height": "control-height/md", "minWidth": "control-height/md", "paddingX": "spacing/2" },
     "lg": { "height": "control-height/lg", "minWidth": "control-height/lg", "paddingX": "spacing/2-5" }
   },
-  "typography": { "fontSize": "text/sm", "fontWeight": "font-weight/medium" },
+  "typography": { "textStyle": "label/sm" },
   "radius": "radius/md",
   "gap": "spacing/2",
   "icon": { "size": "width/4" },

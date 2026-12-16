@@ -28,13 +28,11 @@
     },
     "title": {
       "text": "color/card-foreground",
-      "fontSize": "text/base",
-      "fontWeight": "font-weight/semibold"
+      "textStyle": "label/md-strong"
     },
     "description": {
       "text": "color/muted-foreground",
-      "fontSize": "text/sm",
-      "fontWeight": "font-weight/normal"
+      "textStyle": "body/sm"
     },
     "action": {
       "gap": "spacing/2",

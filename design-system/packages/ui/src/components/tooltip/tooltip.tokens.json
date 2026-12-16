@@ -21,8 +21,7 @@
     },
     "text": {
       "color": "color/tooltip-foreground",
-      "fontSize": "text/xs",
-      "fontWeight": "font-weight/normal",
+      "textStyle": "body/xs",
       "fontFamily": "font/sans"
     },
     "arrow": {

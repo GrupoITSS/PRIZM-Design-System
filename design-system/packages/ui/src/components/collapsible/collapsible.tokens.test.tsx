@@ -6,6 +6,7 @@ import {
   collapsibleTriggerStyles,
 } from "./collapsible.styles";
 import map from "./collapsible.tokens.json";
+import { textStyleClass, fontWeightClass } from "../../lib/text-style";
 
 // Figma token → Tailwind: "color/accent" → "accent", "radius/md" → "md", "text/sm" → "sm",
 // "width/4" → "4", "opacity/50" → "50", "font/sans" → "sans".
@@ -19,8 +20,8 @@ describe("Collapsible × mapa de tokens (collapsible.tokens.json)", () => {
   it("gatilho: texto, tamanho, peso, espaço, raio e gap até o ícone", () => {
     const c = cls(collapsibleTriggerStyles);
     expect(c).toContain(`text-${step(p.trigger.text)}`);
-    expect(c).toContain(`text-${step(p.trigger.fontSize)}`);
-    expect(c).toContain(`font-${step(p.trigger.fontWeight)}`);
+    expect(c).toContain(textStyleClass(p.trigger.textStyle));
+    expect(c).toContain(fontWeightClass(p.trigger));
     expect(c).toContain(`px-${step(p.trigger.paddingX)}`);
     expect(c).toContain(`py-${step(p.trigger.paddingY)}`);
     expect(c).toContain(`gap-${step(p.trigger.gap)}`);

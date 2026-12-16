@@ -43,8 +43,7 @@ describe("Card (PRIZM / shadcn)", () => {
     expect(card).toHaveClass("text-card-foreground");
 
     const title = screen.getByText("Title");
-    expect(title).toHaveClass("text-base");
-    expect(title).toHaveClass("font-semibold");
+    expect(title).toHaveClass("text-label-md-strong");
     expect(title).not.toHaveClass("text-2xl");
   });
 

@@ -50,8 +50,7 @@
       "gap": "spacing/1",
       "radius": "radius/sm",
       "fontFamily": "font/sans",
-      "fontSize": "text/xs",
-      "fontWeight": "font-weight/medium",
+      "textStyle": "label/xs",
       "icon": "12px"
     }
   },
@@ -61,8 +60,7 @@
   "parts": {
     "separator": {
       "text": "color/muted-foreground",
-      "fontSize": "text/xs",
-      "fontWeight": "font-weight/normal"
+      "textStyle": "body/xs"
     }
   },
   "divergences": [

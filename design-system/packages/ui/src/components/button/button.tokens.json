@@ -67,10 +67,10 @@
     "loading": { "opacity": 0.5, "attribute": "aria-disabled" }
   },
   "sizes": {
-    "xs": { "height": "control-height/xs", "paddingX": "spacing/2", "gap": "spacing/1", "radius": "radius/md", "fontSize": "text/xs" },
-    "sm": { "height": "control-height/sm", "paddingX": "spacing/3", "gap": "spacing/2", "radius": "radius/md", "fontSize": "text/xs" },
-    "default": { "height": "control-height/md", "paddingX": "spacing/4", "gap": "spacing/2", "radius": "radius/md", "fontSize": "text/sm" },
-    "lg": { "height": "control-height/lg", "paddingX": "spacing/6", "gap": "spacing/2", "radius": "radius/md", "fontSize": "text/sm" },
+    "xs": { "height": "control-height/xs", "paddingX": "spacing/2", "gap": "spacing/1", "radius": "radius/md", "textStyle": "body/xs" },
+    "sm": { "height": "control-height/sm", "paddingX": "spacing/3", "gap": "spacing/2", "radius": "radius/md", "textStyle": "body/xs" },
+    "default": { "height": "control-height/md", "paddingX": "spacing/4", "gap": "spacing/2", "radius": "radius/md", "textStyle": "body/sm" },
+    "lg": { "height": "control-height/lg", "paddingX": "spacing/6", "gap": "spacing/2", "radius": "radius/md", "textStyle": "body/sm" },
     "icon-xs": { "height": "control-height/xs", "width": "control-height/xs", "radius": "radius/md" },
     "icon-sm": { "height": "control-height/sm", "width": "control-height/sm", "radius": "radius/md" },
     "icon": { "height": "control-height/md", "width": "control-height/md", "radius": "radius/md" },

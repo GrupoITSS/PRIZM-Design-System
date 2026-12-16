@@ -27,7 +27,7 @@ import type { ToasterProps } from "./sonner.types";
  * - Tema via prop `theme` (`"light" | "dark" | "system"`); o app controla (ex.: estado ou contexto).
  * - Ícones padrão para `success`, `info`, `warning`, `error` e `loading`.
  * - Tons no padrão do Alert (`<tom>-weak`, tom, `<tom>-strong`), pelas variáveis do Sonner
- *   (`richColors`, ligado por padrão), texto `text-sm`, ação com o Button `outline` `sm`,
+ *   (`richColors`, ligado por padrão), texto `text-body-sm`, ação com o Button `outline` `sm`,
  *   foco com o anel do Prizm e sem botão fechar por padrão (decisões de 13/11/2026).
  *
  * Uso recomendado:

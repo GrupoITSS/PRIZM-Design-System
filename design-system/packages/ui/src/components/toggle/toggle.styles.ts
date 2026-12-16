@@ -7,7 +7,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 // - TG5: hover em accent nas duas variantes. No ligado, o véu preto de 10% sobre o primary,
 //   como o hover dos tons do Button (DS-63).
 const toggleBase = [
-  "inline-flex items-center justify-center gap-2 rounded-md text-sm font-medium whitespace-nowrap",
+  "inline-flex items-center justify-center gap-2 rounded-md text-label-sm whitespace-nowrap",
   "transition-[color,background-color,box-shadow] outline-none",
   "hover:bg-accent hover:text-accent-foreground",
   "focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-ring-offset",

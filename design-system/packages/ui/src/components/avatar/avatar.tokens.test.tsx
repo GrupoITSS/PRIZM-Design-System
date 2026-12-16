@@ -15,6 +15,7 @@ import {
   type AvatarStatus,
 } from "./avatar.styles";
 import map from "./avatar.tokens.json";
+import { textStyleClass } from "../../lib/text-style";
 
 // Figma token → Tailwind: "width/2-5" → "2.5", "text/xs" → "xs", "color/muted" → "muted",
 // "border-width/2" → "2", "font-weight/medium" → "medium".
@@ -92,7 +93,9 @@ describe("Avatar × mapa de tokens (avatar.tokens.json)", () => {
     expect(c).toContain(`bg-${step(map.parts.fallback.background)}`);
     expect(c).toContain(`text-${step(map.parts.fallback.text)}`);
     for (const size of SIZES) {
-      const cls = `text-${step(sizes[size].fallbackText)}`;
+      const v = sizes[size].fallbackText;
+      // body/sm vem do Core; 8px e 10px são estilos locais (_avatar/iniciais-*), fora da escala.
+      const cls = v.startsWith("text/") ? `text-${step(v)}` : textStyleClass(v);
       // md, lg e xl usam o texto da base; xs e sm sobrepõem por group-data.
       const base = sizes[size].fallbackText === sizes.md.fallbackText;
       expect(c).toContain(base ? cls : forSize(size, cls, "avatar"));
@@ -125,7 +128,6 @@ describe("Avatar × mapa de tokens (avatar.tokens.json)", () => {
     const c = classes(avatarGroupCountStyles);
     expect(c).toContain(`bg-${step(map.parts.count.background)}`);
     expect(c).toContain(`text-${step(map.parts.count.text)}`);
-    expect(c).toContain(`font-${step(map.parts.count.fontWeight)}`);
     expect(c).toContain(`ring-${step(map.parts.count.ringWidth)}`);
     expect(c).toContain(`ring-${step(map.parts.count.ring)}`);
     expect(c).toContain(`px-${step(map.parts.count.paddingX)}`);
@@ -133,7 +135,7 @@ describe("Avatar × mapa de tokens (avatar.tokens.json)", () => {
       // Pílula (DS-73): altura e largura mínima do tamanho do avatar, no lugar de size-N.
       expect(c).toContain(forSize(size, `h-${step(sizes[size].size)}`, "avatar-group"));
       expect(c).toContain(forSize(size, `min-w-${step(sizes[size].size)}`, "avatar-group"));
-      const text = `text-${step(sizes[size].countText)}`;
+      const text = textStyleClass(sizes[size].countText);
       const base = sizes[size].countText === sizes.md.countText;
       expect(c).toContain(base ? text : forSize(size, text, "avatar-group"));
     }

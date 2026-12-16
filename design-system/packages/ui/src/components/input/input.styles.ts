@@ -17,16 +17,16 @@ import { cva, type VariantProps } from "class-variance-authority";
  * Baseado no componente Input do shadcn/ui (Radix).
  */
 const inputBase =
-  "flex w-full rounded-md border border-input bg-input-background px-3 py-2 font-normal text-foreground shadow-xs ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-normal file:text-foreground placeholder:text-muted-foreground hover:bg-input-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:border-transparent aria-invalid:border-destructive aria-invalid:focus-visible:border-destructive disabled:cursor-not-allowed disabled:opacity-50 " +
+  "flex w-full rounded-md border border-input bg-input-background px-3 py-2 font-normal text-foreground shadow-xs ring-offset-background file:border-0 file:bg-transparent file:text-body-sm file:font-normal file:text-foreground placeholder:text-muted-foreground hover:bg-input-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:border-transparent aria-invalid:border-destructive aria-invalid:focus-visible:border-destructive disabled:cursor-not-allowed disabled:opacity-50 " +
   "[&[readonly]]:bg-muted [&[readonly]]:hover:bg-muted [&[readonly]]:border-transparent [&[readonly]]:shadow-none [&[readonly]]:text-muted-foreground";
 
 export const inputVariants = cva(inputBase, {
   variants: {
     size: {
-      sm: "h-control-height-sm text-xs",
+      sm: "h-control-height-sm text-body-xs",
       /** Cockpit sheets/forms (PAS-2115 / PAS-2346). */
-      md: "h-control-height-md text-sm",
-      lg: "h-control-height-lg text-base md:text-sm",
+      md: "h-control-height-md text-body-sm",
+      lg: "h-control-height-lg text-body-md md:text-body-sm",
     },
   },
   defaultVariants: {

@@ -35,10 +35,10 @@ describe("InputOTP: decisões de 27/10/2026", () => {
   it("D1: sm, md e lg em control-height, slot quadrado; md é o padrão", () => {
     expect(inputOTPSlotVariants().split(" ")).toContain("size-control-height-md");
     expect(inputOTPSlotVariants({ size: "sm" }).split(" ")).toEqual(
-      expect.arrayContaining(["size-control-height-sm", "text-xs"]),
+      expect.arrayContaining(["size-control-height-sm", "text-body-xs"]),
     );
     expect(inputOTPSlotVariants({ size: "lg" }).split(" ")).toEqual(
-      expect.arrayContaining(["size-control-height-lg", "text-base", "md:text-sm"]),
+      expect.arrayContaining(["size-control-height-lg", "text-body-md", "md:text-body-sm"]),
     );
     expect(inputOTPSlotVariants().split(" ").some((c) => /^(h|w|min-w)-\d+$/.test(c))).toBe(false);
   });

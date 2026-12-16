@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel, FieldLegend, FieldSet } from "./field";
 import { fieldVariants } from "./field.styles";
 import map from "./field.tokens.json";
+import { textStyleClass, fontWeightClass } from "../../lib/text-style";
 
 // Figma token name → Tailwind class suffix: "color/muted-foreground" → "muted-foreground",
 // "spacing/3" → "3", "text/sm" → "sm".
@@ -13,7 +14,7 @@ const cls = (el: Element) => el.className.split(" ");
 
 describe("Field × mapa de tokens (field.tokens.json)", () => {
   it("espaço entre as partes e entre campos", () => {
-    expect(fieldVariants().split(" ")).toContain(`gap-${suffix(map.parts.field.gap)}`);
+    expect(fieldVariants().split(" ")).toContain(`gap-${suffix(map.parts.field.gap).replace("-", ".")}`);
     const { container } = render(<FieldGroup />);
     expect(cls(container.firstElementChild!)).toContain(`gap-${suffix(map.parts.group.gap)}`);
   });
@@ -29,7 +30,7 @@ describe("Field × mapa de tokens (field.tokens.json)", () => {
     );
     const label = screen.getByText("Rótulo");
     expect(cls(label)).toContain(`text-${color(map.parts.label.text)}`);
-    expect(cls(label)).toContain(`font-${suffix(map.parts.label.fontWeight)}`);
+    expect(cls(label)).toContain(fontWeightClass(map.parts.label));
     expect(cls(screen.getByText("Ajuda"))).toContain(`text-${color(map.parts.description.text)}`);
     expect(cls(screen.getByRole("alert"))).toContain(`text-${color(map.parts.error.text)}`);
     // No erro, o rótulo continua em foreground (D2, DS-90).
@@ -58,7 +59,7 @@ describe("Field × mapa de tokens (field.tokens.json)", () => {
       </FieldSet>,
     );
     const legend = screen.getByText("Legenda");
-    expect(cls(legend)).toContain(`data-[variant=legend]:text-${suffix(map.parts.legend.fontSize)}`);
+    expect(cls(legend)).toContain(textStyleClass(map.parts.legend.textStyle, "data-[variant=legend]:"));
     expect(cls(legend)).toContain(`mb-${suffix(map.parts.legend.marginBottom)}`);
   });
 

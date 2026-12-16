@@ -69,14 +69,10 @@
     "borderWidth": "border-width/1",
     "shadow": "shadow/lg",
     "title": {
-      "fontSize": "text/sm/font-size",
-      "lineHeight": "text/sm/line-height",
-      "fontWeight": "font-weight/medium"
+      "textStyle": "label/sm"
     },
     "description": {
-      "fontSize": "text/sm/font-size",
-      "lineHeight": "text/sm/line-height",
-      "fontWeight": "font-weight/normal"
+      "textStyle": "body/sm"
     },
     "action": {
       "button": "Button Outline sm",

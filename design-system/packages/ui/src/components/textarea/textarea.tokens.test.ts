@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import { Textarea } from "./textarea";
 import { textareaVariants } from "./textarea.styles";
 import map from "./textarea.tokens.json";
+import { textStyleClass } from "../../lib/text-style";
 
 // Figma token name → Tailwind class suffix: "color/input" → "input",
 // "shadow/xs" → "shadow-xs", "spacing/1-5" → "1.5", "height/16" → "16", "text/xs" → "xs".
@@ -60,7 +61,7 @@ describe("Textarea × mapa de tokens (textarea.tokens.json)", () => {
       expect(classes).toContain(`py-${step(tokens.paddingY)}`);
       expect(classes).toContain(`rounded-${step(tokens.radius)}`);
       // lg: texto responsivo no código (divergência aberta no mapa); o Figma mostra o desktop.
-      const textClass = size === "lg" ? `md:text-${step(tokens.fontSize)}` : `text-${step(tokens.fontSize)}`;
+      const textClass = size === "lg" ? textStyleClass(tokens.textStyle, "md:") : textStyleClass(tokens.textStyle);
       expect(classes).toContain(textClass);
     });
   }

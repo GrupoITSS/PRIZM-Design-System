@@ -62,7 +62,7 @@ export function GridActionMenu({
                 setOpen(false);
               }}
               className={cn(
-                "flex w-full items-center justify-start gap-2.5 whitespace-nowrap rounded-md px-3 py-2.5 text-left text-sm font-medium transition-colors",
+                "flex w-full items-center justify-start gap-2.5 whitespace-nowrap rounded-md px-3 py-2.5 text-left text-label-sm transition-colors",
                 variant === "destructive" && "text-destructive hover:bg-destructive/10",
                 variant === "warning" && "text-warning hover:bg-warning/10",
                 variant === "default" && "text-foreground hover:bg-accent",

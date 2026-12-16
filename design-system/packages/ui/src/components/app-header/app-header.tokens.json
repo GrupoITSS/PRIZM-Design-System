@@ -35,11 +35,11 @@
       "shadow": "shadow/xs",
       "radius": "radius/md",
       "paddingX": "spacing/3",
-      "fontSize": "text/xs",
+      "textStyle": "body/xs",
       "chevron": "color/muted-foreground"
     },
     "user": {
-      "fontSize": "text/xs",
+      "textStyle": "body/xs",
       "name": "color/foreground",
       "company": "color/foreground",
       "companyWeight": "font-weight/medium",

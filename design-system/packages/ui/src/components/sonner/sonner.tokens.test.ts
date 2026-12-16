@@ -59,7 +59,7 @@ describe("Sonner × mapa de tokens (sonner.tokens.json)", () => {
     expect(style["--border-radius"]).toBe(cssVar(map.layout.radius));
     const c = cls(toastBaseClassName);
     expect(c).toContain(`!gap-${step(map.layout.gap)}`);
-    expect(c).toContain("!text-sm");
+    expect(c).toContain("!text-body-sm");
     expect(c).toContain(`!shadow-${step(map.layout.shadow)}`);
     expect(cls(toastTitleClassName)).toContain("!leading-5");
   });

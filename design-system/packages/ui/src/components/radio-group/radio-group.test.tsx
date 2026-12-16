@@ -101,11 +101,11 @@ describe("RadioGroup: decisões de 03/11/2026", () => {
     expect(radio).toHaveClass("focus-visible:ring-offset-ring-offset", "after:-inset-1", "relative");
   });
 
-  it("descrição em text-sm, a 6px do rótulo (D11)", () => {
+  it("descrição em text-body-sm, a 6px do rótulo (D11)", () => {
     render(<RadioGroup aria-label="Plano" items={items} />);
     const desc = screen.getByText("Cobrança todo mês.");
-    expect(desc).toHaveClass("text-sm", "text-muted-foreground");
-    expect(desc.parentElement).toHaveClass("gap-1.5");
+    expect(desc).toHaveClass("text-body-sm", "text-muted-foreground");
+    expect(desc.parentElement).toHaveClass("gap-0.5");
   });
 
   it("composição: RadioGroupItem como children (D1)", () => {

@@ -15,7 +15,7 @@ export const itemVariants = cva(
     "group/item",
     "flex flex-wrap items-center space-between",
     "rounded-md border border-transparent",
-    "text-sm outline-none transition-colors duration-100",
+    "text-body-sm outline-none transition-colors duration-100",
     "focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-ring-offset",
   ].join(" "),
   {
@@ -28,7 +28,7 @@ export const itemVariants = cva(
       size: {
         default: "gap-4 p-4",
         sm: "gap-2.5 px-4 py-3",
-        xs: "gap-2 px-3 py-2 text-xs",
+        xs: "gap-2 px-3 py-2 text-body-xs",
       },
     },
     defaultVariants: {
@@ -69,12 +69,12 @@ export const itemContentStyles =
   "flex min-w-0 flex-1 space-between flex-col gap-1 group-data-[wrap]/item:min-w-auto [&+[data-slot=item-meta]]:flex-none";
 // Title and description follow the Item size: text/sm, and text/xs in size xs (Figma, 06/11/2026).
 export const itemTitleStyles =
-  "flex w-full min-w-0 items-center gap-2 text-sm font-medium leading-snug group-data-[size=xs]/item:text-xs";
+  "flex w-full min-w-0 items-center gap-2 text-label-sm leading-snug group-data-[size=xs]/item:text-label-xs";
 /** Texto simples do título: trunca com reticências (text-overflow não vale para texto solto num flex). */
 export const itemTitleTextStyles =
   "min-w-0 truncate group-data-[wrap]/item:overflow-visible group-data-[wrap]/item:whitespace-normal";
 export const itemDescriptionStyles = [
-  "text-muted-foreground line-clamp-2 text-balance text-sm font-normal leading-normal group-data-[size=xs]/item:text-xs",
+  "text-muted-foreground line-clamp-2 text-balance text-body-sm leading-normal group-data-[size=xs]/item:text-body-xs",
   "[&>a:hover]:text-primary [&>a]:underline [&>a]:underline-offset-4",
 ].join(" ");
 export const itemMetaStyles = "flex flex-none flex-col text-center";

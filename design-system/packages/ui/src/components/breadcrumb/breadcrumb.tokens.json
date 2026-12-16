@@ -17,8 +17,7 @@
   },
   "list": {
     "text": "color/muted-foreground",
-    "fontSize": "text/sm",
-    "fontWeight": "font-weight/normal"
+    "textStyle": "body/sm"
   },
   "parts": {
     "link": {

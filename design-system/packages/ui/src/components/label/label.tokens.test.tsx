@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import { Label } from "./label";
 import { labelVariants } from "./label.styles";
 import map from "./label.tokens.json";
+import { textStyleClass, fontWeightClass } from "../../lib/text-style";
 
 // Figma token name → Tailwind class suffix: "color/foreground" → "foreground",
 // "opacity/70" → "70", "spacing/0-5" → "0.5".
@@ -15,7 +16,7 @@ const classes = labelVariants().split(" ");
 describe("Label × mapa de tokens (label.tokens.json)", () => {
   it("texto: cor e tamanho do mapa", () => {
     expect(classes).toContain(`text-${color(map.states.default.color)}`);
-    expect(classes).toContain(`text-${suffix(map.parts.text.fontSize)}`);
+    expect(classes).toContain(textStyleClass(map.parts.text.textStyle));
   });
 
   it("disabled: opacidade do mapa", () => {
@@ -30,7 +31,7 @@ describe("Label × mapa de tokens (label.tokens.json)", () => {
   });
 
   it("peso: o do mapa", () => {
-    expect(classes).toContain(`font-${suffix(map.parts.text.fontWeight)}`);
+    expect(classes).toContain(fontWeightClass(map.parts.text));
   });
 
   it("botão de informação: Button ghost icon-xs, a spacing/0-5 do texto", () => {

@@ -28,14 +28,14 @@ describe("Calendar (PRIZM / shadcn)", () => {
     expect(dia).toHaveClass("focus-visible:ring-[3px]", "focus-visible:ring-offset-2");
   });
 
-  it("usa text-xs nos dias da semana e no número da semana", () => {
+  it("usa text-body-xs nos dias da semana e no número da semana", () => {
     const { container } = render(
       <Calendar mode="single" showWeekNumber defaultMonth={new Date(2026, 10, 1)} />,
     );
 
     // O cabeçalho dos dias fica com aria-hidden: cada dia já diz o dia da semana no nome.
-    expect(container.querySelector(".rdp-weekday")).toHaveClass("text-xs");
-    expect(container.querySelector(".rdp-week_number")).toHaveClass("text-xs");
+    expect(container.querySelector(".rdp-weekday")).toHaveClass("text-body-xs");
+    expect(container.querySelector(".rdp-week_number")).toHaveClass("text-body-xs");
     expect(container.innerHTML).not.toContain("text-[0.8rem]");
   });
 

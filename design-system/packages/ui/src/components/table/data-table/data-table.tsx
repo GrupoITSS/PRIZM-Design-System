@@ -562,7 +562,7 @@ export function DataTableSelectionBar({
       aria-label={label}
       className="flex items-center gap-3 rounded-xl border border-border bg-muted px-4 py-2.5 text-foreground"
     >
-      <p className="text-sm">
+      <p className="text-body-sm">
         <strong>{count.toLocaleString("pt-BR")}</strong> {rest}
       </p>
       {actions ? <div className="ml-auto flex items-center gap-2">{actions}</div> : null}
@@ -1252,7 +1252,7 @@ export function DataTable<TData, TValue>({
             <table
               aria-label={ariaLabel}
               aria-busy={isLoading || undefined}
-              className="w-full table-fixed caption-bottom text-sm"
+              className="w-full table-fixed caption-bottom text-body-sm"
             >
               <TableHeader className={cn(stickyHeader && dataTableStickyHeader)}>
                 {table.getHeaderGroups().map((headerGroup) => (

@@ -59,10 +59,10 @@ describe("Empty × mapa de tokens (empty.tokens.json)", () => {
   });
 
   it("título e descrição: cor e tamanho do mapa", () => {
-    expect(split(emptyTitleStyles)).toEqual(expect.arrayContaining(["text-lg", "font-medium"]));
+    expect(split(emptyTitleStyles)).toEqual(expect.arrayContaining(["text-lg", "font-semibold"]));
     const desc = split(emptyDescriptionStyles);
     expect(desc).toContain(`text-${color(map.parts.description.color)}`);
-    expect(desc.some((c) => c.startsWith("text-sm"))).toBe(true);
+    expect(desc.some((c) => c.startsWith("text-body-sm"))).toBe(true);
   });
 
   it("link da descrição: sublinhado, 2px no hover, sem trocar a cor", () => {

@@ -42,7 +42,6 @@
     "count": {
       "background": "color/muted",
       "text": "color/muted-foreground",
-      "fontWeight": "font-weight/medium",
       "ring": "color/background",
       "ringWidth": "border-width/2",
       "paddingX": "spacing/0-5",
@@ -76,31 +75,31 @@
       "size": "width/5",
       "fallbackText": "text/[8px]",
       "badge": "width/1-5",
-      "countText": "text/xs"
+      "countText": "label/xs"
     },
     "sm": {
       "size": "width/6",
       "fallbackText": "text/[10px]",
       "badge": "width/2",
-      "countText": "text/xs"
+      "countText": "label/xs"
     },
     "md": {
       "size": "width/8",
-      "fallbackText": "text/sm",
+      "fallbackText": "body/sm",
       "badge": "width/2-5",
-      "countText": "text/sm"
+      "countText": "label/sm"
     },
     "lg": {
       "size": "width/10",
-      "fallbackText": "text/sm",
+      "fallbackText": "body/sm",
       "badge": "width/3",
-      "countText": "text/sm"
+      "countText": "label/sm"
     },
     "xl": {
       "size": "width/12",
-      "fallbackText": "text/sm",
+      "fallbackText": "body/sm",
       "badge": "width/3-5",
-      "countText": "text/sm"
+      "countText": "label/sm"
     }
   },
   "defaultSize": "md",

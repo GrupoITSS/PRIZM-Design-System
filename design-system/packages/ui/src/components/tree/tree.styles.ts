@@ -9,7 +9,7 @@
  *
  * @see https://www.w3.org/WAI/ARIA/apg/patterns/treeview/
  */
-export const treeStyles = "flex flex-col gap-1 text-sm";
+export const treeStyles = "flex flex-col gap-1 text-body-sm";
 
 /** O `li` com `role="treeitem"` recebe o foco; o anel fica na linha. */
 export const treeItemStyles = "group/tree-item flex flex-col gap-1 outline-none";
@@ -40,7 +40,7 @@ export const treeItemRowWithDescriptionStyles = "h-auto min-h-8 py-1";
 export const treeItemTextStyles = "flex min-w-0 flex-1 flex-col";
 
 /**
- * Segunda linha: `text-xs` em `muted-foreground`, cortada com reticências.
+ * Segunda linha: `text-body-xs` em `muted-foreground`, cortada com reticências.
  *
  * Contraste (07/12/2026, tokens de origin/main): sobre o `accent` da linha em hover ou escolhida, o
  * `muted-foreground` fica em 4,06–4,13:1 no escuro de todas as marcas (texto de 12px pede 4,5).
@@ -49,7 +49,7 @@ export const treeItemTextStyles = "flex min-w-0 flex-1 flex-col";
  * na sidebar do Docnix claro; o da sidebar fica em 5,53:1 ou mais.
  */
 export const treeItemDescriptionStyles = [
-  "truncate text-xs text-muted-foreground in-data-[sidebar=sidebar]:text-sidebar-muted-foreground",
+  "truncate text-body-xs text-muted-foreground in-data-[sidebar=sidebar]:text-sidebar-muted-foreground",
   "group-hover/tree-row:text-current! group-data-[selected=true]/tree-row:text-current!",
 ].join(" ");
 
@@ -66,11 +66,11 @@ export const treeItemActionsStyles = [
  * Texto fixo depois do campo em edição (`editSuffix`). Herda a cor da linha: em hover ou escolhida,
  * `muted-foreground` não passa de 4,5:1 sobre o `accent` no escuro.
  */
-export const treeItemEditSuffixStyles = "shrink-0 text-sm";
+export const treeItemEditSuffixStyles = "shrink-0 text-body-sm";
 
 /** Linha de estado da pasta (carregando ou erro), no lugar dos filhos. Pedido 9 do CMS. */
 export const treeStatusStyles =
-  "flex min-h-8 items-center gap-2 px-2 text-sm text-muted-foreground [&_svg]:size-4 [&_svg]:shrink-0";
+  "flex min-h-8 items-center gap-2 px-2 text-body-sm text-muted-foreground [&_svg]:size-4 [&_svg]:shrink-0";
 
 /** Mensagem de erro da carga: `destructive-strong`, como o texto de erro dos campos. */
 export const treeErrorStyles = "text-destructive-strong";
@@ -125,10 +125,10 @@ export const treeItemDropStyles = [
 
 /** O que segue o ponteiro ao arrastar: o nome do item num cartão. */
 export const treeDragOverlayStyles =
-  "inline-flex h-8 items-center rounded-md border border-border bg-popover px-2 text-sm text-popover-foreground shadow-md";
+  "inline-flex h-8 items-center rounded-md border border-border bg-popover px-2 text-body-sm text-popover-foreground shadow-md";
 
 /** Zona que move para a raiz, no fim da árvore, enquanto se arrasta. */
 export const treeRootDropStyles = [
-  "flex h-8 items-center justify-center rounded-md border border-dashed border-border px-2 text-xs text-muted-foreground",
+  "flex h-8 items-center justify-center rounded-md border border-dashed border-border px-2 text-body-xs text-muted-foreground",
   "data-[drop=valid]:border-primary data-[drop=valid]:text-foreground data-[drop=invalid]:border-destructive",
 ].join(" ");

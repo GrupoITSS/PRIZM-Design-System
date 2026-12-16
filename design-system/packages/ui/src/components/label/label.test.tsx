@@ -145,12 +145,12 @@ describe("Label · botão de informação (info)", () => {
   it("ref e className continuam no <label>", () => {
     const ref = { current: null as HTMLLabelElement | null };
     render(
-      <Label ref={ref} className="text-xs" info="x">
+      <Label ref={ref} className="text-body-xs" info="x">
         Nome
       </Label>,
     );
     expect(ref.current?.tagName).toBe("LABEL");
-    expect(ref.current).toHaveClass("text-xs");
+    expect(ref.current).toHaveClass("text-body-xs");
   });
 
   it("o grupo repete o peer-disabled só para o <label>, não para o botão", () => {

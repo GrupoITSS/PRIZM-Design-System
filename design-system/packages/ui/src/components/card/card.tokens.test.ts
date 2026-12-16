@@ -9,6 +9,7 @@ import {
   cardVariants,
 } from "./card.styles";
 import map from "./card.tokens.json";
+import { textStyleClass } from "../../lib/text-style";
 
 // Figma token → Tailwind: "color/card" → "card"; "radius/xl" → "xl"; "spacing/1-5" → "1.5".
 const color = (token: string) => token.replace(/^color\//, "");
@@ -52,16 +53,15 @@ describe("Card × mapa de tokens (card.tokens.json)", () => {
   it("título: tamanho, peso e cor do mapa estão nas classes", () => {
     const c = cls(cardTitleStyles);
     const t = map.parts.title;
-    expect(c).toContain(`text-${step(t.fontSize)}`);
-    expect(c).toContain("font-semibold");
+    expect(c).toContain(textStyleClass(t.textStyle));
     expect(t.text).toBe("color/card-foreground");
-    expect(t.fontWeight).toBe("font-weight/semibold");
+    expect(t.textStyle).toBe("label/md-strong");
   });
 
   it("descrição: tamanho e cor do mapa estão nas classes", () => {
     const c = cls(cardDescriptionStyles);
     const d = map.parts.description;
-    expect(c).toContain(`text-${step(d.fontSize)}`);
+    expect(c).toContain(textStyleClass(d.textStyle));
     expect(c).toContain(`text-${color(d.text)}`);
   });
 
