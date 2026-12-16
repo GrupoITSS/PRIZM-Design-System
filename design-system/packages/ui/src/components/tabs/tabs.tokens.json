@@ -22,19 +22,21 @@
       "list": { "background": null, "border": "color/border", "borderWidth": "border-width/1" },
       "trigger": {
         "text": "color/muted-foreground",
+        "icon": "color/muted-foreground",
         "fontWeight": "font-weight/normal",
         "paddingX": "spacing/2-5",
         "paddingTop": "spacing/3",
         "paddingBottom": "spacing/3-5",
         "radius": "radius/none"
       },
-      "active": { "text": "color/foreground", "indicator": "color/primary", "indicatorHeight": "height/0-5" },
-      "hover": { "rule": "Só o texto muda, para color/foreground; sem fundo, para não competir com a aba ativa.", "text": "color/foreground" }
+      "active": { "text": "color/foreground", "icon": "color/foreground", "indicator": "color/primary", "indicatorHeight": "height/0-5" },
+      "hover": { "rule": "Só o texto e o ícone mudam, para color/foreground; sem fundo, para não competir com a aba ativa.", "text": "color/foreground" }
     },
     "pills": {
       "list": { "background": "color/muted", "height": "height/9", "radius": "radius/lg" },
       "trigger": {
         "text": "color/muted-foreground",
+        "icon": "color/muted-foreground",
         "fontWeight": "font-weight/medium",
         "paddingX": "spacing/2",
         "paddingY": "spacing/1",
@@ -43,10 +45,11 @@
       "active": {
         "background": "color/primary",
         "text": "color/primary-foreground",
+        "icon": "color/primary-foreground",
         "shadow": "style/shadow/sm",
         "badge": { "background": "color/primary-foreground", "text": "color/primary", "figma": "Badge Number, Variant=Sobre primary" }
       },
-      "hover": { "rule": "Só o texto da aba inativa muda, para color/foreground. A ativa fica em color/primary-foreground.", "text": "color/foreground" }
+      "hover": { "rule": "Só o texto e o ícone da aba inativa mudam, para color/foreground. A ativa fica em color/primary-foreground.", "text": "color/foreground" }
     }
   },
   "states": {

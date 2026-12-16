@@ -41,6 +41,12 @@ describe("Tabs × mapa de tokens (tabs.tokens.json)", () => {
       expect(trigger(variant)).not.toContain("focus-visible:ring-0");
     });
 
+    it(`${variant}: ícone acompanha o texto, em cada estado`, () => {
+      // O ícone não tem classe de cor: herda currentColor da aba. O mapa precisa dizer o mesmo que o texto.
+      expect(v.trigger.icon).toBe(v.trigger.text);
+      expect(v.active.icon).toBe(v.active.text);
+    });
+
     it(`${variant}: disabled com a opacidade do mapa`, () => {
       expect(trigger(variant)).toContain(`disabled:opacity-${map.states.disabled.opacity.split("/")[1]}`);
     });

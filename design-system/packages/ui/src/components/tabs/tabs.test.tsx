@@ -1,6 +1,7 @@
 import "@testing-library/jest-dom/vitest";
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+import { Home, Settings } from "../icons";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "./tabs";
 
 describe("Tabs (PRIZM / Radix)", () => {
@@ -96,5 +97,27 @@ describe("Tabs (PRIZM / Radix)", () => {
     expect(alfa).toHaveAttribute("aria-selected", "true");
     expect(alfa.className).toContain("rounded-md");
     expect(screen.getByRole("tabpanel")).toHaveTextContent("Painel Alfa");
+  });
+
+  it("o ícone não define cor própria: herda a da aba (inativa muted-foreground, ativa a do texto)", () => {
+    render(
+      <Tabs
+        items={[
+          { value: "home", label: "Início", icon: <Home />, content: <div>Início</div> },
+          { value: "config", label: "Ajustes", icon: <Settings />, content: <div>Ajustes</div> },
+        ]}
+      />,
+    );
+
+    for (const tab of screen.getAllByRole("tab")) {
+      const wrapper = tab.querySelector("span.inline-flex");
+      const svg = wrapper?.querySelector("svg");
+      expect(svg).toBeInTheDocument();
+      expect(wrapper?.className ?? "").not.toMatch(/\btext-/);
+      expect(svg?.getAttribute("class") ?? "").not.toMatch(/\btext-(?!\[?\d)/);
+      expect(svg).toHaveAttribute("stroke", "currentColor");
+      // A cor vem do trigger.
+      expect(tab.className).toContain("text-muted-foreground");
+    }
   });
 });
