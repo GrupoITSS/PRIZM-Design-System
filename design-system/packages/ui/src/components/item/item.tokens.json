@@ -80,9 +80,9 @@
   "states": {
     "hover": {
       "background": "color/accent",
-      "opacity": 0.8,
+      "opacity": 0.5,
       "when": "interactive",
-      "note": "No Figma, camada \"Hover fill\" a 80%."
+      "note": "No Figma, camada \"Hover fill\" a 50%. Era 80% até 16/12/2026: com o Button ghost ou outline dentro do Item, o hover do botão (accent cheio) ficava a 1,02:1 do fundo do Item no tema claro; a 50% sobe para 1,05 a 1,08:1 no claro e 1,5:1 no escuro."
     },
     "focus": {
       "ring": "color/ring",

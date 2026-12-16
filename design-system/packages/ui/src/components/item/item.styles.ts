@@ -86,7 +86,7 @@ export const itemActionsStyles = "flex flex-none items-center gap-2";
  * corpo tem foco, e o corpo não tem anel próprio.
  */
 export const itemSeparateRootStyles = [
-  "hover:bg-accent/80",
+  "hover:bg-accent/50",
   "has-[[data-slot=item-target]:focus-visible]:ring-[3px]",
   "has-[[data-slot=item-target]:focus-visible]:ring-ring",
   "has-[[data-slot=item-target]:focus-visible]:ring-offset-2",
