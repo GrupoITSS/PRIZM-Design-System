@@ -4,6 +4,8 @@ import { NavigationMenu as RadixNavigationMenu } from "radix-ui";
 import * as React from "react";
 
 import {
+  navigationMenuCardHighlightStyles,
+  navigationMenuCardStyles,
   navigationMenuContentInlineStyles,
   navigationMenuContentStyles,
   navigationMenuIndicatorInnerStyles,
@@ -276,9 +278,8 @@ function NavigationMenuPanelLinkInstance({
     );
   }
 
-  const baseCardStyles =
-    "block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent focus:bg-accent hover:[&_.text-muted-foreground]:text-accent-foreground focus:[&_.text-muted-foreground]:text-accent-foreground";
-  const highlightStyles = "bg-accent/40 hover:bg-accent/60 focus:bg-accent/60 hover:[&_.text-muted-foreground]:text-accent-foreground focus:[&_.text-muted-foreground]:text-accent-foreground";
+  const baseCardStyles = navigationMenuCardStyles;
+  const highlightStyles = navigationMenuCardHighlightStyles;
 
   if (onSelect && !href) {
     return (
