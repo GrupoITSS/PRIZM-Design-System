@@ -153,7 +153,7 @@ const Item = ({
         separate
           ? itemSeparateRootStyles
           : interactive
-            ? "hover:bg-accent/80 cursor-pointer"
+            ? "hover:bg-accent/50 cursor-pointer"
             : undefined,
         asButton ? itemButtonStyles : undefined,
         classes?.root,

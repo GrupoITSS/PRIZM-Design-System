@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { itemDescriptionStyles, itemMediaVariants, itemTitleStyles, itemVariants } from "./item.styles";
+import { itemDescriptionStyles, itemMediaVariants, itemSeparateRootStyles, itemTitleStyles, itemVariants } from "./item.styles";
 import map from "./item.tokens.json";
 import { textStyleClass } from "../../lib/text-style";
 
@@ -64,5 +64,10 @@ describe("Item × mapa de tokens (item.tokens.json)", () => {
     expect(c).toContain("border");
     expect(c).toContain(`size-${step(i.size)}`);
     expect(c).toContain(`rounded-${step(i.radius)}`);
+  });
+
+  it("hover do Item interativo: fundo accent na opacidade do mapa (também no corpo clicável com actions fora)", () => {
+    const h = map.states.hover;
+    expect(itemSeparateRootStyles).toContain(`hover:bg-${color(h.background)}/${String(h.opacity * 100)}`);
   });
 });

@@ -67,7 +67,7 @@ describe("Item (PRIZM / shadcn)", () => {
     render(<Item title="Interactive" interactive />);
     const el = screen.getByText("Interactive").closest("[data-slot='item']");
     expect(el).toHaveAttribute("data-interactive", "");
-    expect(el?.className ?? "").toContain("hover:bg-accent/80");
+    expect(el?.className ?? "").toContain("hover:bg-accent/50");
   });
 
   it('sem actions, não aparece botão nenhum (o "Manage" padrão saiu em 06/11)', () => {
@@ -187,7 +187,7 @@ describe("Item · separateActions", () => {
       <Item interactive separateActions title="A" actions={<button type="button">Mais</button>} />,
     );
     const root = document.querySelector("[data-slot='item']") as HTMLElement;
-    expect(root.className).toContain("hover:bg-accent/80");
+    expect(root.className).toContain("hover:bg-accent/50");
     expect(root.className).toContain("has-[[data-slot=item-target]:focus-visible]:ring-[3px]");
     expect(warn.mock.calls.some((c) => String(c[0]).includes("controle em actions"))).toBe(false);
     warn.mockRestore();
