@@ -6,6 +6,8 @@ import { NavigationMenu } from "@grupoitss/prizm-ui/navigation-menu";
 // The token map lives next to the component (navigation-menu.tokens.json) and is checked against
 // the classes in a test.
 const FIGMA_URL = "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=210-2036";
+const CMS_URL =
+  "https://sgq.pas.app.br/cms/prizm_design_system/articles?articleId=f585f0b1-dd4a-4ccc-ba31-90a31218a030&version=v1";
 
 const meta: Meta<typeof NavigationMenu> = {
   title: "Primários/NavigationMenu",
@@ -18,7 +20,7 @@ const meta: Meta<typeof NavigationMenu> = {
         component:
           "API preferencial **por props** (sem subcomponentes). Base: [shadcn/ui](https://ui.shadcn.com) + Radix, com tokens PRIZM.\n\n" +
           "Navegação entre as páginas do site ou do produto, com links diretos e painéis. O gatilho segue o Button `ghost` (altura da marca e anel de foco do Prizm); o painel, o Popover; os itens, o item do DropdownMenu.\n\n" +
-          `[Componente no Figma](${FIGMA_URL}).\n\n` +
+          `[Componente no Figma](${FIGMA_URL}) · [Artigo no CMS](${CMS_URL}).\n\n` +
           "**API principal por props (recomendada):** use a prop `items` para definir a estrutura do menu (links simples ou painéis com múltiplos links), sem necessidade de subcomponentes.\n\n" +
           "As stories abaixo replicam o comportamento dos exemplos oficiais utilizando **apenas a API por props**.\n\n" +
           '**Documentação:** <a href="https://ui.shadcn.com/docs/components/navigation-menu" target="_blank" rel="noopener noreferrer">Navigation Menu — shadcn/ui</a>',

@@ -8,8 +8,13 @@
     "figmaLink": "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=17375-2761",
     "code": "design-system/packages/ui/src/components/navigation-menu/navigation-menu.tsx",
     "story": "design-system/apps/docs/stories/navigation-menu.stories.tsx",
+    "article": "https://sgq.pas.app.br/cms/prizm_design_system/articles?articleId=f585f0b1-dd4a-4ccc-ba31-90a31218a030&version=v1",
+    "figmaDocumentation": "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=29101-3856",
     "jira": [
       "GIES-2207"
+    ],
+    "pullRequests": [
+      "https://github.com/GrupoITSS/PRIZM-Design-System/pull/306"
     ]
   },
   "parts": {
