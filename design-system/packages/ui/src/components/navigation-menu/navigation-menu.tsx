@@ -4,6 +4,10 @@ import { NavigationMenu as RadixNavigationMenu } from "radix-ui";
 import * as React from "react";
 
 import {
+  navigationMenuCardGroupStyles,
+  navigationMenuCardHighlightStyles,
+  navigationMenuCardStyles,
+  navigationMenuCardTitleLinkStyles,
   navigationMenuContentInlineStyles,
   navigationMenuContentStyles,
   navigationMenuIndicatorInnerStyles,
@@ -11,6 +15,7 @@ import {
   navigationMenuListItemStyles,
   navigationMenuListStyles,
   navigationMenuRootStyles,
+  navigationMenuSubLinkStyles,
   navigationMenuTriggerVariants,
   navigationMenuViewportStyles,
   navigationMenuViewportWrapperStyles,
@@ -239,6 +244,17 @@ function NavigationMenuPanelLinkInstance({
     disabled,
   } = item;
 
+  // P1 (16/12/2026): selected e onSelect ficam obsoletos. Navegação leva a páginas; para
+  // escolher um valor, Select ou Combobox. Sai na próxima versão major.
+  const usesPicker = selected !== undefined || onSelect !== undefined;
+  React.useEffect(() => {
+    if (process.env.NODE_ENV !== "production" && usesPicker) {
+      console.warn(
+        "NavigationMenu: selected e onSelect no item do painel estão obsoletos. Para escolher um valor, use Select ou Combobox.",
+      );
+    }
+  }, [usesPicker]);
+
   if (layout === "list") {
     const content = (
       <>
@@ -276,9 +292,8 @@ function NavigationMenuPanelLinkInstance({
     );
   }
 
-  const baseCardStyles =
-    "block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent focus:bg-accent hover:[&_.text-muted-foreground]:text-accent-foreground focus:[&_.text-muted-foreground]:text-accent-foreground";
-  const highlightStyles = "bg-accent/40 hover:bg-accent/60 focus:bg-accent/60 hover:[&_.text-muted-foreground]:text-accent-foreground focus:[&_.text-muted-foreground]:text-accent-foreground";
+  const baseCardStyles = navigationMenuCardStyles;
+  const highlightStyles = navigationMenuCardHighlightStyles;
 
   if (onSelect && !href) {
     return (
@@ -311,6 +326,48 @@ function NavigationMenuPanelLinkInstance({
     );
   }
 
+  if (children && children.length > 0) {
+    const title = (
+      <span className="flex items-center gap-2">
+        {icon}
+        <span>{label}</span>
+      </span>
+    );
+    return (
+      <div className={cn(navigationMenuCardGroupStyles, highlight && "bg-accent/40", className)}>
+        <div className="flex items-center justify-between gap-2">
+          {href ? (
+            <RadixNavigationMenu.Link href={href} className={navigationMenuCardTitleLinkStyles}>
+              {title}
+            </RadixNavigationMenu.Link>
+          ) : (
+            <span className="text-body-sm leading-none">{title}</span>
+          )}
+          {badge}
+        </div>
+        {Boolean(description) && (
+          <p className="mt-1 line-clamp-2 text-body-sm leading-snug text-muted-foreground">
+            {description}
+          </p>
+        )}
+        <ul className="mt-2 space-y-1">
+          {children.map((child, index) => (
+            // eslint-disable-next-line @eslint-react/no-array-index-key -- positional list, items have no stable id
+            <li key={child.id ?? index}>
+              {child.href ? (
+                <RadixNavigationMenu.Link href={child.href} className={navigationMenuSubLinkStyles}>
+                  {child.label}
+                </RadixNavigationMenu.Link>
+              ) : (
+                <span className="text-body-xs text-muted-foreground">{child.label}</span>
+              )}
+            </li>
+          ))}
+        </ul>
+      </div>
+    );
+  }
+
   return (
     <RadixNavigationMenu.Link asChild href={href}>
       <a className={cn(baseCardStyles, highlight && highlightStyles, className)}>
@@ -325,20 +382,6 @@ function NavigationMenuPanelLinkInstance({
           <p className="mt-1 line-clamp-2 text-body-sm leading-snug text-muted-foreground">
             {description}
           </p>
-        )}
-        {children && children.length > 0 && (
-          <ul className="mt-2 space-y-1 text-body-xs text-muted-foreground">
-            {children.map((child, index) => (
-              // eslint-disable-next-line @eslint-react/no-array-index-key -- positional list, items have no stable id
-              <li key={child.id ?? index}>
-                {child.href ? (
-                  <span className="underline underline-offset-2">{child.label}</span>
-                ) : (
-                  <span>{child.label}</span>
-                )}
-              </li>
-            ))}
-          </ul>
         )}
       </a>
     </RadixNavigationMenu.Link>

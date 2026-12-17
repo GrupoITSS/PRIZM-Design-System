@@ -1,0 +1,107 @@
+{
+  "component": "NavigationMenu",
+  "description": "Mapa de tokens do NavigationMenu. Decisões de 16/12/2026 (DS-114): gatilho com control-height e anel de foco do Prizm, como o Button ghost; painel com o contêiner do Popover; itens e cartões com o destaque e o raio do item do DropdownMenu. Ligações conferidas no Figma (sets religados ao Core em 16/12) e contra navigation-menu.styles.ts pelo teste navigation-menu.tokens.test.ts.",
+  "sources": {
+    "figmaComponent": "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=210-2036",
+    "figmaTrigger": "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=210-2018",
+    "figmaPanel": "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=17375-179953",
+    "figmaLink": "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=17375-2761",
+    "code": "design-system/packages/ui/src/components/navigation-menu/navigation-menu.tsx",
+    "story": "design-system/apps/docs/stories/navigation-menu.stories.tsx",
+    "article": "https://sgq.pas.app.br/cms/prizm_design_system/articles?articleId=f585f0b1-dd4a-4ccc-ba31-90a31218a030&version=v1",
+    "figmaDocumentation": "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=29101-3856",
+    "jira": [
+      "GIES-2207"
+    ],
+    "pullRequests": [
+      "https://github.com/GrupoITSS/PRIZM-Design-System/pull/306"
+    ]
+  },
+  "parts": {
+    "trigger": {
+      "height": "control-height/md",
+      "paddingX": "spacing/4",
+      "radius": "radius/md",
+      "background": "color/background"
+    },
+    "panel": {
+      "background": "color/popover",
+      "text": "color/popover-foreground",
+      "border": "color/border",
+      "radius": "radius/md",
+      "shadow": "shadow/md"
+    },
+    "listItem": {
+      "radius": "radius/sm",
+      "text": "color/foreground"
+    },
+    "card": {
+      "radius": "radius/sm",
+      "padding": "spacing/3"
+    },
+    "subLink": {
+      "text": "color/muted-foreground",
+      "fontSize": "text/xs",
+      "hoverText": "color/popover-foreground"
+    }
+  },
+  "states": {
+    "triggerHover": {
+      "background": "color/accent",
+      "text": "color/accent-foreground"
+    },
+    "triggerFocus": {
+      "ring": "color/ring",
+      "ringOffset": "color/ring-offset",
+      "note": "anel de foco do Prizm, como o Button"
+    },
+    "triggerOpen": {
+      "background": "color/accent",
+      "opacity": "50%",
+      "text": "color/accent-foreground"
+    },
+    "itemHighlighted": {
+      "background": "color/accent",
+      "text": "color/accent-foreground"
+    },
+    "itemDisabled": {
+      "opacity": "opacity/50"
+    },
+    "cardHighlight": {
+      "background": "color/accent",
+      "opacity": "40%"
+    }
+  },
+  "divergences": [
+    {
+      "where": "opacidade do gatilho aberto e do cartão em destaque",
+      "figma": "camada de color/accent",
+      "code": "bg-accent/50 e bg-accent/40",
+      "status": "representação"
+    },
+    {
+      "where": "texto de exemplo",
+      "figma": "inglês (Navigation Text, Title Text)",
+      "code": "sem texto padrão",
+      "status": "representação"
+    },
+    {
+      "where": "subitens do cartão (children)",
+      "figma": "sem representação no set Menu Link",
+      "code": "cartão com children vira grupo: título e subitens são links com o anel de foco do Prizm",
+      "status": "decidido em 16/12 (P2); falta o exemplo no Figma"
+    },
+    {
+      "where": "selected e onSelect no item do painel",
+      "figma": "—",
+      "code": "obsoletos desde 16/12 (P1), com aviso no console em desenvolvimento",
+      "status": "remover na próxima major"
+    },
+    {
+      "where": "uso",
+      "figma": "—",
+      "code": "sem uso no repositório além das stories",
+      "status": "conferir nos produtos"
+    }
+  ]
+}
