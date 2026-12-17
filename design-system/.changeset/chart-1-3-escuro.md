@@ -2,4 +2,9 @@
 "@grupoitss/prizm-tokens": patch
 ---
 
-Gráficos no modo escuro: `chart-1` e `chart-3` mantêm o tom do claro. `chart-1` passa de `blue.700` para `orange.500` (laranja nos dois modos) e `chart-3` passa de `amber.500` para `cyan.500` (ciano nos dois modos). O `chart-1` escuro tinha 2,95:1 a 3,00:1 sobre o fundo; com `orange.500`, 7,06:1 a 7,18:1. O `cyan.500` fica com 8,15:1 a 8,29:1.
+Gráficos: cada série mantém o mesmo tom no claro e no escuro.
+
+- `chart-1` escuro: `blue.700` → `orange.500` (laranja nos dois modos). Sobre o fundo escuro, de 2,95:1 a 3,00:1 para 7,06:1 a 7,18:1.
+- `chart-3` escuro: `amber.500` → `cyan.500` (ciano nos dois modos), 8,15:1 a 8,29:1.
+- `chart-4` escuro: `purple.500` → `amber.400`, igual ao claro. O roxo já é a cor de marca de duas marcas.
+- `chart-5` claro: `amber.500` → `rose.600` (rosa nos dois modos). Sobre o fundo claro, 4,31:1 a 4,70:1.
