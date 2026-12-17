@@ -37,9 +37,17 @@ describe("Itens em destaque sobre accent", () => {
     ["menubarCheckboxItemStyles", menubarCheckboxItemStyles],
     ["menubarRadioItemStyles", menubarRadioItemStyles],
     ["navigationMenuListItemStyles", navigationMenuListItemStyles],
-    ["navigationMenuTriggerVariants", navigationMenuTriggerVariants()],
   ])("%s troca muted-foreground por accent-foreground no foco", (_, classes) => {
     expect(classes).toContain(`focus:${sobrescrita}`);
+  });
+
+  // O gatilho do NavigationMenu não pinta accent no foco: o foco é o anel do Prizm (16/12/2026,
+  // PR #306). O accent fica no hover e no aberto, e é aí que o texto secundário troca.
+  it("navigationMenuTriggerVariants troca muted-foreground por accent-foreground no hover e aberto", () => {
+    const classes = navigationMenuTriggerVariants();
+    expect(classes).toContain(`hover:${sobrescrita}`);
+    expect(classes).toContain(`data-[state=open]:${sobrescrita}`);
+    expect(classes).not.toContain("focus:bg-accent");
   });
 
   it("Command troca muted-foreground por accent-foreground no item selecionado", () => {
