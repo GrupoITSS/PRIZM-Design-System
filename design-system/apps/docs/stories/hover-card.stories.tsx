@@ -8,6 +8,8 @@ import { HoverCard } from "@grupoitss/prizm-ui/hover-card";
 // Popover since 15/12/2026) and the CMS article. The token map lives next to the component
 // (hover-card.tokens.json) and is checked against the classes in a test.
 const FIGMA_URL = "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=29018-12868";
+const CMS_URL =
+  "https://sgq.pas.app.br/cms/prizm_design_system/articles?articleId=b95e3249-d816-4bc7-bafc-062d2d997bf9&version=v1";
 
 const meta: Meta<typeof HoverCard> = {
   title: "Primários/HoverCard",
@@ -20,7 +22,7 @@ const meta: Meta<typeof HoverCard> = {
         component:
           "API preferencial **por props** (sem subcomponentes). Base: [shadcn/ui](https://ui.shadcn.com) + Radix, com tokens PRIZM.\n\n" +
           "Prévia que abre ao passar o mouse ou focar o gatilho. O painel segue o **Popover** `md` (mesmos tokens, 288 px); o conteúdo é só leitura, porque o painel não recebe foco.\n\n" +
-          `[Componente no Figma](${FIGMA_URL}).\n\n` +
+          `[Componente no Figma](${FIGMA_URL}) · [Artigo no CMS](${CMS_URL}).\n\n` +
           "**API principal por props (recomendada):** use `trigger` e `content` para definir o disparador e o conteúdo exibido, sem necessidade de subcomponentes.\n\n" +
           "Exemplo: `<HoverCard trigger={<span>@prizm</span>} content={<div>...</div>} />`\n\n" +
           '**Documentação:** <a href="https://ui.shadcn.com/docs/components/hover-card" target="_blank" rel="noopener noreferrer">Hover Card — shadcn/ui</a>',
