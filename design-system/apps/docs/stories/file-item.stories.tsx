@@ -6,6 +6,8 @@ import type { FileItemData } from "@grupoitss/prizm-ui/item";
 
 const FIGMA_COMPONENT = "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=29144-2395";
 const FIGMA_DOC = "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=29152-2437";
+const CMS_URL =
+  "https://sgq.pas.app.br/cms/prizm_design_system/articles?articleId=14450658-6186-4328-aadb-7a2507803f44&version=v1";
 
 const meta: Meta<typeof FileItem> = {
   title: "Primários/FileItem",
@@ -16,7 +18,7 @@ const meta: Meta<typeof FileItem> = {
       description: {
         component:
           "API preferencial **por props** (sem subcomponentes). Base: [shadcn/ui](https://ui.shadcn.com) + Radix, com tokens PRIZM.\n\n" +
-          `[Componente no Figma](${FIGMA_COMPONENT}) · [Documentação no Figma](${FIGMA_DOC})\n\n` +
+          `[Componente no Figma](${FIGMA_COMPONENT}) · [Documentação no Figma](${FIGMA_DOC}) · [Artigo no CMS](${CMS_URL})\n\n` +
           "FileItem — variante de Item voltada para arquivos, com ícone, tipo e tamanho automáticos.",
       },
     },
