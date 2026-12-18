@@ -21,7 +21,8 @@ const meta: Meta<typeof Menubar> = {
         component:
           "Barra de menus de aplicativo (Arquivo, Editar, Exibir…), sobre o Radix Menubar, com API por props (`menus`).\n\n" +
           "Desde 18/12/2026 a lista de cada menu segue o **Dropdown Menu**: mesmas classes de item, rótulo, separador, submenu e item destrutivo (`variant: \"destructive\"`). A barra e o gatilho da barra são próprios do Menubar; o gatilho destaca em `accent` no foco porque faz parte da navegação por setas da barra.\n\n" +
-          "**Figma:** [página Menubar](https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=210-2486) · [componente Menubar](https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=216-1522)\n\n" +
+          "**Figma:** [página Menubar](https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=210-2486) · [componente Menubar](https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=216-1522) · [documentação](https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=29244-5925)\n\n" +
+          "**Artigo:** [0150 Menubar](https://sgq.pas.app.br/cms/prizm_design_system/articles?articleId=40deffd2-7e0a-40d9-8b8f-17566b9b929f&version=v1)\n\n" +
           "**Base:** [Menubar — shadcn/ui](https://ui.shadcn.com/docs/components/menubar)",
       },
     },

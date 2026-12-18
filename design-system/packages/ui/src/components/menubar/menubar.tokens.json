@@ -8,6 +8,11 @@
     "figmaMenu": "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=105-55",
     "code": "design-system/packages/ui/src/components/menubar/menubar.tsx",
     "story": "design-system/apps/docs/stories/menubar.stories.tsx",
+    "article": "https://sgq.pas.app.br/cms/prizm_design_system/articles?articleId=40deffd2-7e0a-40d9-8b8f-17566b9b929f&version=v1",
+    "figmaDocumentation": "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=29244-5925",
+    "pullRequests": [
+      "https://github.com/GrupoITSS/PRIZM-Design-System/pull/312"
+    ],
     "familyMap": "design-system/packages/ui/src/components/dropdown-menu/dropdown-menu.tokens.json",
     "jira": [
       "GIES-2207"
