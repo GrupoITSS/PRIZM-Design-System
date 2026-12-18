@@ -30,7 +30,7 @@ export interface DropzoneProps
   loading?: boolean;
   /**
    * Visual invalid/error state. Útil para exibir erro de validação externo.
-   * Também aplica `aria-invalid="true"` no container.
+   * Também aplica `aria-invalid="true"` no campo de arquivo e avisa no console, em desenvolvimento, quando não há mensagem em `description`.
    * @default false
    */
   invalid?: boolean;
@@ -52,6 +52,7 @@ export interface DropzoneProps
   /**
    * Optional helper/description text rendered below the dropzone (e.g. "Arquivos permitidos: .pdf, .png").
    * When not provided, nothing is rendered — no automatic text from `accept`.
+   * Ligado ao campo por `aria-describedby`. Com `invalid`, use-o para a mensagem de erro.
    */
   description?: React.ReactNode;
   /**

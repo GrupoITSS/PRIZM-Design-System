@@ -54,6 +54,8 @@ function Dropzone({
 }: DropzoneProps & { ref?: React.Ref<HTMLLabelElement> }) {
   const [isDragging, setIsDragging] = React.useState(false);
   const inputId = React.useId();
+  const descriptionId = React.useId();
+  const hasDescription = description != null && description !== "";
   const inputRef = React.useRef<HTMLInputElement | null>(null);
 
   const acceptTokens = React.useMemo(() => normalizeAccept(accept), [accept]);
@@ -107,6 +109,13 @@ function Dropzone({
     event.target.value = "";
   };
 
+  React.useEffect(() => {
+    if (process.env.NODE_ENV === "production" || !invalid || hasDescription) return;
+    console.warn(
+      "Dropzone: o estado inválido não pode depender só da cor. Passe a mensagem de erro em `description`.",
+    );
+  }, [invalid, hasDescription]);
+
   const state = disabled
     ? "disabled"
     : invalid
@@ -117,8 +126,9 @@ function Dropzone({
           ? "active"
           : "idle";
 
+  const showSpinner = loading && !disabled;
   const currentIcon =
-    loading && !disabled ? (
+    showSpinner ? (
       <Spinner size="lg" aria-label="Enviando arquivos" />
     ) : (
       (icon ?? <Upload className="size-6" />)
@@ -140,12 +150,11 @@ function Dropzone({
         onDrop={handleDrop}
         aria-disabled={disabled || undefined}
         aria-busy={loading || undefined}
-        aria-invalid={invalid || undefined}
         {...labelProps}
       >
         <div
           className={dropzoneIconWrapperStyles}
-          aria-hidden="true"
+          aria-hidden={showSpinner ? undefined : true}
           data-testid={uploadIconTestId}
         >
           {currentIcon}
@@ -168,13 +177,15 @@ function Dropzone({
           accept={acceptAttr}
           multiple={multiple}
           disabled={disabled || loading}
+          aria-invalid={invalid || undefined}
+          aria-describedby={hasDescription ? descriptionId : undefined}
           onChange={handleInputChange}
           data-testid={fileInputTestId}
         />
       </Label>
 
-      {description != null && description !== "" && (
-        <p className={dropzoneDescriptionStyles} data-testid={descriptionTestId}>
+      {hasDescription && (
+        <p id={descriptionId} className={dropzoneDescriptionStyles} data-testid={descriptionTestId}>
           {description}
         </p>
       )}

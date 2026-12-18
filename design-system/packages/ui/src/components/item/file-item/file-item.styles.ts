@@ -41,15 +41,15 @@ export const fileItemTitleSlotStyles = "min-w-0 flex-1 overflow-hidden";
 export const fileItemContentSlotStyles = "min-w-0";
 
 export const fileRemoveButtonStyles =
-  "inline-flex shrink-0 cursor-pointer items-center justify-center rounded-sm p-1 opacity-60 transition-opacity hover:opacity-100 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring";
+  "inline-flex shrink-0 cursor-pointer items-center justify-center rounded-sm p-1 opacity-60 transition-opacity hover:opacity-100 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-ring-offset";
 
 export const fileRemoveIconStyles = "size-4";
 
 export const fileStatusVariants = cva("text-label-xs", {
   variants: {
     status: {
-      WAITING: "text-primary",
-      PROCESSING: "text-warning",
+      WAITING: "text-foreground",
+      PROCESSING: "text-foreground",
       PROCESSED: "text-success",
       ERROR: "text-destructive",
       UNKNOWN: "text-muted-foreground",
@@ -69,7 +69,7 @@ export type FileStatusVariantProps = VariantProps<typeof fileStatusVariants>;
 export const fileListVariants = cva("flex w-full flex-col gap-2", {
   variants: {
     scrollable: {
-      true: "max-h-48 overflow-auto pr-1 border-4",
+      true: "max-h-48 overflow-auto pr-1 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-ring-offset",
       false: "",
     },
   },
