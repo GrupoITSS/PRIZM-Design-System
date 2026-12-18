@@ -6,9 +6,14 @@
     "figmaComposition": "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=29018-12868",
     "code": "design-system/packages/ui/src/components/hover-card/hover-card.tsx",
     "story": "design-system/apps/docs/stories/hover-card.stories.tsx",
+    "article": "https://sgq.pas.app.br/cms/prizm_design_system/articles?articleId=b95e3249-d816-4bc7-bafc-062d2d997bf9&version=v1",
+    "figmaDocumentation": "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=29121-3946",
     "familyMap": "design-system/packages/ui/src/components/popover/popover.tokens.json",
     "jira": [
       "GIES-2207"
+    ],
+    "pullRequests": [
+      "https://github.com/GrupoITSS/PRIZM-Design-System/pull/301"
     ]
   },
   "parts": {
