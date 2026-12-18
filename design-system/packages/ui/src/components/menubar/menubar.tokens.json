@@ -1,0 +1,137 @@
+{
+  "component": "Menubar",
+  "description": "Mapa de tokens do Menubar. Desde 18/12/2026 a lista do Menubar segue o DropdownMenu (DS-114): no Figma, os menus são montados com as peças DropdownMenu / Item / Default, Item / Label, Item / Separator e Item / SubTrigger, e o contêiner usa as mesmas ligações do DropdownMenu / Menu; no código, as classes são as mesmas. A barra e o gatilho da barra são próprios do Menubar. Conferido contra menubar.styles.ts pelo teste menubar.tokens.test.ts. Nomes no formato do Figma (color/popover, spacing/1-5); no código viram classes Tailwind.",
+  "sources": {
+    "figmaPage": "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=210-2486",
+    "figmaComponent": "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=216-1522",
+    "figmaTrigger": "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=210-3528",
+    "figmaMenu": "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=105-55",
+    "code": "design-system/packages/ui/src/components/menubar/menubar.tsx",
+    "story": "design-system/apps/docs/stories/menubar.stories.tsx",
+    "article": "https://sgq.pas.app.br/cms/prizm_design_system/articles?articleId=40deffd2-7e0a-40d9-8b8f-17566b9b929f&version=v1",
+    "figmaDocumentation": "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=29244-5925",
+    "pullRequests": [
+      "https://github.com/GrupoITSS/PRIZM-Design-System/pull/312"
+    ],
+    "familyMap": "design-system/packages/ui/src/components/dropdown-menu/dropdown-menu.tokens.json",
+    "jira": [
+      "GIES-2207"
+    ]
+  },
+  "parts": {
+    "bar": {
+      "background": "color/background",
+      "border": "color/border",
+      "borderWidth": "border-width/1",
+      "radius": "radius/md",
+      "padding": "spacing/1",
+      "height": "height/10"
+    },
+    "trigger": {
+      "textStyle": "label/sm",
+      "paddingX": "spacing/3",
+      "paddingY": "spacing/1-5",
+      "radius": "radius/sm"
+    },
+    "content": {
+      "background": "color/popover",
+      "text": "color/popover-foreground",
+      "border": "color/border",
+      "borderWidth": "border-width/1",
+      "radius": "radius/md",
+      "padding": "spacing/1",
+      "shadow": "shadow/md",
+      "shadowSubContent": "shadow/lg"
+    },
+    "item": {
+      "text": "color/popover-foreground",
+      "textStyle": "body/sm",
+      "paddingX": "spacing/2",
+      "paddingY": "spacing/1-5",
+      "gap": "spacing/2",
+      "radius": "radius/sm",
+      "icon": "color/muted-foreground",
+      "iconSize": "width/4"
+    },
+    "label": {
+      "text": "color/popover-foreground",
+      "textStyle": "label/sm",
+      "paddingX": "spacing/2",
+      "paddingY": "spacing/1-5"
+    },
+    "separator": {
+      "color": "color/border",
+      "height": "height/px"
+    },
+    "shortcut": {
+      "text": "color/muted-foreground",
+      "textStyle": "body/xs"
+    },
+    "inset": {
+      "paddingLeft": "spacing/8"
+    }
+  },
+  "states": {
+    "triggerActive": {
+      "background": "color/accent",
+      "text": "color/accent-foreground",
+      "note": "Gatilho da barra em foco (navegação por setas) ou com o menu aberto. Sem anel de foco: a barra é um grupo de navegação por setas, como os itens do menu."
+    },
+    "highlighted": {
+      "background": "color/accent",
+      "text": "color/accent-foreground",
+      "icon": "color/accent-foreground",
+      "secondaryText": "color/accent-foreground",
+      "note": "Hover no Figma; no código, data-highlighted (mouse e teclado)."
+    },
+    "disabled": {
+      "opacity": "opacity/50",
+      "pointerEvents": "none"
+    },
+    "destructive": {
+      "text": "color/destructive",
+      "icon": "color/destructive"
+    },
+    "destructiveHighlighted": {
+      "background": "color/accent",
+      "text": "color/destructive"
+    },
+    "subTriggerOpen": {
+      "background": "color/accent",
+      "text": "color/popover-foreground",
+      "note": "Active=Yes no Figma; no código, data-state=open do SubTrigger."
+    }
+  },
+  "divergences": [
+    {
+      "where": "item destrutivo",
+      "figma": "color/destructive em repouso e no destaque",
+      "code": "data-[variant=destructive]:text-destructive",
+      "status": "exceção da família (04/11): 3,24:1 no Docnix escuro e 2,24 a 4,43:1 sobre accent"
+    },
+    {
+      "where": "destaque do item e do gatilho da barra",
+      "figma": "color/accent",
+      "code": "focus:bg-accent",
+      "status": "exceção da família (04/11): 1,09 a 1,46:1 contra o menu"
+    },
+    {
+      "where": "gatilho da barra em foco",
+      "figma": "fundo color/accent, sem anel",
+      "code": "focus:bg-accent, sem focus-visible:ring",
+      "status": "decidido (17/12): navegação por setas da barra, como os itens do menu"
+    },
+    {
+      "where": "Item › State = Hover",
+      "figma": "variante Hover",
+      "code": "data-highlighted (mouse e teclado), estilizado por focus:",
+      "status": "representação"
+    },
+    {
+      "where": "sets antigos do kit",
+      "figma": "lista, item, subtrigger e separador do kit, descontinuados em 18/12 (fora da publicação)",
+      "code": "sem par",
+      "status": "descontinuados; o Menubar usa as peças do DropdownMenu"
+    }
+  ]
+}

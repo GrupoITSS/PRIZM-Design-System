@@ -45,8 +45,17 @@ export interface MenubarItemBase {
 /**
  * Item de ação padrão.
  */
+export type MenubarItemVariant = "default" | "destructive";
+
 export interface MenubarActionItem extends MenubarItemBase {
   type?: "item";
+
+  /**
+   * `destructive`: texto e ícone em `destructive`, também no destaque. Igual ao DropdownMenu.
+   *
+   * @default "default"
+   */
+  variant?: MenubarItemVariant;
 
   /**
    * Callback chamado ao selecionar o item.
