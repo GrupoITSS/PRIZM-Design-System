@@ -1,5 +1,52 @@
 # @grupoitss/prizm-ui
 
+## 0.8.0
+
+### Minor Changes
+
+- a48e151: Componentes passam a usar os estilos de texto do Core (DS-112): `text-body-*`, `text-label-*` e `text-label-md-strong` no lugar de `text-xs`, `text-sm` e `text-base` com `font-*` solto. Na maior parte, o visual não muda. Mudanças visuais decididas:
+
+  - Rótulo de formulário (Label, Checkbox, Radio Group, Switch, Field): `label-sm`, com 24 px de altura mínima, a mesma com e sem o botão de info. O Field vertical passa de `gap-3` para `gap-2.5`, a descrição do Field fica colada ao rótulo (`gap-0`) e a do Radio Group a `gap-0.5`.
+  - Badge: `label-xs` nos tamanhos `sm` e `md` e `label-sm` no `lg`, com peso 500 no lugar de 600.
+  - Títulos de Dialog, Sheet e Drawer: `text-lg font-semibold`, sem `leading-none` e `tracking-tight` (estilo `heading/2xs`, 18/28). O título do Empty segue o mesmo estilo.
+  - Rótulos de DropdownMenu, ContextMenu e Menubar: `label-sm`, com peso 500 no lugar de 600.
+  - CardTitle: `label-md-strong` (16/24/600), sem `leading-none` e `tracking-tight`. Legenda do Field (`FieldLegend`): `label-md`.
+  - Descrição do Empty: `body-sm`, sem `/relaxed`.
+
+  Os mapas `*.tokens.json` trocam `fontSize` e `fontWeight` por `textStyle`, com o nome do estilo do Core.
+
+### Patch Changes
+
+- f88f7e3: O `cn` reconhece os utilitários de texto com o sufixo `-strong` (como `text-label-md-strong`) como tamanho de fonte. Antes, o tailwind-merge os lia como cor de texto e descartava a cor do componente quando vinham juntos.
+- ceda62e: ContextMenu segue o DropdownMenu: ícone do item em `muted-foreground` (e `accent-foreground` no destaque), item destrutivo por `variant="destructive"` também na composição (`ContextMenuItem`), com o fundo de destaque em `accent`; gatilho do submenu aberto em `accent`; submenu com `shadow-lg`; borda em `border` explícita; origem da animação corrigida. Na API por props, a descrição é ligada por `aria-describedby` e o atalho fica com `aria-hidden`. A seção de rádio chamava `onValueChange` duas vezes por escolha; agora chama uma. `contextMenuItemDestructiveStyles` fica obsoleta.
+
+  O rótulo perde a cor própria (`text-foreground`) e fica na cor do menu, como no DropdownMenu. Mapa de tokens (`context-menu.tokens.json`) com teste.
+
+- 344fdef: Dropzone e FileItem: acessibilidade (WCAG 2.2 AA), alinhamento ao Figma e mapa de tokens.
+
+  - Dropzone: o anel de foco aparece quando o campo de arquivo recebe o foco (antes ficava no `label`, que nunca recebe foco). `aria-invalid` e `aria-describedby` passam para o campo. O spinner de envio volta a ser anunciado (`role="status"`). O estado inválido sem `description` avisa no console, em desenvolvimento. Alinhado ao Figma: texto secundário sem opacidade (antes `/70`, de 3,48:1 a 4,30:1), borda do desabilitado em `input` inteira, e texto e ícone do inválido em `destructive`.
+  - FileItem: o status usa `text-foreground` (aguardando e processando), `text-success-strong` (processado) e `text-destructive` (erro), e é anunciado com `role="status"`. Cada tipo de arquivo tem fundo sólido e ícone em `background`: PDF `destructive`, Word `info`, PowerPoint `chart-1`, Excel `success`, imagem e outros `primary`. O ícone fica oculto para leitor de tela. O botão de remover passa a se chamar "Remover <arquivo>", com o anel de foco do Button (3px, com offset). O hover do item clicável é `accent/50`, igual ao Item.
+  - FileList: com `scrollable`, a lista vira região com nome ("Lista de arquivos"), entra no Tab e tem anel de foco. A borda `border-4` foi removida.
+  - Rastreabilidade: mapas `dropzone.tokens.json` e `file-item.tokens.json`, com teste que confere o mapa contra as classes, links do Figma e a tag `documentado` nas stories.
+
+- 980b07a: Dropzone e FileItem passam a apontar para o artigo no CMS: link no mapa de tokens (`sources.article`) e na descrição das stories.
+- 3113dc7: Mapas de tokens de Icon e Spinner atualizados com a decisão DS-119: o Core ganhou `stroke-width/2-33` e `stroke-width/2-67`, e a lacuna do seletor de traço no Figma (`stroke-width` e `border-width` com o mesmo escopo) ficou registrada.
+- 0a9ea21: HoverCard segue o Popover: o painel passa de 256 para 288 px (`w-72`, o Popover `md`), com borda `border-border` explícita e a origem da animação corrigida (`origin-[var(...)]`). A mesma correção da origem vale para o Popover. `hoverCardContentStyles` e o tipo `HoverCardProps` passam a ser exportados. Mapa de tokens (`hover-card.tokens.json`) com teste de paridade com o Popover.
+- ce52480: Item interativo: o fundo do hover passa de `accent/80` para `accent/50`. Com `accent/80`, o hover de um Button `ghost` ou `outline` dentro do Item (accent cheio) quase não se distinguia do fundo do Item no tema claro (1,02:1). Com `accent/50` a diferença sobe para 1,05 a 1,08:1 no claro e cerca de 1,5:1 no escuro.
+- f0b41e5: Menubar: a lista de cada menu segue o Dropdown Menu (DS-114).
+
+  - Item, rótulo, separador, atalho e gatilho de submenu com as mesmas classes do Dropdown Menu: ícone em `muted-foreground`, separador em `border` (antes `muted`), submenu aberto com fundo `accent` e texto na cor do menu.
+  - Item destrutivo por `variant: "destructive"` (novo), como no Dropdown Menu.
+  - Borda da barra, da lista e do submenu em `border-border`; submenu com `shadow-lg`; origem da animação com `var()`, que o Tailwind 4 não lia.
+  - Atalho, ✓, ● e a seta do submenu com `aria-hidden`: o atalho sai do nome acessível do item.
+  - Tipos e classes exportados no índice do componente (`MenubarProps`, `MenubarItemVariant`, `menubarItemStyles`…).
+
+- 5e73a65: NavigationMenu alinhado à família: o gatilho tem a altura do `control-height` da marca (antes, `h-10` fixo) e o anel de foco do Prizm, como o Button `ghost` (antes, o foco era só uma troca de fundo); o painel, inline ou no viewport, tem o contêiner do Popover (`border-border`, `shadow-md`; o viewport usava `shadow-lg`); o item de lista e o cartão do mega menu ficam com `rounded-sm`, como o item do DropdownMenu. `navigationMenuCardStyles` e `navigationMenuCardHighlightStyles` passam a existir no arquivo de estilos. Mapa de tokens com teste.
+
+  Subitens (`children`) do cartão do mega menu viram links de verdade: com subitens, o cartão deixa de ser um link só, o título vira o link principal e cada subitem é um link com foco do teclado (antes, texto sublinhado sem link). `selected` e `onSelect` no item do painel ficam obsoletos, com aviso no console em desenvolvimento: para escolher um valor, use Select ou Combobox. Saem na próxima versão major.
+
+- 58a1afd: Tabs: o mapa de tokens passa a registrar a cor do ícone (inativa `muted-foreground`, ativa igual ao texto da aba) e um teste confere que o ícone herda a cor da aba. Nova story "Com ícone". Sem mudança de visual.
+
 ## 0.7.0
 
 ### Minor Changes
