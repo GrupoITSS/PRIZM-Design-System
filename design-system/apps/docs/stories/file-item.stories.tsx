@@ -4,15 +4,19 @@ import { useState } from "react";
 import { FileItem, FileList } from "@grupoitss/prizm-ui/item";
 import type { FileItemData } from "@grupoitss/prizm-ui/item";
 
+const FIGMA_COMPONENT = "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=29144-2395";
+const FIGMA_DOC = "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=29152-2437";
+
 const meta: Meta<typeof FileItem> = {
   title: "Primários/FileItem",
   component: FileItem,
-  tags: ["autodocs"],
+  tags: ["autodocs", "documentado"],
   parameters: {
     docs: {
       description: {
         component:
           "API preferencial **por props** (sem subcomponentes). Base: [shadcn/ui](https://ui.shadcn.com) + Radix, com tokens PRIZM.\n\n" +
+          `[Componente no Figma](${FIGMA_COMPONENT}) · [Documentação no Figma](${FIGMA_DOC})\n\n` +
           "FileItem — variante de Item voltada para arquivos, com ícone, tipo e tamanho automáticos.",
       },
     },

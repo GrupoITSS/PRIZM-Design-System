@@ -2,15 +2,19 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
 import { Dropzone } from "@grupoitss/prizm-ui/dropzone";
 
+const FIGMA_COMPONENT = "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=29143-2381";
+const FIGMA_DOC = "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=29151-2314";
+
 const meta: Meta<typeof Dropzone> = {
   title: "Primários/Dropzone",
   component: Dropzone,
-  tags: ["autodocs"],
+  tags: ["autodocs", "documentado"],
   parameters: {
     docs: {
       description: {
         component:
           "API preferencial **por props** (sem subcomponentes). Base: [shadcn/ui](https://ui.shadcn.com) + Radix, com tokens PRIZM.\n\n" +
+          `[Componente no Figma](${FIGMA_COMPONENT}) · [Documentação no Figma](${FIGMA_DOC})\n\n` +
           "Componente de upload de arquivos (drag-and-drop + clique) do design system PRIZM. Suporta filtro por tipos (`accept`), estados visuais de hover/drag ativo e texto descritivo.\n\nO layout segue o design do Figma (bordas tracejadas, cantos arredondados, ícone superior e área central clicável).\n",
       },
     },
