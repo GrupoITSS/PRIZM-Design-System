@@ -1362,6 +1362,12 @@
   ],
   "divergences": [
     {
+      "where": "Seletor de variáveis do traço no Figma",
+      "figma": "stroke-width (12) e border-width (9) usam o mesmo escopo, STROKE_FLOAT, e aparecem juntos nos campos de traço; o Figma não tem escopo separado para traço de ícone",
+      "code": "não se aplica",
+      "status": "aberta, sem solução (lacuna registrada em 18/12/2026, DS-119); buscar por stroke-width/"
+    },
+    {
       "where": "Traço dos ícones de 12px dentro do Button (xs e icon-xs)",
       "figma": "stroke-width/1-33",
       "code": "1px (2 × 12 ÷ 24), pela escala do Lucide",
