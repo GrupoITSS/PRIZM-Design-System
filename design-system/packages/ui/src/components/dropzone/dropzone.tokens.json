@@ -6,7 +6,7 @@
     "figmaDocumentation": "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=29151-2314",
     "code": "design-system/packages/ui/src/components/dropzone/dropzone.tsx",
     "story": "design-system/apps/docs/stories/dropzone.stories.tsx",
-    "article": null,
+    "article": "https://sgq.pas.app.br/cms/prizm_design_system/articles?articleId=924b0cbe-5378-4256-8794-ee68944d89e6&version=v1",
     "pullRequests": [
       "https://github.com/GrupoITSS/PRIZM-Design-System/pull/309"
     ],

@@ -4,6 +4,8 @@ import { Dropzone } from "@grupoitss/prizm-ui/dropzone";
 
 const FIGMA_COMPONENT = "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=29143-2381";
 const FIGMA_DOC = "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=29151-2314";
+const CMS_URL =
+  "https://sgq.pas.app.br/cms/prizm_design_system/articles?articleId=924b0cbe-5378-4256-8794-ee68944d89e6&version=v1";
 
 const meta: Meta<typeof Dropzone> = {
   title: "Primários/Dropzone",
@@ -14,7 +16,7 @@ const meta: Meta<typeof Dropzone> = {
       description: {
         component:
           "API preferencial **por props** (sem subcomponentes). Base: [shadcn/ui](https://ui.shadcn.com) + Radix, com tokens PRIZM.\n\n" +
-          `[Componente no Figma](${FIGMA_COMPONENT}) · [Documentação no Figma](${FIGMA_DOC})\n\n` +
+          `[Componente no Figma](${FIGMA_COMPONENT}) · [Documentação no Figma](${FIGMA_DOC}) · [Artigo no CMS](${CMS_URL})\n\n` +
           "Componente de upload de arquivos (drag-and-drop + clique) do design system PRIZM. Suporta filtro por tipos (`accept`), estados visuais de hover/drag ativo e texto descritivo.\n\nO layout segue o design do Figma (bordas tracejadas, cantos arredondados, ícone superior e área central clicável).\n",
       },
     },
