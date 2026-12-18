@@ -9,11 +9,11 @@ export const fileIconColorVariants = cva(
   {
     variants: {
       color: {
-        blue: "bg-info text-white",
-        red: "bg-destructive text-white",
-        green: "bg-success text-white",
-        orange: "bg-chart-1 text-white",
-        neutral: "bg-primary text-white",
+        blue: "bg-info text-background",
+        red: "bg-destructive text-background",
+        green: "bg-success text-background",
+        orange: "bg-chart-1 text-background",
+        neutral: "bg-primary text-background",
       },
     },
     defaultVariants: {
