@@ -13,17 +13,16 @@ import { Menubar } from "@grupoitss/prizm-ui/menubar";
 const meta: Meta<typeof Menubar> = {
   title: "Primários/Menubar",
   component: Menubar,
-  tags: ["autodocs"],
+  tags: ["autodocs", "documentado"],
   parameters: {
     layout: "fullscreen",
     docs: {
       description: {
         component:
-          "API preferencial **por props** (sem subcomponentes). Base: [shadcn/ui](https://ui.shadcn.com) + Radix, com tokens PRIZM.\n\n" +
-          "Menubar do design system PRIZM, baseado em Radix Menubar.\n\n" +
-          "**API principal por props (recomendada):** use a prop `menus` para definir a estrutura da barra (menus, itens, submenus, checkboxes, radios, separadores, labels), sem necessidade de subcomponentes.\n\n" +
-          "As stories abaixo replicam os exemplos oficiais (demo, checkbox, radio, submenu, ícones) usando **apenas a API por props**.\n\n" +
-          '**Documentação:** <a href="https://ui.shadcn.com/docs/components/menubar" target="_blank" rel="noopener noreferrer">Menubar — shadcn/ui</a>',
+          "Barra de menus de aplicativo (Arquivo, Editar, Exibir…), sobre o Radix Menubar, com API por props (`menus`).\n\n" +
+          "Desde 18/12/2026 a lista de cada menu segue o **Dropdown Menu**: mesmas classes de item, rótulo, separador, submenu e item destrutivo (`variant: \"destructive\"`). A barra e o gatilho da barra são próprios do Menubar; o gatilho destaca em `accent` no foco porque faz parte da navegação por setas da barra.\n\n" +
+          "**Figma:** [página Menubar](https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=210-2486) · [componente Menubar](https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=216-1522)\n\n" +
+          "**Base:** [Menubar — shadcn/ui](https://ui.shadcn.com/docs/components/menubar)",
       },
     },
   },
@@ -291,6 +290,24 @@ export const WithIcons: Story = {
             icon: <TrashIcon />,
             className: "text-destructive",
           },
+        ],
+      },
+    ],
+  },
+};
+
+// Item destrutivo: mesma regra do Dropdown Menu (texto e ícone em destructive, destaque em accent).
+export const Destrutivo: Story = {
+  args: {
+    className: "w-72",
+    menus: [
+      {
+        label: "Arquivo",
+        items: [
+          { label: "Novo", shortcut: "⌘N" },
+          { label: "Salvar", shortcut: "⌘S" },
+          { type: "separator" },
+          { label: "Excluir arquivo", variant: "destructive" },
         ],
       },
     ],

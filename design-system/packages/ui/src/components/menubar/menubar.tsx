@@ -166,25 +166,31 @@ function MenubarActionItemRow({
 }: {
   item: Extract<MenubarMenuItem, { type?: "item" }> & Partial<MenubarMenuItem>;
 }) {
-  const { inset, label, shortcut, icon, onSelect, className, ...rest } = item as {
+  const { inset, label, shortcut, icon, onSelect, className, variant, ...rest } = item as {
     inset?: boolean;
     label?: React.ReactNode;
     shortcut?: React.ReactNode;
     icon?: React.ReactNode;
     onSelect?: () => void;
     className?: string;
+    variant?: "default" | "destructive";
   };
 
   return (
     <RadixMenubar.Item
       data-slot="menubar-item"
+      data-variant={variant ?? "default"}
       className={cn(menubarItemStyles, inset && menubarItemInsetStyles, className)}
       onSelect={onSelect}
       {...rest}
     >
       {icon}
       {label}
-      {Boolean(shortcut) && <span className={menubarShortcutStyles}>{shortcut}</span>}
+      {Boolean(shortcut) && (
+        <span className={menubarShortcutStyles} aria-hidden="true">
+          {shortcut}
+        </span>
+      )}
     </RadixMenubar.Item>
   );
 }
@@ -213,11 +219,15 @@ function MenubarCheckbox({ item }: { item: Extract<MenubarMenuItem, { type: "che
     >
       <span className="absolute left-2 flex h-3.5 w-3.5 items-center justify-center">
         <RadixMenubar.ItemIndicator>
-          <Check className="h-4 w-4" />
+          <Check className="h-4 w-4" aria-hidden="true" />
         </RadixMenubar.ItemIndicator>
       </span>
       {label}
-      {Boolean(shortcut) && <span className={menubarShortcutStyles}>{shortcut}</span>}
+      {Boolean(shortcut) && (
+        <span className={menubarShortcutStyles} aria-hidden="true">
+          {shortcut}
+        </span>
+      )}
     </RadixMenubar.CheckboxItem>
   );
 }
@@ -240,7 +250,7 @@ function MenubarRadioGroup({ item }: { item: MenubarRadioGroupItem }) {
           >
             <span className="absolute left-2 flex h-3.5 w-3.5 items-center justify-center">
               <RadixMenubar.ItemIndicator>
-                <Circle className="h-2 w-2 fill-current" />
+                <Circle className="h-2 w-2 fill-current" aria-hidden="true" />
               </RadixMenubar.ItemIndicator>
             </span>
             {label}
@@ -266,7 +276,7 @@ function MenubarSubmenu({ item }: { item: Extract<MenubarMenuItem, { type: "subm
         className={cn(menubarSubTriggerStyles, inset && menubarSubTriggerInsetStyles, className)}
       >
         {label}
-        <ChevronRight className="ml-auto h-4 w-4" />
+        <ChevronRight className="ml-auto h-4 w-4" aria-hidden="true" />
       </RadixMenubar.SubTrigger>
 
       <RadixMenubar.SubContent data-slot="menubar-sub-content" className={menubarSubContentStyles}>
