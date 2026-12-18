@@ -101,4 +101,39 @@ describe("Dropzone (PRIZM / shadcn)", () => {
 
     expect(handleSelect).not.toHaveBeenCalled();
   });
+
+  describe("acessibilidade", () => {
+    it("o anel de foco vem do campo de arquivo, não do label", () => {
+      render(<Dropzone />);
+      const label = screen.getByText(/clique aqui/i).closest("label");
+      expect(label?.className).toContain("has-[:focus-visible]:ring-2");
+      expect(label?.className).not.toMatch(/(^|\s)focus-visible:ring/);
+    });
+
+    it("passa aria-invalid e aria-describedby para o campo, não para o label", () => {
+      render(<Dropzone invalid description="Formato não aceito" />);
+      const input = screen.getByLabelText(/clique aqui/i);
+      const label = screen.getByText(/clique aqui/i).closest("label");
+      expect(input).toHaveAttribute("aria-invalid", "true");
+      expect(input).toHaveAccessibleDescription("Formato não aceito");
+      expect(label).not.toHaveAttribute("aria-invalid");
+    });
+
+    it("avisa no console, em desenvolvimento, quando é inválido sem mensagem", () => {
+      const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+      render(<Dropzone invalid />);
+      expect(warn).toHaveBeenCalledWith(expect.stringContaining("Dropzone"));
+      warn.mockRestore();
+    });
+
+    it("expõe o spinner de envio como status", () => {
+      render(<Dropzone loading />);
+      expect(screen.getByRole("status", { name: "Enviando arquivos" })).toBeInTheDocument();
+    });
+
+    it("mantém o ícone decorativo oculto fora do carregamento", () => {
+      const { container } = render(<Dropzone />);
+      expect(container.querySelector('[aria-hidden="true"]')).not.toBeNull();
+    });
+  });
 });

@@ -37,18 +37,18 @@ describe("FileItem", () => {
 
   it("renderiza botão de remoção quando removable=true", () => {
     render(<FileItem file={pdfFile} removable />);
-    expect(screen.getByLabelText("Remove report.pdf")).toBeInTheDocument();
+    expect(screen.getByLabelText("Remover report.pdf")).toBeInTheDocument();
   });
 
   it("não renderiza botão de remoção quando removable=false (default)", () => {
     render(<FileItem file={pdfFile} />);
-    expect(screen.queryByLabelText("Remove report.pdf")).not.toBeInTheDocument();
+    expect(screen.queryByLabelText("Remover report.pdf")).not.toBeInTheDocument();
   });
 
   it("chama onRemove ao clicar no botão de remoção", () => {
     const onRemove = vi.fn();
     render(<FileItem file={pdfFile} removable onRemove={onRemove} />);
-    fireEvent.click(screen.getByLabelText("Remove report.pdf"));
+    fireEvent.click(screen.getByLabelText("Remover report.pdf"));
     expect(onRemove).toHaveBeenCalledWith("f1");
   });
 
@@ -84,7 +84,7 @@ describe("FileItem", () => {
     render(<FileItem file={pdfFile} interactive />);
     const el = document.querySelector("[data-file-id='f1']");
     expect(el).toHaveAttribute("data-interactive", "");
-    expect(el?.className ?? "").toContain("hover:bg-accent/60");
+    expect(el?.className ?? "").toContain("hover:bg-accent/50");
   });
 });
 
@@ -116,15 +116,65 @@ describe("FileList", () => {
 
   it("renderiza botões de remoção quando removable=true", () => {
     render(<FileList files={files} removable />);
-    expect(screen.getByLabelText("Remove doc.pdf")).toBeInTheDocument();
-    expect(screen.getByLabelText("Remove img.png")).toBeInTheDocument();
-    expect(screen.getByLabelText("Remove data.csv")).toBeInTheDocument();
+    expect(screen.getByLabelText("Remover doc.pdf")).toBeInTheDocument();
+    expect(screen.getByLabelText("Remover img.png")).toBeInTheDocument();
+    expect(screen.getByLabelText("Remover data.csv")).toBeInTheDocument();
   });
 
   it("chama onRemove com o id correto", () => {
     const onRemove = vi.fn();
     render(<FileList files={files} removable onRemove={onRemove} />);
-    fireEvent.click(screen.getByLabelText("Remove img.png"));
+    fireEvent.click(screen.getByLabelText("Remover img.png"));
     expect(onRemove).toHaveBeenCalledWith("b");
   });
 });
+
+describe("FileItem — acessibilidade", () => {
+  const file: FileItemData = {
+    id: "f1",
+    name: "report.pdf",
+    mimeType: "application/pdf",
+    status: "PROCESSING",
+  };
+
+  it("anuncia o status como role status", () => {
+    render(<FileItem file={file} />);
+    expect(screen.getByRole("status")).toHaveTextContent("Processando");
+  });
+
+  it("usa texto sem cor de aviso no status, para manter o contraste", () => {
+    render(<FileItem file={file} />);
+    expect(screen.getByRole("status").className).toContain("text-foreground");
+  });
+
+  it("oculta o ícone do tipo de arquivo", () => {
+    const { container } = render(<FileItem file={file} />);
+    expect(container.querySelector('[aria-hidden="true"]')).not.toBeNull();
+  });
+
+  it("o botão de remover tem anel de 3px com offset, como o Button", () => {
+    render(<FileItem file={file} removable />);
+    const cls = screen.getByLabelText("Remover report.pdf").className;
+    expect(cls).toContain("focus-visible:ring-[3px]");
+    expect(cls).toContain("focus-visible:ring-offset-2");
+  });
+
+  it("o hover do item clicável é accent/50, igual ao Item", () => {
+    const { container } = render(<FileItem file={file} interactive />);
+    expect(container.firstElementChild?.className).toContain("hover:bg-accent/50");
+  });
+
+  it("a lista com rolagem é uma região com nome e entra no Tab", () => {
+    render(<FileList files={[file]} scrollable />);
+    const region = screen.getByRole("region", { name: "Lista de arquivos" });
+    expect(region).toHaveAttribute("tabindex", "0");
+  });
+
+  it("a lista sem rolagem não vira região nem entra no Tab", () => {
+    const { container } = render(<FileList files={[file]} />);
+    const list = container.querySelector('[data-slot="file-list"]');
+    expect(list).not.toHaveAttribute("role");
+    expect(list).not.toHaveAttribute("tabindex");
+  });
+});
+

@@ -67,7 +67,7 @@ const FileItem = ({
   const metaText = [label, sizeLabel].filter(Boolean).join(" · ");
 
   const defaultMedia = (
-    <div className={fileIconColorVariants({ color: detectedColor })}>
+    <div className={fileIconColorVariants({ color: detectedColor })} aria-hidden="true">
       <IconComp />
     </div>
   );
@@ -75,7 +75,7 @@ const FileItem = ({
   const defaultActions = removable ? (
     <button
       type="button"
-      aria-label={`Remove ${file.name}`}
+      aria-label={`Remover ${file.name}`}
       className={fileRemoveButtonStyles}
       onClick={(e) => {
         e.stopPropagation();
@@ -97,7 +97,7 @@ const FileItem = ({
       variant={variant}
       size={size}
       // FileItem surface: card background over the outline border (was Item variant "file").
-      className={cn("bg-card", rest.interactive ? "hover:bg-accent/60" : undefined, className)}
+      className={cn("bg-card", rest.interactive ? "hover:bg-accent/50" : undefined, className)}
       media={mediaProp ?? defaultMedia}
       title={
         <div className={fileItemTitleContainerStyles}>
@@ -111,6 +111,7 @@ const FileItem = ({
         <>
           {statusLabel && (
             <span
+              role="status"
               className={fileStatusVariants({
                 status: file.status ?? "UNKNOWN",
               })}
@@ -148,6 +149,9 @@ const FileList = ({
     <div
       ref={ref}
       data-slot="file-list"
+      role={scrollable ? "region" : undefined}
+      tabIndex={scrollable ? 0 : undefined}
+      aria-label={scrollable ? "Lista de arquivos" : undefined}
       className={cn(fileListVariants({ scrollable }), className)}
       {...rest}
     >
