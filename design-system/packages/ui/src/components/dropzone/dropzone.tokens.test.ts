@@ -64,9 +64,10 @@ describe("Dropzone × mapa de tokens (dropzone.tokens.json)", () => {
     expect(c).toContain(`border-${color(s.border)}`);
   });
 
-  it("disabled: opacidade do mapa e fundo do mapa", () => {
+  it("disabled: borda, opacidade e fundo do mapa", () => {
     const s = map.states.disabled;
     const c = classesOf("disabled");
+    expect(c).toContain(`border-${color(s.border)}`);
     expect(c).toContain(`opacity-${String(Math.round(s.opacity * 100))}`);
     expect(c).toContain(`bg-${color(s.background)}${pct(s.backgroundOpacity)}`);
   });
@@ -89,9 +90,8 @@ describe("Dropzone × mapa de tokens (dropzone.tokens.json)", () => {
     expect(primary).toContain(`text-${color(map.parts.primaryText.color)}`);
     expect(primary).toContain(textStyleClass(map.parts.primaryText.textStyle));
     expect(primary).toContain(`group-data-[state=invalid]:text-${color(map.parts.primaryText.invalidColor)}`);
-    expect(secondary).toContain(
-      `text-${color(map.parts.secondaryText.color)}${pct(map.parts.secondaryText.opacity)}`,
-    );
+    expect(secondary).toContain(`text-${color(map.parts.secondaryText.color)}`);
+    expect(secondary.some((x) => /^text-muted-foreground\//.test(x))).toBe(false);
     expect(secondary).toContain(
       `group-data-[state=invalid]:text-${color(map.parts.secondaryText.invalidColor)}`,
     );

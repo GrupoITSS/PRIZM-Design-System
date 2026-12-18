@@ -9,11 +9,11 @@ export const fileIconColorVariants = cva(
   {
     variants: {
       color: {
-        blue: "bg-primary/15 text-primary",
-        red: "bg-primary/15 text-primary",
-        green: "bg-primary/15 text-primary",
-        orange: "bg-primary/15 text-primary",
-        neutral: "bg-primary/15 text-primary",
+        blue: "bg-info text-white",
+        red: "bg-destructive text-white",
+        green: "bg-success text-white",
+        orange: "bg-chart-1 text-white",
+        neutral: "bg-primary text-white",
       },
     },
     defaultVariants: {
@@ -50,7 +50,7 @@ export const fileStatusVariants = cva("text-label-xs", {
     status: {
       WAITING: "text-foreground",
       PROCESSING: "text-foreground",
-      PROCESSED: "text-success",
+      PROCESSED: "text-success-strong",
       ERROR: "text-destructive",
       UNKNOWN: "text-muted-foreground",
     },

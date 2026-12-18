@@ -3,6 +3,7 @@ import { createElement } from "react";
 import { describe, expect, it } from "vitest";
 import { FileItem } from "./file-item";
 import {
+  fileIconColorVariants,
   fileItemMetaTextStyles,
   fileItemNameStyles,
   fileStatusVariants,
@@ -59,6 +60,14 @@ describe("FileItem × mapa de tokens (file-item.tokens.json)", () => {
   it("os tipos de arquivo do mapa são os seis do Figma", () => {
     expect(Object.keys(map.types)).toEqual(["PDF", "Word", "PowerPoint", "Excel", "Image", "Other"]);
   });
+
+  for (const [type, t] of Object.entries(map.types)) {
+    it(`tipo ${type}: fundo sólido e ícone do mapa estão nas classes de iconColor "${t.iconColor}"`, () => {
+      const c = fileIconColorVariants({ color: t.iconColor as never }).split(" ");
+      expect(c).toContain(`bg-${color(t.background)}`);
+      expect(c).toContain(`text-${color(t.icon)}`);
+    });
+  }
 
   it("as divergências estão registradas com o que o Figma tem e o que o código tem", () => {
     for (const d of map.divergences) {

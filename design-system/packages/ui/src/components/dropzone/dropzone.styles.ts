@@ -16,7 +16,7 @@ export const dropzoneVariants = cva(dropzoneBase, {
       loading: "border-muted-foreground bg-muted/80 cursor-wait",
       invalid:
         "border-destructive bg-destructive/5 ring-2 ring-destructive/30",
-      disabled: "border-input/50 bg-muted/30 text-muted-foreground cursor-not-allowed opacity-60",
+      disabled: "border-input bg-muted/30 text-muted-foreground cursor-not-allowed opacity-60",
     },
   },
   defaultVariants: {
@@ -27,15 +27,15 @@ export const dropzoneVariants = cva(dropzoneBase, {
 export type DropzoneVariantProps = VariantProps<typeof dropzoneVariants>;
 
 export const dropzoneIconWrapperStyles =
-  "flex size-14 items-center justify-center text-foreground group-data-[state=loading]:text-muted-foreground group-data-[state=invalid]:text-destructive-strong";
+  "flex size-14 items-center justify-center text-foreground group-data-[state=loading]:text-muted-foreground group-data-[state=invalid]:text-destructive";
 
 export const dropzoneInnerInputStyles =
   "flex min-h-9 w-full min-w-0 max-w-xl flex-col items-center justify-center gap-1 rounded-md px-3 text-center text-label-sm sm:flex-row sm:text-left";
 
 export const dropzoneInnerPrimaryTextStyles =
-  "text-body-sm text-foreground group-data-[state=invalid]:text-destructive-strong";
+  "text-body-sm text-foreground group-data-[state=invalid]:text-destructive";
 
 export const dropzoneInnerSecondaryTextStyles =
-  "text-body-sm text-muted-foreground/90 group-data-[state=invalid]:text-destructive-strong";
+  "text-body-sm text-muted-foreground group-data-[state=invalid]:text-destructive";
 
 export const dropzoneDescriptionStyles = "mt-2 text-body-xs text-muted-foreground/90";
