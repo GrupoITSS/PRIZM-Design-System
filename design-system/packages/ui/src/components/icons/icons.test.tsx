@@ -42,6 +42,8 @@ describe("Icons × mapa (icons.tokens.json)", () => {
       16: "stroke-width/1-33",
       20: "stroke-width/1-67",
       24: "stroke-width/2",
+      28: "stroke-width/2-33",
+      32: "stroke-width/2-67",
     };
     for (const s of Object.values(map.sizes)) {
       expect(s.className).toBe(`size-${s.size / 4}`);

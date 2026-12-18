@@ -36,11 +36,21 @@
       "size": 24,
       "className": "size-6",
       "strokeWidth": "stroke-width/2"
+    },
+    "xl": {
+      "size": 28,
+      "className": "size-7",
+      "strokeWidth": "stroke-width/2-33"
+    },
+    "2xl": {
+      "size": 32,
+      "className": "size-8",
+      "strokeWidth": "stroke-width/2-67"
     }
   },
   "strokeWidth": {
     "code": 2,
-    "rule": "Traço 2 na grade de 24px, que escala com o tamanho (2 × tamanho ÷ 24). No Figma, a instância redimensionada não escala o traço: ele fica ligado a stroke-width/* do Core.",
+    "rule": "Traço 2 na grade de 24px, que escala com o tamanho (2 × tamanho ÷ 24). No Figma, a instância redimensionada não escala o traço: ele fica ligado a stroke-width/* do Core. Tamanhos fora da grade que ainda existem nos componentes seguem o tamanho mais próximo (decidido em 18/12/2026): 8px com stroke-width/1; 14 e 15px com stroke-width/1-33.",
     "exceptions": [
       {
         "where": "Checkbox (check e minus) e coluna de status da tabela",
@@ -1366,12 +1376,6 @@
       "figma": "stroke-width (12) e border-width (9) usam o mesmo escopo, STROKE_FLOAT, e aparecem juntos nos campos de traço; o Figma não tem escopo separado para traço de ícone",
       "code": "não se aplica",
       "status": "aberta, sem solução (lacuna registrada em 18/12/2026, DS-119); buscar por stroke-width/"
-    },
-    {
-      "where": "Traço dos ícones de 12px dentro do Button (xs e icon-xs)",
-      "figma": "stroke-width/1-33",
-      "code": "1px (2 × 12 ÷ 24), pela escala do Lucide",
-      "status": "aberta"
     },
     {
       "where": "Tamanho padrão de FileCsv, FileDoc e FilePdf sem size nem classe",
