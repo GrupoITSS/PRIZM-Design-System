@@ -35,7 +35,9 @@ vi.mock("recharts", () => {
     PieChart: Noop,
     RadarChart: Noop,
     RadialBarChart: Noop,
-    Pie: Noop,
+    Pie: ({ label }: { label?: unknown }) => (
+      <div data-testid="pie" data-label={JSON.stringify(label ?? false)} />
+    ),
     Radar: Noop,
     RadialBar: Noop,
     PolarGrid: Noop,
@@ -294,6 +296,40 @@ describe("Chart (PRIZM / shadcn)", () => {
       );
 
       expect(document.querySelector("[data-chart]")).toBeInTheDocument();
+    });
+
+    it("Pie: o valor da fatia usa color/foreground, não a cor da série", () => {
+      render(
+        <Chart
+          ariaLabel="Navegadores"
+          config={polarConfig}
+          data={polarData}
+          type="pie"
+          xKey="browser"
+          series={["visitors"]}
+          showLabels
+        />,
+      );
+
+      const label = JSON.parse(
+        screen.getByTestId("pie").getAttribute("data-label") as string,
+      ) as { fill: string };
+      expect(label.fill).toBe("var(--prizm-color-foreground)");
+    });
+
+    it("Pie: sem showLabels não desenha rótulo", () => {
+      render(
+        <Chart
+          ariaLabel="Navegadores"
+          config={polarConfig}
+          data={polarData}
+          type="pie"
+          xKey="browser"
+          series={["visitors"]}
+        />,
+      );
+
+      expect(screen.getByTestId("pie").getAttribute("data-label")).toBe("false");
     });
 
     it.each([

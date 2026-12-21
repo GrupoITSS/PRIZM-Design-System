@@ -587,7 +587,18 @@ const Chart = ({
             innerRadius={donut ? "60%" : 0}
             strokeWidth={1}
             stroke="var(--prizm-color-card)"
-            label={showLabels && labelFormatter ? (entry: { value: number | string }) => labelFormatter(entry.value) as React.ReactElement : showLabels}
+            label={
+              showLabels
+                ? {
+                    fill: "var(--prizm-color-foreground)",
+                    ...(labelFormatter
+                      ? {
+                          formatter: (value: number | string) => labelFormatter(value),
+                        }
+                      : {}),
+                  }
+                : false
+            }
             activeIndex={activeIndex}
             activeShape={(sector: React.ComponentProps<typeof RechartsPrimitive.Sector>) => (
               <RechartsPrimitive.Sector
