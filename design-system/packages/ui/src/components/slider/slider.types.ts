@@ -60,9 +60,17 @@ export interface SliderProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 
   /**
    * Rótulo acessível para leitores de tela.
    *
-   * Se não for fornecido, use `aria-label` ou `aria-labelledby` externamente.
+   * Sem `aria-label` nem `aria-labelledby`, o thumb fica sem nome e o
+   * componente avisa no console em desenvolvimento.
    */
   "aria-label"?: string;
+
+  /**
+   * Nomes acessíveis de cada thumb, na ordem. Útil no range, para dar a cada
+   * thumb um nome próprio (ex.: `["Preço mínimo", "Preço máximo"]`). Sem esta
+   * prop, o range usa `aria-label` com "mínimo" e "máximo".
+   */
+  thumbLabels?: string[];
 
   /**
    * Modo avançado: usar array de valores (ex.: range).
@@ -99,6 +107,8 @@ export interface SliderProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 
 
   /**
    * Texto auxiliar exibido abaixo do slider (por exemplo, mensagem de erro).
+   * Fica ligado ao thumb por `aria-describedby` e, por ser de erro, marca o
+   * thumb com `aria-invalid` (passe `aria-invalid={false}` para desligar).
    */
   helperText?: React.ReactNode;
 
@@ -122,7 +132,8 @@ export interface SliderProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 
 
   /**
    * Habilita a tooltip que aparece acima do thumb enquanto ele estiver
-   * sendo pressionado/arrastado (estado "active"), mostrando o valor atual.
+   * sendo pressionado/arrastado (estado "active") ou com foco do teclado,
+   * mostrando o valor atual.
    *
    * @default true
    */

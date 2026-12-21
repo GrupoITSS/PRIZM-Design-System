@@ -1,20 +1,21 @@
 import { cn } from "../../lib/cn";
 import { Slider as SliderPrimitive } from "radix-ui";
 import * as React from "react";
-import {
-  sliderRootVariants,
-  sliderThumbVariants,
-  sliderTrackVariants,
-  type SliderSize,
-} from "./slider.styles";
+import { sliderRootVariants, sliderThumbVariants, sliderTrackVariants } from "./slider.styles";
 import type { SliderProps } from "./slider.types";
 
 /**
  * Slider — controle de valor contínuo com API simplificada por props.
  *
  * Mostra uma tooltip acima do thumb com o valor atual enquanto ele estiver
- * sendo pressionado/arrastado (estado "active"). O número de casas decimais
- * é derivado de `step` por padrão e pode ser sobrescrito via `formatValue`.
+ * sendo pressionado/arrastado (estado "active") ou com foco do teclado. O
+ * número de casas decimais é derivado de `step` por padrão e pode ser
+ * sobrescrito via `formatValue`.
+ *
+ * Acessibilidade: cada thumb precisa de nome (`aria-label` ou
+ * `aria-labelledby`). No range, os thumbs ganham "mínimo" e "máximo" no nome,
+ * ou os nomes de `thumbLabels`. O texto de ajuda é ligado ao thumb por
+ * `aria-describedby` e marca o campo como inválido.
  *
  * Uso recomendado (valor único):
  *
@@ -42,6 +43,10 @@ export const Slider = function Slider({
   step = 1,
   disabled,
   "aria-label": ariaLabel,
+  "aria-labelledby": ariaLabelledby,
+  "aria-describedby": ariaDescribedby,
+  "aria-invalid": ariaInvalid,
+  thumbLabels,
   values,
   onValuesChange,
   showLabels = true,
@@ -53,12 +58,13 @@ export const Slider = function Slider({
   ref,
   ...props
 }: SliderProps & { ref?: React.Ref<React.ComponentRef<typeof SliderPrimitive.Root>> }) {
-  const size: SliderSize = "default";
+  const baseId = React.useId();
+  const helperId = `${baseId}-helper`;
 
   const isAdvancedMode = Array.isArray(values) && values.length > 0;
 
   const rootClasses = cn(
-    sliderRootVariants({ size }),
+    sliderRootVariants(),
     disabled && "cursor-not-allowed",
     trackClassName,
   );
@@ -112,6 +118,31 @@ export const Slider = function Slider({
   const defaultFormat = React.useCallback((v: number) => v.toFixed(decimals), [decimals]);
   const format = formatValue ?? defaultFormat;
 
+  const hasHelper = Boolean(helperText);
+  // O texto de ajuda é de erro (text-destructive): o thumb fica inválido a
+  // menos que o consumidor diga o contrário.
+  const invalid =
+    ariaInvalid === undefined ? hasHelper : ariaInvalid !== false && ariaInvalid !== "false";
+  const describedBy = [ariaDescribedby, hasHelper ? helperId : undefined].filter(Boolean).join(" ") || undefined;
+
+  React.useEffect(() => {
+    if (process.env.NODE_ENV === "production") return;
+    if (!ariaLabel && !ariaLabelledby) {
+      console.warn(
+        "Slider: sem nome acessível. Passe aria-label ou aria-labelledby, senão o thumb fica sem nome para leitores de tela.",
+      );
+    }
+  }, [ariaLabel, ariaLabelledby]);
+
+  const thumbName = (index: number): string | undefined => {
+    const custom = thumbLabels?.[index];
+    if (custom) return custom;
+    if (!ariaLabel) return undefined;
+    if (thumbsCount === 1) return ariaLabel;
+    if (thumbsCount === 2) return `${ariaLabel}, ${index === 0 ? "mínimo" : "máximo"}`;
+    return `${ariaLabel}, ${index + 1}`;
+  };
+
   const [activeIndex, setActiveIndex] = React.useState<number | null>(null);
 
   React.useEffect(() => {
@@ -126,7 +157,11 @@ export const Slider = function Slider({
   }, [activeIndex]);
 
   return (
-    <div className={cn("flex w-full flex-col gap-1", disabled && "cursor-not-allowed", className)}>
+    <div className={cn(
+        "flex w-full flex-col gap-1",
+        disabled && "cursor-not-allowed opacity-50",
+        className,
+      )}>
       <div className={cn("flex w-full items-center gap-2", disabled && "cursor-not-allowed")}>
         {showLabels && (
           <span className="text-label-sm text-foreground">{resolvedMinLabel}</span>
@@ -143,23 +178,33 @@ export const Slider = function Slider({
           defaultValue={radixDefaultValue}
           onValueChange={handleValueChange}
           aria-label={ariaLabel}
+          aria-labelledby={ariaLabelledby}
           data-slot="slider"
           {...(props as React.ComponentPropsWithoutRef<typeof SliderPrimitive.Root>)}
         >
-          <SliderPrimitive.Track className={sliderTrackVariants({ size })}>
+          <SliderPrimitive.Track className={sliderTrackVariants()}>
             <SliderPrimitive.Range className="absolute h-full bg-primary" />
           </SliderPrimitive.Track>
           {Array.from({ length: thumbsCount }).map((_, index) => {
             const isActive = activeIndex === index;
             const thumbValue = internalValues[index] ?? min;
+            const name = thumbName(index);
+            const thumbId = `${baseId}-thumb-${index}`;
             return (
               <SliderPrimitive.Thumb
                 // index-based key é aceitável aqui porque o número de thumbs
                 // é completamente derivado do comprimento de `values`.
                 // eslint-disable-next-line @eslint-react/no-array-index-key -- positional list, items have no stable id
                 key={index}
-                className={cn(sliderThumbVariants({ size }), "relative")}
-                aria-label={ariaLabel}
+                className={cn(sliderThumbVariants(), "relative")}
+                id={thumbId}
+                aria-label={name}
+                aria-labelledby={
+                  ariaLabelledby ? (name ? `${ariaLabelledby} ${thumbId}` : ariaLabelledby) : undefined
+                }
+                aria-describedby={describedBy}
+                aria-invalid={invalid || undefined}
+                aria-disabled={disabled || undefined}
                 data-active={isActive ? "true" : undefined}
                 onPointerDown={() => setActiveIndex(index)}
                 onPointerUp={() => setActiveIndex((cur) => (cur === index ? null : cur))}
@@ -177,6 +222,8 @@ export const Slider = function Slider({
                       "whitespace-nowrap tabular-nums",
                       "opacity-0 scale-95 transition-[opacity,transform] duration-100 ease-out",
                       "data-[state=open]:opacity-100 data-[state=open]:scale-100",
+                      // Com o teclado, a tooltip abre junto com o anel de foco.
+                      "group-focus-visible/thumb:opacity-100 group-focus-visible/thumb:scale-100",
                     )}
                   >
                     {format(thumbValue)}
@@ -192,7 +239,9 @@ export const Slider = function Slider({
         )}
       </div>
 
-      {Boolean(helperText) && <p className="text-body-sm text-destructive text-right">{helperText}</p>}
+      {Boolean(helperText) && <p id={helperId} className="text-body-sm text-destructive text-right">
+          {helperText}
+        </p>}
     </div>
   );
 };
