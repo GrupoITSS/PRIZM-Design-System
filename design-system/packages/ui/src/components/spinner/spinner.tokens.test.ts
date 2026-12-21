@@ -21,7 +21,9 @@ describe("Spinner × mapa de tokens (spinner.tokens.json)", () => {
 
     it(`${size}: o traço do Figma é o do código, ou a diferença está nas divergências`, () => {
       const same = Math.abs(strokePx(s.strokeWidth) - lucideStroke(px(s.size))) < 0.01;
-      const listed = map.divergences.some((d) => d.where.includes(`(${s.size})`));
+      // Sem divergências abertas o JSON traz [], que o TypeScript lê como never[].
+      const divergences: { where: string }[] = map.divergences;
+      const listed = divergences.some((d) => d.where.includes(`(${s.size})`));
       expect(same || listed).toBe(true);
     });
   }

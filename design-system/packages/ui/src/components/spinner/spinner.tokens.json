@@ -19,7 +19,7 @@
     "sm": { "size": "16px", "strokeWidth": "stroke-width/1-33" },
     "md": { "size": "20px", "strokeWidth": "stroke-width/1-67" },
     "lg": { "size": "24px", "strokeWidth": "stroke-width/2" },
-    "xl": { "size": "32px", "strokeWidth": "stroke-width/2" }
+    "xl": { "size": "32px", "strokeWidth": "stroke-width/2-67" }
   },
   "speeds": {
     "slow": "800ms",
@@ -32,12 +32,5 @@
     "focus": null,
     "note": "O Spinner não é interativo. Rotação (0, 90, 180, 270) no Figma são quadros para o protótipo; no código, a animação animate-spin."
   },
-  "divergences": [
-    {
-      "where": "Espessura do traço no xl (32px)",
-      "figma": "stroke-width/2 (2px); o Core tem stroke-width/2-67 desde 18/12/2026 (DS-119), falta religar o xl",
-      "code": "2,67px (ícone Lucide: 2 em 24px, escalado para 32px)",
-      "status": "aberta"
-    }
-  ]
+  "divergences": []
 }
