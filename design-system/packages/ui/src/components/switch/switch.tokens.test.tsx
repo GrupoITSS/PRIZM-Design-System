@@ -86,4 +86,45 @@ describe("Switch × mapa de tokens (switch.tokens.json)", () => {
       `has-data-[state=checked]:bg-${color(c.checkedBackground)}/${suffix(c.checkedBackgroundOpacity)}`,
     );
   });
+
+  it("Type Box em todos os tamanhos: o cartão é o mesmo e só o switch muda", () => {
+    for (const size of ["sm", "default", "lg"] as const) {
+      const { container, unmount } = render(
+        <FieldLabel htmlFor={`avisos-${size}`}>
+          <Field orientation="horizontal">
+            <FieldContent>
+              <FieldTitle>Avisos</FieldTitle>
+              <FieldDescription>Receber avisos por e-mail.</FieldDescription>
+            </FieldContent>
+            <Switch id={`avisos-${size}`} size={size} defaultChecked />
+          </Field>
+        </FieldLabel>,
+      );
+      const label = container.querySelector("[data-slot=field-label]");
+      expect(label).toHaveClass(`[&>[data-slot=field]]:p-${suffix(map.parts.card.padding)}`);
+      expect(container.querySelector("[data-slot=switch]")).toHaveAttribute("data-size", size);
+      unmount();
+    }
+  });
+
+  it("Control Placement: a ordem dos filhos do Field põe o switch no início ou no fim", () => {
+    expect(Object.keys(map.placements).sort()).toEqual(["End", "Start"]);
+    const { container: start } = render(
+      <Field orientation="horizontal">
+        <Switch id="inicio" aria-label="Início" />
+        <FieldLabel htmlFor="inicio">Início</FieldLabel>
+      </Field>,
+    );
+    const { container: end } = render(
+      <Field orientation="horizontal">
+        <FieldContent>
+          <FieldLabel htmlFor="fim">Fim</FieldLabel>
+        </FieldContent>
+        <Switch id="fim" />
+      </Field>,
+    );
+    const field = (c: HTMLElement) => c.querySelector("[data-slot=field]") as HTMLElement;
+    expect(field(start).firstElementChild).toHaveAttribute("data-slot", "switch");
+    expect(field(end).lastElementChild).toHaveAttribute("data-slot", "switch");
+  });
 });

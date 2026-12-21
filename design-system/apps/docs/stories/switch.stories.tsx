@@ -179,3 +179,44 @@ export const Invalid: Story = {
     </Field>
   ),
 };
+
+export const ControlPlacement: Story = {
+  name: "Posição do controle",
+  render: (args) => (
+    <FieldGroup className="w-full max-w-sm">
+      <Field orientation="horizontal">
+        <Switch {...args} id="switch-inicio" defaultChecked />
+        <FieldContent>
+          <FieldLabel htmlFor="switch-inicio">Controle no início</FieldLabel>
+          <FieldDescription>Switch antes do texto, para listas de opções.</FieldDescription>
+        </FieldContent>
+      </Field>
+      <Field orientation="horizontal">
+        <FieldContent>
+          <FieldLabel htmlFor="switch-fim">Controle no fim</FieldLabel>
+          <FieldDescription>Switch depois do texto, como nos ajustes de um app.</FieldDescription>
+        </FieldContent>
+        <Switch {...args} id="switch-fim" defaultChecked />
+      </Field>
+    </FieldGroup>
+  ),
+};
+
+export const ChoiceCardSizes: Story = {
+  name: "Em cartão, por tamanho",
+  render: (args) => (
+    <FieldGroup className="w-full max-w-sm">
+      {(["sm", "default", "lg"] as const).map((size) => (
+        <FieldLabel key={size} htmlFor={`switch-cartao-${size}`}>
+          <Field orientation="horizontal">
+            <FieldContent>
+              <FieldTitle>Tamanho {size}</FieldTitle>
+              <FieldDescription>Só o switch muda; o cartão é o mesmo.</FieldDescription>
+            </FieldContent>
+            <Switch {...args} id={`switch-cartao-${size}`} size={size} defaultChecked />
+          </Field>
+        </FieldLabel>
+      ))}
+    </FieldGroup>
+  ),
+};

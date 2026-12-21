@@ -1,6 +1,6 @@
 {
   "component": "Switch",
-  "description": "Mapa de tokens do Switch: o que o trilho, a alça, os textos e o cartão usam do [PRIZM] Design Tokens_Core em cada estado e tamanho. Extraído das ligações do component set no Figma em 03/11/2026 (40 variantes, nenhuma ligação local). O switch.tokens.test.tsx confere o mapa contra as classes do código.",
+  "description": "Mapa de tokens do Switch: o que o trilho, a alça, os textos e o cartão usam do [PRIZM] Design Tokens_Core em cada estado e tamanho. Extraído das ligações do component set no Figma em 03/11/2026 (40 variantes, nenhuma ligação local). Em 21/12/2026 o set passou a 120 variantes: Box também em sm e lg, e Control Placement (Start e End). O switch.tokens.test.tsx confere o mapa contra as classes do código.",
   "sources": {
     "figmaComponent": "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=60-450",
     "figmaDocumentation": "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=25876-2405",
@@ -17,7 +17,11 @@
   },
   "types": {
     "Default": "o Switch, com rótulo e descrição por Field",
-    "Box": "cartão: FieldLabel envolvendo Field; só no size default"
+    "Box": "cartão: FieldLabel envolvendo Field; em todos os tamanhos (sm, default e lg). Só o switch muda de tamanho: padding, gap e texto do cartão são os mesmos"
+  },
+  "placements": {
+    "Start": "o switch antes do texto: Switch e FieldLabel como filhos diretos do Field horizontal, nessa ordem",
+    "End": "o switch depois do texto: FieldContent primeiro e o Switch por último; é a ordem do cartão"
   },
   "checked": {
     "no": {
