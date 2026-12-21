@@ -129,4 +129,94 @@ describe("Slider", () => {
     const tooltip = container.querySelector('[data-slot="slider-thumb-tooltip"]');
     expect(tooltip).toBeNull();
   });
+
+  describe("acessibilidade", () => {
+    const thumbs = (c: HTMLElement) => [...c.querySelectorAll<HTMLElement>('[role="slider"]')];
+
+    it("dá nomes distintos aos dois thumbs do range", () => {
+      const { container } = render(<Slider aria-label="Preço" values={[20, 80]} />);
+      expect(thumbs(container).map((t) => t.getAttribute("aria-label"))).toEqual([
+        "Preço, mínimo",
+        "Preço, máximo",
+      ]);
+    });
+
+    it("usa thumbLabels quando informado", () => {
+      const { container } = render(
+        <Slider aria-label="Preço" values={[20, 80]} thumbLabels={["De", "Até"]} />,
+      );
+      expect(thumbs(container).map((t) => t.getAttribute("aria-label"))).toEqual(["De", "Até"]);
+    });
+
+    it("repassa aria-labelledby ao thumb", () => {
+      const { container } = render(
+        <>
+          <span id="rotulo">Volume</span>
+          <Slider aria-labelledby="rotulo" defaultValue={50} />
+        </>,
+      );
+      expect(thumbs(container)[0]).toHaveAttribute("aria-labelledby", "rotulo");
+    });
+
+    it("avisa no console quando o thumb fica sem nome", () => {
+      const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+      render(<Slider defaultValue={50} />);
+      expect(warn).toHaveBeenCalledWith(expect.stringContaining("sem nome acessível"));
+      warn.mockRestore();
+    });
+
+    it("marca o thumb com aria-disabled quando desabilitado", () => {
+      const { container } = render(<Slider aria-label="volume" defaultValue={50} disabled />);
+      expect(thumbs(container)[0]).toHaveAttribute("aria-disabled", "true");
+    });
+
+    it("liga o texto de ajuda ao thumb e marca como inválido", () => {
+      const { container } = render(
+        <Slider aria-label="volume" defaultValue={50} helperText="Valor alto demais" />,
+      );
+      const thumb = thumbs(container)[0];
+      const helper = container.querySelector("p");
+      expect(helper?.id).toBeTruthy();
+      expect(thumb).toHaveAttribute("aria-describedby", helper?.id);
+      expect(thumb).toHaveAttribute("aria-invalid", "true");
+    });
+
+    it("não marca como inválido sem texto de ajuda ou com aria-invalid={false}", () => {
+      const a = render(<Slider aria-label="volume" defaultValue={50} />);
+      expect(thumbs(a.container)[0]).not.toHaveAttribute("aria-invalid");
+      a.unmount();
+      const b = render(
+        <Slider aria-label="volume" defaultValue={50} helperText="Dica" aria-invalid={false} />,
+      );
+      expect(thumbs(b.container)[0]).not.toHaveAttribute("aria-invalid");
+    });
+
+    it("mantém o teclado: setas, PageUp, Home e End", () => {
+      const { container } = render(<Slider aria-label="volume" defaultValue={50} />);
+      const thumb = thumbs(container)[0];
+      thumb.focus();
+      fireEvent.keyDown(thumb, { key: "ArrowRight" });
+      expect(thumb).toHaveAttribute("aria-valuenow", "51");
+      fireEvent.keyDown(thumb, { key: "PageUp" });
+      expect(thumb).toHaveAttribute("aria-valuenow", "61");
+      fireEvent.keyDown(thumb, { key: "Home" });
+      expect(thumb).toHaveAttribute("aria-valuenow", "0");
+      fireEvent.keyDown(thumb, { key: "End" });
+      expect(thumb).toHaveAttribute("aria-valuenow", "100");
+    });
+
+    it("tem tamanho único, trilho bg-muted, hover e área de toque de 24px", () => {
+      const { container } = render(<Slider aria-label="volume" defaultValue={50} />);
+      const thumb = thumbs(container)[0];
+      expect(thumb).toHaveClass("h-4", "w-4", "hover:ring-accent", "after:size-6");
+      expect(container.querySelector('[data-slot="slider"]')).toHaveClass("h-4");
+      expect(container.querySelector('[data-slot="slider"] > span')).toHaveClass("h-1.5", "bg-muted");
+    });
+
+    it("abre a tooltip também com o foco do teclado (classe de foco)", () => {
+      const { container } = render(<Slider aria-label="volume" defaultValue={50} />);
+      const tip = container.querySelector('[data-slot="slider-thumb-tooltip"]');
+      expect(tip).toHaveClass("group-focus-visible/thumb:opacity-100");
+    });
+  });
 });
