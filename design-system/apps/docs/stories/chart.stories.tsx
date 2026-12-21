@@ -9,14 +9,20 @@ import {
   type ChartConfig,
 } from "@grupoitss/prizm-ui/chart";
 
+const FIGMA_COMPONENT = "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=449-6176";
+const FIGMA_DOC = "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=29377-11268";
+const CMS_ARTICLE =
+  "https://sgq.pas.app.br/cms/prizm_design_system/articles?articleId=79362c57-3180-4635-a126-664cc1b49914&version=v1";
+
 const meta: Meta<typeof Chart> = {
   title: "Primários/Chart",
   component: Chart,
-  tags: ["autodocs"],
+  tags: ["autodocs", "documentado"],
   parameters: {
     docs: {
       description: {
         component:
+          `[Componente no Figma](${FIGMA_COMPONENT}) · [Documentação no Figma](${FIGMA_DOC}) · [Artigo no CMS](${CMS_ARTICLE})\n\n` +
           "API preferencial **por props** (sem subcomponentes). Base: [shadcn/ui](https://ui.shadcn.com) + Radix, com tokens PRIZM.\n\n" +
           "Charts do design system PRIZM, baseados em Recharts. " +
           '**Uso recomendado:** API por props com `<Chart config={} data={} type="bar" xKey="month" series={["desktop", "mobile"]} />`. ' +

@@ -1,0 +1,152 @@
+{
+  "component": "Chart",
+  "description": "Mapa de tokens do Chart: o que as séries, a grade, o eixo, a legenda, o tooltip e os rótulos usam do [PRIZM] Design Tokens_Core. Extraído das ligações dos sets Bar, Line, Area, Pie, Donut, Radar, Radial e Tooltip Item no Figma em 21/12/2026, sem nenhum paint solto. O chart.tokens.test.tsx confere o mapa contra as classes e as props do código.",
+  "sources": {
+    "figmaComponent": "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=449-6176",
+    "figmaDocumentation": "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=29377-11268",
+    "code": "design-system/packages/ui/src/components/chart/chart.tsx",
+    "story": "design-system/apps/docs/stories/chart.stories.tsx",
+    "article": "https://sgq.pas.app.br/cms/prizm_design_system/articles?articleId=79362c57-3180-4635-a126-664cc1b49914&version=v1",
+    "pullRequests": [
+      "https://github.com/GrupoITSS/PRIZM-Design-System/pull/325"
+    ],
+    "jira": []
+  },
+  "sets": {
+    "Bar": "449:7503",
+    "Line": "517:111675",
+    "Area": "520:6888",
+    "Pie": "523:7181",
+    "Donut": "523:7880",
+    "Radar": "524:3257",
+    "Radial": "533:6153",
+    "Tooltip Item": "523:8331"
+  },
+  "parts": {
+    "series": {
+      "background": ["color/chart-1", "color/chart-2", "color/chart-3", "color/chart-4", "color/chart-5"],
+      "note": "Uma cor por série, a mesma nas 5 marcas. No código, var(--color-<chave>) vinda do config."
+    },
+    "grid": {
+      "stroke": "color/border",
+      "strokeWidth": "border-width/1",
+      "opacity": "50% na camada",
+      "code": "[&_.recharts-cartesian-grid_line[stroke='#ccc']]:stroke-border/50"
+    },
+    "axis": {
+      "text": "color/muted-foreground",
+      "textStyle": "body/xs",
+      "code": "[&_.recharts-cartesian-axis-tick_text]:fill-muted-foreground"
+    },
+    "legend": {
+      "text": "color/foreground",
+      "textStyle": "body/xs",
+      "swatch": "color/chart-1 a color/chart-5"
+    },
+    "tooltip": {
+      "background": "color/tooltip",
+      "text": "color/tooltip-foreground",
+      "nameOpacity": "70%",
+      "valueOpacity": "100%",
+      "border": "color/border",
+      "borderWidth": "border-width/1",
+      "borderOpacity": "50%",
+      "shadow": "shadow/md",
+      "paddingX": "spacing/2-5",
+      "paddingY": "spacing/1-5",
+      "textStyle": "body/xs",
+      "radius": "radius/md"
+    },
+    "bar": {
+      "radius": "radius/xs"
+    },
+    "pie": {
+      "stroke": "color/card",
+      "strokeWidth": "border-width/1",
+      "valueText": "color/foreground",
+      "textStyle": "body/xs"
+    },
+    "radial": {
+      "background": "color/muted",
+      "valueText": "color/white",
+      "textStyle": "body/xs"
+    },
+    "radar": {
+      "grid": "color/border",
+      "valueText": "color/card-foreground"
+    }
+  },
+  "states": {
+    "default": {
+      "rule": "O gráfico não muda no hover. O tooltip aparece ao passar sobre a série."
+    },
+    "focus": {
+      "ring": "color/ring",
+      "ringWidth": 3,
+      "rule": "anel de 3px em color/ring no :focus-visible do gráfico (accessibilityLayer)"
+    }
+  },
+  "sizes": {
+    "default": {
+      "height": "prop height, 200px por padrão",
+      "width": "preenche o pai (w-full)",
+      "note": "O Chart não tem sm, md e lg."
+    }
+  },
+  "divergences": [
+    {
+      "where": "Bar · raio da barra",
+      "figma": "radius/xs (2px no PAS)",
+      "code": "radius={4} (4px fixo)",
+      "status": "aberta"
+    },
+    {
+      "where": "Tooltip · raio",
+      "figma": "radius/md (8px)",
+      "code": "rounded-lg (radius/lg, 10px)",
+      "status": "aberta"
+    },
+    {
+      "where": "Tooltip · espaço entre as linhas",
+      "figma": "spacing/2 (8px)",
+      "code": "gap-1.5 (spacing/1-5, 6px)",
+      "status": "aberta"
+    },
+    {
+      "where": "Donut · traço das fatias",
+      "figma": "color/white em parte das fatias (o Pie usa color/card)",
+      "code": "color/card (--prizm-color-card) em Pie e Donut",
+      "status": "aberta"
+    },
+    {
+      "where": "Radial · valor sobre a barra (D7)",
+      "figma": "color/white, nas letras do rótulo curvo",
+      "code": "color/foreground (fill-foreground); falha no contraste no escuro",
+      "status": "aberta"
+    },
+    {
+      "where": "Pie · valor (D7)",
+      "figma": "Pie Label List dentro da fatia, em color/foreground",
+      "code": "showLabels põe o valor fora da fatia, em color/foreground; sem prop para o valor dentro da fatia",
+      "status": "aberta"
+    },
+    {
+      "where": "Radar · valor do ponto",
+      "figma": "color/card-foreground",
+      "code": "sem rótulo de valor no Radar (showLabels não se aplica)",
+      "status": "aberta"
+    },
+    {
+      "where": "color/chart-4 no claro",
+      "figma": "color/chart-4",
+      "code": "color/chart-4 (1,67:1 sobre o card, abaixo de 3:1)",
+      "status": "aberta"
+    },
+    {
+      "where": "Texto de exemplo",
+      "figma": "em inglês, como no kit",
+      "code": "sem texto próprio; os rótulos vêm dos dados",
+      "status": "aberta"
+    }
+  ]
+}
