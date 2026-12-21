@@ -1,5 +1,5 @@
 import "@testing-library/jest-dom/vitest";
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { ButtonGroup } from "./button-group";
 
@@ -261,5 +261,56 @@ describe("pedido 18 do CMS: Input com startIcon no grupo", () => {
       "[&>*:not(:last-child)>input]:rounded-r-none",
     );
     expect(grupo.querySelectorAll(":scope > *:not(:last-child) > input")).toContain(campo);
+  });
+});
+
+describe("Escolher arquivo: botão como rótulo e campo somente leitura", () => {
+  async function montar() {
+    const { Button } = await import("../button");
+    const { Input } = await import("../input");
+    return render(
+      <ButtonGroup aria-label="Escolher arquivo">
+        <Button variant="outline" asChild>
+          <label>
+            <input type="file" data-testid="arquivo" className="sr-only" aria-describedby="nome" />
+            Escolher arquivo
+          </label>
+        </Button>
+        <Input id="nome" readOnly aria-label="Arquivo escolhido" placeholder="Nenhum arquivo escolhido" />
+      </ButtonGroup>,
+    );
+  }
+
+  it("o rótulo é o botão do grupo e leva ao input de arquivo", async () => {
+    const { container } = await montar();
+    const rotulo = container.querySelector("label") as HTMLLabelElement;
+    const arquivo = screen.getByTestId("arquivo");
+    expect(rotulo).toHaveAttribute("data-slot", "button");
+    expect(rotulo.control).toBe(arquivo);
+    expect(arquivo).toHaveClass("sr-only");
+    expect(arquivo).toHaveAttribute("aria-describedby", "nome");
+  });
+
+  it("o campo é somente leitura e o grupo põe o anel no rótulo quando o input recebe foco", async () => {
+    const { container } = await montar();
+    expect(screen.getByRole("textbox", { name: "Arquivo escolhido" })).toHaveAttribute("readonly");
+    const grupo = container.querySelector("[data-slot=button-group]") as HTMLElement;
+    const rotulo = container.querySelector("label") as HTMLElement;
+    expect(grupo).toHaveClass("[&>*:has(>input:focus-visible)]:z-10");
+    expect(rotulo.matches(":has(> input)")).toBe(true);
+    // Os cantos de dentro vêm do grupo: o rótulo é filho direto e não é o último.
+    expect(grupo).toHaveClass("[&>*:not(:last-child)]:rounded-r-none");
+    expect(grupo.querySelectorAll(":scope > *:not(:last-child)")).toContain(rotulo);
+  });
+
+  it("escolher um arquivo dispara o change no input, de onde o app lê o nome", async () => {
+    await montar();
+    const arquivo = screen.getByTestId<HTMLInputElement>("arquivo");
+    const onChange = vi.fn();
+    arquivo.addEventListener("change", onChange);
+    const f = new File(["x"], "relatorio.pdf", { type: "application/pdf" });
+    fireEvent.change(arquivo, { target: { files: [f] } });
+    expect(onChange).toHaveBeenCalledTimes(1);
+    expect(arquivo.files?.[0].name).toBe("relatorio.pdf");
   });
 });

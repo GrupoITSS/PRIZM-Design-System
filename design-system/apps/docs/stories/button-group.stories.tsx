@@ -10,6 +10,7 @@ import { ChevronDown, Minus, Plus, Search, Trash2 } from "@grupoitss/prizm-ui/ic
 import { Input } from "@grupoitss/prizm-ui/input";
 import { Tooltip } from "@grupoitss/prizm-ui/tooltip";
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { useState } from "react";
 
 // Traceability: the ButtonGroup set in [PRIZM] Componentes, the documentation frame and the article.
 const FIGMA_URL = "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=18672-224279";
@@ -264,6 +265,40 @@ export const Composition: Story = {
       </ButtonGroup>
     </div>
   ),
+};
+
+/**
+ * Escolher arquivo: só o botão abre o seletor do computador, e o campo ao lado mostra o nome.
+ * O `Button` entra como `<label>` (`asChild`) com o `<input type="file">` dentro, escondido só
+ * visualmente (`sr-only`): o clique no rótulo abre o seletor pelo HTML, sem `ref` nem `.click()`,
+ * e o teclado continua no `<input>` de verdade. O anel de foco vem do `has-[input:focus-visible]`.
+ * O campo é `readOnly`: o nome não se digita nem se altera.
+ */
+export const FileInput: Story = {
+  name: "Escolher arquivo",
+  render: function Render() {
+    const [nome, setNome] = useState("");
+    return (
+      <ButtonGroup aria-label="Escolher arquivo">
+        <Button
+          variant="outline"
+          asChild
+          className="has-[input:focus-visible]:ring-[3px] has-[input:focus-visible]:ring-ring has-[input:focus-visible]:ring-offset-2 has-[input:focus-visible]:ring-offset-ring-offset"
+        >
+          <label>
+            <input
+              type="file"
+              className="sr-only"
+              aria-describedby="arquivo-escolhido"
+              onChange={(e) => setNome(e.target.files?.[0]?.name ?? "")}
+            />
+            Escolher arquivo
+          </label>
+        </Button>
+        <Input id="arquivo-escolhido" readOnly value={nome} placeholder="Nenhum arquivo escolhido" aria-label="Arquivo escolhido" />
+      </ButtonGroup>
+    );
+  },
 };
 
 /** Dois grupos lado a lado ganham 8px de espaço quando ficam dentro de outro ButtonGroup. */
