@@ -8,7 +8,12 @@ import { cva } from "class-variance-authority";
  *
  * Baseado no componente ScrollArea do shadcn/ui (Radix).
  */
-export const scrollAreaRootClasses = "relative overflow-hidden bg-background text-foreground";
+/**
+ * Raiz com borda de 1px e `radius/md`, como no Figma. O `className` sobrescreve os dois
+ * (`rounded-lg`, `border-0`), porque passa pelo `cn`.
+ */
+export const scrollAreaRootClasses =
+  "relative overflow-hidden rounded-md border bg-background text-foreground";
 
 export const scrollAreaViewportClasses =
   "h-full w-full rounded-[inherit] [&>[data-slot=scroll-area-content]]:h-full [&>[data-slot=scroll-area-content]]:w-full";

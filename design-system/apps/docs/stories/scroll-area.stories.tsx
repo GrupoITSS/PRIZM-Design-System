@@ -3,6 +3,11 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import * as React from "react";
 import { ScrollArea } from "@grupoitss/prizm-ui/scroll-area";
 
+const FIGMA_COMPONENT = "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=29320-2597";
+const FIGMA_DOC = "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=29323-2701";
+const CMS_ARTICLE =
+  "https://sgq.pas.app.br/cms/prizm_design_system/articles?articleId=ed198c55-4c75-45cf-a207-f1db46c75e1f&version=v1";
+
 const meta: Meta<typeof ScrollArea> = {
   title: "Primários/ScrollArea",
   component: ScrollArea,
@@ -11,6 +16,7 @@ const meta: Meta<typeof ScrollArea> = {
     docs: {
       description: {
         component:
+          `[Componente no Figma](${FIGMA_COMPONENT}) · [Documentação no Figma](${FIGMA_DOC}) · [Artigo no CMS](${CMS_ARTICLE})\n\n` +
           "Área com rolagem vertical, horizontal ou nos dois sentidos, com barra desenhada pelos tokens. Base: [shadcn/ui](https://ui.shadcn.com) + Radix.\n\n" +
           'API **100% baseada em props**, sem subcomponentes públicos. A composição (Viewport, Scrollbar, Thumb) fica encapsulada.\n\nLista vertical:\n\n```tsx\n<ScrollArea className="h-72 w-48 rounded-md border">\n  <div data-slot="scroll-area-content" className="p-4">\n    {/* conteúdo rolável aqui */}\n  </div>\n</ScrollArea>\n```\n\nRolagem horizontal:\n\n```tsx\n<ScrollArea horizontal className="w-96 rounded-md border whitespace-nowrap">\n  <div\n    data-slot="scroll-area-content"\n    className="flex w-max space-x-4 p-4"\n  >\n    {/* itens horizontais */}\n  </div>\n</ScrollArea>\n```\n\n**Nome da região:** a viewport recebe foco por teclado e rola com as setas. Passe `aria-label` ou `aria-labelledby` para nomeá-la; o nome vai para a viewport, com `role="region"`.\n\n**Documentação de referência (Radix/shadcn):** <a href="https://ui.shadcn.com/docs/components/radix/scroll-area" target="_blank" rel="noopener noreferrer">ScrollArea — shadcn/ui (Radix)</a>',
       },

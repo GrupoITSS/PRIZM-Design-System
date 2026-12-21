@@ -1,0 +1,89 @@
+{
+  "component": "ScrollArea",
+  "description": "Mapa de tokens do ScrollArea: o que a raiz, a barra e o polegar usam do [PRIZM] Design Tokens_Core em cada variante. Extraído das ligações do component set no Figma em 21/12/2026 (3 variantes, nenhuma ligação local). O scroll-area.tokens.test.ts confere o mapa contra as classes do código. Em 21/12/2026 a raiz passou a trazer a borda e o raio das variantes.",
+  "sources": {
+    "figmaComponent": "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=29320-2597",
+    "figmaDocumentation": "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=29323-2701",
+    "code": "design-system/packages/ui/src/components/scroll-area/scroll-area.tsx",
+    "story": "design-system/apps/docs/stories/scroll-area.stories.tsx",
+    "article": "https://sgq.pas.app.br/cms/prizm_design_system/articles?articleId=ed198c55-4c75-45cf-a207-f1db46c75e1f&version=v1",
+    "pullRequests": [
+      "https://github.com/GrupoITSS/PRIZM-Design-System/pull/319"
+    ],
+    "jira": []
+  },
+  "variants": {
+    "Vertical": {
+      "background": "color/background",
+      "text": "color/foreground",
+      "border": "color/border",
+      "radius": "radius/md",
+      "thumb": "color/border"
+    },
+    "Horizontal": {
+      "background": "color/background",
+      "text": "color/foreground",
+      "border": "color/border",
+      "radius": "radius/md",
+      "thumb": "color/border"
+    },
+    "Both": {
+      "background": "color/background",
+      "text": "color/foreground",
+      "border": "color/border",
+      "radius": "radius/md",
+      "thumb": "color/border"
+    }
+  },
+  "parts": {
+    "root": {
+      "border": "color/border",
+      "borderWidth": 1,
+      "radius": "radius/md",
+      "note": "Desde 21/12/2026 a borda e o raio vêm da raiz (rounded-md border); o className sobrescreve."
+    },
+    "scrollbar": {
+      "thickness": 10,
+      "padding": 2,
+      "note": "10px de barra com 2px de padding; sem token de tamanho."
+    },
+    "thumb": {
+      "background": "color/border",
+      "radius": "radius/full",
+      "thickness": 6,
+      "exception": "1,16 a 1,26:1 contra color/background, abaixo de 3:1 (WCAG 1.4.11). Exceção registrada em 21/12/2026."
+    }
+  },
+  "states": {
+    "hideScrollbars": {
+      "figmaProperty": "Show Scrollbars = false",
+      "rule": "barras com opacity-0 e pointer-events-none; a rolagem continua"
+    },
+    "focus": {
+      "note": "Sem anel do Prizm: a viewport rolável recebe o anel padrão do navegador."
+    },
+    "hover": {
+      "note": "Sem hover."
+    }
+  },
+  "divergences": [
+    {
+      "where": "Largura e altura da variante",
+      "figma": "width/48 e height/72 (192 × 288) ligadas na variante, só como tamanho de exemplo",
+      "code": "Sem tamanho próprio: h-* e w-* vêm do className",
+      "status": "aberta"
+    },
+    {
+      "where": "Barra de 10px, padding de 2px e polegar de 6px",
+      "figma": "Valores em px, sem variável",
+      "code": "w-2.5 / h-2.5 e p-[2px], sem token de tamanho",
+      "status": "aberta"
+    },
+    {
+      "where": "Orientation e Show Scrollbars",
+      "figma": "Orientation = Vertical, Horizontal, Both; Show Scrollbars",
+      "code": "horizontal e hideScrollbars (invertida)",
+      "status": "aberta"
+    }
+  ]
+}
