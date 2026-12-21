@@ -305,7 +305,7 @@ describe("Escolher arquivo: botão como rótulo e campo somente leitura", () => 
 
   it("escolher um arquivo dispara o change no input, de onde o app lê o nome", async () => {
     await montar();
-    const arquivo = screen.getByTestId("arquivo") as HTMLInputElement;
+    const arquivo = screen.getByTestId<HTMLInputElement>("arquivo");
     const onChange = vi.fn();
     arquivo.addEventListener("change", onChange);
     const f = new File(["x"], "relatorio.pdf", { type: "application/pdf" });
