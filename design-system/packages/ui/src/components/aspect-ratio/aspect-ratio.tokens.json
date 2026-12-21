@@ -1,0 +1,52 @@
+{
+  "component": "AspectRatio",
+  "description": "Mapa do AspectRatio. O componente não liga nenhum token: não tem cor, borda, raio nem espaçamento (só relative, w-full e overflow-hidden). O que liga Figma e código são as proporções: a propriedade Ratio do component set tem as mesmas 17 opções de ASPECT_RATIO_PRESETS, conferidas pelo teste aspect-ratio.tokens.test.ts.",
+  "sources": {
+    "figmaPage": "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=21-535",
+    "figmaComponent": "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=28-1540",
+    "code": "design-system/packages/ui/src/components/aspect-ratio/aspect-ratio.tsx",
+    "story": "design-system/apps/docs/stories/aspect-ratio.stories.tsx",
+    "article": "https://sgq.pas.app.br/cms/prizm_design_system/articles?articleId=c4dcc6df-610c-4c83-a52a-bd9588cc0b58&version=v1",
+    "figmaDocumentation": "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=29346-2828",
+    "pullRequests": [
+      "https://github.com/GrupoITSS/PRIZM-Design-System/pull/322"
+    ],
+    "jira": [
+      "GIES-2207"
+    ]
+  },
+  "figmaProperty": "Ratio",
+  "ratios": [
+    "1:1",
+    "5:4",
+    "4:5",
+    "4:3",
+    "3:4",
+    "3:2",
+    "2:3",
+    "16:10",
+    "10:16",
+    "1.618:1",
+    "1:1.618",
+    "16:9",
+    "9:16",
+    "2:1",
+    "1:2",
+    "21:9",
+    "9:21"
+  ],
+  "parts": {
+    "root": {
+      "tokens": "nenhum",
+      "note": "O raio, quando houver, vai no className de quem usa (exemplo: rounded-lg, que é radius/lg)."
+    }
+  },
+  "divergences": [
+    {
+      "where": "conteúdo das variantes",
+      "figma": "imagem recortada (fill de imagem)",
+      "code": "qualquer conteúdo (children)",
+      "status": "representação"
+    }
+  ]
+}
