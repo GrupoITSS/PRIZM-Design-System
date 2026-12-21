@@ -6,6 +6,11 @@
     "figmaComponent": "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=28-1540",
     "code": "design-system/packages/ui/src/components/aspect-ratio/aspect-ratio.tsx",
     "story": "design-system/apps/docs/stories/aspect-ratio.stories.tsx",
+    "article": "https://sgq.pas.app.br/cms/prizm_design_system/articles?articleId=c4dcc6df-610c-4c83-a52a-bd9588cc0b58&version=v1",
+    "figmaDocumentation": "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=29346-2828",
+    "pullRequests": [
+      "https://github.com/GrupoITSS/PRIZM-Design-System/pull/322"
+    ],
     "jira": [
       "GIES-2207"
     ]

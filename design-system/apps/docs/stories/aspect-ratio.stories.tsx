@@ -14,7 +14,8 @@ const meta: Meta<typeof AspectRatio> = {
         component:
           "Mantém a proporção do conteúdo (imagem, vídeo, mapa), sobre o Radix AspectRatio. Use `ratioPreset` pelo nome (\"16:9\", \"1:1\"…) ou `ratio` como número; se vierem os dois, vale o `ratioPreset`. Sem nenhum, 1:1.\n\n" +
           "O componente não tem cor, borda nem raio: o raio, quando houver, vai no `className` de quem usa. O texto alternativo da imagem e o título do vídeo também ficam com quem usa.\n\n" +
-          "**Figma:** [página Aspect Ratio](https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=21-535) · [componente Aspect Ratio](https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=28-1540)\n\n" +
+          "**Figma:** [página Aspect Ratio](https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=21-535) · [componente Aspect Ratio](https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=28-1540) · [documentação](https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=29346-2828)\n\n" +
+          "**Artigo:** [0153 Aspect Ratio](https://sgq.pas.app.br/cms/prizm_design_system/articles?articleId=c4dcc6df-610c-4c83-a52a-bd9588cc0b58&version=v1)\n\n" +
           "**Base:** [Aspect Ratio — shadcn/ui](https://ui.shadcn.com/docs/components/aspect-ratio)"
       },
     },
