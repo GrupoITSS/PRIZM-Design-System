@@ -42,7 +42,8 @@ export interface ScrollAreaProps extends Omit<RadixScrollAreaRootProps, "asChild
   hideScrollbars?: boolean;
 
   /**
-   * Classe CSS adicional aplicada ao elemento raiz do ScrollArea.
+   * Classe CSS adicional aplicada ao elemento raiz do ScrollArea. A raiz já traz `rounded-md border`;
+   * passe `rounded-*` ou `border-0` para trocar. Defina aqui a altura (`h-*`) e a largura (`w-*`).
    */
   className?: string;
 

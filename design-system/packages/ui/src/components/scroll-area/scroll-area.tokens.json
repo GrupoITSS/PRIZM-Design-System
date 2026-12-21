@@ -1,6 +1,6 @@
 {
   "component": "ScrollArea",
-  "description": "Mapa de tokens do ScrollArea: o que a raiz, a barra e o polegar usam do [PRIZM] Design Tokens_Core em cada variante. Extraído das ligações do component set no Figma em 21/12/2026 (3 variantes, nenhuma ligação local). O scroll-area.tokens.test.ts confere o mapa contra as classes do código.",
+  "description": "Mapa de tokens do ScrollArea: o que a raiz, a barra e o polegar usam do [PRIZM] Design Tokens_Core em cada variante. Extraído das ligações do component set no Figma em 21/12/2026 (3 variantes, nenhuma ligação local). O scroll-area.tokens.test.ts confere o mapa contra as classes do código. Em 21/12/2026 a raiz passou a trazer a borda e o raio das variantes.",
   "sources": {
     "figmaComponent": "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=29320-2597",
     "figmaDocumentation": "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=29323-2701",
@@ -36,6 +36,12 @@
     }
   },
   "parts": {
+    "root": {
+      "border": "color/border",
+      "borderWidth": 1,
+      "radius": "radius/md",
+      "note": "Desde 21/12/2026 a borda e o raio vêm da raiz (rounded-md border); o className sobrescreve."
+    },
     "scrollbar": {
       "thickness": 10,
       "padding": 2,
@@ -61,12 +67,6 @@
     }
   },
   "divergences": [
-    {
-      "where": "Borda e raio da raiz",
-      "figma": "A variante traz borda de 1px em color/border e radius/md",
-      "code": "A raiz não define borda nem raio: vêm do className (rounded-md border)",
-      "status": "aberta"
-    },
     {
       "where": "Largura e altura da variante",
       "figma": "width/48 e height/72 (192 × 288) ligadas na variante, só como tamanho de exemplo",

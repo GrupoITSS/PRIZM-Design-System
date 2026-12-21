@@ -19,6 +19,33 @@ describe("ScrollArea", () => {
     expect(viewport).toHaveStyle("overflow-x: hidden");
   });
 
+  it("traz borda e raio `radius/md` por padrão na raiz", () => {
+    const { container } = render(
+      <ScrollArea className="h-40 w-40">
+        <div data-slot="scroll-area-content">Conteúdo</div>
+      </ScrollArea>,
+    );
+
+    const root = container.querySelector("[data-slot=scroll-area]");
+
+    expect(root).toHaveClass("rounded-md", "border");
+    expect(root).toHaveClass("h-40", "w-40");
+  });
+
+  it("deixa o `className` trocar o raio e tirar a borda", () => {
+    const { container } = render(
+      <ScrollArea className="rounded-lg border-0">
+        <div data-slot="scroll-area-content">Conteúdo</div>
+      </ScrollArea>,
+    );
+
+    const root = container.querySelector("[data-slot=scroll-area]");
+
+    expect(root).toHaveClass("rounded-lg", "border-0");
+    expect(root).not.toHaveClass("rounded-md");
+    expect(root).not.toHaveClass("border");
+  });
+
   it("monta a barra horizontal quando `horizontal` é true", () => {
     const { container } = render(
       <ScrollArea horizontal>

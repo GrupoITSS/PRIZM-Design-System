@@ -28,6 +28,16 @@ describe("ScrollArea × mapa de tokens (scroll-area.tokens.json)", () => {
     }
   });
 
+  it("raiz: borda de 1px e raio do mapa", () => {
+    for (const v of Object.values(map.variants)) {
+      expect(v.border).toBe(map.parts.root.border);
+      expect(v.radius).toBe(map.parts.root.radius);
+    }
+    expect(map.parts.root.borderWidth).toBe(1);
+    expect(root).toContain("border");
+    expect(root).toContain(`rounded-${suffix(map.parts.root.radius)}`);
+  });
+
   it("polegar: cor e raio do mapa", () => {
     expect(thumb).toContain(`bg-${color(map.parts.thumb.background)}`);
     expect(thumb).toContain(`rounded-${suffix(map.parts.thumb.radius)}`);
