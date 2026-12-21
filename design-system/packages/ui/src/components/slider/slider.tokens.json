@@ -1,0 +1,152 @@
+{
+  "component": "Slider",
+  "description": "Mapa de tokens do Slider: o que a raiz, o trilho, a faixa, os rótulos, o texto de ajuda e o polegar usam do [PRIZM] Design Tokens_Core. Extraído das ligações dos sets Slider (4 variantes) e Slider / Item (5 estados) no Figma em 21/12/2026, sem nenhuma ligação local. O slider.tokens.test.ts confere o mapa contra as classes do código.",
+  "sources": {
+    "figmaComponent": "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=17382-13106",
+    "figmaItemComponent": "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=17428-100438",
+    "figmaDocumentation": "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=29353-4501",
+    "code": "design-system/packages/ui/src/components/slider/slider.tsx",
+    "story": "design-system/apps/docs/stories/slider.stories.tsx",
+    "article": "https://sgq.pas.app.br/cms/prizm_design_system/articles?articleId=318b787b-4c87-4963-b15c-8da60ee9b325&version=v1",
+    "pullRequests": [
+      "https://github.com/GrupoITSS/PRIZM-Design-System/pull/323"
+    ],
+    "jira": []
+  },
+  "variants": {
+    "Range=No, State=Default": {
+      "track": "color/muted",
+      "range": "color/primary",
+      "radius": "radius/full"
+    },
+    "Range=Yes, State=Default": {
+      "track": "color/muted",
+      "range": "color/primary",
+      "radius": "radius/full"
+    },
+    "Range=No, State=Disabled": {
+      "track": "color/muted",
+      "range": "color/primary",
+      "radius": "radius/full",
+      "opacity": "opacity/50"
+    },
+    "Range=Yes, State=Disabled": {
+      "track": "color/muted",
+      "range": "color/primary",
+      "radius": "radius/full",
+      "opacity": "opacity/50"
+    }
+  },
+  "parts": {
+    "track": {
+      "background": "color/muted",
+      "height": "height/1-5",
+      "heightPx": 6,
+      "radius": "radius/full"
+    },
+    "range": {
+      "background": "color/primary"
+    },
+    "labels": {
+      "text": "color/foreground",
+      "textStyle": "label/sm",
+      "gap": "spacing/2"
+    },
+    "helperText": {
+      "text": "color/destructive",
+      "textStyle": "body/sm",
+      "gap": "spacing/1"
+    },
+    "thumb": {
+      "background": "color/background",
+      "border": "color/primary",
+      "borderWidth": "border-width/1",
+      "width": "width/4",
+      "height": "height/4",
+      "sizePx": 16,
+      "radius": "radius/full",
+      "shadow": "shadow/sm"
+    },
+    "tooltip": {
+      "background": "color/popover",
+      "text": "color/popover-foreground",
+      "textStyle": "label/xs",
+      "border": "color/border",
+      "borderWidth": "border-width/1",
+      "radius": "radius/md",
+      "shadow": "shadow/md",
+      "paddingX": "spacing/2",
+      "paddingY": "spacing/1"
+    }
+  },
+  "states": {
+    "default": {
+      "shadow": "shadow/sm"
+    },
+    "hover": {
+      "halo": "color/accent",
+      "haloSpread": 4,
+      "rule": "halo de 4px no lugar da sombra"
+    },
+    "focus": {
+      "ring": "color/ring",
+      "ringWidth": 2,
+      "ringOffsetWidth": 2,
+      "tooltip": true,
+      "rule": "anel de 2px com vão de 2px, só com o teclado"
+    },
+    "disabled": {
+      "opacity": "opacity/50",
+      "rule": "opacity/50 no Slider inteiro"
+    },
+    "active": {
+      "tooltip": true,
+      "rule": "tooltip com o valor acima do polegar enquanto é pressionado"
+    }
+  },
+  "sizes": {
+    "default": {
+      "thumb": "width/4 × height/4",
+      "track": "height/1-5",
+      "note": "Tamanho único desde 21/12/2026 (D1)."
+    }
+  },
+  "divergences": [
+    {
+      "where": "Borda do polegar",
+      "figma": "border-width/1 (1px) em color/primary",
+      "code": "border-2 (2px) em border-primary",
+      "status": "aberta"
+    },
+    {
+      "where": "Borda da tooltip",
+      "figma": "color/border, 1px",
+      "code": "border border-sidebar-border",
+      "status": "aberta"
+    },
+    {
+      "where": "Vão do anel de foco",
+      "figma": "Vão transparente de 2px (sem cor de offset)",
+      "code": "ring-offset-2 com ring-offset-background",
+      "status": "aberta"
+    },
+    {
+      "where": "Largura do anel e do halo",
+      "figma": "2px e 4px em px, sem variável",
+      "code": "ring-2 e ring-4, sem token de tamanho",
+      "status": "aberta"
+    },
+    {
+      "where": "Slider vertical",
+      "figma": "Só no frame de exemplo do kit, fora do component set",
+      "code": "Não existe; o Slider é só horizontal",
+      "status": "aberta"
+    },
+    {
+      "where": "Contraste (exceções de 21/12/2026)",
+      "figma": "destructive, primary/ring, muted e accent abaixo do mínimo em parte das marcas",
+      "code": "Mesmos tokens; decisão de manter (P1, P2 e P3)",
+      "status": "aberta"
+    }
+  ]
+}

@@ -2,14 +2,20 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import React from "react";
 import { Slider } from "@grupoitss/prizm-ui/slider";
 
+const FIGMA_COMPONENT = "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=17382-13106";
+const FIGMA_DOC = "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=29353-4501";
+const CMS_ARTICLE =
+  "https://sgq.pas.app.br/cms/prizm_design_system/articles?articleId=318b787b-4c87-4963-b15c-8da60ee9b325&version=v1";
+
 const meta: Meta<typeof Slider> = {
   title: "Primários/Slider",
   component: Slider,
-  tags: ["autodocs"],
+  tags: ["autodocs", "documentado"],
   parameters: {
     docs: {
       description: {
         component:
+          `[Componente no Figma](${FIGMA_COMPONENT}) · [Documentação no Figma](${FIGMA_DOC}) · [Artigo no CMS](${CMS_ARTICLE})\n\n` +
           "API preferencial **por props** (sem subcomponentes). Base: [shadcn/ui](https://ui.shadcn.com) + Radix, com tokens PRIZM.\n\n" +
           "Slider do design system PRIZM. Controle de valor contínuo com API simplificada por props (`value`, `defaultValue`, `onValueChange`).\n\n" +
           "Uso recomendado: `<Slider defaultValue={20} onValueChange={(v) => ...} />`.\n\n" +
