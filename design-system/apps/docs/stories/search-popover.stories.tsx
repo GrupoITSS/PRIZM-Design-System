@@ -18,9 +18,8 @@ const meta: Meta<typeof SearchPopover> = {
     docs: {
       description: {
         component:
-          "popover ancorado a um campo de busca com lista de sugestões. Usa `Popover.Anchor` (não fecha ao clicar no input) e `modal={false}` para funcionar dentro de drawers.\n\n" +
-          'O conteúdo marca `data-slot="popover-content"` para o dismiss correto ao clicar fora.\n\n' +
-          "Uso típico no Cockpit: busca de membros no objeto (digite para filtrar, clique fora para fechar).",
+          "**Obsoleto desde 21/12/2026 (DS-114): use o [Combobox](?path=/docs/primários-combobox--docs).** Sai na próxima versão major.\n\n" +
+          "O SearchPopover só posiciona um painel sob o campo; a lista, o teclado e a semântica de busca com sugestões ficam com quem usa, e a montagem desta story não anuncia as sugestões ao leitor de tela nem deixa navegar por setas. O Combobox já faz isso. Veja a story **Busca de membros** do Combobox, que é a migração deste exemplo."
       },
     },
   },

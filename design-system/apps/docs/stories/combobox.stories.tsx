@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import {
   Combobox,
   ComboboxContent,
@@ -200,4 +200,71 @@ export const InsideDialog: Story = {
       </DialogContent>
     </Dialog>
   ),
+};
+
+type Member = { id: string; name: string; email: string };
+
+const MEMBERS: Member[] = [
+  { id: "1", name: "Ana Souza", email: "ana@acme.com" },
+  { id: "2", name: "Bruno Lima", email: "bruno@acme.com" },
+  { id: "3", name: "Carla Mendes", email: "carla@acme.com" },
+  { id: "4", name: "Diego Alves", email: "diego@acme.com" },
+];
+
+/**
+ * Busca com resultados filtrados por quem usa (por exemplo, vindos do servidor):
+ * `filter={null}` desliga o filtro interno, `filteredItems` recebe a lista pronta e
+ * `onInputValueChange` informa o texto digitado. É a migração do SearchPopover, obsoleto.
+ */
+export const BuscaDeMembros: Story = {
+  name: "Busca de membros",
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "Substitui o SearchPopover (obsoleto): o campo anuncia a lista ao leitor de tela, as setas andam pelos resultados e Enter escolhe.",
+      },
+    },
+  },
+  render: function BuscaDeMembrosStory() {
+    const [query, setQuery] = useState("");
+    const [member, setMember] = useState<Member | null>(null);
+    const results = useMemo(() => {
+      const q = query.trim().toLowerCase();
+      if (!q) return MEMBERS;
+      return MEMBERS.filter(
+        (m) => m.name.toLowerCase().includes(q) || m.email.toLowerCase().includes(q),
+      );
+    }, [query]);
+
+    return (
+      <div className="w-80">
+        <Combobox<Member>
+          items={MEMBERS}
+          filteredItems={results}
+          filter={null}
+          value={member}
+          onValueChange={(next) => setMember(next as Member | null)}
+          onInputValueChange={setQuery}
+          itemToStringLabel={(m) => (m as Member).name}
+          itemToStringValue={(m) => (m as Member).id}
+        >
+          <ComboboxInput placeholder="Buscar membros…" aria-label="Buscar membros" showClear />
+          <ComboboxContent>
+            <ComboboxEmpty>Nenhum membro encontrado.</ComboboxEmpty>
+            <ComboboxList>
+              {(m: Member) => (
+                <ComboboxItem key={m.id} value={m}>
+                  <span className="flex flex-col">
+                    <span>{m.name}</span>
+                    <span className="text-muted-foreground text-body-xs">{m.email}</span>
+                  </span>
+                </ComboboxItem>
+              )}
+            </ComboboxList>
+          </ComboboxContent>
+        </Combobox>
+      </div>
+    );
+  },
 };
