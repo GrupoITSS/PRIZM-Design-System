@@ -45,4 +45,17 @@ export interface ScrollAreaProps extends Omit<RadixScrollAreaRootProps, "asChild
    * Classe CSS adicional aplicada ao elemento raiz do ScrollArea.
    */
   className?: string;
+
+  /**
+   * Nome da região rolável para leitores de tela.
+   *
+   * Vai para a viewport, que é o elemento que recebe o foco por teclado, e liga
+   * `role="region"`. Sem nome, a viewport não recebe role.
+   */
+  "aria-label"?: string;
+
+  /**
+   * Id de um elemento que dá nome à região rolável. Mesmo comportamento de `aria-label`.
+   */
+  "aria-labelledby"?: string;
 }

@@ -4,6 +4,8 @@ import { cva } from "class-variance-authority";
  * PRIZM ScrollArea — estilos base usando tokens de `@grupoitss/prizm-tokens`.
  * Compatível com tema claro/escuro via variáveis CSS.
  *
+ * Barra de 10px (w-2.5, h-2.5) com 2px de padding: o polegar fica com 6px, como no Figma.
+ *
  * Baseado no componente ScrollArea do shadcn/ui (Radix).
  */
 export const scrollAreaRootClasses = "relative overflow-hidden bg-background text-foreground";
@@ -14,9 +16,8 @@ export const scrollAreaViewportClasses =
 export const scrollBarClasses = cva("flex touch-none select-none transition-colors", {
   variants: {
     orientation: {
-      vertical: "h-full w-2.5 border-l border-l-transparent p-[1px] data-[state=hidden]:opacity-0",
-      horizontal:
-        "h-2.5 flex-col border-t border-t-transparent p-[1px] data-[state=hidden]:opacity-0",
+      vertical: "h-full w-2.5 p-[2px] data-[state=hidden]:opacity-0",
+      horizontal: "h-2.5 flex-col p-[2px] data-[state=hidden]:opacity-0",
     },
   },
   defaultVariants: {

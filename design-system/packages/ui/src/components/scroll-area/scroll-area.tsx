@@ -16,17 +16,17 @@ import type { ScrollAreaProps } from "./scroll-area.types";
  *
  * Exemplo básico (lista vertical):
  *
- * `tsx
+ * ```tsx
  * <ScrollArea className="h-72 w-48 rounded-md border">
  *   <div data-slot="scroll-area-content" className="p-4">
  *     Conteúdo rolável aqui
  *   </div>
  * </ScrollArea>
- * `
+ * ```
  *
  * Para rolagem horizontal:
  *
- * `tsx
+ * ```tsx
  * <ScrollArea horizontal className="w-96 rounded-md border">
  *   <div
  *     data-slot="scroll-area-content"
@@ -35,7 +35,17 @@ import type { ScrollAreaProps } from "./scroll-area.types";
  *     Itens horizontais
  *   </div>
  * </ScrollArea>
- * `
+ * ```
+ *
+ * Região rolável com nome (leitores de tela):
+ *
+ * ```tsx
+ * <ScrollArea aria-label="Versões publicadas" className="h-72 w-48 rounded-md border">
+ *   <div data-slot="scroll-area-content" className="p-4">
+ *     Conteúdo rolável aqui
+ *   </div>
+ * </ScrollArea>
+ * ```
  *
  * Internamente usa Radix `ScrollArea`, mantendo acessibilidade e comportamento
  * padrão do shadcn/ui, mas toda a composição (Viewport, Scrollbar, Thumb)
@@ -48,10 +58,16 @@ function ScrollAreaImpl({
   children,
   horizontal = false,
   hideScrollbars = false,
+  "aria-label": ariaLabel,
+  "aria-labelledby": ariaLabelledby,
   ref,
   ...rootProps
 }: ScrollAreaProps & { ref?: React.Ref<React.ComponentRef<typeof RadixScrollArea.Root>> }) {
   const showHorizontal = horizontal;
+
+  // A viewport é o elemento que recebe o foco por teclado: o nome vai nela, não na raiz.
+  // Sem nome, não há role (uma região sem nome é pior do que nenhuma).
+  const hasName = ariaLabel !== undefined || ariaLabelledby !== undefined;
 
   const scrollbarVisibilityClass = hideScrollbars ? "opacity-0 pointer-events-none" : "";
 
@@ -62,7 +78,12 @@ function ScrollAreaImpl({
       className={cn(scrollAreaRootClasses, className)}
       {...rootProps}
     >
-      <RadixScrollArea.Viewport className={scrollAreaViewportClasses}>
+      <RadixScrollArea.Viewport
+        className={scrollAreaViewportClasses}
+        {...(hasName
+          ? { role: "region", "aria-label": ariaLabel, "aria-labelledby": ariaLabelledby }
+          : {})}
+      >
         {children}
       </RadixScrollArea.Viewport>
 
