@@ -6,6 +6,8 @@ type RadixPopoverRootProps = React.ComponentPropsWithoutRef<typeof RadixPopover.
 type RadixPopoverContentProps = React.ComponentPropsWithoutRef<typeof RadixPopover.Content>;
 
 /**
+ * @deprecated Use `ComboboxSimplifiedProps` (Combobox). Sai na próxima versão major.
+ *
  * Popover ancorado a um campo de busca — abre com foco e fecha ao clicar fora
  * (Radix `onOpenChange`), inclusive dentro de drawers com overlay.
  *
