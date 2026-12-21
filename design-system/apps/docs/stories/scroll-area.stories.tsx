@@ -6,13 +6,13 @@ import { ScrollArea } from "@grupoitss/prizm-ui/scroll-area";
 const meta: Meta<typeof ScrollArea> = {
   title: "Primários/ScrollArea",
   component: ScrollArea,
-  tags: ["autodocs"],
+  tags: ["autodocs", "documentado"],
   parameters: {
     docs: {
       description: {
         component:
-          "API preferencial **por props** (sem subcomponentes). Base: [shadcn/ui](https://ui.shadcn.com) + Radix, com tokens PRIZM.\n\n" +
-          'ScrollArea do design system PRIZM com API **100% baseada em props** (sem subcomponentes públicos). Internamente usa Radix `ScrollArea` para acessibilidade e comportamento, mas a composição (Viewport, Scrollbar, Thumb) é totalmente encapsulada.\n\nUso recomendado (lista vertical):\n\n```tsx\n<ScrollArea className="h-72 w-48 rounded-md border">\n  <div data-slot="scroll-area-content" className="p-4">\n    {/* conteúdo rolável aqui */}\n  </div>\n</ScrollArea>\n```\n\nRolagem horizontal:\n\n```tsx\n<ScrollArea horizontal className="w-96 rounded-md border whitespace-nowrap">\n  <div\n    data-slot="scroll-area-content"\n    className="flex w-max space-x-4 p-4"\n  >\n    {/* itens horizontais */}\n  </div>\n</ScrollArea>\n```\n\n**Documentação de referência (Radix/shadcn):** <a href="https://ui.shadcn.com/docs/components/radix/scroll-area" target="_blank" rel="noopener noreferrer">ScrollArea — shadcn/ui (Radix)</a>',
+          "Área com rolagem vertical, horizontal ou nos dois sentidos, com barra desenhada pelos tokens. Base: [shadcn/ui](https://ui.shadcn.com) + Radix.\n\n" +
+          'API **100% baseada em props**, sem subcomponentes públicos. A composição (Viewport, Scrollbar, Thumb) fica encapsulada.\n\nLista vertical:\n\n```tsx\n<ScrollArea className="h-72 w-48 rounded-md border">\n  <div data-slot="scroll-area-content" className="p-4">\n    {/* conteúdo rolável aqui */}\n  </div>\n</ScrollArea>\n```\n\nRolagem horizontal:\n\n```tsx\n<ScrollArea horizontal className="w-96 rounded-md border whitespace-nowrap">\n  <div\n    data-slot="scroll-area-content"\n    className="flex w-max space-x-4 p-4"\n  >\n    {/* itens horizontais */}\n  </div>\n</ScrollArea>\n```\n\n**Nome da região:** a viewport recebe foco por teclado e rola com as setas. Passe `aria-label` ou `aria-labelledby` para nomeá-la; o nome vai para a viewport, com `role="region"`.\n\n**Documentação de referência (Radix/shadcn):** <a href="https://ui.shadcn.com/docs/components/radix/scroll-area" target="_blank" rel="noopener noreferrer">ScrollArea — shadcn/ui (Radix)</a>',
       },
     },
   },
@@ -28,11 +28,11 @@ type Story = StoryObj<typeof ScrollArea>;
 const tags = Array.from({ length: 50 }).map((_, i, a) => `v1.2.0-beta.${a.length - i}`);
 
 export const VerticalList: Story = {
-  name: "Vertical list (tags)",
+  name: "Lista vertical",
   render: (args) => (
-    <ScrollArea {...args} className="h-72 w-48 rounded-md border">
+    <ScrollArea {...args} aria-label="Versões publicadas" className="h-72 w-48 rounded-md border">
       <div data-slot="scroll-area-content" className="p-4">
-        <h4 className="mb-4 text-sm font-medium leading-none">Tags</h4>
+        <h4 className="mb-4 text-sm font-medium leading-none">Versões</h4>
         {tags.map((tag) => (
           <React.Fragment key={tag}>
             <div className="text-sm">{tag}</div>
@@ -45,10 +45,10 @@ export const VerticalList: Story = {
 };
 
 export const SimpleContent: Story = {
-  name: "Simple content",
+  name: "Conteúdo simples",
   render: (args) => (
-    <ScrollArea {...args} className="h-[200px] w-[350px] rounded-md border p-4">
-      <div data-slot="scroll-area-content">Your scrollable content here.</div>
+    <ScrollArea {...args} aria-label="Conteúdo simples" className="h-[200px] w-[350px] rounded-md border p-4">
+      <div data-slot="scroll-area-content">Seu conteúdo rolável entra aqui.</div>
     </ScrollArea>
   ),
 };
@@ -74,25 +74,55 @@ const works: Artwork[] = [
 ];
 
 export const HorizontalGallery: Story = {
-  name: "Horizontal gallery",
+  name: "Galeria horizontal",
   render: (args) => (
-    <ScrollArea {...args} horizontal className="w-96 rounded-md border whitespace-nowrap">
+    <ScrollArea
+      {...args}
+      horizontal
+      aria-label="Galeria de fotos"
+      className="w-96 rounded-md border whitespace-nowrap"
+    >
       <div data-slot="scroll-area-content" className="flex w-max space-x-4 p-4">
         {works.map((artwork) => (
           <figure key={artwork.artist} className="shrink-0">
             <div className="overflow-hidden rounded-md">
               <img
                 src={artwork.art}
-                alt={`Photo by ${artwork.artist}`}
+                alt={`Foto de ${artwork.artist}`}
                 className="aspect-3/4 h-fit w-fit object-cover"
                 width={300}
                 height={400}
               />
             </div>
             <figcaption className="pt-2 text-xs text-muted-foreground">
-              Photo by <span className="font-semibold text-foreground">{artwork.artist}</span>
+              Foto de <span className="font-semibold text-foreground">{artwork.artist}</span>
             </figcaption>
           </figure>
+        ))}
+      </div>
+    </ScrollArea>
+  ),
+};
+
+export const ComConteudoFocavel: Story = {
+  name: "Com conteúdo focável",
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "Links dentro da área. O Tab passa pela viewport e depois por cada link; ao focar um link fora da parte visível, o navegador rola até ele.",
+      },
+    },
+  },
+  render: (args) => (
+    <ScrollArea {...args} aria-label="Versões com link" className="h-48 w-64 rounded-md border">
+      <div data-slot="scroll-area-content" className="p-4">
+        {tags.slice(0, 20).map((tag) => (
+          <div key={tag} className="py-1 text-sm">
+            <a href={`#${tag}`} className="underline underline-offset-2">
+              {tag}
+            </a>
+          </div>
         ))}
       </div>
     </ScrollArea>
