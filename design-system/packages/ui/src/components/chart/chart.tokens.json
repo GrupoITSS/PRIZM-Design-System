@@ -1,6 +1,6 @@
 {
   "component": "Chart",
-  "description": "Mapa de tokens do Chart: o que as séries, a grade, o eixo, a legenda, o tooltip e os rótulos usam do [PRIZM] Design Tokens_Core. Extraído das ligações dos sets Bar, Line, Area, Pie, Donut, Radar, Radial e Tooltip Item no Figma em 21/12/2026, sem nenhum paint solto. O chart.tokens.test.tsx confere o mapa contra as classes e as props do código.",
+  "description": "Mapa de tokens do Chart: o que as séries, a grade, o eixo, a legenda, o tooltip e os rótulos usam do [PRIZM] Design Tokens_Core. Extraído das ligações dos sets Bar, Line, Area, Pie, Donut, Radar, Radial e Tooltip Item no Figma em 21/12/2026, sem nenhum paint solto. Donut (traço em color/card), Radial e Radar (texto em color/foreground) foram religados no Figma no mesmo dia. O chart.tokens.test.tsx confere o mapa contra as classes e as props do código.",
   "sources": {
     "figmaComponent": "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=449-6176",
     "figmaDocumentation": "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=29377-11268",
@@ -68,12 +68,12 @@
     },
     "radial": {
       "background": "color/muted",
-      "valueText": "color/white",
+      "valueText": "color/foreground",
       "textStyle": "body/xs"
     },
     "radar": {
       "grid": "color/border",
-      "valueText": "color/card-foreground"
+      "valueText": "color/foreground"
     }
   },
   "states": {
@@ -113,15 +113,9 @@
       "status": "aberta"
     },
     {
-      "where": "Donut · traço das fatias",
-      "figma": "color/white em parte das fatias (o Pie usa color/card)",
-      "code": "color/card (--prizm-color-card) em Pie e Donut",
-      "status": "aberta"
-    },
-    {
       "where": "Radial · valor sobre a barra (D7)",
-      "figma": "color/white, nas letras do rótulo curvo",
-      "code": "color/foreground (fill-foreground); falha no contraste no escuro",
+      "figma": "color/foreground, nas letras do rótulo curvo",
+      "code": "color/foreground (fill-foreground); o token é o mesmo, mas falha no contraste sobre a barra no escuro",
       "status": "aberta"
     },
     {
@@ -132,7 +126,7 @@
     },
     {
       "where": "Radar · valor do ponto",
-      "figma": "color/card-foreground",
+      "figma": "color/foreground",
       "code": "sem rótulo de valor no Radar (showLabels não se aplica)",
       "status": "aberta"
     },
