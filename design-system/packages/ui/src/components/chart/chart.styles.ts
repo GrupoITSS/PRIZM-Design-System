@@ -23,10 +23,12 @@ export const chartContainerStyles =
   "[&_.recharts-reference-line_[stroke='#ccc']]:stroke-border " +
   "[&_.recharts-sector[stroke='#fff']]:stroke-transparent " +
   "[&_.recharts-sector]:outline-none " +
-  "[&_.recharts-surface]:outline-none";
+  "[&_.recharts-surface]:outline-none " +
+  "[&_.recharts-surface:focus-visible]:outline-[3px] [&_.recharts-surface:focus-visible]:outline-offset-2 " +
+  "[&_.recharts-surface:focus-visible]:outline-ring";
 
 export const chartTooltipContentStyles =
   "grid min-w-[8rem] items-start gap-1.5 rounded-lg border " +
-  "border-border/50 bg-background px-2.5 py-1.5 text-body-xs shadow-xl";
+  "border-border/50 bg-tooltip px-2.5 py-1.5 text-body-xs text-tooltip-foreground shadow-md";
 
 export const chartLegendContentStyles = "flex items-center justify-center gap-4";

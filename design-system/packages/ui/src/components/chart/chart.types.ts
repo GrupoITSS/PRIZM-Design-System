@@ -131,7 +131,13 @@ export interface ChartLegendContentProps
 }
 
 /** Chart type when using the prop-based API. */
-export type ChartType = "bar" | "line" | "area";
+export type ChartType = "bar" | "line" | "area" | "pie" | "radar" | "radial";
+
+/** Curve interpolation for line and area charts. */
+export type ChartCurve = "monotone" | "linear" | "step";
+
+/** Grid shape of the radar chart. */
+export type ChartGridType = "polygon" | "circle" | "none";
 
 /**
  * Props for the prop-based Chart component.
@@ -152,11 +158,21 @@ export interface ChartProps extends React.ComponentProps<"div"> {
    */
   type?: ChartType;
   /**
-   * Data key for the x-axis (e.g. "month", "name").
+   * Accessible name of the chart (WCAG 4.1.2). Describe what the chart shows.
+   */
+  ariaLabel: string;
+  /**
+   * Longer description of the data, linked with `aria-describedby` (e.g. the main trend).
+   */
+  description?: string;
+  /**
+   * Data key for the x-axis (e.g. "month", "name"). In `pie` and `radial` it is the key of
+   * each slice or bar name, and must match a key in `config`.
    */
   xKey: string;
   /**
    * Data keys for each series (e.g. ["desktop", "mobile"]). Must match keys in config and data.
+   * In `pie` and in non-stacked `radial`, only the first key is used as the value.
    */
   series: string[];
   /**
@@ -185,9 +201,75 @@ export interface ChartProps extends React.ComponentProps<"div"> {
   xAxisTickFormatter?: (value: string) => string;
   /**
    * Enable Recharts accessibility layer (keyboard + screen reader).
-   * @default false
+   * @default true
    */
   accessibilityLayer?: boolean;
+  /**
+   * Stack the series (bar, area and radial).
+   * @default false
+   */
+  stacked?: boolean;
+  /**
+   * Area only: `"expand"` stacks the series and normalizes them to 100%.
+   * @default "none"
+   */
+  stackOffset?: "none" | "expand";
+  /**
+   * Bar only: horizontal bars, with the categories on the y-axis.
+   * @default false
+   */
+  horizontal?: boolean;
+  /**
+   * Line and area: curve interpolation.
+   * @default "monotone"
+   */
+  curve?: ChartCurve;
+  /**
+   * Area only: fade each series out toward the base.
+   * @default false
+   */
+  gradient?: boolean;
+  /**
+   * Line and radar: show a dot on each point.
+   * @default false
+   */
+  showDots?: boolean;
+  /**
+   * Line and radar: colors of the dots, repeated by index. Use CSS color values or `var(--color-<key>)`.
+   */
+  dotColors?: string[];
+  /**
+   * Bar, line, pie and radial: show the value on each item.
+   * @default false
+   */
+  showLabels?: boolean;
+  /**
+   * Formats the value shown by `showLabels`.
+   */
+  labelFormatter?: (value: number | string) => React.ReactNode;
+  /**
+   * Bar and pie: index of the highlighted item.
+   */
+  activeIndex?: number;
+  /**
+   * Pie only: ring instead of a full circle.
+   * @default false
+   */
+  donut?: boolean;
+  /**
+   * Pie (donut) only: content shown in the center.
+   */
+  centerLabel?: React.ReactNode;
+  /**
+   * Radar only: shape of the grid.
+   * @default "polygon"
+   */
+  gridType?: ChartGridType;
+  /**
+   * Radar only: fill the area of each series.
+   * @default true
+   */
+  filled?: boolean;
   /**
    * Tooltip: use a custom key for the label (from config).
    */

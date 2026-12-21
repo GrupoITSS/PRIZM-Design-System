@@ -196,7 +196,7 @@ const ChartTooltipContent = ({
                 // eslint-disable-next-line @eslint-react/no-array-index-key -- positional list, items have no stable id
                 key={item.dataKey ?? index}
                 className={cn(
-                  "flex w-full flex-wrap items-stretch gap-2 [&>svg]:h-2.5 [&>svg]:w-2.5 [&>svg]:text-muted-foreground",
+                  "flex w-full flex-wrap items-stretch gap-2 [&>svg]:h-2.5 [&>svg]:w-2.5 [&>svg]:text-tooltip-foreground/70",
                   indicator === "dot" && "items-center",
                 )}
               >
@@ -236,12 +236,12 @@ const ChartTooltipContent = ({
                     >
                       <div className="grid gap-1.5">
                         {nestLabel ? tooltipLabel : null}
-                        <span className="text-muted-foreground">
+                        <span className="text-tooltip-foreground/70">
                           {itemConfig?.label || item.name}
                         </span>
                       </div>
                       {item.value !== undefined && (
-                        <span className="font-mono font-medium tabular-nums text-foreground">
+                        <span className="font-mono font-medium tabular-nums text-tooltip-foreground">
                           {item.value.toLocaleString()}
                         </span>
                       )}
@@ -338,22 +338,25 @@ function getPayloadConfigFromPayload(config: ChartConfig, payload: unknown, key:
 
 const defaultHeight = 200;
 
+const seriesColor = (key: string) => `var(--color-${key})`;
+
+/** Radius of the active slice in a pie, in px beyond the normal outer radius. */
+const activeSliceGrowth = 8;
+
 /**
- * Chart — API por props. Renderiza um gráfico completo (bar, line ou area)
+ * Chart — API por props. Renderiza um gráfico completo (bar, line, area, pie, radar ou radial)
  * com grid, eixos, tooltip e legenda conforme as props, sem usar subcomponentes.
  *
  * Uso recomendado:
  *
  * ```tsx
  * <Chart
+ *   ariaLabel="Visitantes por mês"
  *   config={chartConfig}
  *   data={chartData}
  *   type="bar"
  *   xKey="month"
  *   series={["desktop", "mobile"]}
- *   showTooltip
- *   showLegend
- *   showGrid
  * />
  * ```
  *
@@ -365,6 +368,8 @@ const Chart = ({
   type = "bar",
   xKey,
   series,
+  ariaLabel,
+  description,
   showTooltip = true,
   showLegend = true,
   showGrid = true,
@@ -372,36 +377,30 @@ const Chart = ({
   className,
   style,
   xAxisTickFormatter,
-  accessibilityLayer = false,
+  accessibilityLayer = true,
   tooltipLabelKey,
   tooltipNameKey,
   legendNameKey,
+  stacked = false,
+  stackOffset = "none",
+  horizontal = false,
+  curve = "monotone",
+  gradient = false,
+  showDots = false,
+  dotColors,
+  showLabels = false,
+  labelFormatter,
+  activeIndex,
+  donut = false,
+  centerLabel,
+  gridType = "polygon",
+  filled = true,
   ref,
   ...props
 }: ChartProps & { ref?: React.Ref<HTMLDivElement> }) => {
+  const gradientId = React.useId().replace(/:/g, "");
+  const descriptionId = React.useId();
   const heightValue = typeof height === "number" ? `${height}px` : String(height);
-
-  const commonChartProps = {
-    data,
-    accessibilityLayer,
-    margin: { left: 12, right: 12 },
-  };
-
-  const grid = showGrid ? (
-    <RechartsPrimitive.CartesianGrid strokeDasharray="3 3" vertical={false} />
-  ) : null;
-
-  const xAxis = (
-    <RechartsPrimitive.XAxis
-      dataKey={xKey}
-      tickLine={false}
-      tickMargin={10}
-      axisLine={false}
-      tickFormatter={xAxisTickFormatter}
-    />
-  );
-
-  const yAxis = <RechartsPrimitive.YAxis tickLine={false} axisLine={false} />;
 
   const tooltip = showTooltip ? (
     <ChartTooltip
@@ -413,78 +412,326 @@ const Chart = ({
     <ChartLegend content={<ChartLegendContent nameKey={legendNameKey} />} />
   ) : null;
 
-  const seriesNodes = series.map((key) => {
-    const fill = `var(--color-${key})`;
+  const labelList = (position: "top" | "right" | "inside" | "insideStart") => (
+    <RechartsPrimitive.LabelList
+      position={position}
+      className="fill-foreground text-body-xs"
+      stroke="none"
+      formatter={labelFormatter}
+    />
+  );
+
+  const cartesianProps = {
+    data,
+    accessibilityLayer,
+    margin: { left: 12, right: 12 },
+    ...(horizontal && type === "bar" ? { layout: "vertical" as const } : {}),
+  };
+
+  const grid = showGrid ? (
+    <RechartsPrimitive.CartesianGrid
+      strokeDasharray="3 3"
+      vertical={horizontal && type === "bar"}
+      horizontal={!(horizontal && type === "bar")}
+    />
+  ) : null;
+
+  const isHorizontalBar = type === "bar" && horizontal;
+
+  const axes = isHorizontalBar ? (
+    <>
+      <RechartsPrimitive.XAxis type="number" hide />
+      <RechartsPrimitive.YAxis
+        dataKey={xKey}
+        type="category"
+        tickLine={false}
+        axisLine={false}
+        tickMargin={10}
+        tickFormatter={xAxisTickFormatter}
+      />
+    </>
+  ) : (
+    <>
+      <RechartsPrimitive.XAxis
+        dataKey={xKey}
+        tickLine={false}
+        tickMargin={10}
+        axisLine={false}
+        tickFormatter={xAxisTickFormatter}
+      />
+      <RechartsPrimitive.YAxis
+        tickLine={false}
+        axisLine={false}
+        tickFormatter={
+          type === "area" && stackOffset === "expand"
+            ? (value: number) => `${Math.round(value * 100)}%`
+            : undefined
+        }
+      />
+    </>
+  );
+
+  const renderCartesian = () => {
+    const stackId = stacked || stackOffset === "expand" ? "a" : undefined;
+
     if (type === "bar") {
-      return <RechartsPrimitive.Bar key={key} dataKey={key} fill={fill} radius={4} />;
-    }
-    if (type === "line") {
       return (
-        <RechartsPrimitive.Line
-          key={key}
-          type="monotone"
-          dataKey={key}
-          stroke={fill}
-          strokeWidth={2}
-          dot={false}
-        />
+        <RechartsPrimitive.BarChart {...cartesianProps}>
+          {grid}
+          {axes}
+          {tooltip}
+          {legend}
+          {series.map((key) => (
+            <RechartsPrimitive.Bar
+              key={key}
+              dataKey={key}
+              fill={seriesColor(key)}
+              radius={4}
+              stackId={stackId}
+            >
+              {activeIndex !== undefined
+                ? data.map((row, index) => (
+                    <RechartsPrimitive.Cell
+                      key={String(row[xKey])}
+                      fillOpacity={index === activeIndex ? 0.8 : 1}
+                      stroke={index === activeIndex ? seriesColor(key) : undefined}
+                      strokeDasharray={index === activeIndex ? "4 4" : undefined}
+                      strokeWidth={index === activeIndex ? 2 : 0}
+                    />
+                  ))
+                : null}
+              {showLabels ? labelList(horizontal ? "right" : "top") : null}
+            </RechartsPrimitive.Bar>
+          ))}
+        </RechartsPrimitive.BarChart>
       );
     }
-    return (
-      <RechartsPrimitive.Area
-        key={key}
-        type="monotone"
-        dataKey={key}
-        stroke={fill}
-        fill={fill}
-        fillOpacity={0.2}
-      />
-    );
-  });
 
-  const chart =
-    type === "bar" ? (
-      <RechartsPrimitive.BarChart {...commonChartProps}>
+    if (type === "line") {
+      return (
+        <RechartsPrimitive.LineChart {...cartesianProps}>
+          {grid}
+          {axes}
+          {tooltip}
+          {legend}
+          {series.map((key) => (
+            <RechartsPrimitive.Line
+              key={key}
+              type={curve}
+              dataKey={key}
+              stroke={seriesColor(key)}
+              strokeWidth={2}
+              dot={showDots ? renderDot(key, dotColors) : false}
+            >
+              {showLabels ? labelList("top") : null}
+            </RechartsPrimitive.Line>
+          ))}
+        </RechartsPrimitive.LineChart>
+      );
+    }
+
+    return (
+      <RechartsPrimitive.AreaChart
+        {...cartesianProps}
+        stackOffset={stackOffset === "expand" ? "expand" : undefined}
+      >
         {grid}
-        {xAxis}
-        {yAxis}
+        {axes}
         {tooltip}
         {legend}
-        {seriesNodes}
-      </RechartsPrimitive.BarChart>
-    ) : type === "line" ? (
-      <RechartsPrimitive.LineChart {...commonChartProps}>
-        {grid}
-        {xAxis}
-        {yAxis}
-        {tooltip}
-        {legend}
-        {seriesNodes}
-      </RechartsPrimitive.LineChart>
-    ) : (
-      <RechartsPrimitive.AreaChart {...commonChartProps}>
-        {grid}
-        {xAxis}
-        {yAxis}
-        {tooltip}
-        {legend}
-        {seriesNodes}
+        {gradient ? (
+          <defs>
+            {series.map((key) => (
+              <linearGradient
+                key={key}
+                id={`${gradientId}-${key}`}
+                x1="0"
+                y1="0"
+                x2="0"
+                y2="1"
+              >
+                <stop offset="5%" stopColor={seriesColor(key)} stopOpacity={0.8} />
+                <stop offset="95%" stopColor={seriesColor(key)} stopOpacity={0.1} />
+              </linearGradient>
+            ))}
+          </defs>
+        ) : null}
+        {series.map((key) => (
+          <RechartsPrimitive.Area
+            key={key}
+            type={curve}
+            dataKey={key}
+            stroke={seriesColor(key)}
+            fill={gradient ? `url(#${gradientId}-${key})` : seriesColor(key)}
+            fillOpacity={gradient ? 1 : 0.2}
+            stackId={stackId}
+          />
+        ))}
       </RechartsPrimitive.AreaChart>
     );
+  };
+
+  const renderPolar = () => {
+    const [valueKey] = series;
+    const rows = data.map((row) => ({ ...row, fill: seriesColor(String(row[xKey])) }));
+
+    if (type === "pie") {
+      return (
+        <RechartsPrimitive.PieChart accessibilityLayer={accessibilityLayer}>
+          {tooltip}
+          {legend}
+          <RechartsPrimitive.Pie
+            data={rows}
+            dataKey={valueKey}
+            nameKey={xKey}
+            innerRadius={donut ? "60%" : 0}
+            strokeWidth={1}
+            stroke="var(--prizm-color-card)"
+            label={showLabels && labelFormatter ? (entry: { value: number | string }) => labelFormatter(entry.value) as React.ReactElement : showLabels}
+            activeIndex={activeIndex}
+            activeShape={(sector: React.ComponentProps<typeof RechartsPrimitive.Sector>) => (
+              <RechartsPrimitive.Sector
+                {...sector}
+                outerRadius={(sector.outerRadius ?? 0) + activeSliceGrowth}
+              />
+            )}
+          >
+            {donut && centerLabel !== undefined ? (
+              <RechartsPrimitive.Label
+                position="center"
+                content={({ viewBox }) =>
+                  viewBox && "cx" in viewBox && viewBox.cx !== undefined ? (
+                    <foreignObject
+                      x={viewBox.cx - 48}
+                      y={(viewBox.cy ?? 0) - 24}
+                      width={96}
+                      height={48}
+                    >
+                      <div className="flex h-full items-center justify-center text-center text-foreground">
+                        {centerLabel}
+                      </div>
+                    </foreignObject>
+                  ) : null
+                }
+              />
+            ) : null}
+          </RechartsPrimitive.Pie>
+        </RechartsPrimitive.PieChart>
+      );
+    }
+
+    if (type === "radar") {
+      return (
+        <RechartsPrimitive.RadarChart data={data} accessibilityLayer={accessibilityLayer}>
+          {tooltip}
+          {legend}
+          {gridType === "none" ? null : (
+            <RechartsPrimitive.PolarGrid gridType={gridType === "circle" ? "circle" : "polygon"} />
+          )}
+          <RechartsPrimitive.PolarAngleAxis dataKey={xKey} tickFormatter={xAxisTickFormatter} />
+          {series.map((key) => (
+            <RechartsPrimitive.Radar
+              key={key}
+              dataKey={key}
+              stroke={seriesColor(key)}
+              fill={seriesColor(key)}
+              fillOpacity={filled ? 0.6 : 0}
+              dot={showDots ? renderDot(key, dotColors) : false}
+            />
+          ))}
+        </RechartsPrimitive.RadarChart>
+      );
+    }
+
+    // radial
+    const radialBars = stacked ? (
+      series.map((key) => (
+        <RechartsPrimitive.RadialBar
+          key={key}
+          dataKey={key}
+          stackId="a"
+          fill={seriesColor(key)}
+          background={showGrid}
+          cornerRadius={4}
+        >
+          {showLabels ? labelList("insideStart") : null}
+        </RechartsPrimitive.RadialBar>
+      ))
+    ) : (
+      <RechartsPrimitive.RadialBar
+        dataKey={valueKey}
+        background={showGrid}
+        cornerRadius={4}
+      >
+        {showLabels ? labelList("insideStart") : null}
+      </RechartsPrimitive.RadialBar>
+    );
+
+    return (
+      <RechartsPrimitive.RadialBarChart
+        data={stacked ? data : rows}
+        innerRadius="30%"
+        outerRadius="100%"
+        accessibilityLayer={accessibilityLayer}
+      >
+        {tooltip}
+        {legend}
+        {radialBars}
+      </RechartsPrimitive.RadialBarChart>
+    );
+  };
+
+  const chart =
+    type === "pie" || type === "radar" || type === "radial" ? renderPolar() : renderCartesian();
 
   return (
-    <ChartContainer
-      ref={ref}
-      config={config}
-      className={cn("w-full", className)}
-      style={{ height: heightValue, ...style }}
-      {...props}
-    >
-      {chart}
-    </ChartContainer>
+    <>
+      {description ? (
+        <span id={descriptionId} className="sr-only">
+          {description}
+        </span>
+      ) : null}
+      <ChartContainer
+        ref={ref}
+        config={config}
+        className={cn("w-full", className)}
+        style={{ height: heightValue, ...style }}
+        role="group"
+        aria-label={ariaLabel}
+        aria-describedby={description ? descriptionId : undefined}
+        {...props}
+      >
+        {chart}
+      </ChartContainer>
+    </>
   );
 };
 Chart.displayName = "Chart";
+
+// Dot of line and radar charts, with colors by index when `dotColors` is set.
+function renderDot(key: string, dotColors?: string[]) {
+  return function ChartDot(props: {
+    cx?: number;
+    cy?: number;
+    index?: number;
+    key?: React.Key;
+  }) {
+    const { cx, cy, index = 0 } = props;
+    const fill = dotColors?.length ? dotColors[index % dotColors.length] : seriesColor(key);
+
+    return (
+      <RechartsPrimitive.Dot
+        key={`${key}-${index}`}
+        cx={cx}
+        cy={cy}
+        r={4}
+        fill={fill}
+        stroke="var(--prizm-color-card)"
+        strokeWidth={1}
+      />
+    );
+  };
+}
 
 export {
   Chart,
