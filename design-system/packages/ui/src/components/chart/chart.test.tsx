@@ -224,6 +224,8 @@ describe("Chart (PRIZM / shadcn)", () => {
 
     it("mostra o anel de foco no gráfico (2.4.7)", () => {
       expect(chartContainerStyles).toContain("[&_.recharts-surface:focus-visible]:outline-ring");
+      // Sem o outline-solid, o outline-none da surface deixa o anel com estilo none.
+      expect(chartContainerStyles).toContain("[&_.recharts-surface:focus-visible]:outline-solid");
       expect(chartContainerStyles).toContain("[&_.recharts-surface:focus-visible]:outline-[3px]");
     });
 

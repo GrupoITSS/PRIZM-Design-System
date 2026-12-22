@@ -159,6 +159,7 @@ export const BarNoTooltipNoLegend: Story = {
 const visitorsConfig: ChartConfig = {
   visitors: {
     label: "Total Visitors",
+    color: "var(--prizm-color-chart-1)",
   },
   chrome: {
     label: "Chrome",
@@ -188,7 +189,6 @@ export const TooltipCustomKeys: Story = {
     height: 280,
     tooltipLabelKey: "visitors",
     tooltipNameKey: "browser",
-    legendNameKey: "browser",
   },
   render: (args) => (
     <div className="mx-auto w-full max-w-md">
