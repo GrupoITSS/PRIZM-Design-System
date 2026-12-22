@@ -52,7 +52,7 @@ import type { TableHighlightLabel } from "../table-highlight";
 import type { PrizmCellMeta, PrizmColumnMeta } from "../table-cell-renderers.types";
 import { ContentRenderType } from "../table-cell-renderers.types";
 import { renderPrizmCell } from "../table-cell-renderers";
-import { alignCenter, alignLeft, alignRight, tableSubRowIndent } from "../table.styles";
+import { alignLeft, alignRight, tableSubRowIndent } from "../table.styles";
 import { toText } from "../../../lib/to-text";
 import { TruncatedText } from "../table-truncated-text";
 import {
@@ -122,10 +122,9 @@ function needsPrizmCellRenderer(rowsMeta: PrizmCellMeta<unknown>): boolean {
 
 function cellAlignClassName(
   meta: unknown,
-  fallback?: "left" | "right" | "center",
+  fallback?: "left" | "right",
 ): string | undefined {
   const a = getPrizmRowsMeta(meta)?.cellAlign ?? fallback;
-  if (a === "center") return alignCenter;
   if (a === "right") return alignRight;
   if (a === "left") return alignLeft;
   return undefined;
