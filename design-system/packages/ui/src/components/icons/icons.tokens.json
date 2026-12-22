@@ -1390,12 +1390,6 @@
       "status": "aberta"
     },
     {
-      "where": "Ícone de warning sobre o fundo claro",
-      "figma": "color/warning (base), pelo estudo de intensidade",
-      "code": "AlertMessage usa text-warning-strong no ícone do aviso (as outras variantes usam o base). Pelo estudo, o certo é text-warning, mas o base tem 1,97:1 a 2,15:1 contra o fundo claro, abaixo do 3:1 do ícone (1.4.11)",
-      "status": "aberta"
-    },
-    {
       "where": "Texto em color/warning sobre o fundo claro",
       "figma": "color/warning-strong (texto de status)",
       "code": "text-warning no Alert warning, no FileItem em processamento e no menu de ações da tabela: 1,97:1 a 2,15:1, abaixo do 4,5:1",

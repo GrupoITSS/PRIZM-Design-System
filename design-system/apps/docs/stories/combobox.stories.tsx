@@ -214,7 +214,7 @@ const MEMBERS: Member[] = [
 /**
  * Busca com resultados filtrados por quem usa (por exemplo, vindos do servidor):
  * `filter={null}` desliga o filtro interno, `filteredItems` recebe a lista pronta e
- * `onInputValueChange` informa o texto digitado. É a migração do SearchPopover, obsoleto.
+ * `onInputValueChange` informa o texto digitado. Substitui o SearchPopover, removido na 1.0.0.
  */
 export const BuscaDeMembros: Story = {
   name: "Busca de membros",
@@ -222,7 +222,7 @@ export const BuscaDeMembros: Story = {
     docs: {
       description: {
         story:
-          "Substitui o SearchPopover (obsoleto): o campo anuncia a lista ao leitor de tela, as setas andam pelos resultados e Enter escolhe.",
+          "Substitui o SearchPopover, removido na 1.0.0. O campo anuncia a lista ao leitor de tela, as setas andam pelos resultados e Enter escolhe.",
       },
     },
   },
