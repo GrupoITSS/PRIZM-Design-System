@@ -95,6 +95,9 @@ describe("Chart × mapa de tokens (chart.tokens.json)", () => {
     expect(container).toContain(
       `[&_.recharts-cartesian-axis-tick_text]:fill-${color(map.parts.axis.text)}`,
     );
+    expect(chartContainerStyles).toContain(
+      `[&_.recharts-polar-angle-axis-tick_text]:fill-${color(map.parts.axis.text)}`,
+    );
     expect(map.parts.axis.textStyle).toBe("body/xs");
     expect(container).toContain("text-body-xs");
   });

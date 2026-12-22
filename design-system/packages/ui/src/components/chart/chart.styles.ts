@@ -17,6 +17,7 @@ export const chartContainerStyles =
   "[&_.recharts-curve.recharts-tooltip-cursor]:stroke-border " +
   "[&_.recharts-dot[stroke='#fff']]:stroke-transparent " +
   "[&_.recharts-layer]:outline-none " +
+  "[&_.recharts-polar-angle-axis-tick_text]:fill-muted-foreground " +
   "[&_.recharts-polar-grid_[stroke='#ccc']]:stroke-border " +
   "[&_.recharts-radial-bar-background-sector]:fill-muted " +
   "[&_.recharts-rectangle.recharts-tooltip-cursor]:fill-muted " +
@@ -24,8 +25,8 @@ export const chartContainerStyles =
   "[&_.recharts-sector[stroke='#fff']]:stroke-transparent " +
   "[&_.recharts-sector]:outline-none " +
   "[&_.recharts-surface]:outline-none " +
-  "[&_.recharts-surface:focus-visible]:outline-[3px] [&_.recharts-surface:focus-visible]:outline-offset-2 " +
-  "[&_.recharts-surface:focus-visible]:outline-ring";
+  "[&_.recharts-surface:focus-visible]:outline-solid [&_.recharts-surface:focus-visible]:outline-[3px] " +
+  "[&_.recharts-surface:focus-visible]:outline-offset-2 [&_.recharts-surface:focus-visible]:outline-ring";
 
 export const chartTooltipContentStyles =
   "grid min-w-[8rem] items-start gap-1.5 rounded-lg border " +

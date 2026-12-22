@@ -210,7 +210,7 @@ const ChartTooltipContent = ({
                       !hideIndicator && (
                         <div
                           className={cn(
-                            "shrink-0 rounded-xs border-[--color-border] bg-[--color-bg]",
+                            "shrink-0 rounded-xs border-(--color-border) bg-(--color-bg)",
                             {
                               "h-2.5 w-2.5": indicator === "dot",
                               "w-1": indicator === "line",
@@ -402,14 +402,35 @@ const Chart = ({
   const descriptionId = React.useId();
   const heightValue = typeof height === "number" ? `${height}px` : String(height);
 
+  // In a non-stacked radial each item is a row, so its name comes from xKey, not from the series.
+  const itemNameKey = type === "radial" && !stacked ? xKey : undefined;
+
   const tooltip = showTooltip ? (
     <ChartTooltip
-      content={<ChartTooltipContent labelKey={tooltipLabelKey} nameKey={tooltipNameKey} />}
+      content={
+        <ChartTooltipContent
+          labelKey={tooltipLabelKey}
+          nameKey={tooltipNameKey ?? itemNameKey}
+        />
+      }
     />
   ) : null;
 
   const legend = showLegend ? (
-    <ChartLegend content={<ChartLegendContent nameKey={legendNameKey} />} />
+    <ChartLegend
+      // Recharts lists the rows of a radial in the legend; when stacked, the items are the series.
+      payload={
+        type === "radial" && stacked
+          ? series.map((key) => ({
+              value: key,
+              dataKey: key,
+              type: "square" as const,
+              color: seriesColor(key),
+            }))
+          : undefined
+      }
+      content={<ChartLegendContent nameKey={legendNameKey ?? itemNameKey} />}
+    />
   ) : null;
 
   const labelList = (position: "top" | "right" | "inside" | "insideStart") => (
@@ -421,54 +442,61 @@ const Chart = ({
     />
   );
 
+  const isHorizontalBar = type === "bar" && horizontal;
+
   const cartesianProps = {
     data,
     accessibilityLayer,
-    margin: { left: 12, right: 12 },
-    ...(horizontal && type === "bar" ? { layout: "vertical" as const } : {}),
+    // Room for the values, which sit above the item (or to the right of a horizontal bar).
+    margin: {
+      top: showLabels && !isHorizontalBar ? 20 : 0,
+      left: 12,
+      right: showLabels && isHorizontalBar ? 40 : 12,
+    },
+    ...(isHorizontalBar ? { layout: "vertical" as const } : {}),
   };
 
   const grid = showGrid ? (
     <RechartsPrimitive.CartesianGrid
       strokeDasharray="3 3"
-      vertical={horizontal && type === "bar"}
-      horizontal={!(horizontal && type === "bar")}
+      vertical={isHorizontalBar}
+      horizontal={!isHorizontalBar}
     />
   ) : null;
 
-  const isHorizontalBar = type === "bar" && horizontal;
-
-  const axes = isHorizontalBar ? (
-    <>
-      <RechartsPrimitive.XAxis type="number" hide />
-      <RechartsPrimitive.YAxis
-        dataKey={xKey}
-        type="category"
-        tickLine={false}
-        axisLine={false}
-        tickMargin={10}
-        tickFormatter={xAxisTickFormatter}
-      />
-    </>
+  // The axes go into the chart as direct children: Recharts 2 finds its parts with react-is 18,
+  // which does not see through React 19 fragments, and an axis inside a fragment is not drawn.
+  const xAxis = isHorizontalBar ? (
+    <RechartsPrimitive.XAxis type="number" hide />
   ) : (
-    <>
-      <RechartsPrimitive.XAxis
-        dataKey={xKey}
-        tickLine={false}
-        tickMargin={10}
-        axisLine={false}
-        tickFormatter={xAxisTickFormatter}
-      />
-      <RechartsPrimitive.YAxis
-        tickLine={false}
-        axisLine={false}
-        tickFormatter={
-          type === "area" && stackOffset === "expand"
-            ? (value: number) => `${Math.round(value * 100)}%`
-            : undefined
-        }
-      />
-    </>
+    <RechartsPrimitive.XAxis
+      dataKey={xKey}
+      tickLine={false}
+      tickMargin={10}
+      axisLine={false}
+      tickFormatter={xAxisTickFormatter}
+    />
+  );
+
+  const yAxis = isHorizontalBar ? (
+    <RechartsPrimitive.YAxis
+      dataKey={xKey}
+      type="category"
+      tickLine={false}
+      axisLine={false}
+      tickMargin={10}
+      tickFormatter={xAxisTickFormatter}
+    />
+  ) : (
+    <RechartsPrimitive.YAxis
+      tickLine={false}
+      axisLine={false}
+      tickFormatter={
+        type === "area" && stackOffset === "expand"
+          ? (value: number) => `${Math.round(value * 100)}%`
+          : undefined
+      }
+    />
   );
 
   const renderCartesian = () => {
@@ -478,7 +506,8 @@ const Chart = ({
       return (
         <RechartsPrimitive.BarChart {...cartesianProps}>
           {grid}
-          {axes}
+          {xAxis}
+          {yAxis}
           {tooltip}
           {legend}
           {series.map((key) => (
@@ -511,7 +540,8 @@ const Chart = ({
       return (
         <RechartsPrimitive.LineChart {...cartesianProps}>
           {grid}
-          {axes}
+          {xAxis}
+          {yAxis}
           {tooltip}
           {legend}
           {series.map((key) => (
@@ -536,7 +566,8 @@ const Chart = ({
         stackOffset={stackOffset === "expand" ? "expand" : undefined}
       >
         {grid}
-        {axes}
+        {xAxis}
+        {yAxis}
         {tooltip}
         {legend}
         {gradient ? (
@@ -573,7 +604,11 @@ const Chart = ({
 
   const renderPolar = () => {
     const [valueKey] = series;
-    const rows = data.map((row) => ({ ...row, fill: seriesColor(String(row[xKey])) }));
+    const rows = data.map((row) => ({
+      ...row,
+      name: String(row[xKey]),
+      fill: seriesColor(String(row[xKey])),
+    }));
 
     if (type === "pie") {
       return (
