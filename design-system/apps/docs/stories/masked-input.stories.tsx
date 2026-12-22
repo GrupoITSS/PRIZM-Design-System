@@ -6,11 +6,13 @@ import { useState } from "react";
 // O MaskedInput não tem component set próprio: no Figma é o Input com o valor já formatado.
 const FIGMA_URL = "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=65-533";
 const FIGMA_DOC_URL = "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=29520-2487";
+const CMS_URL =
+  "https://sgq.pas.app.br/cms/prizm_design_system/articles?articleId=a3da2f72-9ea6-4ebe-84ea-e06e2a74e28f&version=v1";
 
 const meta: Meta<typeof MaskedInput> = {
   title: "Primários/MaskedInput",
   component: MaskedInput,
-  tags: ["autodocs"],
+  tags: ["autodocs", "documentado"],
   parameters: {
     docs: {
       description: {
@@ -19,7 +21,7 @@ const meta: Meta<typeof MaskedInput> = {
           "A aparência, os tamanhos e os estados são os do `Input`.\n\n" +
           "Ele **formata, mas não valida**: um CPF com dígito errado passa. Valide no formulário e mostre a mensagem com `FieldError`, dentro do `Field`.\n\n" +
           "O shadcn/ui não tem um componente equivalente.\n\n" +
-          `[Input no Figma](${FIGMA_URL}) · [Seção "Com máscara" no Figma](${FIGMA_DOC_URL}).`,
+          `[Input no Figma](${FIGMA_URL}) · [Seção "Com máscara" no Figma](${FIGMA_DOC_URL}) · [Artigo no CMS](${CMS_URL}).`,
       },
     },
     controls: {
