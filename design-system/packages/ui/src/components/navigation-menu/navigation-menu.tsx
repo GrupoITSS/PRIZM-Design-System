@@ -1,5 +1,5 @@
 import { cn } from "../../lib/cn";
-import { Check, ChevronDown } from "../icons";
+import { ChevronDown } from "../icons";
 import { NavigationMenu as RadixNavigationMenu } from "radix-ui";
 import * as React from "react";
 
@@ -239,46 +239,23 @@ function NavigationMenuPanelLinkInstance({
     highlight,
     className,
     children,
-    selected,
-    onSelect,
     disabled,
   } = item;
 
-  // P1 (16/12/2026): selected e onSelect ficam obsoletos. Navegação leva a páginas; para
-  // escolher um valor, Select ou Combobox. Sai na próxima versão major.
-  const usesPicker = selected !== undefined || onSelect !== undefined;
-  React.useEffect(() => {
-    if (process.env.NODE_ENV !== "production" && usesPicker) {
-      console.warn(
-        "NavigationMenu: selected e onSelect no item do painel estão obsoletos. Para escolher um valor, use Select ou Combobox.",
-      );
-    }
-  }, [usesPicker]);
-
   if (layout === "list") {
     const content = (
-      <>
-        <span className="flex min-w-0 items-center gap-2">
-          {icon}
-          <span className="truncate">{label}</span>
-        </span>
-        {selected ? (
-          <Check className="absolute right-2 size-4 opacity-80" aria-hidden="true" />
-        ) : null}
-      </>
+      <span className="flex min-w-0 items-center gap-2">
+        {icon}
+        <span className="truncate">{label}</span>
+      </span>
     );
 
-    const itemClassName = cn(navigationMenuListItemStyles, selected && "bg-accent [&_.text-muted-foreground]:text-accent-foreground", className);
+    const itemClassName = cn(navigationMenuListItemStyles, className);
 
-    if (onSelect || !href) {
+    if (!href) {
       return (
         <RadixNavigationMenu.Link asChild>
-          <button
-            type="button"
-            disabled={disabled}
-            className={itemClassName}
-            onClick={() => onSelect?.()}
-          >
+          <button type="button" disabled={disabled} className={itemClassName}>
             {content}
           </button>
         </RadixNavigationMenu.Link>
@@ -294,37 +271,6 @@ function NavigationMenuPanelLinkInstance({
 
   const baseCardStyles = navigationMenuCardStyles;
   const highlightStyles = navigationMenuCardHighlightStyles;
-
-  if (onSelect && !href) {
-    return (
-      <RadixNavigationMenu.Link asChild>
-        <button
-          type="button"
-          disabled={disabled}
-          className={cn(
-            baseCardStyles,
-            "w-full text-left",
-            highlight && highlightStyles,
-            className,
-          )}
-          onClick={() => onSelect()}
-        >
-          <div className="flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
-              {icon}
-              <span className="text-label-sm leading-none">{label}</span>
-            </div>
-            {badge}
-          </div>
-          {Boolean(description) && (
-            <p className="mt-1 line-clamp-2 text-body-sm leading-snug text-muted-foreground">
-              {description}
-            </p>
-          )}
-        </button>
-      </RadixNavigationMenu.Link>
-    );
-  }
 
   if (children && children.length > 0) {
     const title = (

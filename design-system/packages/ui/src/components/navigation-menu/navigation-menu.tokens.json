@@ -96,12 +96,6 @@
       "status": "decidido em 16/12 (P2); falta o exemplo no Figma"
     },
     {
-      "where": "selected e onSelect no item do painel",
-      "figma": "—",
-      "code": "obsoletos desde 16/12 (P1), com aviso no console em desenvolvimento",
-      "status": "remover na próxima major"
-    },
-    {
       "where": "uso",
       "figma": "—",
       "code": "sem uso no repositório além das stories",

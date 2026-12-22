@@ -23,4 +23,8 @@ Primeira versão estável: todos os componentes do pacote estão documentados no
 
 O Alert interrompe o leitor de tela só em `destructive` e `warning`; `info` e `success` são anunciados sem interromper. Para manter o anterior, passe `role="alert"`.
 
+**NavigationMenu: `selected` e `onSelect` saem do item do painel.** Navegação leva a páginas: passe `href`. Para escolher um valor, use `Select` ou `Combobox`.
+
+**Table e DataTable: `center` sai do alinhamento** (`align` e `cellAlign`). Use `left`, o padrão, ou `right` para números.
+
 **PhotoUpload → composição.** Ele deixa de ser componente: copie o código da story Compositions/PhotoUpload, que usa `Avatar`, `Button`, `Dialog`, `Dropzone` e o novo `ImageCropper`. `getCroppedImg` vira `getCroppedImage`, que devolve o arquivo (`Blob`) em vez de um endereço.
