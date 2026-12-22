@@ -2,7 +2,10 @@ import { FieldFormatType } from "./field-format.types";
 import { formatFieldValue } from "./field-format.utils";
 import { MaskTypeEnum } from "./mask.constants";
 
-/** Lookup by enum value (e.g. MaskTypeEnum.JUST_NUMBER === "DIGITS_ONLY"). */
+/**
+ * @deprecated Use `formatFieldValue("cpf", valor)`, com o nome da máscara.
+ * Lookup by enum value (e.g. MaskTypeEnum.JUST_NUMBER === "DIGITS_ONLY").
+ */
 export const maskMappings: Record<MaskTypeEnum, (value: string) => string> = {
   [MaskTypeEnum.CPF]: (value) => formatFieldValue(FieldFormatType.CPF, value),
   [MaskTypeEnum.CNPJ]: (value) => formatFieldValue(FieldFormatType.CNPJ, value),
