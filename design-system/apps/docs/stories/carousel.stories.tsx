@@ -3,14 +3,20 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Card } from "@grupoitss/prizm-ui/card";
 import { Carousel } from "@grupoitss/prizm-ui/carousel";
 
+const FIGMA_COMPONENT = "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=241-1368";
+const FIGMA_DOC = "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=29458-3463";
+const CMS_ARTICLE =
+  "https://sgq.pas.app.br/cms/prizm_design_system/articles?articleId=5b83ce02-3af1-4411-9175-3b7bb3e9c507&version=v1";
+
 const meta: Meta<typeof Carousel> = {
   title: "Primários/Carousel",
   component: Carousel,
-  tags: ["autodocs"],
+  tags: ["autodocs", "documentado"],
   parameters: {
     docs: {
       description: {
         component:
+          `[Componente no Figma](${FIGMA_COMPONENT}) · [Documentação no Figma](${FIGMA_DOC}) · [Artigo no CMS](${CMS_ARTICLE})\n\n` +
           "API preferencial **por props** (sem subcomponentes). Base: [shadcn/ui](https://ui.shadcn.com) + Embla, com tokens PRIZM.\n\n" +
           "Carousel do design system PRIZM, baseado em `embla-carousel-react`.\n\n" +
           "**API por props (recomendada):** use sempre `items` com a lista de slides. Não use subcomponentes (`CarouselContent`, `CarouselItem`, `CarouselPrevious`, `CarouselNext`) nas stories nem no uso comum — eles existem apenas como escape hatch.\n\n" +
