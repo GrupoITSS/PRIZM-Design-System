@@ -25,12 +25,12 @@
       "borderWidth": "border-width/1",
       "radius": "radius/md",
       "padding": "spacing/1",
-      "height": "height/10"
+      "height": "control-height/md"
     },
     "trigger": {
       "textStyle": "label/sm",
       "paddingX": "spacing/3",
-      "paddingY": "spacing/1-5",
+      "paddingY": "spacing/1",
       "radius": "radius/sm"
     },
     "content": {

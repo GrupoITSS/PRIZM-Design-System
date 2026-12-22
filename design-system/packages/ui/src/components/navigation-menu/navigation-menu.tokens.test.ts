@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   navigationMenuCardStyles,
+  navigationMenuCardTitleLinkStyles,
   navigationMenuContentInlineStyles,
   navigationMenuListItemStyles,
   navigationMenuSubLinkStyles,
@@ -8,6 +9,7 @@ import {
   navigationMenuViewportStyles,
 } from "./navigation-menu.styles";
 import map from "./navigation-menu.tokens.json";
+import { textStyleClass } from "../../lib/text-style";
 
 // Figma token → Tailwind: "color/popover" → "popover", "radius/md" → "md", "spacing/4" → "4".
 const step = (token: string) => token.split("/")[1];
@@ -28,6 +30,12 @@ describe("NavigationMenu × mapa de tokens (navigation-menu.tokens.json)", () =>
     expect(k).toContain(`focus-visible:ring-offset-${step(s.triggerFocus.ringOffset)}`);
     // o foco não é mais só uma troca de fundo
     expect(k.some((x) => x.startsWith("focus:bg-"))).toBe(false);
+  });
+
+  it("texto: gatilho e título do cartão em label/sm (Medium), item de lista em body/sm", () => {
+    expect(cls(navigationMenuTriggerVariants())).toContain(textStyleClass(p.trigger.textStyle));
+    expect(cls(navigationMenuCardTitleLinkStyles)).toContain(textStyleClass(p.card.titleTextStyle));
+    expect(cls(navigationMenuListItemStyles)).toContain(textStyleClass(p.listItem.textStyle));
   });
 
   it("painel (inline e viewport): contêiner do Popover", () => {

@@ -38,7 +38,7 @@ describe("Menubar × mapa de tokens (menubar.tokens.json)", () => {
     expect(c).toContain(`border-${step(p.bar.border)}`);
     expect(c).toContain(`rounded-${step(p.bar.radius)}`);
     expect(c).toContain(`p-${step(p.bar.padding)}`);
-    expect(c).toContain(`h-${step(p.bar.height)}`);
+    expect(c).toContain(`h-control-height-${step(p.bar.height)}`);
   });
 
   it("gatilho da barra: texto, espaço, raio e destaque sem anel", () => {

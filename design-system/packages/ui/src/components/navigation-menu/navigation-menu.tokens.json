@@ -19,6 +19,7 @@
   },
   "parts": {
     "trigger": {
+      "textStyle": "label/sm",
       "height": "control-height/md",
       "paddingX": "spacing/4",
       "radius": "radius/md",
@@ -32,10 +33,13 @@
       "shadow": "shadow/md"
     },
     "listItem": {
+      "textStyle": "body/sm",
       "radius": "radius/sm",
       "text": "color/foreground"
     },
     "card": {
+      "titleTextStyle": "label/sm",
+      "descriptionTextStyle": "body/sm",
       "radius": "radius/sm",
       "padding": "spacing/3"
     },
