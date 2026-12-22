@@ -32,12 +32,10 @@ import { renderPrizmCell } from "./table-cell-renderers";
 import { toText } from "../../lib/to-text";
 import { HIGHLIGHT_ANIMATION, resolveHighlightLabel } from "./table-highlight";
 
-function getAlignClass(align: "left" | "right" | "center" | undefined): string {
+function getAlignClass(align: "left" | "right" | undefined): string {
   switch (align) {
     case "right":
       return alignRight;
-    case "center":
-      return alignCenter;
     default:
       return alignLeft;
   }

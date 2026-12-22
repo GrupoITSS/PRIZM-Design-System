@@ -22,12 +22,9 @@ export interface TableColumn<T = Record<string, unknown>> {
   /** Header content (string or ReactNode). */
   header: React.ReactNode;
   /**
-   * Cell alignment. @default 'left'
-   * @remarks `center` está obsoleto (decisão de 23/11/2026, DS-81): o Figma tem só
-   * `Align=Left | Right`. Use `left` (o padrão) ou `right`. Segue funcionando para
-   * não quebrar os usos que já existem.
+   * Cell alignment, like `Align=Left | Right` in Figma. @default 'left'
    */
-  align?: "left" | "right" | "center";
+  align?: "left" | "right";
   /**
    * The header becomes a button that sorts the rows by this column (ascending, then descending),
    * with `aria-sort` on the header cell. @default false
@@ -86,8 +83,8 @@ export interface TableRowMeta<T = Record<string, unknown>> {
 export interface TableFooterCell {
   content: React.ReactNode;
   colSpan?: number;
-  /** @default 'left' — `center` obsoleto (DS-81); use `left` ou `right`. */
-  align?: "left" | "right" | "center";
+  /** @default 'left' */
+  align?: "left" | "right";
   className?: string;
 }
 

@@ -101,9 +101,8 @@ export interface PrizmCellMeta<TRow = unknown> {
   badgeMaxVisible?: number;
   /**
    * Horizontal alignment for table cells when using DataTable (`td` / `th`).
-   * `center` está obsoleto (DS-81): o Figma tem só `Align=Left | Right`. Use `left` ou `right`.
    */
-  cellAlign?: "left" | "right" | "center";
+  cellAlign?: "left" | "right";
   /**
    * DataTable: quebra o texto da célula em vez de cortar numa linha com Tooltip. @default false
    */

@@ -1,6 +1,6 @@
 import "@testing-library/jest-dom/vitest";
 import { act, fireEvent, render, screen } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 
 import { NavigationMenu } from "./navigation-menu";
 
@@ -30,7 +30,7 @@ describe("NavigationMenu (PRIZM / Radix)", () => {
     expect(screen.getByText("Products")).toBeInTheDocument();
   });
 
-  it("renderiza picker em lista sem viewport compartilhado", () => {
+  it("renderiza painel em lista sem viewport compartilhado", () => {
     render(
       <NavigationMenu
         viewport={false}
@@ -40,8 +40,8 @@ describe("NavigationMenu (PRIZM / Radix)", () => {
             label: "Todas as organizações",
             layout: "list",
             items: [
-              { label: "Org A", onSelect: () => undefined, selected: true },
-              { label: "Org B", onSelect: () => undefined },
+              { label: "Org A", href: "/org-a" },
+              { label: "Org B", href: "/org-b" },
             ],
           },
         ]}
@@ -92,23 +92,21 @@ describe("NavigationMenu · decisões de 16/12", () => {
     for (const a of screen.getAllByRole("link")) expect(a.querySelector("a")).toBeNull();
   });
 
-  it("P1: selected e onSelect avisam que estão obsoletos", () => {
-    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+  it("item de painel em lista é um link", () => {
     render(
       <NavigationMenu
         viewport={false}
         items={[
           {
             type: "panel",
-            label: "Ordenar",
+            label: "Organizações",
             layout: "list",
-            items: [{ label: "Nome", selected: true, onSelect: () => {} }],
+            items: [{ label: "Org A", href: "/org-a" }],
           },
         ]}
       />,
     );
-    abrir("Ordenar");
-    expect(warn).toHaveBeenCalledWith(expect.stringContaining("obsoletos"));
-    warn.mockRestore();
+    abrir("Organizações");
+    expect(screen.getByRole("link", { name: "Org A" })).toHaveAttribute("href", "/org-a");
   });
 });

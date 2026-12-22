@@ -70,21 +70,6 @@ export interface NavigationMenuPanelLinkItem extends Omit<NavigationMenuLinkItem
   highlight?: boolean;
 
   /**
-   * Marca a opção como a selecionada (pickers / filtros).
-   *
-   * @deprecated Desde 16/12/2026. Navegação leva a páginas; para escolher um valor, use Select ou
-   * Combobox. Sai na próxima versão major.
-   */
-  selected?: boolean;
-
-  /**
-   * Chamado ao escolher o item. Use em pickers sem navegação.
-   *
-   * @deprecated Desde 16/12/2026. Para escolher um valor, use Select ou Combobox.
-   */
-  onSelect?: () => void;
-
-  /**
    * Desabilita o item.
    */
   disabled?: boolean;
