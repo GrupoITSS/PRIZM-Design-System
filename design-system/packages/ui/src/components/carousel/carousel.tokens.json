@@ -61,7 +61,7 @@
       "status": "aberta"
     },
     {
-      "where": "Contraste dos indicadores (exceção de 22/12/2026, a confirmar pelo time)",
+      "where": "Contraste dos indicadores (exceção do time, 22/12/2026)",
       "figma": "color/muted contra color/background mede de 1,09 a 1,37:1",
       "code": "Mesmos tokens; decisão de manter (P1)",
       "status": "aberta"
