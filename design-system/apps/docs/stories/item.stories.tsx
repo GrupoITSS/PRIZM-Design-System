@@ -31,10 +31,11 @@ import {
   Pencil as PencilIcon,
   Plus as PlusIcon,
   ShieldAlert as ShieldAlertIcon,
+  Tag as TagIcon,
   Trash2 as Trash2Icon,
   X as XIcon,
 } from "@grupoitss/prizm-ui/icons";
-import { Item } from "@grupoitss/prizm-ui/item";
+import { Item, type ItemBadge } from "@grupoitss/prizm-ui/item";
 import { Progress } from "@grupoitss/prizm-ui/progress";
 import { Sheet } from "@grupoitss/prizm-ui/sheet";
 import { useRef, useState, type ComponentProps } from "react";
@@ -110,7 +111,6 @@ const meta: Meta<typeof Item> = {
 export default meta;
 type Story = StoryObj<typeof Item>;
 
-// (BadgeItem stories foram movidas para item/badge-item/badge-item.stories.tsx)
 
 // (FileItem stories have been moved to file-item/file-item.stories.tsx)
 
@@ -997,4 +997,80 @@ export const CenarioDownload: Story = {
       </div>
     );
   },
+};
+
+const TECNOLOGIAS: ItemBadge[] = [
+  { id: "react", label: "React", variant: "verified" },
+  { id: "ts", label: "TypeScript", variant: "default" },
+  { id: "node", label: "Node.js", variant: "success" },
+];
+
+export const Badges: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "Badges removíveis pela prop `badges`. `onBadgesChange` recebe a lista atualizada e `onBadgeRemove`, o badge removido. O botão ao lado vem de `actions`.",
+      },
+    },
+  },
+  render: function Render() {
+    const [badges, setBadges] = useState(TECNOLOGIAS);
+    return (
+      <div className="w-full max-w-lg">
+        <Item
+          variant="outline"
+          mediaVariant="icon"
+          media={<TagIcon />}
+          title="Tecnologias"
+          description="Etiquetas deste projeto."
+          badges={badges}
+          onBadgesChange={setBadges}
+          actions={
+            <Button size="sm" variant="outline" onClick={() => setBadges(TECNOLOGIAS)}>
+              Restaurar
+            </Button>
+          }
+        />
+      </div>
+    );
+  },
+};
+
+export const BadgesSomenteLeitura: Story = {
+  name: "Badges · Somente leitura",
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "Com `badgesRemovable={false}`, os badges não têm o botão de remover. Num Item clicável (`interactive`), é sempre assim: o botão seria um controle dentro de outro.",
+      },
+    },
+  },
+  render: () => (
+    <div className="flex w-full max-w-lg flex-col gap-4">
+      <Item
+        variant="outline"
+        title="Artigo publicado"
+        description="Categorias do artigo."
+        badges={[
+          { id: "design", label: "Design", variant: "secondary" },
+          { id: "ux", label: "UX", variant: "secondary" },
+          { id: "a11y", label: "Acessibilidade", variant: "outline" },
+        ]}
+        badgesRemovable={false}
+      />
+      <Item
+        variant="outline"
+        mediaVariant="icon"
+        media={<TagIcon />}
+        title="Tecnologias"
+        description="Clique para abrir os detalhes."
+        badges={TECNOLOGIAS}
+        badgesRemovable={false}
+        interactive
+        onClick={() => undefined}
+      />
+    </div>
+  ),
 };

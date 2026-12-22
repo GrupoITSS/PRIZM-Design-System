@@ -1,0 +1,26 @@
+---
+"@grupoitss/prizm-ui": major
+---
+
+Primeira versão estável: todos os componentes do pacote estão documentados no Figma, no Storybook e no CMS. A partir daqui, uma mudança que quebra o uso sobe a versão major.
+
+**Removidos:** `SearchPopover`, `AlertMessage` e `PhotoUpload`, com os caminhos `@grupoitss/prizm-ui/search-popover`, `/alert-message` e `/photo-upload`. As dependências `react-easy-crop` e `tailwind-variants` saem do pacote: se o seu app usa alguma delas, instale-a direto.
+
+**SearchPopover → `Combobox`.** O Combobox já traz a lista de sugestões, o teclado e o anúncio ao leitor de tela. Para resultados que vêm do servidor, use `filter={null}`, `filteredItems` e `onInputValueChange`, como na story "Busca de membros".
+
+**AlertMessage → `Alert`.**
+
+| AlertMessage | Alert |
+| --- | --- |
+| `kind="error"` | `variant="destructive"` |
+| `kind="warning"`, `"success"` ou `"info"` | `variant` com o mesmo nome |
+| sem `kind` | `variant="info"` |
+| `message` | `title` |
+| `items` | uma lista (`<ul>`) em `description` |
+| ícone automático | passe em `icon` |
+| `showIcon={false}` | não passe `icon` |
+| `canDismiss` | não tinha efeito: remova |
+
+O Alert interrompe o leitor de tela só em `destructive` e `warning`; `info` e `success` são anunciados sem interromper. Para manter o anterior, passe `role="alert"`.
+
+**PhotoUpload → composição.** Ele deixa de ser componente: monte com `Avatar`, `Dropzone`, `Dialog` e `Button`. O recorte de imagem não tem substituto no pacote nesta versão.

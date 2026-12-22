@@ -11,7 +11,6 @@ export {
 export * from "./components/accordion";
 export * from "./components/alert";
 export * from "./components/alert-dialog";
-export * from "./components/alert-message";
 export * from "./components/aspect-ratio";
 export * from "./components/app-header";
 export * from "./components/avatar";
@@ -48,7 +47,6 @@ export * from "./components/masked-input";
 export * from "./components/menubar";
 export * from "./components/navigation-menu";
 export * from "./components/pagination";
-export * from "./components/photo-upload";
 export * from "./components/popover";
 export * from "./components/progress";
 export * from "./components/radio-group";
@@ -72,7 +70,6 @@ export * from "./components/table";
 // O ícone `Table` (de "./components/icons") tem o mesmo nome do componente; na raiz vale o
 // componente. O ícone sai por @grupoitss/prizm-ui/icons.
 export { Table } from "./components/table";
-export * from "./components/search-popover";
 export * from "./components/tabs";
 export * from "./components/textarea";
 export * from "./components/toggle";
