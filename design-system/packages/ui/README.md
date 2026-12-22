@@ -61,7 +61,7 @@ O modo escuro vem dos tokens (`data-mode="dark"`); os componentes não usam a va
 
 ## Componentes
 
-Os componentes vieram do `@pas/ui` (repositório pas-ui do Azure DevOps), com os tokens do PRIZM: accordion, alert, alert-dialog, aspect-ratio, avatar, badge, breadcrumb, button, button-group, calendar, card, carousel, chart, checkbox, collapsible, combobox, command, context-menu, date-picker, dialog, drawer, dropdown-menu, dropzone, empty, field, hover-card, icons, input, input-group, input-otp, item, kbd, label, masked-input, menubar, navigation-menu, pagination, popover, progress, radio-group, resizable, scroll-area, select, separator, sheet, skeleton, slider, sonner, spinner, switch, table, tabs, textarea, toggle, toggle-group e tooltip.
+Os componentes vieram do `@pas/ui` (repositório pas-ui do Azure DevOps), com os tokens do PRIZM: accordion, alert, alert-dialog, aspect-ratio, avatar, badge, breadcrumb, button, button-group, calendar, card, carousel, chart, checkbox, collapsible, combobox, command, context-menu, date-picker, dialog, drawer, dropdown-menu, dropzone, empty, field, hover-card, icons, image-cropper, input, input-group, input-otp, item, kbd, label, masked-input, menubar, navigation-menu, pagination, popover, progress, radio-group, resizable, scroll-area, select, separator, sheet, skeleton, slider, sonner, spinner, switch, table, tabs, textarea, toggle, toggle-group e tooltip.
 
 Ícones: `@grupoitss/prizm-ui/icons` reexporta os do [lucide-react](https://lucide.dev) usados pelos componentes e tem três próprios no mesmo formato (`FileCsv`, `FileDoc`, `FilePdf`).
 

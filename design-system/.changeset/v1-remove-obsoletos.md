@@ -4,7 +4,7 @@
 
 Primeira versão estável: todos os componentes do pacote estão documentados no Figma, no Storybook e no CMS. A partir daqui, uma mudança que quebra o uso sobe a versão major.
 
-**Removidos:** `SearchPopover`, `AlertMessage` e `PhotoUpload`, com os caminhos `@grupoitss/prizm-ui/search-popover`, `/alert-message` e `/photo-upload`. As dependências `react-easy-crop` e `tailwind-variants` saem do pacote: se o seu app usa alguma delas, instale-a direto.
+**Removidos:** `SearchPopover`, `AlertMessage` e `PhotoUpload`, com os caminhos `@grupoitss/prizm-ui/search-popover`, `/alert-message` e `/photo-upload`. A dependência `tailwind-variants` sai do pacote: se o seu app usa, instale-a direto.
 
 **SearchPopover → `Combobox`.** O Combobox já traz a lista de sugestões, o teclado e o anúncio ao leitor de tela. Para resultados que vêm do servidor, use `filter={null}`, `filteredItems` e `onInputValueChange`, como na story "Busca de membros".
 
@@ -23,4 +23,4 @@ Primeira versão estável: todos os componentes do pacote estão documentados no
 
 O Alert interrompe o leitor de tela só em `destructive` e `warning`; `info` e `success` são anunciados sem interromper. Para manter o anterior, passe `role="alert"`.
 
-**PhotoUpload → composição.** Ele deixa de ser componente: monte com `Avatar`, `Dropzone`, `Dialog` e `Button`. O recorte de imagem não tem substituto no pacote nesta versão.
+**PhotoUpload → composição.** Ele deixa de ser componente: copie o código da story Compositions/PhotoUpload, que usa `Avatar`, `Button`, `Dialog`, `Dropzone` e o novo `ImageCropper`. `getCroppedImg` vira `getCroppedImage`, que devolve o arquivo (`Blob`) em vez de um endereço.

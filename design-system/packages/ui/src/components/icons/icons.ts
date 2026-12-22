@@ -228,6 +228,7 @@ export {
   X,
   Zap,
   ZoomIn,
+  ZoomOut,
 } from "lucide-react";
 
 /** Nome do Prizm para `CircleMinus` (registro inativo). */

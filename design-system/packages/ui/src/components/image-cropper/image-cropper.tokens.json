@@ -1,0 +1,46 @@
+{
+  "component": "ImageCropper",
+  "description": "Mapa de tokens do ImageCropper: o que cada parte usa do [PRIZM] Design Tokens_Core. Extraído das ligações do set Image Cropper no Figma em 22/12/2026 e conferido contra image-cropper.styles.ts pelo teste image-cropper.tokens.test.ts. O slider e os botões de zoom são instâncias do Slider e do Button (ghost, icon-sm), com os mapas deles.",
+  "sources": {
+    "figmaComponent": "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=29556-3128",
+    "figmaDocumentation": "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=29559-2385",
+    "code": "design-system/packages/ui/src/components/image-cropper/image-cropper.tsx",
+    "story": "design-system/apps/docs/stories/image-cropper.stories.tsx",
+    "article": "https://sgq.pas.app.br/cms/prizm_design_system/articles?articleId=17e697cb-b403-4ae4-967c-e686bb9eb0dc&version=v1",
+    "pullRequests": ["https://github.com/GrupoITSS/PRIZM-Design-System/pull/334"],
+    "jira": []
+  },
+  "container": { "gap": "spacing/3" },
+  "stage": { "background": "color/muted", "radius": "radius/lg", "height": "256px" },
+  "area": {
+    "margin": "spacing/4",
+    "innerLine": { "color": "color/background", "width": "2px" },
+    "outerLine": { "color": "color/foreground", "width": "1px" },
+    "overlay": "color/overlay"
+  },
+  "zoom": { "gap": "spacing/2" },
+  "states": {
+    "focus": {
+      "ring": "color/ring",
+      "ringWidth": 2,
+      "ringOffset": "color/ring-offset",
+      "ringOffsetWidth": 2,
+      "note": "O foco fica na área de recorte; o anel aparece em volta do palco."
+    },
+    "disabled": { "opacity": 0.5 }
+  },
+  "divergences": [
+    {
+      "where": "Foco · anel no Docnix escuro",
+      "figma": "color/ring",
+      "code": "color/ring (2,63:1 contra o fundo; exceção do time, a mesma do Button)",
+      "status": "aceita"
+    },
+    {
+      "where": "Zoom de exemplo",
+      "figma": "Slider no meio do trilho, como no set do Slider",
+      "code": "começa em 100%, com a imagem cobrindo a área",
+      "status": "aceita"
+    }
+  ]
+}
