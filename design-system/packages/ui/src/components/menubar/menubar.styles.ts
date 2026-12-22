@@ -5,10 +5,10 @@
  */
 
 export const menubarRootStyles =
-  "flex h-10 items-center space-x-1 rounded-md border border-border bg-background p-1";
+  "flex h-control-height-md items-center space-x-1 rounded-md border border-border bg-background p-1";
 
 export const menubarTriggerStyles =
-  "flex cursor-default select-none items-center rounded-sm px-3 py-1.5 text-label-sm outline-none focus:bg-accent focus:text-accent-foreground focus:[&_.text-muted-foreground]:text-accent-foreground data-[state=open]:bg-accent data-[state=open]:text-accent-foreground";
+  "flex cursor-default select-none items-center rounded-sm px-3 py-1 text-label-sm outline-none focus:bg-accent focus:text-accent-foreground focus:[&_.text-muted-foreground]:text-accent-foreground data-[state=open]:bg-accent data-[state=open]:text-accent-foreground";
 
 /** Gatilho de submenu: o item do DropdownMenu com o fundo accent enquanto o submenu está aberto (texto na cor do menu, como no Figma). */
 export const menubarSubTriggerStyles =

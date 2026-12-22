@@ -36,7 +36,7 @@ export const navigationMenuCardHighlightStyles =
 export const navigationMenuCardGroupStyles = "block space-y-1 rounded-sm p-3 leading-none";
 
 export const navigationMenuCardTitleLinkStyles =
-  "rounded-sm text-body-sm leading-none text-popover-foreground outline-none hover:underline focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-ring-offset";
+  "rounded-sm text-label-sm leading-none text-popover-foreground outline-none hover:underline focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-ring-offset";
 
 export const navigationMenuSubLinkStyles =
   "rounded-sm text-body-xs text-muted-foreground underline-offset-2 outline-none hover:text-popover-foreground hover:underline focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-ring-offset";
@@ -57,7 +57,7 @@ export const navigationMenuIndicatorInnerStyles =
  * foco do Prizm, como o Button `ghost` (decisão de 16/12/2026, DS-114).
  */
 export const navigationMenuTriggerVariants = cva(
-  "group inline-flex h-control-height-md w-max items-center justify-center rounded-md bg-background px-4 py-2 text-body-sm transition-colors hover:bg-accent hover:text-accent-foreground hover:[&_.text-muted-foreground]:text-accent-foreground outline-none focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-ring-offset disabled:pointer-events-none disabled:opacity-50 data-[state=open]:text-accent-foreground data-[state=open]:[&_.text-muted-foreground]:text-accent-foreground data-[state=open]:bg-accent/50 data-[state=open]:hover:bg-accent",
+  "group inline-flex h-control-height-md w-max items-center justify-center rounded-md bg-background px-4 py-2 text-label-sm transition-colors hover:bg-accent hover:text-accent-foreground hover:[&_.text-muted-foreground]:text-accent-foreground outline-none focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-ring-offset disabled:pointer-events-none disabled:opacity-50 data-[state=open]:text-accent-foreground data-[state=open]:[&_.text-muted-foreground]:text-accent-foreground data-[state=open]:bg-accent/50 data-[state=open]:hover:bg-accent",
 );
 
 export type NavigationMenuTriggerVariantProps = VariantProps<typeof navigationMenuTriggerVariants>;

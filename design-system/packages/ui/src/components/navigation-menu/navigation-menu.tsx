@@ -312,7 +312,7 @@ function NavigationMenuPanelLinkInstance({
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               {icon}
-              <span className="text-body-sm leading-none">{label}</span>
+              <span className="text-label-sm leading-none">{label}</span>
             </div>
             {badge}
           </div>
@@ -341,7 +341,7 @@ function NavigationMenuPanelLinkInstance({
               {title}
             </RadixNavigationMenu.Link>
           ) : (
-            <span className="text-body-sm leading-none">{title}</span>
+            <span className="text-label-sm leading-none">{title}</span>
           )}
           {badge}
         </div>
@@ -374,7 +374,7 @@ function NavigationMenuPanelLinkInstance({
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             {icon}
-            <span className="text-body-sm leading-none">{label}</span>
+            <span className="text-label-sm leading-none">{label}</span>
           </div>
           {badge}
         </div>
