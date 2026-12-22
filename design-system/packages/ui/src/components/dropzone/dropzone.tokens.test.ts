@@ -1,9 +1,11 @@
 import { describe, expect, it } from "vitest";
 import {
   dropzoneDescriptionStyles,
+  dropzoneIconWrapperSmStyles,
   dropzoneIconWrapperStyles,
   dropzoneInnerPrimaryTextStyles,
   dropzoneInnerSecondaryTextStyles,
+  dropzoneTextSmStyles,
   dropzoneVariants,
 } from "./dropzone.styles";
 import map from "./dropzone.tokens.json";
@@ -35,6 +37,27 @@ describe("Dropzone × mapa de tokens (dropzone.tokens.json)", () => {
     expect(c).toContain(`rounded-${step(map.container.radius)}`);
     expect(c).toContain(`p-${step(map.container.padding)}`);
     expect(c).toContain(`gap-${step(map.container.gap)}`);
+  });
+
+  it("tamanhos: raio, espaçamento e ícone do mapa, e os dois sem largura máxima", () => {
+    const d = dropzoneVariants({ size: "default" }).split(" ");
+    const sm = dropzoneVariants({ size: "sm" }).split(" ");
+    const { default: md, sm: s } = map.sizes;
+    expect(d).toEqual(
+      expect.arrayContaining([`rounded-${step(md.radius)}`, `p-${step(md.padding)}`, "min-h-40"]),
+    );
+    expect(sm).toEqual(
+      expect.arrayContaining([
+        `rounded-${step(s.radius)}`,
+        `px-${step(s.paddingX)}`,
+        `py-${step(s.paddingY)}`,
+        `gap-${step(s.gap)}`,
+      ]),
+    );
+    expect(sm).not.toContain("min-h-40");
+    expect(dropzoneTextSmStyles.split(" ")).toContain(`gap-${step(s.textGap)}`);
+    expect(dropzoneIconWrapperSmStyles.split(" ")).toContain("size-6");
+    expect([...d, ...sm].some((c) => c.startsWith("max-w-"))).toBe(false);
   });
 
   it("default: fundo do mapa com a opacidade da camada", () => {

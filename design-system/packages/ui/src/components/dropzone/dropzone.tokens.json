@@ -20,6 +20,24 @@
     "padding": "spacing/9",
     "gap": "spacing/4"
   },
+  "sizes": {
+    "default": {
+      "radius": "radius/2xl",
+      "padding": "spacing/9",
+      "gap": "spacing/4",
+      "minHeight": "160px",
+      "icon": "56px"
+    },
+    "sm": {
+      "radius": "radius/lg",
+      "paddingX": "spacing/4",
+      "paddingY": "spacing/3",
+      "gap": "spacing/4",
+      "textGap": "spacing/1",
+      "icon": "24px",
+      "note": "Texto principal sublinhado, na cor do texto: color/primary fica entre 2,43:1 e 3,67:1 nos temas escuros. No Figma, a linha é a borda de baixo do quadro Label underline, porque o texto é a mesma propriedade nos dois tamanhos."
+    }
+  },
   "states": {
     "default": {
       "background": "color/input",

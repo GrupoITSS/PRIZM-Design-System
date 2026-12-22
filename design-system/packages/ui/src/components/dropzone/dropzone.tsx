@@ -5,20 +5,25 @@ import { Spinner } from "../spinner";
 import { cn } from "../../lib/cn";
 import * as React from "react";
 import {
+  dropzoneDescriptionSmStyles,
   dropzoneDescriptionStyles,
+  dropzoneIconWrapperSmStyles,
   dropzoneIconWrapperStyles,
+  dropzoneInnerInputSmStyles,
   dropzoneInnerInputStyles,
+  dropzoneInnerPrimaryTextSmStyles,
   dropzoneInnerPrimaryTextStyles,
   dropzoneInnerSecondaryTextStyles,
+  dropzoneTextSmStyles,
   dropzoneVariants,
 } from "./dropzone.styles";
 import type { DropzoneProps } from "./dropzone.types";
-import { fileMatchesAccept, formatAcceptForInput, normalizeAccept } from "./dropzone.utils";
+import { formatAcceptForInput, normalizeAccept, splitFiles } from "./dropzone.utils";
 
 /**
  * Dropzone (file upload) do design system PRIZM.
  *
- * Suporta seleção por clique e drag-and-drop, filtro por tipos (`accept`),
+ * Suporta seleção por clique e drag-and-drop, filtro por tipos (`accept`) e tamanho (`maxSize`),
  * estado visual de hover/drag ativo e texto descritivo.
  *
  * **API simplificada (recomendada):**
@@ -33,7 +38,9 @@ import { fileMatchesAccept, formatAcceptForInput, normalizeAccept } from "./drop
  */
 function Dropzone({
   className,
+  size = "default",
   accept,
+  maxSize,
   multiple = false,
   disabled = false,
   loading = false,
@@ -55,6 +62,8 @@ function Dropzone({
   const [isDragging, setIsDragging] = React.useState(false);
   const inputId = React.useId();
   const descriptionId = React.useId();
+  const textId = React.useId();
+  const isSm = size === "sm";
   const hasDescription = description != null && description !== "";
   const inputRef = React.useRef<HTMLInputElement | null>(null);
 
@@ -66,18 +75,22 @@ function Dropzone({
     const allFiles = Array.from(fileList);
     if (!allFiles.length) return;
 
-    const acceptedFiles = allFiles.filter((file) => fileMatchesAccept(file, acceptTokens));
-    const rejectedFiles = allFiles.filter((file) => !fileMatchesAccept(file, acceptTokens));
+    const { accepted, rejections } = splitFiles(allFiles, {
+      tokens: acceptTokens,
+      maxSize,
+      multiple,
+    });
 
-    if (acceptedFiles.length) {
-      onFilesChange?.(acceptedFiles);
-      if (onFileSelect) {
-        onFileSelect(acceptedFiles[0]);
-      }
+    if (accepted.length) {
+      onFilesChange?.(accepted);
+      onFileSelect?.(accepted[0]);
     }
 
-    if (rejectedFiles.length && onInvalidFiles) {
-      onInvalidFiles(rejectedFiles);
+    if (rejections.length) {
+      onInvalidFiles?.(
+        rejections.map(({ file }) => file),
+        rejections,
+      );
     }
   };
 
@@ -137,6 +150,20 @@ function Dropzone({
   const resolvedSecondaryLabel =
     secondaryLabel === undefined ? "ou arraste os arquivos nesta área" : secondaryLabel;
 
+  const text = (
+    <span id={textId} className={isSm ? dropzoneInnerInputSmStyles : dropzoneInnerInputStyles}>
+      <span
+        className={cn(dropzoneInnerPrimaryTextStyles, isSm && dropzoneInnerPrimaryTextSmStyles)}
+        data-testid={uploadTextTestId}
+      >
+        {label}
+      </span>{" "}
+      {resolvedSecondaryLabel !== "" && (
+        <span className={dropzoneInnerSecondaryTextStyles}>{resolvedSecondaryLabel}</span>
+      )}
+    </span>
+  );
+
   return (
     <div className="flex w-full flex-col items-center">
       <Label
@@ -144,7 +171,8 @@ function Dropzone({
         htmlFor={inputId}
         data-slot="dropzone"
         data-state={state}
-        className={cn(dropzoneVariants({ state }), className)}
+        data-size={size}
+        className={cn(dropzoneVariants({ size, state }), className)}
         onDragOver={handleDragOver}
         onDragLeave={handleDragLeave}
         onDrop={handleDrop}
@@ -153,21 +181,29 @@ function Dropzone({
         {...labelProps}
       >
         <div
-          className={dropzoneIconWrapperStyles}
+          className={cn(dropzoneIconWrapperStyles, isSm && dropzoneIconWrapperSmStyles)}
           aria-hidden={showSpinner ? undefined : true}
           data-testid={uploadIconTestId}
         >
           {currentIcon}
         </div>
 
-        <div className={dropzoneInnerInputStyles}>
-          <span className={dropzoneInnerPrimaryTextStyles} data-testid={uploadTextTestId}>
-            {label}
+        {isSm ? (
+          <span className={dropzoneTextSmStyles}>
+            {text}
+            {hasDescription && (
+              <span
+                id={descriptionId}
+                className={cn(dropzoneDescriptionStyles, dropzoneDescriptionSmStyles)}
+                data-testid={descriptionTestId}
+              >
+                {description}
+              </span>
+            )}
           </span>
-          {resolvedSecondaryLabel !== "" && (
-            <span className={dropzoneInnerSecondaryTextStyles}>{resolvedSecondaryLabel}</span>
-          )}
-        </div>
+        ) : (
+          text
+        )}
 
         <Input
           ref={inputRef}
@@ -178,13 +214,16 @@ function Dropzone({
           multiple={multiple}
           disabled={disabled || loading}
           aria-invalid={invalid || undefined}
+          // In `sm` the description is inside the label: name the field only by the text, so the
+          // description is not read twice.
+          aria-labelledby={isSm ? textId : undefined}
           aria-describedby={hasDescription ? descriptionId : undefined}
           onChange={handleInputChange}
           data-testid={fileInputTestId}
         />
       </Label>
 
-      {hasDescription && (
+      {hasDescription && !isSm && (
         <p id={descriptionId} className={dropzoneDescriptionStyles} data-testid={descriptionTestId}>
           {description}
         </p>

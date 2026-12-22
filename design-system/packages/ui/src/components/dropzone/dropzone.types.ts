@@ -1,10 +1,24 @@
 import type * as React from "react";
 import type { DropzoneVariantProps } from "./dropzone.styles";
 
+/** Why a file was rejected: type (`accept`), size (`maxSize`) or more than one file without `multiple`. */
+export type DropzoneRejectionReason = "type" | "size" | "count";
+
+export interface DropzoneRejection {
+  file: File;
+  reason: DropzoneRejectionReason;
+}
+
 export interface DropzoneProps
   extends
     Omit<React.LabelHTMLAttributes<HTMLLabelElement>, "onDrop" | "onDragOver" | "onDragLeave">,
-    Omit<DropzoneVariantProps, "state"> {
+    Omit<DropzoneVariantProps, "state" | "size"> {
+  /**
+   * `default`: tall area with the icon above the text. `sm`: low strip for forms and dialogs,
+   * with the icon on the left and the description inside the area. Same as Size in Figma.
+   * @default "default"
+   */
+  size?: "default" | "sm";
   /**
    * Accepted file types/extensions.
    * Can be a CSV string (e.g. ".pdf,.png,image/*") or an array.
@@ -13,7 +27,14 @@ export interface DropzoneProps
    */
   accept?: string | string[];
   /**
-   * Allow selecting/dropping multiple files.
+   * Maximum size of each file, in bytes. Larger files go to `onInvalidFiles` with the reason
+   * `size`. Say the limit in `description`.
+   * @example 5 * 1024 * 1024 // 5 MB
+   */
+  maxSize?: number;
+  /**
+   * Allow selecting/dropping multiple files. When false and several files are dropped, only the
+   * first accepted one is delivered; the others go to `onInvalidFiles` with the reason `count`.
    * @default false
    */
   multiple?: boolean;
@@ -51,6 +72,7 @@ export interface DropzoneProps
   secondaryLabel?: React.ReactNode;
   /**
    * Optional helper/description text rendered below the dropzone (e.g. "Arquivos permitidos: .pdf, .png").
+   * With `size="sm"`, it is rendered inside the area.
    * When not provided, nothing is rendered — no automatic text from `accept`.
    * Ligado ao campo por `aria-describedby`. Com `invalid`, use-o para a mensagem de erro.
    */
@@ -65,10 +87,10 @@ export interface DropzoneProps
    */
   onFilesChange?: (files: File[]) => void;
   /**
-   * Called when one or more files are rejected due to the `accept` filter.
-   * This is useful to show custom error messages to the user.
+   * Called when one or more files are rejected by `accept`, `maxSize` or for being more than one
+   * without `multiple`. `rejections` brings the reason of each file, to write the error message.
    */
-  onInvalidFiles?: (files: File[]) => void;
+  onInvalidFiles?: (files: File[], rejections: DropzoneRejection[]) => void;
   /** Optional `data-testid` on the file input (e2e / unit tests). */
   fileInputTestId?: string;
   /** Optional `data-testid` on the icon wrapper. */

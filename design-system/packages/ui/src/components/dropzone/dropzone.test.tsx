@@ -58,7 +58,7 @@ describe("Dropzone (PRIZM / shadcn)", () => {
     expect(handleChange).toHaveBeenCalledTimes(1);
     expect(handleChange).toHaveBeenCalledWith([validFile]);
     expect(handleInvalid).toHaveBeenCalledTimes(1);
-    expect(handleInvalid).toHaveBeenCalledWith([invalidFile]);
+    expect(handleInvalid).toHaveBeenCalledWith([invalidFile], [{ file: invalidFile, reason: "type" }]);
   });
 
   it("omit secondary line quando secondaryLabel é string vazia", () => {
@@ -100,6 +100,63 @@ describe("Dropzone (PRIZM / shadcn)", () => {
     });
 
     expect(handleSelect).not.toHaveBeenCalled();
+  });
+
+  it("sem multiple, soltar vários arquivos entrega só o primeiro aceito e recusa os outros", () => {
+    const handleChange = vi.fn();
+    const handleInvalid = vi.fn();
+    render(<Dropzone accept=".pdf" onFilesChange={handleChange} onInvalidFiles={handleInvalid} />);
+    const png = createFile("foto.png", "image/png");
+    const a = createFile("a.pdf", "application/pdf");
+    const b = createFile("b.pdf", "application/pdf");
+
+    fireEvent.drop(screen.getByText(/clique aqui/i).closest("label")!, {
+      dataTransfer: { files: [png, a, b] },
+    });
+
+    expect(handleChange).toHaveBeenCalledWith([a]);
+    expect(handleInvalid).toHaveBeenCalledWith(
+      [png, b],
+      [
+        { file: png, reason: "type" },
+        { file: b, reason: "count" },
+      ],
+    );
+  });
+
+  it("com multiple, entrega todos os aceitos", () => {
+    const handleChange = vi.fn();
+    render(<Dropzone multiple onFilesChange={handleChange} />);
+    const files = [createFile("a.pdf", "application/pdf"), createFile("b.pdf", "application/pdf")];
+    fireEvent.drop(screen.getByText(/clique aqui/i).closest("label")!, { dataTransfer: { files } });
+    expect(handleChange).toHaveBeenCalledWith(files);
+  });
+
+  it("maxSize recusa o arquivo maior e aceita o do tamanho exato", () => {
+    const handleSelect = vi.fn();
+    const handleInvalid = vi.fn();
+    // createFile gera arquivos de 5 bytes
+    const { rerender } = render(
+      <Dropzone maxSize={4} onFileSelect={handleSelect} onInvalidFiles={handleInvalid} />,
+    );
+    const file = createFile("a.csv", "text/csv");
+    fireEvent.change(screen.getByLabelText(/clique aqui/i), { target: { files: [file] } });
+    expect(handleSelect).not.toHaveBeenCalled();
+    expect(handleInvalid).toHaveBeenCalledWith([file], [{ file, reason: "size" }]);
+
+    rerender(<Dropzone maxSize={5} onFileSelect={handleSelect} onInvalidFiles={handleInvalid} />);
+    fireEvent.change(screen.getByLabelText(/clique aqui/i), { target: { files: [file] } });
+    expect(handleSelect).toHaveBeenCalledWith(file);
+  });
+
+  it("sm: a descrição fica dentro da área e não entra no nome do campo", () => {
+    render(<Dropzone size="sm" description="Um arquivo por vez, no formato CSV" />);
+    const area = screen.getByText(/clique aqui/i).closest("label")!;
+    expect(area).toHaveAttribute("data-size", "sm");
+    expect(area).toContainElement(screen.getByText("Um arquivo por vez, no formato CSV"));
+    const input = area.querySelector("input")!;
+    expect(input).toHaveAccessibleName("Clique aqui ou arraste os arquivos nesta área");
+    expect(input).toHaveAccessibleDescription("Um arquivo por vez, no formato CSV");
   });
 
   describe("acessibilidade", () => {
