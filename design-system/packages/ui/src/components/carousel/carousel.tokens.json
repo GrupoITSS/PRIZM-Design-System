@@ -1,0 +1,70 @@
+{
+  "component": "Carousel",
+  "description": "Mapa de tokens do Carousel: o que a seta, o indicador, o contador e o layout usam do [PRIZM] Design Tokens_Core. Extraído das ligações dos sets Carousel (8 variantes), Carousel / Arrow Button (16) e Carousel / Indicator (3) no Figma em 22/12/2026, sem nenhuma ligação local. O carousel.tokens.test.tsx confere o mapa contra as classes do código.",
+  "sources": {
+    "figmaComponent": "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=241-1368",
+    "figmaArrowComponent": "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=239-851",
+    "figmaIndicatorComponent": "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=29458-2533",
+    "figmaDocumentation": "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=29458-3463",
+    "code": "design-system/packages/ui/src/components/carousel/carousel.tsx",
+    "story": "design-system/apps/docs/stories/carousel.stories.tsx",
+    "article": "https://sgq.pas.app.br/cms/prizm_design_system/articles?articleId=5b83ce02-3af1-4411-9175-3b7bb3e9c507&version=v1",
+    "pullRequests": ["https://github.com/GrupoITSS/PRIZM-Design-System/pull/328"],
+    "jira": []
+  },
+  "variants": {
+    "Slides": { "1": "basis-full", "2": "basis-1/2", "3": "basis-1/3" },
+    "Controls": {
+      "Outside": { "distance": "spacing/4" },
+      "Inside": { "distance": "spacing/2", "background": "color/background" }
+    }
+  },
+  "parts": {
+    "arrow": {
+      "background": "color/input-background",
+      "text": "color/foreground",
+      "border": "color/input",
+      "borderWidth": "border-width/1",
+      "size": "control-height/sm",
+      "icon": "width/4",
+      "radius": "radius/full",
+      "shadow": "shadow/xs"
+    },
+    "indicator": {
+      "area": "control-height/xs",
+      "dot": "width/2",
+      "radius": "radius/full",
+      "background": "color/muted",
+      "border": "color/border",
+      "gap": "spacing/2"
+    },
+    "counter": { "text": "color/muted-foreground", "textStyle": "body/sm", "gap": "spacing/2" },
+    "slides": { "gap": "spacing/4" }
+  },
+  "states": {
+    "arrowHover": { "background": "color/accent", "text": "color/accent-foreground" },
+    "arrowPressed": { "opacity": "opacity/60" },
+    "indicatorActive": { "background": "color/primary", "attribute": "aria-current" },
+    "focus": { "ring": "color/ring", "ringWidth": 3, "ringOffset": "color/ring-offset", "ringOffsetWidth": 2 }
+  },
+  "divergences": [
+    {
+      "where": "Seta dentro do slide, no escuro",
+      "figma": "Superfície em color/background com o color/input-background da seta por cima (branco a 4%)",
+      "code": "Só color/background",
+      "status": "aberta"
+    },
+    {
+      "where": "Slide",
+      "figma": "Exemplo em color/card, com borda color/border, radius/xl e shadow/xs",
+      "code": "Sem fundo, borda nem raio: quem usa traz o conteúdo",
+      "status": "aberta"
+    },
+    {
+      "where": "Contraste dos indicadores (exceção do time, 22/12/2026)",
+      "figma": "color/muted contra color/background mede de 1,09 a 1,37:1",
+      "code": "Mesmos tokens; decisão de manter (P1)",
+      "status": "aberta"
+    }
+  ]
+}
