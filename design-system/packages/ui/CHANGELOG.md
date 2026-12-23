@@ -1,5 +1,163 @@
 # @grupoitss/prizm-ui
 
+## 1.0.0
+
+### Major Changes
+
+- ddffbca: Primeira versão estável: todos os componentes do pacote estão documentados no Figma, no Storybook e no CMS. A partir daqui, uma mudança que quebra o uso sobe a versão major.
+
+  **Removidos:** `SearchPopover`, `AlertMessage` e `PhotoUpload`, com os caminhos `@grupoitss/prizm-ui/search-popover`, `/alert-message` e `/photo-upload`. A dependência `tailwind-variants` sai do pacote: se o seu app usa, instale-a direto.
+
+  **SearchPopover → `Combobox`.** O Combobox já traz a lista de sugestões, o teclado e o anúncio ao leitor de tela. Para resultados que vêm do servidor, use `filter={null}`, `filteredItems` e `onInputValueChange`, como na story "Busca de membros".
+
+  **AlertMessage → `Alert`.**
+
+  | AlertMessage                              | Alert                               |
+  | ----------------------------------------- | ----------------------------------- |
+  | `kind="error"`                            | `variant="destructive"`             |
+  | `kind="warning"`, `"success"` ou `"info"` | `variant` com o mesmo nome          |
+  | sem `kind`                                | `variant="info"`                    |
+  | `message`                                 | `title`                             |
+  | `items`                                   | uma lista (`<ul>`) em `description` |
+  | ícone automático                          | passe em `icon`                     |
+  | `showIcon={false}`                        | não passe `icon`                    |
+  | `canDismiss`                              | não tinha efeito: remova            |
+
+  O Alert interrompe o leitor de tela só em `destructive` e `warning`; `info` e `success` são anunciados sem interromper. Para manter o anterior, passe `role="alert"`.
+
+  **NavigationMenu: `selected` e `onSelect` saem do item do painel.** Navegação leva a páginas: passe `href`. Para escolher um valor, use `Select` ou `Combobox`.
+
+  **Table e DataTable: `center` sai do alinhamento** (`align` e `cellAlign`). Use `left`, o padrão, ou `right` para números.
+
+  **PhotoUpload → composição.** Ele deixa de ser componente: copie o código da story Compositions/PhotoUpload, que usa `Avatar`, `Button`, `Dialog`, `Dropzone` e o novo `ImageCropper`. `getCroppedImg` vira `getCroppedImage`, que devolve o arquivo (`Blob`) em vez de um endereço.
+
+### Minor Changes
+
+- 5e2b34a: **Carousel: novas props, vertical que rola e acessibilidade (WCAG 2.2 AA)**
+
+  - **Props novas:** `slidesPerView` (1, 2 ou 3), `controlsPosition` (`outside` ou `inside`, para Card e telas estreitas) e `showCounter` ("Slide 1 de 5").
+  - **Setas nas pontas:** no primeiro slide aparece só a de avançar e, no último, só a de voltar, como na Pagination. Antes ficavam desligadas, e o foco do teclado se perdia; agora ele passa para a outra seta.
+  - **Vertical:** o carrossel segue a altura do elemento pai, ou a de `contentClassName`. Antes, mostrava todos os slides de uma vez. As teclas são cima e baixo.
+  - **Teclado:** as setas do teclado não são mais capturadas dentro dos slides, e o cursor de um campo volta a andar.
+  - **Indicadores:** área clicável de 24px (antes, 8px), anel de foco do Prizm e `aria-current` no atual. As setas ficam no centro do slide, e não do conjunto com os indicadores.
+  - **Nomes:** setas em português, "1 de 5" em cada slide e a troca de slide anunciada ao leitor de tela.
+  - **Tamanho:** as setas usam `control-height/sm`: 32px, e 28px no Digitrol.
+  - **Movimento reduzido:** sem animação quando o sistema pede.
+  - **Avisos no console, em desenvolvimento:** falta de `aria-label`, carrossel só com arraste e vertical sem altura.
+
+  **Quebra:** quem localiza as setas pelos nomes "Previous slide" e "Next slide", ou espera encontrá-las desligadas nas pontas, precisa ajustar os testes para "Slide anterior" e "Próximo slide".
+
+- 7616a1a: Chart documentado (mapa de tokens com teste, links na story e tag `documentado`). Novos tipos `pie`, `radar` e `radial` e as props `stacked`, `stackOffset`, `horizontal`, `curve`, `gradient`, `showDots`, `dotColors`, `showLabels`, `labelFormatter`, `activeIndex`, `donut`, `centerLabel`, `gridType` e `filled`. O tooltip passa a usar `color/tooltip` e `color/tooltip-foreground` (nome a 70%, valor a 100%). Acessibilidade: `accessibilityLayer` passa a ser `true` por padrão, anel de foco de 3px com `ring` no gráfico, e as props `ariaLabel` (obrigatória) e `description`, ligada por `aria-describedby`. Quebra: quem usa `<Chart>` precisa passar `ariaLabel`.
+- f7095ce: Dropzone: tamanho `sm`, limite de tamanho do arquivo e correção do arraste.
+
+  - `size="sm"`: faixa baixa para formulários e janelas, com o ícone à esquerda e a descrição dentro da área.
+  - `maxSize`: tamanho máximo de cada arquivo, em bytes.
+  - `onInvalidFiles` recebe um segundo argumento, com o motivo de cada recusa: `type`, `size` ou `count`. Quem usa só o primeiro não precisa mudar nada.
+  - **Correção:** sem `multiple`, arrastar vários arquivos entregava todos em `onFilesChange`. Agora entrega só o primeiro aceito, e os outros vão para `onInvalidFiles` com o motivo `count`.
+  - **Mudança visual:** a área ocupa toda a largura do contêiner, nos dois tamanhos (antes, até 672px). Para limitar, passe `className="max-w-2xl"`.
+
+- a48e151: Componentes passam a usar os estilos de texto do Core (DS-112): `text-body-*`, `text-label-*` e `text-label-md-strong` no lugar de `text-xs`, `text-sm` e `text-base` com `font-*` solto. Na maior parte, o visual não muda. Mudanças visuais decididas:
+
+  - Rótulo de formulário (Label, Checkbox, Radio Group, Switch, Field): `label-sm`, com 24 px de altura mínima, a mesma com e sem o botão de info. O Field vertical passa de `gap-3` para `gap-2.5`, a descrição do Field fica colada ao rótulo (`gap-0`) e a do Radio Group a `gap-0.5`.
+  - Badge: `label-xs` nos tamanhos `sm` e `md` e `label-sm` no `lg`, com peso 500 no lugar de 600.
+  - Títulos de Dialog, Sheet e Drawer: `text-lg font-semibold`, sem `leading-none` e `tracking-tight` (estilo `heading/2xs`, 18/28). O título do Empty segue o mesmo estilo.
+  - Rótulos de DropdownMenu, ContextMenu e Menubar: `label-sm`, com peso 500 no lugar de 600.
+  - CardTitle: `label-md-strong` (16/24/600), sem `leading-none` e `tracking-tight`. Legenda do Field (`FieldLegend`): `label-md`.
+  - Descrição do Empty: `body-sm`, sem `/relaxed`.
+
+  Os mapas `*.tokens.json` trocam `fontSize` e `fontWeight` por `textStyle`, com o nome do estilo do Core.
+
+- 4629ce8: `ImageCropper`: componente novo para recortar imagem com zoom, para foto de perfil e logo (`@grupoitss/prizm-ui/image-cropper`).
+
+  - Área redonda ou retangular (`shape`), com a proporção em `aspect` e o zoom máximo em `maxZoom`.
+  - `onAreaChange` informa a área escolhida, e `getCroppedImage` gera o arquivo em PNG ou JPEG, na largura pedida.
+  - Move-se a imagem arrastando, com as setas do teclado ou com um clique no ponto que vai para o centro.
+
+  É a peça de recorte do antigo PhotoUpload, que saiu do pacote nesta versão. O campo completo agora é a composição PhotoUpload, no Storybook, com o código para copiar.
+
+- de7bad5: MaskedInput: máscara pelo nome, máscara de data e correções ao editar, colar e usar no celular.
+
+  **Novo**
+
+  - `mask` aceita o nome da máscara: `"cpf"`, `"cnpj"`, `"phone"`, `"cep"`, `"date"` e `"digits"`. O `MaskTypeEnum` e o `maskMappings` ficam obsoletos, mas continuam funcionando.
+  - Máscara de data (`dd/mm/aaaa`), que aceita também o formato da API (`2026-12-22`).
+  - `formatFieldValue` e `stripFieldValue` aceitam os mesmos nomes.
+
+  **Correções**
+
+  - O cursor fica onde a pessoa está editando; antes pulava para o fim e o próximo número entrava no lugar errado.
+  - Com o campo cheio, a tecla a mais é ignorada; antes empurrava o último dígito para fora.
+  - Telefone colado ou vindo da API com `+55`, ou com zero antes do DDD, sai certo. O `stripFieldValue` e o `splitPhoneBr` também tiram o `55`.
+  - `value` e `defaultValue` aparecem formatados desde o início.
+  - O celular abre o teclado numérico (no CNPJ, o normal, porque ele aceita letras).
+  - No escuro, o fundo é o mesmo do `Input`.
+
+  **Migração: a prop `error` saiu**
+
+  A mensagem de erro fica no `Field`, como no `Input`:
+
+  ```diff
+  - <MaskedInput mask={MaskTypeEnum.CPF} error="CPF inválido." />
+  + <Field data-invalid>
+  +   <FieldLabel htmlFor="cpf">CPF</FieldLabel>
+  +   <MaskedInput id="cpf" mask="cpf" aria-invalid aria-describedby="cpf-erro" />
+  +   <FieldError id="cpf-erro">CPF inválido.</FieldError>
+  + </Field>
+  ```
+
+  O componente não cria mais uma `div` em volta do campo.
+
+- 8ecef57: ScrollArea: a raiz passa a trazer `rounded-md border` (borda de 1px em `color/border` e `radius/md`), como no Figma. Antes, borda e raio vinham só do `className`. Quem já passa `rounded-md border` não vê mudança, e `rounded-*` ou `border-0` no `className` continuam sobrescrevendo.
+
+  **Mudança visual:** um ScrollArea usado sem borda nem raio no `className` passa a ter os dois. Para manter o visual anterior, passe `border-0 rounded-none`.
+
+- d37b9ae: Slider alinhado ao Figma e à acessibilidade (decisões de 21/12): tamanho único (polegar de 16px, trilho de 6px, a prop `size` sai), trilho em `bg-muted`, hover com halo em `color/accent`, disabled com `opacity-50` no Slider inteiro e tooltip do valor também com o foco do teclado. Acessibilidade: área de toque de 24px no polegar, `aria-labelledby` repassado ao polegar, nomes "mínimo" e "máximo" no range (ou `thumbLabels`), aviso no console sem nome, `aria-disabled` no polegar e texto de ajuda ligado por `aria-describedby` com `aria-invalid`.
+
+### Patch Changes
+
+- 1572a01: AspectRatio documentado (DS-114): mapa com as 17 proporções do Figma e teste que as confere contra `ASPECT_RATIO_PRESETS`; story em pt-BR com os links do Figma, a story "Com raio" e a tag `documentado`. Sem mudança de comportamento.
+- d8edf7f: ButtonGroup: nova story "Escolher arquivo" e três testes para a composição do botão que abre o seletor de arquivos com um campo somente leitura mostrando o nome. O `Button` entra como `<label>` (`asChild`) com o `<input type="file">` dentro, escondido só visualmente, e o anel de foco aparece no rótulo. Sem mudança de API nem de visual nos componentes.
+- 88cd2fa: Mapa de tokens do Chart atualizado depois que o Donut (traço em `color/card`), o Radial e o Radar (texto em `color/foreground`) foram religados no Figma. Não muda o comportamento do componente.
+- c445410: Chart: voltam os eixos X e Y de bar, line e area, as barras de `horizontal` e o nome da categoria no título do tooltip. O anel de foco aparece no foco por teclado, o quadrado de cor do tooltip volta a ter a cor da série, a legenda e o tooltip do `radial` mostram o nome de cada item, e o eixo do `radar` usa `color/muted-foreground`. O valor de `showLabels` não é mais cortado no topo.
+- f88f7e3: O `cn` reconhece os utilitários de texto com o sufixo `-strong` (como `text-label-md-strong`) como tamanho de fonte. Antes, o tailwind-merge os lia como cor de texto e descartava a cor do componente quando vinham juntos.
+- ceda62e: ContextMenu segue o DropdownMenu: ícone do item em `muted-foreground` (e `accent-foreground` no destaque), item destrutivo por `variant="destructive"` também na composição (`ContextMenuItem`), com o fundo de destaque em `accent`; gatilho do submenu aberto em `accent`; submenu com `shadow-lg`; borda em `border` explícita; origem da animação corrigida. Na API por props, a descrição é ligada por `aria-describedby` e o atalho fica com `aria-hidden`. A seção de rádio chamava `onValueChange` duas vezes por escolha; agora chama uma. `contextMenuItemDestructiveStyles` fica obsoleta.
+
+  O rótulo perde a cor própria (`text-foreground`) e fica na cor do menu, como no DropdownMenu. Mapa de tokens (`context-menu.tokens.json`) com teste.
+
+- 344fdef: Dropzone e FileItem: acessibilidade (WCAG 2.2 AA), alinhamento ao Figma e mapa de tokens.
+
+  - Dropzone: o anel de foco aparece quando o campo de arquivo recebe o foco (antes ficava no `label`, que nunca recebe foco). `aria-invalid` e `aria-describedby` passam para o campo. O spinner de envio volta a ser anunciado (`role="status"`). O estado inválido sem `description` avisa no console, em desenvolvimento. Alinhado ao Figma: texto secundário sem opacidade (antes `/70`, de 3,48:1 a 4,30:1), borda do desabilitado em `input` inteira, e texto e ícone do inválido em `destructive`.
+  - FileItem: o status usa `text-foreground` (aguardando e processando), `text-success-strong` (processado) e `text-destructive` (erro), e é anunciado com `role="status"`. Cada tipo de arquivo tem fundo sólido e ícone em `background`: PDF `destructive`, Word `info`, PowerPoint `chart-1`, Excel `success`, imagem e outros `primary`. O ícone fica oculto para leitor de tela. O botão de remover passa a se chamar "Remover <arquivo>", com o anel de foco do Button (3px, com offset). O hover do item clicável é `accent/50`, igual ao Item.
+  - FileList: com `scrollable`, a lista vira região com nome ("Lista de arquivos"), entra no Tab e tem anel de foco. A borda `border-4` foi removida.
+  - Rastreabilidade: mapas `dropzone.tokens.json` e `file-item.tokens.json`, com teste que confere o mapa contra as classes, links do Figma e a tag `documentado` nas stories.
+
+- 980b07a: Dropzone e FileItem passam a apontar para o artigo no CMS: link no mapa de tokens (`sources.article`) e na descrição das stories.
+- 58c0ea1: Mapas de tokens de Icon e Spinner atualizados depois de religar os ícones do Figma ao `stroke-width/*` do tamanho (DS-119): Icon ganha os tamanhos 28 e 32px e a regra para 8, 14 e 15px; o `xl` do Spinner usa `stroke-width/2-67`. Saem as divergências resolvidas.
+- 3113dc7: Mapas de tokens de Icon e Spinner atualizados com a decisão DS-119: o Core ganhou `stroke-width/2-33` e `stroke-width/2-67`, e a lacuna do seletor de traço no Figma (`stroke-width` e `border-width` com o mesmo escopo) ficou registrada.
+- 0a9ea21: HoverCard segue o Popover: o painel passa de 256 para 288 px (`w-72`, o Popover `md`), com borda `border-border` explícita e a origem da animação corrigida (`origin-[var(...)]`). A mesma correção da origem vale para o Popover. `hoverCardContentStyles` e o tipo `HoverCardProps` passam a ser exportados. Mapa de tokens (`hover-card.tokens.json`) com teste de paridade com o Popover.
+- ce52480: Item interativo: o fundo do hover passa de `accent/80` para `accent/50`. Com `accent/80`, o hover de um Button `ghost` ou `outline` dentro do Item (accent cheio) quase não se distinguia do fundo do Item no tema claro (1,02:1). Com `accent/50` a diferença sobe para 1,05 a 1,08:1 no claro e cerca de 1,5:1 no escuro.
+- ce9fd8e: Menubar e NavigationMenu com as medidas do Figma.
+
+  - Menubar: a barra passa a ter a altura do `control-height-md` da marca, 36 px, ou 32 px no Digitrol (antes, 40 px fixos em `h-10`), e o gatilho, `py-1` (28 px; antes, `py-1.5`, 32 px).
+  - NavigationMenu: o gatilho e o título do cartão do mega menu ficam em `text-label-sm`, Medium (antes, `text-body-sm`, Regular). O item de lista e a descrição não mudam.
+
+- f0b41e5: Menubar: a lista de cada menu segue o Dropdown Menu (DS-114).
+
+  - Item, rótulo, separador, atalho e gatilho de submenu com as mesmas classes do Dropdown Menu: ícone em `muted-foreground`, separador em `border` (antes `muted`), submenu aberto com fundo `accent` e texto na cor do menu.
+  - Item destrutivo por `variant: "destructive"` (novo), como no Dropdown Menu.
+  - Borda da barra, da lista e do submenu em `border-border`; submenu com `shadow-lg`; origem da animação com `var()`, que o Tailwind 4 não lia.
+  - Atalho, ✓, ● e a seta do submenu com `aria-hidden`: o atalho sai do nome acessível do item.
+  - Tipos e classes exportados no índice do componente (`MenubarProps`, `MenubarItemVariant`, `menubarItemStyles`…).
+
+- 5e73a65: NavigationMenu alinhado à família: o gatilho tem a altura do `control-height` da marca (antes, `h-10` fixo) e o anel de foco do Prizm, como o Button `ghost` (antes, o foco era só uma troca de fundo); o painel, inline ou no viewport, tem o contêiner do Popover (`border-border`, `shadow-md`; o viewport usava `shadow-lg`); o item de lista e o cartão do mega menu ficam com `rounded-sm`, como o item do DropdownMenu. `navigationMenuCardStyles` e `navigationMenuCardHighlightStyles` passam a existir no arquivo de estilos. Mapa de tokens com teste.
+
+  Subitens (`children`) do cartão do mega menu viram links de verdade: com subitens, o cartão deixa de ser um link só, o título vira o link principal e cada subitem é um link com foco do teclado (antes, texto sublinhado sem link).
+
+- 071fac5: ScrollArea: `aria-label` e `aria-labelledby` agora nomeiam a viewport, que é o elemento que recebe o foco por teclado, e ligam `role="region"`; antes iam para a raiz. Sem nome, a viewport segue sem role. A barra perde a borda transparente e passa a ter 2px de padding: o polegar fica com 6px, como no Figma. Stories em pt-BR, com a tag `documentado` e uma story com conteúdo focável. JSDoc do componente com blocos de código corrigidos.
+- 0cd3be7: Slider documentado: mapa de tokens extraído do Figma (`slider.tokens.json`, 4 variantes e 5 estados do polegar) e teste que o confere contra as classes do código, com as divergências abertas; story com os links do Figma e do artigo e a tag `documentado`. Sem mudança de comportamento.
+- 14fa790: Switch: o mapa de tokens passa a registrar o Box em todos os tamanhos (sm, default e lg) e a posição do controle (Start e End, pela ordem dos filhos do Field). Dois testes conferem as duas coisas e duas stories novas as mostram: "Posição do controle" e "Em cartão, por tamanho". Sem mudança de visual nem de API.
+- 58a1afd: Tabs: o mapa de tokens passa a registrar a cor do ícone (inativa `muted-foreground`, ativa igual ao texto da aba) e um teste confere que o ícone herda a cor da aba. Nova story "Com ícone". Sem mudança de visual.
+
 ## 0.7.0
 
 ### Minor Changes
