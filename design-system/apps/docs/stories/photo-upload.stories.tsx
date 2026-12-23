@@ -60,6 +60,9 @@ function PhotoUpload({
   const [imagem, setImagem] = React.useState<string>();
   const [area, setArea] = React.useState<ImageCropArea>();
   const [recusa, setRecusa] = React.useState<string>();
+  const [aplicando, setAplicando] = React.useState(false);
+  // O recorte em andamento. Vazio depois de fechar, para o resultado atrasado não ser salvo.
+  const recorteRef = React.useRef<symbol>(undefined);
 
   // Libera a memória da imagem escolhida ao trocar, fechar ou sair da tela.
   React.useEffect(
@@ -69,29 +72,44 @@ function PhotoUpload({
     [imagem],
   );
 
-  const mudarJanela = (abrir: boolean) => {
-    setAberto(abrir);
-    setImagem(undefined);
-    setArea(undefined);
-    setRecusa(undefined);
-  };
+  // Sair da tela também abandona o recorte.
+  React.useEffect(
+    () => () => {
+      recorteRef.current = undefined;
+    },
+    [],
+  );
 
-  const voltarComErro = (mensagem: string) => {
+  const recomecar = (mensagem?: string) => {
+    recorteRef.current = undefined;
+    setAplicando(false);
     setImagem(undefined);
     setArea(undefined);
     setRecusa(mensagem);
   };
 
+  const mudarJanela = (abrir: boolean) => {
+    setAberto(abrir);
+    recomecar();
+  };
+
   const aplicar = async () => {
-    if (!imagem || !area) return;
+    // A ref barra o segundo clique, que pode chegar antes de o botão desabilitar.
+    if (!imagem || !area || recorteRef.current) return;
+    const este = Symbol("recorte");
+    recorteRef.current = este;
+    setAplicando(true);
     const formato = tipo === "pessoa" ? "image/jpeg" : "image/png";
+    let recorte: Blob;
     try {
-      const recorte = await getCroppedImage(imagem, area, { width: 512, type: formato });
-      onSalvar(new File([recorte], tipo === "pessoa" ? "foto.jpg" : "logo.png", { type: formato }));
-      mudarJanela(false);
+      recorte = await getCroppedImage(imagem, area, { width: 512, type: formato });
     } catch {
-      voltarComErro("Não foi possível recortar a imagem. Tente outra.");
+      if (recorteRef.current === este) recomecar("Não foi possível recortar a imagem. Tente outra.");
+      return;
     }
+    if (recorteRef.current !== este) return;
+    mudarJanela(false);
+    onSalvar(new File([recorte], tipo === "pessoa" ? "foto.jpg" : "logo.png", { type: formato }));
   };
 
   return (
@@ -131,9 +149,10 @@ function PhotoUpload({
                 <ImageCropper
                   image={imagem}
                   shape={tipo === "pessoa" ? "circle" : "rectangle"}
+                  disabled={aplicando}
                   onAreaChange={setArea}
                   onImageError={() => {
-                    voltarComErro("Não foi possível abrir a imagem. Tente outra.");
+                    recomecar("Não foi possível abrir a imagem. Tente outra.");
                   }}
                 />
               ) : (
@@ -167,7 +186,12 @@ function PhotoUpload({
                   Cancelar
                 </Button>
                 {imagem && (
-                  <Button type="button" disabled={!area} onClick={() => void aplicar()}>
+                  <Button
+                    type="button"
+                    disabled={!area}
+                    loading={aplicando}
+                    onClick={() => void aplicar()}
+                  >
                     Aplicar
                   </Button>
                 )}

@@ -167,6 +167,26 @@ describe("Dropzone (PRIZM / shadcn)", () => {
       expect(label?.className).not.toMatch(/(^|\s)focus-visible:ring/);
     });
 
+    it.each(["default", "sm"] as const)(
+      "%s: a mensagem de erro é anunciada, também quando a recusa se repete",
+      (size) => {
+        const { rerender } = render(<Dropzone size={size} accept=".pdf" description="Só PDF" />);
+        expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+        const recusar = () => {
+          fireEvent.drop(screen.getByText(/clique aqui/i).closest("label")!, {
+            dataTransfer: { files: [createFile("foto.png", "image/png")] },
+          });
+        };
+        recusar();
+        rerender(<Dropzone size={size} accept=".pdf" invalid description="Não é um PDF" />);
+        const primeira = screen.getByRole("alert");
+        expect(primeira).toHaveTextContent("Não é um PDF");
+        recusar();
+        expect(screen.getByRole("alert")).not.toBe(primeira);
+        expect(document.querySelector("input")).toHaveAccessibleDescription("Não é um PDF");
+      },
+    );
+
     it("passa aria-invalid e aria-describedby para o campo, não para o label", () => {
       render(<Dropzone invalid description="Formato não aceito" />);
       const input = screen.getByLabelText(/clique aqui/i);

@@ -23,7 +23,11 @@ export interface ImageCropperLabels {
 }
 
 export interface ImageCropperProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "children"> {
-  /** URL of the image: `blob:`, `data:` or an address with CORS. A new image resets position and zoom. */
+  /**
+   * URL of the image: `blob:`, `data:` or an address. An image from another address appears even
+   * without CORS, but `getCroppedImage` can only generate the file when the server allows it.
+   * A new image resets position and zoom.
+   */
   image: string;
   /**
    * Shape of the crop area, like Shape in Figma. It changes only what the person sees: the

@@ -18,28 +18,42 @@ export function fitCropSize(stage: Size, aspect: number, margin: number): Size {
   return { width, height: width / aspect };
 }
 
-/** Scale in which the image just covers the crop area: the 100% of the zoom. */
-export function coverScale(media: Size, crop: Size): number {
-  if (!media.width || !media.height) return 1;
-  return Math.max(crop.width / media.width, crop.height / media.height);
+const clamp = (value: number, min: number, max: number) => Math.min(Math.max(value, min), max);
+
+/**
+ * Part of the image inside the crop area, in pixels of the original image. At 100%, it is the
+ * largest one with the given aspect. It does not depend on the size of the stage: the selected area
+ * is the same when the screen changes width or the Dialog is still opening.
+ */
+export function visibleSize(image: Size, aspect: number, zoom: number): Size {
+  const width = Math.min(image.width, image.height * aspect) / (zoom / 100);
+  return { width, height: width / aspect };
 }
 
-/** Keeps the image covering the whole crop area. */
-export function clampPosition(position: Point, media: Size, crop: Size, scale: number): Point {
-  const limit = (mediaSide: number, cropSide: number) =>
-    Math.max((mediaSide * scale - cropSide) / 2, 0);
-  const clamp = (value: number, max: number) => Math.min(Math.max(value, -max), max);
+/** Keeps the image covering the whole crop area. `center` is a point of the original image. */
+export function clampCenter(center: Point, image: Size, visible: Size): Point {
   return {
-    x: clamp(position.x, limit(media.width, crop.width)),
-    y: clamp(position.y, limit(media.height, crop.height)),
+    x: clamp(center.x, visible.width / 2, image.width - visible.width / 2),
+    y: clamp(center.y, visible.height / 2, image.height - visible.height / 2),
   };
 }
 
-function loadImage(src: string): Promise<HTMLImageElement> {
+/** Selected area in whole pixels, always inside the image. */
+export function toArea(center: Point, image: Size, visible: Size): ImageCropArea {
+  const width = clamp(Math.round(visible.width), 1, image.width);
+  const height = clamp(Math.round(visible.height), 1, image.height);
+  return {
+    x: clamp(Math.round(center.x - visible.width / 2), 0, image.width - width),
+    y: clamp(Math.round(center.y - visible.height / 2), 0, image.height - height),
+    width,
+    height,
+  };
+}
+
+function loadImage(src: string, crossOrigin: "anonymous" | null = null): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {
     const image = new Image();
-    // Without CORS, the browser blocks reading the canvas of an image from another address.
-    if (/^https?:/.test(src)) image.crossOrigin = "anonymous";
+    image.crossOrigin = crossOrigin;
     image.onload = () => {
       resolve(image);
     };
@@ -48,6 +62,38 @@ function loadImage(src: string): Promise<HTMLImageElement> {
     };
     image.src = src;
   });
+}
+
+/** `blob:` and `data:` never need CORS. Everything else is http(s), also when `src` is a path. */
+function isHttp(src: string): boolean {
+  return /^https?:$/.test(new URL(src, document.baseURI).protocol);
+}
+
+/**
+ * Loads the image in a way that the browser lets the canvas be read. It always asks for CORS, also
+ * on the same site, because the address may redirect to another one (a CDN). The image on the screen
+ * was loaded without asking, and the browser may reuse that copy and refuse it even when the server
+ * allows CORS: in that case, it downloads the image again.
+ */
+async function loadForCanvas(src: string): Promise<HTMLImageElement> {
+  if (!isHttp(src)) return loadImage(src);
+  try {
+    return await loadImage(src, "anonymous");
+  } catch {
+    let url: string | undefined;
+    try {
+      const response = await fetch(src, { mode: "cors", cache: "reload" });
+      if (!response.ok) throw new Error(String(response.status));
+      url = URL.createObjectURL(await response.blob());
+      return await loadImage(url);
+    } catch {
+      throw new Error(
+        "getCroppedImage: não foi possível ler a imagem. Se ela vem de outro endereço, libere o CORS no servidor ou use o arquivo local (blob:).",
+      );
+    } finally {
+      if (url) URL.revokeObjectURL(url);
+    }
+  }
 }
 
 /**
@@ -61,7 +107,7 @@ export async function getCroppedImage(
   area: ImageCropArea,
   { width, type = "image/png", quality = 0.9 }: GetCroppedImageOptions = {},
 ): Promise<Blob> {
-  const image = await loadImage(src);
+  const image = await loadForCanvas(src);
   const canvas = document.createElement("canvas");
   canvas.width = Math.max(Math.round(width ?? area.width), 1);
   canvas.height = Math.max(Math.round((canvas.width * area.height) / area.width), 1);
