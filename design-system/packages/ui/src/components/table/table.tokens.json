@@ -45,7 +45,7 @@
       "align": {
         "left": "Align=Left (padrão)",
         "right": "Align=Right",
-        "center": "obsoleto: saiu do Figma em 23/11/2026 (DS-81); segue no código para não quebrar usos"
+        "center": "removido: saiu do Figma em 23/11/2026 (DS-81) e do código na 1.0.0"
       }
     },
     "cell": {
@@ -172,8 +172,8 @@
     {
       "where": "Alinhamento da coluna",
       "figma": "Align=Left | Right na Table / Head e na Table / Cell (a coluna se alinha selecionando as células dela); as variantes Center saíram, e o Variant=Center da célula também",
-      "code": "align na coluna: left (padrão), right e center obsoleto",
-      "status": "decidida (23/11, DS-81): padrão left; Center removido do Figma e marcado obsoleto no código, para sair numa major"
+      "code": "align na coluna: left (padrão) e right",
+      "status": "decidida (23/11, DS-81): padrão left; Center removido do Figma e, na 1.0.0, do código"
     },
     {
       "where": "Ícone de ordenar",

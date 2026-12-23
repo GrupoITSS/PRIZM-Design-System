@@ -826,14 +826,14 @@ export const HighlightedRow: Story = {
   },
 };
 
-/** Alinhamento da coluna: esquerda (padrão), centro e direita. */
+/** Alinhamento da coluna: esquerda (padrão) e direita. */
 export const Alignment: Story = {
   name: "Alinhamento",
   parameters: {
     docs: {
       description: {
         story:
-          "`align` alinha o cabeçalho e as células da coluna: `left` (padrão) e `right`. À direita, os números usam algarismos de largura fixa. No Figma, `Align=Left | Right` na Table / Head e na Table / Cell — para alinhar uma coluna, selecione as células dela. `center` está obsoleto (DS-81) e saiu do Figma.",
+          "`align` alinha o cabeçalho e as células da coluna: `left` (padrão) e `right`. À direita, os números usam algarismos de largura fixa. No Figma, `Align=Left | Right` na Table / Head e na Table / Cell — para alinhar uma coluna, selecione as células dela.",
       },
     },
   },
