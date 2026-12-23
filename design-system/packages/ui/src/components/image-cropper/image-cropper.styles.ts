@@ -2,17 +2,15 @@
 export const imageCropperStyles = "flex w-full flex-col gap-3";
 
 export const imageCropperStageStyles = [
-  "relative h-64 w-full overflow-hidden rounded-lg bg-muted",
+  "relative h-64 w-full cursor-move touch-none select-none overflow-hidden rounded-lg bg-muted",
   // The arrows act on the crop area; the ring goes around the stage, like State=Focus in Figma.
   "has-[[data-slot=image-cropper-area]:focus-visible]:ring-2 has-[[data-slot=image-cropper-area]:focus-visible]:ring-ring has-[[data-slot=image-cropper-area]:focus-visible]:ring-offset-2 has-[[data-slot=image-cropper-area]:focus-visible]:ring-offset-ring-offset",
   "data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
 ].join(" ");
 
-export const imageCropperContainerStyles =
-  "absolute inset-0 flex cursor-move touch-none select-none items-center justify-center overflow-hidden";
-
+/** The top left corner starts at the center of the stage; the component moves it from there. */
 export const imageCropperImageStyles =
-  "absolute inset-0 m-auto max-h-full max-w-full will-change-transform";
+  "absolute left-1/2 top-1/2 max-w-none select-none will-change-transform";
 
 /**
  * Two lines around the area (background inside, foreground outside), so that it stands out from any

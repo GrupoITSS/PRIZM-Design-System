@@ -18,20 +18,35 @@ export function fitCropSize(stage: Size, aspect: number, margin: number): Size {
   return { width, height: width / aspect };
 }
 
-/** Scale in which the image just covers the crop area: the 100% of the zoom. */
-export function coverScale(media: Size, crop: Size): number {
-  if (!media.width || !media.height) return 1;
-  return Math.max(crop.width / media.width, crop.height / media.height);
+const clamp = (value: number, min: number, max: number) => Math.min(Math.max(value, min), max);
+
+/**
+ * Part of the image inside the crop area, in pixels of the original image. At 100%, it is the
+ * largest one with the given aspect. It does not depend on the size of the stage: the selected area
+ * is the same when the screen changes width or the Dialog is still opening.
+ */
+export function visibleSize(image: Size, aspect: number, zoom: number): Size {
+  const width = Math.min(image.width, image.height * aspect) / (zoom / 100);
+  return { width, height: width / aspect };
 }
 
-/** Keeps the image covering the whole crop area. */
-export function clampPosition(position: Point, media: Size, crop: Size, scale: number): Point {
-  const limit = (mediaSide: number, cropSide: number) =>
-    Math.max((mediaSide * scale - cropSide) / 2, 0);
-  const clamp = (value: number, max: number) => Math.min(Math.max(value, -max), max);
+/** Keeps the image covering the whole crop area. `center` is a point of the original image. */
+export function clampCenter(center: Point, image: Size, visible: Size): Point {
   return {
-    x: clamp(position.x, limit(media.width, crop.width)),
-    y: clamp(position.y, limit(media.height, crop.height)),
+    x: clamp(center.x, visible.width / 2, image.width - visible.width / 2),
+    y: clamp(center.y, visible.height / 2, image.height - visible.height / 2),
+  };
+}
+
+/** Selected area in whole pixels, always inside the image. */
+export function toArea(center: Point, image: Size, visible: Size): ImageCropArea {
+  const width = clamp(Math.round(visible.width), 1, image.width);
+  const height = clamp(Math.round(visible.height), 1, image.height);
+  return {
+    x: clamp(Math.round(center.x - visible.width / 2), 0, image.width - width),
+    y: clamp(Math.round(center.y - visible.height / 2), 0, image.height - height),
+    width,
+    height,
   };
 }
 
