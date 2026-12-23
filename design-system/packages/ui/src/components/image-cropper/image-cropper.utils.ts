@@ -64,30 +64,31 @@ function loadImage(src: string, crossOrigin: "anonymous" | null = null): Promise
   });
 }
 
-function isExternal(src: string): boolean {
-  const url = new URL(src, document.baseURI);
-  return /^https?:$/.test(url.protocol) && url.origin !== window.location.origin;
+/** `blob:` and `data:` never need CORS. Everything else is http(s), also when `src` is a path. */
+function isHttp(src: string): boolean {
+  return /^https?:$/.test(new URL(src, document.baseURI).protocol);
 }
 
 /**
- * Loads the image in a way that the browser lets the canvas be read. For another address, it needs
- * CORS. The image on the screen was loaded without it, and the browser may reuse that copy and
- * refuse it even when the server allows CORS: in that case, it downloads the image again.
+ * Loads the image in a way that the browser lets the canvas be read. It always asks for CORS, also
+ * on the same site, because the address may redirect to another one (a CDN). The image on the screen
+ * was loaded without asking, and the browser may reuse that copy and refuse it even when the server
+ * allows CORS: in that case, it downloads the image again.
  */
 async function loadForCanvas(src: string): Promise<HTMLImageElement> {
-  if (!isExternal(src)) return loadImage(src);
+  if (!isHttp(src)) return loadImage(src);
   try {
     return await loadImage(src, "anonymous");
   } catch {
     let url: string | undefined;
     try {
-      const response = await fetch(src, { mode: "cors", credentials: "omit", cache: "reload" });
+      const response = await fetch(src, { mode: "cors", cache: "reload" });
       if (!response.ok) throw new Error(String(response.status));
       url = URL.createObjectURL(await response.blob());
       return await loadImage(url);
     } catch {
       throw new Error(
-        "getCroppedImage: não foi possível ler a imagem de outro endereço. Libere o CORS no servidor ou use o arquivo local (blob:).",
+        "getCroppedImage: não foi possível ler a imagem. Se ela vem de outro endereço, libere o CORS no servidor ou use o arquivo local (blob:).",
       );
     } finally {
       if (url) URL.revokeObjectURL(url);

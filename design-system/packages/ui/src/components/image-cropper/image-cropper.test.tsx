@@ -299,10 +299,15 @@ describe("getCroppedImage", () => {
     await expect(getCroppedImage("https://cdn.exemplo.com/ruim.png", area)).rejects.toThrow("CORS");
   });
 
-  it("imagem do próprio site não é baixada de novo", async () => {
-    const baixar = vi.spyOn(globalThis, "fetch");
-    await expect(getCroppedImage("/ruim.png", area)).rejects.toThrow("não foi possível carregar");
-    expect(baixar).not.toHaveBeenCalled();
+  it.each([
+    ["/foto.png", "anonymous"],
+    ["https://cdn.exemplo.com/foto.png", "anonymous"],
+    ["blob:foto", null],
+    ["data:image/png;base64,AA", null],
+  ])("%s é carregada com crossOrigin %s", async (src, esperado) => {
+    await getCroppedImage(src, area);
+    const imagem = contexto.drawImage.mock.calls[0][0] as HTMLImageElement;
+    expect(imagem.crossOrigin).toBe(esperado);
   });
 
   it("rejeita quando a imagem não carrega", async () => {
