@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
-import { Dropzone } from "@grupoitss/prizm-ui/dropzone";
+import { Dropzone, type DropzoneRejectionReason } from "@grupoitss/prizm-ui/dropzone";
 
 const FIGMA_COMPONENT = "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=29143-2381";
 const FIGMA_DOC = "https://www.figma.com/design/7NPb3iuxjitMdpudp4yHTl?node-id=29151-2314";
@@ -17,7 +17,7 @@ const meta: Meta<typeof Dropzone> = {
         component:
           "API preferencial **por props** (sem subcomponentes). Base: [shadcn/ui](https://ui.shadcn.com) + Radix, com tokens PRIZM.\n\n" +
           `[Componente no Figma](${FIGMA_COMPONENT}) · [Documentação no Figma](${FIGMA_DOC}) · [Artigo no CMS](${CMS_URL})\n\n` +
-          "Componente de upload de arquivos (drag-and-drop + clique) do design system PRIZM. Suporta filtro por tipos (`accept`), estados visuais de hover/drag ativo e texto descritivo.\n\nO layout segue o design do Figma (bordas tracejadas, cantos arredondados, ícone superior e área central clicável).\n",
+          "Componente de upload de arquivos (drag-and-drop + clique) do design system PRIZM. Filtra por tipo (`accept`) e tamanho (`maxSize`). Dois tamanhos: `default`, com o ícone em cima, e `sm`, uma faixa baixa para formulários e janelas. Os dois ocupam a largura do contêiner.\n",
       },
     },
   },
@@ -25,6 +25,23 @@ const meta: Meta<typeof Dropzone> = {
     accept: [".pdf", ".png", ".jpg"],
   },
   argTypes: {
+    size: {
+      control: "select",
+      options: ["default", "sm"],
+      description: "Tamanho da área. Em `sm`, o ícone fica à esquerda e a descrição, dentro.",
+    },
+    maxSize: {
+      control: "number",
+      description: "Tamanho máximo de cada arquivo, em bytes.",
+    },
+    loading: {
+      control: "boolean",
+      description: "Envio em andamento: mostra o Spinner e bloqueia a área.",
+    },
+    invalid: {
+      control: "boolean",
+      description: "Estado de erro. Passe a mensagem em `description`.",
+    },
     accept: {
       control: "text",
       description:
@@ -32,7 +49,8 @@ const meta: Meta<typeof Dropzone> = {
     },
     multiple: {
       control: "boolean",
-      description: "Permite seleção de múltiplos arquivos.",
+      description:
+        "Permite vários arquivos. Sem ele, só o primeiro aceito é entregue, e os outros vão para `onInvalidFiles`.",
     },
     disabled: {
       control: "boolean",
@@ -49,7 +67,7 @@ const meta: Meta<typeof Dropzone> = {
     description: {
       control: "text",
       description:
-        "Descrição/ajuda abaixo da dropzone. Se omitida, é gerada automaticamente a partir de `accept`.",
+        "Texto de ajuda ou de erro: abaixo da área ou, em `sm`, dentro dela. Sem ele, nada aparece.",
     },
     onFileSelect: {
       action: "fileSelected",
@@ -61,7 +79,8 @@ const meta: Meta<typeof Dropzone> = {
     },
     onInvalidFiles: {
       action: "invalidFiles",
-      description: "Chamado quando um ou mais arquivos são rejeitados pelo filtro `accept`.",
+      description:
+        "Chamado com os arquivos recusados e o motivo de cada um: `type`, `size` ou `count`.",
     },
   },
 };
@@ -120,5 +139,64 @@ export const LoadingState: Story = {
 export const InvalidState: Story = {
   args: {
     invalid: true,
+    description: "O arquivo precisa ser um PDF.",
+  },
+};
+
+export const TamanhoSm: Story = {
+  name: "Tamanho · sm",
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "Faixa baixa para formulários e janelas, onde a área grande ocupa espaço demais. A descrição e a mensagem de erro ficam dentro da área.",
+      },
+    },
+  },
+  render: () => (
+    <div className="flex flex-col gap-4">
+      <Dropzone size="sm" accept=".csv" description="Um arquivo por vez, no formato CSV" />
+      <Dropzone size="sm" accept=".csv" invalid description="O arquivo precisa ser um CSV." />
+      <Dropzone size="sm" loading description="Enviando o arquivo…" />
+      <Dropzone size="sm" disabled description="O envio está desabilitado." />
+    </div>
+  ),
+};
+
+const MOTIVOS: Record<DropzoneRejectionReason, string> = {
+  type: "não é um PDF",
+  size: "passa de 1 MB",
+  count: "ficou de fora: envie um arquivo por vez",
+};
+
+export const LimiteDeTamanho: Story = {
+  name: "Limite de tamanho",
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "`maxSize` recebe o limite em bytes. `onInvalidFiles` traz o motivo de cada arquivo recusado, para montar a mensagem.",
+      },
+    },
+  },
+  render: function Render() {
+    const [erro, setErro] = useState<string>();
+    const [arquivo, setArquivo] = useState<string>();
+    return (
+      <Dropzone
+        size="sm"
+        accept=".pdf"
+        maxSize={1024 * 1024}
+        invalid={Boolean(erro)}
+        description={erro ?? arquivo ?? "PDF de até 1 MB"}
+        onFileSelect={(file) => {
+          setErro(undefined);
+          setArquivo(`Escolhido: ${file.name}`);
+        }}
+        onInvalidFiles={(_, recusados) => {
+          setErro(recusados.map((r) => `${r.file.name} ${MOTIVOS[r.reason]}`).join("; "));
+        }}
+      />
+    );
   },
 };

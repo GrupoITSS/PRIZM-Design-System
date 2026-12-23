@@ -1,3 +1,5 @@
+import type { DropzoneRejection } from "./dropzone.types";
+
 export function normalizeAccept(accept?: string | string[]): string[] {
   if (!accept) return [];
   if (Array.isArray(accept)) {
@@ -35,6 +37,22 @@ export function fileMatchesAccept(file: File, tokens: string[]): boolean {
     const ext = token.startsWith(".") ? token : `.${token}`;
     return fileName.endsWith(ext);
   });
+}
+
+/** Splits the files into accepted and rejected, with one reason per rejected file. */
+export function splitFiles(
+  files: File[],
+  { tokens, maxSize, multiple }: { tokens: string[]; maxSize?: number; multiple: boolean },
+): { accepted: File[]; rejections: DropzoneRejection[] } {
+  const accepted: File[] = [];
+  const rejections: DropzoneRejection[] = [];
+  for (const file of files) {
+    if (!fileMatchesAccept(file, tokens)) rejections.push({ file, reason: "type" });
+    else if (maxSize !== undefined && file.size > maxSize) rejections.push({ file, reason: "size" });
+    else if (!multiple && accepted.length > 0) rejections.push({ file, reason: "count" });
+    else accepted.push(file);
+  }
+  return { accepted, rejections };
 }
 
 export function formatAcceptForInput(tokens: string[]): string | undefined {
