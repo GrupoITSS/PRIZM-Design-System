@@ -50,11 +50,10 @@ export function toArea(center: Point, image: Size, visible: Size): ImageCropArea
   };
 }
 
-function loadImage(src: string): Promise<HTMLImageElement> {
+function loadImage(src: string, crossOrigin: "anonymous" | null = null): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {
     const image = new Image();
-    // Without CORS, the browser blocks reading the canvas of an image from another address.
-    if (/^https?:/.test(src)) image.crossOrigin = "anonymous";
+    image.crossOrigin = crossOrigin;
     image.onload = () => {
       resolve(image);
     };
@@ -63,6 +62,37 @@ function loadImage(src: string): Promise<HTMLImageElement> {
     };
     image.src = src;
   });
+}
+
+function isExternal(src: string): boolean {
+  const url = new URL(src, document.baseURI);
+  return /^https?:$/.test(url.protocol) && url.origin !== window.location.origin;
+}
+
+/**
+ * Loads the image in a way that the browser lets the canvas be read. For another address, it needs
+ * CORS. The image on the screen was loaded without it, and the browser may reuse that copy and
+ * refuse it even when the server allows CORS: in that case, it downloads the image again.
+ */
+async function loadForCanvas(src: string): Promise<HTMLImageElement> {
+  if (!isExternal(src)) return loadImage(src);
+  try {
+    return await loadImage(src, "anonymous");
+  } catch {
+    let url: string | undefined;
+    try {
+      const response = await fetch(src, { mode: "cors", credentials: "omit", cache: "reload" });
+      if (!response.ok) throw new Error(String(response.status));
+      url = URL.createObjectURL(await response.blob());
+      return await loadImage(url);
+    } catch {
+      throw new Error(
+        "getCroppedImage: não foi possível ler a imagem de outro endereço. Libere o CORS no servidor ou use o arquivo local (blob:).",
+      );
+    } finally {
+      if (url) URL.revokeObjectURL(url);
+    }
+  }
 }
 
 /**
@@ -76,7 +106,7 @@ export async function getCroppedImage(
   area: ImageCropArea,
   { width, type = "image/png", quality = 0.9 }: GetCroppedImageOptions = {},
 ): Promise<Blob> {
-  const image = await loadImage(src);
+  const image = await loadForCanvas(src);
   const canvas = document.createElement("canvas");
   canvas.width = Math.max(Math.round(width ?? area.width), 1);
   canvas.height = Math.max(Math.round((canvas.width * area.height) / area.width), 1);

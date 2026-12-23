@@ -280,6 +280,31 @@ describe("getCroppedImage", () => {
     expect(contexto.fillRect).toHaveBeenCalledWith(0, 0, 180, 90);
   });
 
+  it("imagem de outro endereço: baixa de novo quando o navegador recusa a cópia sem CORS", async () => {
+    URL.createObjectURL = vi.fn(() => "blob:nova");
+    const liberar = vi.fn();
+    URL.revokeObjectURL = liberar;
+    const baixar = vi.spyOn(globalThis, "fetch").mockResolvedValue(new Response("x"));
+    const blob = await getCroppedImage("https://cdn.exemplo.com/ruim.png", area);
+    expect(blob.type).toBe("image/png");
+    expect(baixar).toHaveBeenCalledWith(
+      "https://cdn.exemplo.com/ruim.png",
+      expect.objectContaining({ mode: "cors", cache: "reload" }),
+    );
+    expect(liberar).toHaveBeenCalledWith("blob:nova");
+  });
+
+  it("imagem de outro endereço sem CORS: o erro diz o que fazer", async () => {
+    vi.spyOn(globalThis, "fetch").mockRejectedValue(new TypeError("Failed to fetch"));
+    await expect(getCroppedImage("https://cdn.exemplo.com/ruim.png", area)).rejects.toThrow("CORS");
+  });
+
+  it("imagem do próprio site não é baixada de novo", async () => {
+    const baixar = vi.spyOn(globalThis, "fetch");
+    await expect(getCroppedImage("/ruim.png", area)).rejects.toThrow("não foi possível carregar");
+    expect(baixar).not.toHaveBeenCalled();
+  });
+
   it("rejeita quando a imagem não carrega", async () => {
     await expect(getCroppedImage("blob:ruim", area)).rejects.toThrow("não foi possível carregar");
   });

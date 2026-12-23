@@ -60,6 +60,8 @@ function Dropzone({
   ...labelProps
 }: DropzoneProps & { ref?: React.Ref<HTMLLabelElement> }) {
   const [isDragging, setIsDragging] = React.useState(false);
+  /** Counts the refusals, so that the same message is announced again. */
+  const [refusals, setRefusals] = React.useState(0);
   const inputId = React.useId();
   const descriptionId = React.useId();
   const textId = React.useId();
@@ -87,6 +89,7 @@ function Dropzone({
     }
 
     if (rejections.length) {
+      setRefusals((count) => count + 1);
       onInvalidFiles?.(
         rejections.map(({ file }) => file),
         rejections,
@@ -147,6 +150,15 @@ function Dropzone({
       (icon ?? <Upload className="size-6" />)
     );
 
+  // The error message is announced when it appears, like FieldError. The key mounts it again on
+  // each refusal: without it, screen readers may miss the change of text.
+  const descriptionKey = invalid ? `error-${String(refusals)}` : "help";
+  const descriptionProps = {
+    id: descriptionId,
+    role: invalid ? "alert" : undefined,
+    "data-testid": descriptionTestId,
+  };
+
   const resolvedSecondaryLabel =
     secondaryLabel === undefined ? "ou arraste os arquivos nesta área" : secondaryLabel;
 
@@ -193,9 +205,9 @@ function Dropzone({
             {text}
             {hasDescription && (
               <span
-                id={descriptionId}
+                key={descriptionKey}
+                {...descriptionProps}
                 className={cn(dropzoneDescriptionStyles, dropzoneDescriptionSmStyles)}
-                data-testid={descriptionTestId}
               >
                 {description}
               </span>
@@ -224,7 +236,7 @@ function Dropzone({
       </Label>
 
       {hasDescription && !isSm && (
-        <p id={descriptionId} className={dropzoneDescriptionStyles} data-testid={descriptionTestId}>
+        <p key={descriptionKey} {...descriptionProps} className={dropzoneDescriptionStyles}>
           {description}
         </p>
       )}
