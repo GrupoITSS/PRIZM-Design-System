@@ -1368,6 +1368,12 @@
       "figma": "Icon / ZoomIn",
       "figmaNode": "5197:2984",
       "origin": "lucide"
+    },
+    {
+      "name": "ZoomOut",
+      "figma": "Icon / ZoomOut",
+      "figmaNode": "5197:2983",
+      "origin": "lucide"
     }
   ],
   "divergences": [

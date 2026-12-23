@@ -1,0 +1,231 @@
+import "@testing-library/jest-dom/vitest";
+import { act, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { ImageCropper } from "./image-cropper";
+import type { ImageCropArea, ImageCropperProps } from "./image-cropper.types";
+import { clampPosition, coverScale, fitCropSize, getCroppedImage } from "./image-cropper.utils";
+
+const STAGE = { width: 400, height: 256 };
+/** Imagem de 800 × 512: cabe inteira no palco, com 400 × 256. */
+const NATURAL = { width: 800, height: 512 };
+
+function definir(alvo: object, valores: Record<string, number>) {
+  for (const [nome, valor] of Object.entries(valores)) {
+    Object.defineProperty(alvo, nome, { configurable: true, get: () => valor });
+  }
+}
+
+beforeEach(() => {
+  // O jsdom não tem layout: o palco e a imagem ganham tamanho aqui.
+  global.ResizeObserver = class {
+    private readonly callback: ResizeObserverCallback;
+    constructor(callback: ResizeObserverCallback) {
+      this.callback = callback;
+    }
+    observe() {
+      this.callback([], this);
+    }
+    unobserve() {}
+    disconnect() {}
+  };
+  Element.prototype.hasPointerCapture = () => false;
+  Element.prototype.setPointerCapture = () => {};
+  Element.prototype.releasePointerCapture = () => {};
+  definir(HTMLElement.prototype, {
+    clientWidth: STAGE.width,
+    clientHeight: STAGE.height,
+    offsetWidth: STAGE.width,
+    offsetHeight: STAGE.height,
+  });
+  definir(HTMLImageElement.prototype, {
+    naturalWidth: NATURAL.width,
+    naturalHeight: NATURAL.height,
+  });
+  vi.spyOn(Element.prototype, "getBoundingClientRect").mockReturnValue({
+    ...STAGE,
+    x: 0,
+    y: 0,
+    left: 0,
+    top: 0,
+    right: STAGE.width,
+    bottom: STAGE.height,
+    toJSON: () => ({}),
+  });
+});
+
+afterEach(() => {
+  vi.restoreAllMocks();
+});
+
+function montar(props: Partial<ImageCropperProps> = {}) {
+  const areas: ImageCropArea[] = [];
+  const tela = render(
+    <ImageCropper image="blob:foto" onAreaChange={(area) => areas.push(area)} {...props} />,
+  );
+  act(() => {
+    fireEvent.load(tela.container.querySelector("img")!);
+  });
+  return {
+    ...tela,
+    areas,
+    ultima: () => areas[areas.length - 1],
+    palco: tela.container.querySelector<HTMLElement>("[data-slot=image-cropper-stage]")!,
+  };
+}
+
+describe("ImageCropper", () => {
+  it("começa com a imagem cobrindo a área de recorte, no centro", () => {
+    const { ultima } = montar();
+    // Área de 224px sobre 256px de altura: a imagem inteira cabe na altura.
+    expect(ultima()).toEqual({ x: 144, y: 0, width: 512, height: 512 });
+    expect(screen.getByRole("slider", { name: "Zoom" })).toHaveAttribute("aria-valuenow", "100");
+  });
+
+  it("avisa a área também quando a imagem já tem o tamanho exato do recorte", () => {
+    definir(HTMLElement.prototype, { offsetWidth: 224, offsetHeight: 224 });
+    definir(HTMLImageElement.prototype, { naturalWidth: 224, naturalHeight: 224 });
+    expect(montar().ultima()).toEqual({ x: 0, y: 0, width: 224, height: 224 });
+  });
+
+  it("segue a proporção pedida", () => {
+    const { ultima } = montar({ shape: "rectangle", aspect: 2 });
+    expect(ultima().width / ultima().height).toBeCloseTo(2, 1);
+  });
+
+  it("os botões mudam o zoom e respeitam os limites", () => {
+    const { ultima } = montar({ maxZoom: 1.3 });
+    const slider = screen.getByRole("slider", { name: "Zoom" });
+    fireEvent.click(screen.getByRole("button", { name: "Diminuir zoom" }));
+    expect(slider).toHaveAttribute("aria-valuenow", "100");
+    fireEvent.click(screen.getByRole("button", { name: "Aumentar zoom" }));
+    expect(slider).toHaveAttribute("aria-valuenow", "120");
+    expect(ultima().width).toBeLessThan(512);
+    fireEvent.click(screen.getByRole("button", { name: "Aumentar zoom" }));
+    expect(slider).toHaveAttribute("aria-valuenow", "130");
+  });
+
+  it("as setas movem a imagem", () => {
+    const { ultima } = montar();
+    const antes = ultima().x;
+    fireEvent.keyDown(screen.getByRole("application"), { key: "ArrowRight" });
+    expect(ultima().x).toBeLessThan(antes);
+  });
+
+  it("clicar leva o ponto para o centro, sem passar da borda; arrastar não conta como clique", () => {
+    const { palco, ultima } = montar();
+    const inicio = ultima().x;
+    fireEvent.pointerDown(palco, { clientX: 230, clientY: 128, button: 0, isPrimary: true });
+    fireEvent.pointerUp(palco, { clientX: 260, clientY: 128, button: 0, isPrimary: true });
+    expect(ultima().x).toBe(inicio);
+    fireEvent.pointerDown(palco, { clientX: 230, clientY: 128, button: 0, isPrimary: true });
+    fireEvent.pointerUp(palco, { clientX: 231, clientY: 128, button: 0, isPrimary: true });
+    expect(ultima().x).toBeGreaterThan(inicio);
+    fireEvent.pointerDown(palco, { clientX: 399, clientY: 128, button: 0, isPrimary: true });
+    fireEvent.pointerUp(palco, { clientX: 399, clientY: 128, button: 0, isPrimary: true });
+    expect(ultima().x).toBe(NATURAL.width - 512);
+  });
+
+  it("disabled tira a área do Tab e bloqueia o clique e o zoom", () => {
+    const { palco, areas } = montar({ disabled: true });
+    const total = areas.length;
+    expect(screen.getByRole("application")).toHaveAttribute("tabindex", "-1");
+    expect(screen.getByRole("button", { name: "Aumentar zoom" })).toBeDisabled();
+    fireEvent.pointerDown(palco, { clientX: 300, clientY: 128, button: 0, isPrimary: true });
+    fireEvent.pointerUp(palco, { clientX: 300, clientY: 128, button: 0, isPrimary: true });
+    expect(areas).toHaveLength(total);
+  });
+
+  it("a área tem nome e instruções, e os textos podem ser trocados", () => {
+    montar({ labels: { area: "Crop area", instructions: "Use the arrows." } });
+    const area = screen.getByRole("application", { name: "Crop area" });
+    expect(area).toHaveAccessibleDescription("Use the arrows.");
+    expect(screen.getByRole("button", { name: "Aumentar zoom" })).toBeInTheDocument();
+  });
+
+  it("uma imagem nova volta para o zoom inicial", () => {
+    const { rerender } = montar();
+    fireEvent.click(screen.getByRole("button", { name: "Aumentar zoom" }));
+    rerender(<ImageCropper image="blob:outra" />);
+    expect(screen.getByRole("slider", { name: "Zoom" })).toHaveAttribute("aria-valuenow", "100");
+  });
+
+  it("avisa quando a imagem não carrega", () => {
+    const falhou = vi.fn();
+    const { container } = render(<ImageCropper image="blob:ruim" onImageError={falhou} />);
+    fireEvent.error(container.querySelector("img")!);
+    expect(falhou).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("contas do recorte", () => {
+  it("fitCropSize cabe no palco, com a margem", () => {
+    expect(fitCropSize(STAGE, 1, 16)).toEqual({ width: 224, height: 224 });
+    expect(fitCropSize(STAGE, 4, 16)).toEqual({ width: 368, height: 92 });
+  });
+
+  it("coverScale cobre a área também com imagem pequena ou comprida", () => {
+    expect(coverScale({ width: 100, height: 50 }, { width: 200, height: 200 })).toBe(4);
+    expect(coverScale({ width: 0, height: 0 }, { width: 200, height: 200 })).toBe(1);
+  });
+
+  it("clampPosition não deixa vazio dentro da área", () => {
+    const crop = { width: 200, height: 200 };
+    expect(clampPosition({ x: 999, y: -999 }, { width: 400, height: 200 }, crop, 1)).toEqual({
+      x: 100,
+      y: -0,
+    });
+  });
+});
+
+describe("getCroppedImage", () => {
+  const area = { x: 10, y: 20, width: 400, height: 200 };
+  const contexto = { drawImage: vi.fn(), fillRect: vi.fn(), fillStyle: "", imageSmoothingQuality: "" };
+  const criados: HTMLCanvasElement[] = [];
+  const tamanho = () => {
+    const canvas = criados[criados.length - 1];
+    return [canvas.width, canvas.height];
+  };
+
+  beforeEach(() => {
+    contexto.drawImage.mockClear();
+    contexto.fillRect.mockClear();
+    vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockImplementation(function (
+      this: HTMLCanvasElement,
+    ) {
+      criados.push(this);
+      return contexto as unknown as null;
+    });
+    vi.spyOn(HTMLCanvasElement.prototype, "toBlob").mockImplementation((pronto, tipo) => {
+      pronto(new Blob(["x"], { type: tipo }));
+    });
+    vi.spyOn(HTMLImageElement.prototype, "src", "set").mockImplementation(function (
+      this: HTMLImageElement,
+      src: string,
+    ) {
+      queueMicrotask(() => {
+        if (src.includes("ruim")) this.onerror?.("erro");
+        else this.onload?.(new Event("load"));
+      });
+    });
+  });
+
+  it("sem opções, gera PNG no tamanho da área", async () => {
+    const blob = await getCroppedImage("blob:foto", area);
+    expect(blob.type).toBe("image/png");
+    expect(tamanho()).toEqual([400, 200]);
+    expect(contexto.fillRect).not.toHaveBeenCalled();
+    expect(contexto.drawImage.mock.calls[0].slice(1)).toEqual([10, 20, 400, 200, 0, 0, 400, 200]);
+  });
+
+  it("com width, a altura segue a proporção; JPEG ganha fundo branco", async () => {
+    const blob = await getCroppedImage("blob:foto", area, { width: 180, type: "image/jpeg" });
+    expect(blob.type).toBe("image/jpeg");
+    expect(tamanho()).toEqual([180, 90]);
+    expect(contexto.fillStyle).toBe("white");
+    expect(contexto.fillRect).toHaveBeenCalledWith(0, 0, 180, 90);
+  });
+
+  it("rejeita quando a imagem não carrega", async () => {
+    await expect(getCroppedImage("blob:ruim", area)).rejects.toThrow("não foi possível carregar");
+  });
+});
